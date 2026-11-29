@@ -118,10 +118,21 @@ forecast.lunarcast <- function(object, h = .default_h(object$y),
   mu <- if (isTRUE(biasadj) && !is.null(o$lambda))
     InvBoxCox(zm, o$lambda, biasadj = TRUE, fvar = s2) else .inv(zm, o$lambda)
   structure(list(
-    method = paste("lunarcast +", as.character(o$fit)), model = o,
+    method = .model_name(o), model = o,
     level = level, x = o$y, series = o$series %||% "y",
     mean  = tsf(as.numeric(mu)), lower = band(-1), upper = band(1),
     fitted = fitted(o), residuals = residuals(o$fit), future_effects = fut,
     holidays = o$holidays),
     class = c("lunarcast_forecast", "forecast"))
+}
+
+# A readable name of a fitted model: its holidays, its trend and seasonality
+# and its ARIMA error model, e.g. "lunarcast: idul_adha (two-level),
+# idul_fitri (constant); stochastic trend + no seasonality; ARIMA(5,1,1) errors"
+.model_name <- function(o) {
+  hol <- if (length(o$holidays))
+    paste0(names(o$holidays), " (", unlist(o$effect[names(o$holidays)]), ")", collapse = ", ")
+  else "no holiday effects"
+  paste0("lunarcast: ", hol, "; ", .st_label(o$structure), "; ",
+         sub("^Regression with ", "", as.character(o$fit)))
 }

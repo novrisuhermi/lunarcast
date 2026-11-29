@@ -27,12 +27,16 @@ or sub-daily data.}
 A \code{ts} matrix with \code{length(y) + h} rows.
 }
 \description{
-Computes, for every period of a monthly or quarterly series, the share of
+Computes, for every period of a series, the share of
 each holiday window \verb{[date + window[1], date + window[2]]} (in days) that
 falls in that period:
 \deqn{w_{j,t} = |W_j \cap P_t| / |W_j|,}
 where \eqn{W_j} is the window around occurrence \eqn{j} and \eqn{P_t} the
 set of days of period \eqn{t}.
+For monthly and quarterly data the share is relative to the length of the
+window (Bell and Hillmer, 1983); for weekly and finer data it is relative
+to the shorter of the window and the period, so that a day or an hour
+inside the window gets the value 1.
 }
 \examples{
 w <- holiday_window(holiday_dates("idul_adha"), c(-3, 7), sapi)

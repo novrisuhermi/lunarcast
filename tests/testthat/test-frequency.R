@@ -86,6 +86,6 @@ test_that("country candidates", {
   expect_true(all(c("idul_fitri", "idul_adha") %in% country_holidays("Indonesia")))
   expect_equal(country_holidays("kr"), c("seollal", "chuseok"))
   expect_error(country_holidays("Atlantis"), "Supported")
-  expect_error(lunarcast(sapi), "country")
+  expect_true(all(c("eid_al_fitr", "chinese_new_year", "diwali") %in% lunarcast:::.global_candidates))
   expect_s3_class(country_holidays(), "data.frame")
 })

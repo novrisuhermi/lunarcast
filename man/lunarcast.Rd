@@ -29,18 +29,25 @@ lunarcast(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly \code{ts} (or a tsibble with one measured variable
-and a \code{yearmonth} or \code{yearquarter} index) without missing values,
-covering at least three years; positive when \code{lambda = 0}.}
+\item{y}{The series, without missing values and positive when
+\code{lambda = 0}: a monthly or quarterly \code{ts} covering at least three years,
+or a tsibble or data frame with a date or time column for monthly,
+weekly, daily or sub-daily data (see the section on data frequency).}
 
-\item{holidays}{The holidays to consider: \code{"auto"} (default) for the moving
-holidays of \code{country} (see \code{\link[=country_holidays]{country_holidays()}}), a character vector of
-names from \code{\link[=holiday_catalog]{holiday_catalog()}}, or a named list of \code{Date} vectors, e.g.
-\code{list(adha = holiday_dates("idul_adha"))}. The dates should cover the
+\item{holidays}{The holidays to consider. \code{"auto"} (default) lets
+lunarcast find them: it tries the moving holidays of \code{country} (see
+\code{\link[=country_holidays]{country_holidays()}}) or, without a country, one holiday of every
+calendar in \code{\link[=holiday_catalog]{holiday_catalog()}} (Islamic dates of the Umm al-Qura
+calendar), and keeps those with an effect. Alternatively a character
+vector of names from \code{\link[=holiday_catalog]{holiday_catalog()}}, or a named list of \code{Date}
+vectors, e.g. \code{list(adha = holiday_dates("idul_adha"))}. The dates should cover the
 series and the period to be forecast; a warning is given otherwise.}
 
 \item{country}{Country whose moving holidays are the candidates when
-\code{holidays = "auto"}, for example \code{"Indonesia"}, \code{"China"} or \code{"KR"}.}
+\code{holidays = "auto"}, for example \code{"Indonesia"}, \code{"China"} or \code{"KR"}.
+Giving the country is recommended: it uses the official dates where the
+package has them (such as the Indonesian dates of Eid) and tries fewer
+candidates.}
 
 \item{effect}{\code{"auto"}, \code{"constant"} or \code{"two-level"}, or a named list.}
 

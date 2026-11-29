@@ -1,8 +1,7 @@
 # Data sets of the case studies.
 #
 # trends_id: monthly Google Trends index for seven Indonesian keywords,
-#   retrieved by the package author (the same series as in the web app
-#   https://novrisuhermi.github.io/apps/calendar-variation/). November 2026,
+#   retrieved by the package author. November 2026,
 #   a partial month at retrieval, is left out.
 # china_trade, india_iip: from the R package seasonal (Sax and Eddelbuettel,
 #   2018), file data/seasonal.RData of https://github.com/christophsax/seasonal

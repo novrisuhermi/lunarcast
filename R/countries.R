@@ -27,6 +27,10 @@
   sets
 })
 
+# Candidates when no country is given: one holiday of every calendar
+.global_candidates <- c("eid_al_fitr", "eid_al_adha", "chinese_new_year", "mid_autumn",
+                        "diwali", "easter", "orthodox_easter", "passover", "rosh_hashanah")
+
 .country_codes <- c(ID = "Indonesia", MY = "Malaysia", SG = "Singapore",
                     BN = "Brunei", CN = "China", TW = "Taiwan", HK = "Hong Kong",
                     MO = "Macau", KR = "South Korea", KOREA = "South Korea",

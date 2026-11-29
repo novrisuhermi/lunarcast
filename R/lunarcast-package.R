@@ -2,21 +2,25 @@
 #'
 #' Moving holidays such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and
 #' Easter fall on a different Gregorian date every year, so their effect on
-#' monthly or quarterly data moves between periods. lunarcast models these
-#' effects with window regressors, allows them to differ between occurrences
-#' (a two-level model) and selects the trend and seasonal structure of a
-#' regression with ARIMA errors by calendar-aware cross-validation.
+#' monthly, weekly or daily data moves between periods. lunarcast finds which
+#' holidays affect a series, models their effects with window regressors,
+#' allows them to differ between occurrences (a two-level model) and selects
+#' the trend and seasonal structure of a regression with ARIMA errors.
 #'
 #' Main functions:
-#' * [lunarcast()]: automatic two-level calendar variation model;
-#'   [forecast.lunarcast()] for forecasts and scenarios.
+#' * [lunarcast()]: automatic calendar variation model, which also finds the
+#'   holidays; [forecast.lunarcast()] for forecasts and scenarios;
+#'   [holiday_effects()] for the effect of every occurrence.
+#' * [holiday_dates()], [holiday_catalog()], [country_holidays()],
+#'   [easter_dates()] and [holiday_window()]: dates of moving holidays in seven
+#'   calendars, the candidates of a country, and window regressors.
 #' * [calvar_classic()] and [calvar_classic_all()]: the classical model with
-#'   a constant effect (six trend and seasonal structures, three calendar
+#'   a constant effect (six trend and seasonal structures, three holiday
 #'   designs).
-#' * [holiday_dates()], [easter_dates()] and [holiday_window()]: holiday dates
-#'   and regressors.
-#' * [rolling_origin()], [rolling_summary()] and [forecast_accuracy()]:
-#'   evaluation.
+#' * [benchmark_models()], [rolling_origin()], [rolling_summary()] and
+#'   [forecast_accuracy()]: comparison with standard models and evaluation.
+#' * `autoplot()`, `tidy()`, `glance()` and `augment()`: ggplot2 graphics and
+#'   tidy data frames.
 #'
 #' Start with `vignette("lunarcast")`; the method is explained in
 #' `vignette("theory")`.

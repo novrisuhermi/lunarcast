@@ -89,14 +89,19 @@ chooses the window.
 
 ## Step 3: fit the model
 
-The automatic model needs only the series and the country:
+The automatic model needs only the series; lunarcast also finds the
+holidays:
 
 ```{r auto, eval = FALSE}
-fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minute
+fit <- lunarcast(sapi)                          # tries one holiday of every calendar
+fit <- lunarcast(sapi, country = "Indonesia")   # the moving holidays of Indonesia
 ```
 
-lunarcast tries the moving holidays of the country, given by
-`country_holidays("Indonesia")`, and keeps a holiday only if it lowers the
+Giving the country is better when you know it: lunarcast then tries the
+moving holidays of that country, given by `country_holidays("Indonesia")`,
+with their official dates where the package has them (the Indonesian dates
+of Eid, for example, differ from the Umm al-Qura dates in some years). It
+keeps a holiday only if it lowers the
 AICc by at least 10 compared with the same model without it; the printed
 summary lists the holidays that were found and those that were not. With the
 trend and seasonality fixed this step takes seconds:

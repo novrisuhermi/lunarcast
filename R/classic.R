@@ -440,6 +440,10 @@ forecast.calvar_classic <- function(object, h = 2 * frequency(object$y),
                    window = object$window)
   fc <- forecast(object$fit, xreg = Xf, level = level, ...)
   fc$holidays <- list(holiday = object$dates)
+  fc$method <- paste0("classical calendar variation model: ",
+                      .classic_label(object$trend, object$season, object$K), ", ",
+                      sub(":.*", "", .design_label(object)), "; ",
+                      sub("^Regression with ", "", as.character(object$fit)))
   class(fc) <- c("lunarcast_forecast", class(fc))
   fc
 }

@@ -65,16 +65,23 @@
 #' (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 #' occurrence effects.
 #'
-#' @param y Monthly or quarterly `ts` (or a tsibble with one measured variable
-#'   and a `yearmonth` or `yearquarter` index) without missing values,
-#'   covering at least three years; positive when `lambda = 0`.
-#' @param holidays The holidays to consider: `"auto"` (default) for the moving
-#'   holidays of `country` (see [country_holidays()]), a character vector of
-#'   names from [holiday_catalog()], or a named list of `Date` vectors, e.g.
-#'   `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
+#' @param y The series, without missing values and positive when
+#'   `lambda = 0`: a monthly or quarterly `ts` covering at least three years,
+#'   or a tsibble or data frame with a date or time column for monthly,
+#'   weekly, daily or sub-daily data (see the section on data frequency).
+#' @param holidays The holidays to consider. `"auto"` (default) lets
+#'   lunarcast find them: it tries the moving holidays of `country` (see
+#'   [country_holidays()]) or, without a country, one holiday of every
+#'   calendar in [holiday_catalog()] (Islamic dates of the Umm al-Qura
+#'   calendar), and keeps those with an effect. Alternatively a character
+#'   vector of names from [holiday_catalog()], or a named list of `Date`
+#'   vectors, e.g. `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
 #'   series and the period to be forecast; a warning is given otherwise.
 #' @param country Country whose moving holidays are the candidates when
 #'   `holidays = "auto"`, for example `"Indonesia"`, `"China"` or `"KR"`.
+#'   Giving the country is recommended: it uses the official dates where the
+#'   package has them (such as the Indonesian dates of Eid) and tries fewer
+#'   candidates.
 #' @param detect Minimum decrease of the AICc for a holiday whose effect is
 #'   chosen automatically to be kept (default 10, which guards against
 #'   effects found by chance in the search over windows). The decrease is
@@ -190,13 +197,12 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   .check_y(y, lambda)
   hf <- .is_hf(y)
   if (hf) select <- "aicc"          # cross-validation is for monthly and quarterly data
+  candidates <- NULL
   if (is.character(holidays)) {
     if (identical(holidays, "auto")) {
-      if (is.null(country))
-        stop("With `holidays = \"auto\"` give `country` (for example \"Indonesia\"), ",
-             "or name the candidate holidays, e.g. c(\"idul_fitri\", \"idul_adha\").",
-             call. = FALSE)
-      holidays <- country_holidays(country)
+      holidays   <- if (is.null(country)) .global_candidates else country_holidays(country)
+      candidates <- if (is.null(country)) "one holiday of every calendar" else
+        paste("the moving holidays of", country)
     }
     holidays <- stats::setNames(lapply(holidays, holiday_dates),
                                 ifelse(holidays == "imlek", "chinese_new_year", holidays))
@@ -375,6 +381,7 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   obj$series <- series
   obj$detection <- detection
   obj$detect <- detect
+  obj$candidates <- candidates
   obj$window_aicc <- wtab
   obj$cv <- cvtab
   obj$select <- if (select == "aicc") "aicc" else
@@ -473,7 +480,9 @@ print.lunarcast <- function(x, ...) {
   det <- x$detection
   auto <- !is.null(det) && any(det$automatic)
   cat("lunarcast: automatic calendar variation model\n")
-  cat(.describe_data(x$y), "\n\n", sep = "")
+  cat(.describe_data(x$y), "\n", sep = "")
+  if (!is.null(x$candidates)) cat("Candidates: ", x$candidates, "\n", sep = "")
+  cat("\n")
   cat(if (auto) "Calendar effects found automatically" else "Calendar effects",
       if (auto && is.finite(x$detect %||% Inf))
         sprintf(" (kept when they lower the AICc by %g or more)", x$detect), ":\n", sep = "")

@@ -11,8 +11,7 @@ source("_holdout.R")
 
 Indonesians search for different things in the weeks around Ramadan, Eid
 al-Fitr (Lebaran) and Eid al-Adha. The data set `trends_id` holds the monthly
-Google Trends index of seven such keywords from 2004 to 2026, the same series
-as in the [calendar variation web app](https://novrisuhermi.github.io/apps/calendar-variation/).
+Google Trends index of seven such keywords from 2004 to 2026.
 This article fits lunarcast to each of them. It uses the period since January
 2015, when all seven keywords had enough searches to be positive, because the
 model works on the log scale.

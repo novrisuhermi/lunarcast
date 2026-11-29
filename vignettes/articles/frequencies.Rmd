@@ -53,8 +53,11 @@ The rules behind the table:
 
 ## Automatic detection
 
-With `holidays = "auto"` and a `country`, lunarcast tries the moving
-holidays of that country:
+By default (`holidays = "auto"`) lunarcast finds the holidays itself. With a
+`country` it tries the moving holidays of that country; without one it tries
+one holiday of every calendar (Eid al-Fitr and Eid al-Adha of the Umm al-Qura
+calendar, the Chinese New Year, the Mid-Autumn Festival, Diwali, Easter,
+Orthodox Easter, Passover and Rosh Hashanah):
 
 ```{r candidates}
 library(lunarcast)

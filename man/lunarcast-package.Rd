@@ -7,23 +7,27 @@
 \description{
 Moving holidays such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and
 Easter fall on a different Gregorian date every year, so their effect on
-monthly or quarterly data moves between periods. lunarcast models these
-effects with window regressors, allows them to differ between occurrences
-(a two-level model) and selects the trend and seasonal structure of a
-regression with ARIMA errors by calendar-aware cross-validation.
+monthly, weekly or daily data moves between periods. lunarcast finds which
+holidays affect a series, models their effects with window regressors,
+allows them to differ between occurrences (a two-level model) and selects
+the trend and seasonal structure of a regression with ARIMA errors.
 }
 \details{
 Main functions:
 \itemize{
-\item \code{\link[=lunarcast]{lunarcast()}}: automatic two-level calendar variation model;
-\code{\link[=forecast.lunarcast]{forecast.lunarcast()}} for forecasts and scenarios.
+\item \code{\link[=lunarcast]{lunarcast()}}: automatic calendar variation model, which also finds the
+holidays; \code{\link[=forecast.lunarcast]{forecast.lunarcast()}} for forecasts and scenarios;
+\code{\link[=holiday_effects]{holiday_effects()}} for the effect of every occurrence.
+\item \code{\link[=holiday_dates]{holiday_dates()}}, \code{\link[=holiday_catalog]{holiday_catalog()}}, \code{\link[=country_holidays]{country_holidays()}},
+\code{\link[=easter_dates]{easter_dates()}} and \code{\link[=holiday_window]{holiday_window()}}: dates of moving holidays in seven
+calendars, the candidates of a country, and window regressors.
 \item \code{\link[=calvar_classic]{calvar_classic()}} and \code{\link[=calvar_classic_all]{calvar_classic_all()}}: the classical model with
-a constant effect (six trend and seasonal structures, three calendar
+a constant effect (six trend and seasonal structures, three holiday
 designs).
-\item \code{\link[=holiday_dates]{holiday_dates()}}, \code{\link[=easter_dates]{easter_dates()}} and \code{\link[=holiday_window]{holiday_window()}}: holiday dates
-and regressors.
-\item \code{\link[=rolling_origin]{rolling_origin()}}, \code{\link[=rolling_summary]{rolling_summary()}} and \code{\link[=forecast_accuracy]{forecast_accuracy()}}:
-evaluation.
+\item \code{\link[=benchmark_models]{benchmark_models()}}, \code{\link[=rolling_origin]{rolling_origin()}}, \code{\link[=rolling_summary]{rolling_summary()}} and
+\code{\link[=forecast_accuracy]{forecast_accuracy()}}: comparison with standard models and evaluation.
+\item \code{autoplot()}, \code{tidy()}, \code{glance()} and \code{augment()}: ggplot2 graphics and
+tidy data frames.
 }
 
 Start with \code{vignette("lunarcast")}; the method is explained in

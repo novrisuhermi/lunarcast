@@ -127,6 +127,9 @@ autoplot.lunarcast_forecast <- function(object, include = NULL,
                        linewidth = 0.8) +
     ggplot2::scale_fill_manual(values = fills) +
     ggplot2::labs(x = NULL, y = object$series %||% NULL, fill = "Prediction interval",
-                  title = paste("Forecasts from", object$method)) +
+                  title = if (grepl("^classical", object$method))
+                    "Forecasts from the classical model" else "Forecasts from lunarcast",
+                  subtitle = paste(strwrap(sub("^[^:]*: ", "", object$method), 95),
+                                   collapse = "\n")) +
     .lc_theme()
 }

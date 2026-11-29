@@ -70,8 +70,10 @@ lunarcast needs R 4.1 or later and builds on the
 Indonesia. Searches peak before Eid al-Adha, when cattle are bought for
 the sacrifice.
 
-The fully automatic model needs only the series and the country.
-lunarcast tries the moving holidays of the country, keeps those that
+The fully automatic model needs only the series: lunarcast also finds
+the holidays. Without a country it tries one holiday of every calendar;
+with `country` it tries the moving holidays of that country, with their
+official dates where the package has them. It keeps the holidays that
 have an effect, chooses their windows and types of effect, and then the
 trend and the seasonality:
 
@@ -81,6 +83,7 @@ fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minut
 fit
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 263 observations from 2004-01 to 2025-11
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8
@@ -230,6 +233,8 @@ do, not a general ranking.
 | `holiday_effects()` | effect of every holiday occurrence |
 | `calvar_classic()`, `calvar_classic_all()` | classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows |
 | `holiday_dates()`, `holiday_catalog()`, `easter_dates()` | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |
+| `country_holidays()` | the candidate holidays of a country for the automatic detection |
+| `benchmark_models()` | standard models (seasonal naive, ARIMA, ETS, STL, Theta) for comparison or when there is no calendar variation |
 | `holiday_window()` | window regressors from any vector of dates |
 | `rolling_origin()`, `rolling_summary()` | calendar-aware rolling-origin evaluation |
 | `forecast_accuracy()` | RMSE, MAE, MAPE and sMAPE |
