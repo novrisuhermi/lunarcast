@@ -46,8 +46,8 @@ y <- window(sapi, start = c(2012, 1))
 m <- calvar_classic(y, holiday_dates("idul_adha"), "stochastic", "dummy")
 head(fitted(m))
 #>           Jan      Feb      Mar      Apr      May      Jun
-#> 2012 16.98317 17.29163 18.06156 18.86702 20.68085 16.74130
+#> 2012 16.98317 17.29162 18.06154 18.86701 20.68089 16.74118
 head(residuals(m, type = "response"))
-#>             Jan        Feb        Mar        Apr        May        Jun
-#> 2012  0.0168253 -0.2916253 -1.0615560 -2.8670232 -4.6808471 -1.7412998
+#>              Jan         Feb         Mar         Apr         May         Jun
+#> 2012  0.01682528 -0.29162218 -1.06154131 -2.86700688 -4.68089064 -1.74118169
 ```

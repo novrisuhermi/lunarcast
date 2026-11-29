@@ -336,44 +336,44 @@ auto
 #> Monthly data, 263 observations from 2004-01 to 2025-11
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
-#>   adha              two-level window [-3, +7] days; effects x0.66 to x3.73, next x2.57; AICc gain 388.2
-#>   fitri             constant  window [-28, +3] days; effect x1.17 (+17%); AICc gain 23.0
+#>   adha              two-level window [-3, +7] days; effects x0.58 to x3.33, next x2.54; AICc gain 388.2
+#>   fitri             constant  window [-28, +3] days; effect x1.16 (+16%); AICc gain 23.0
 #> 
-#> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
-#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2
+#> Trend and seasonality: stochastic trend + seasonal ARIMA(2,0,0) (chosen by cross-validation, one-standard-error rule)
+#> Errors: ARIMA(5,1,1)(2,0,0)[12] (regression with ARIMA errors), AICc = -296.9
 #> 
 #> Cross-validated RMSE of the candidate structures:
 #>                                       structure RMSE    SE
-#>        stochastic trend + seasonal ARIMA(2,0,0) 4.53 1.029
+#>        stochastic trend + seasonal ARIMA(2,0,0) 4.51 1.017
 #>  stochastic trend + Fourier terms (4 harmonics) 5.02 0.801
 #>             stochastic trend + seasonal dummies 5.04 0.778
 #>               stochastic trend + no seasonality 5.56 0.811
 #> 
 #> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
-#>       event  alpha     se ratio
-#>  2004-02-01 -0.228 0.1923 0.796
-#>  2005-01-21  0.139 0.1118 1.149
-#>  2006-01-10 -0.188 0.1045 0.829
-#>  2006-12-31 -0.422 0.2084 0.656
-#>  2007-12-20  0.220 0.0995 1.246
-#>  2008-12-08  0.269 0.0995 1.309
-#>  2009-11-27  0.536 0.1411 1.709
-#>  2010-11-17  0.524 0.1005 1.689
-#>  2011-11-06  0.606 0.1005 1.832
-#>  2012-10-26  0.861 0.1206 2.366
-#>  2013-10-15  0.973 0.0999 2.645
-#>  2014-10-05  0.886 0.1002 2.424
-#>  2015-09-24  1.089 0.1124 2.970
-#>  2016-09-12  1.141 0.0995 3.129
-#>  2017-09-01  1.317 0.1177 3.733
-#>  2018-08-22  1.123 0.0994 3.073
-#>  2019-08-11  1.152 0.1003 3.164
-#>  2020-07-31  1.025 0.1278 2.787
-#>  2021-07-20  1.000 0.0994 2.718
-#>  2022-07-10  0.957 0.0998 2.604
-#>  2023-06-29  1.149 0.1215 3.155
-#>  2024-06-17  0.891 0.0995 2.438
-#>  2025-06-06  0.855 0.1012 2.350
+#>       event   alpha     se ratio
+#>  2004-02-01 -0.0698 0.1832 0.933
+#>  2005-01-21  0.1656 0.1200 1.180
+#>  2006-01-10 -0.1554 0.1031 0.856
+#>  2006-12-31 -0.5534 0.2131 0.575
+#>  2007-12-20  0.1808 0.0965 1.198
+#>  2008-12-08  0.2431 0.0977 1.275
+#>  2009-11-27  0.4779 0.1338 1.613
+#>  2010-11-17  0.5171 0.0977 1.677
+#>  2011-11-06  0.5786 0.1003 1.784
+#>  2012-10-26  0.8234 0.1158 2.278
+#>  2013-10-15  0.9384 0.0978 2.556
+#>  2014-10-05  0.8655 0.0991 2.376
+#>  2015-09-24  0.9923 0.1087 2.698
+#>  2016-09-12  1.0045 0.1008 2.731
+#>  2017-09-01  1.2040 0.1128 3.333
+#>  2018-08-22  1.1737 0.0979 3.234
+#>  2019-08-11  1.1617 0.0983 3.195
+#>  2020-07-31  1.1118 0.1192 3.040
+#>  2021-07-20  1.0777 0.0986 2.938
+#>  2022-07-10  1.0099 0.0980 2.745
+#>  2023-06-29  1.1719 0.1148 3.228
+#>  2024-06-17  0.8364 0.1015 2.308
+#>  2025-06-06  0.8330 0.1060 2.300
 # proportional windows before the holiday and for the holiday itself
 split <- lunarcast(sapi, hol,
                    window = list(adha = list(before = c(-14, -1),
@@ -381,29 +381,29 @@ split <- lunarcast(sapi, hol,
                    trend = "stochastic", season = "none")
 holiday_effects(split)
 #>         holiday      type      event       alpha         se     ratio
-#> 1   adha_before two-level 2004-02-01  0.50174568 0.17599040 1.6516019
-#> 2   adha_before two-level 2005-01-21 -0.61123660 0.16714488 0.5426794
-#> 3   adha_before two-level 2006-01-10 -1.02221111 0.41900911 0.3597985
-#> 4   adha_before two-level 2006-12-31 -0.07236239 0.15005881 0.9301937
-#> 5   adha_before two-level 2007-12-20 -0.41561241 0.15487240 0.6599360
-#> 6   adha_before two-level 2008-12-08 -0.31014157 0.29864197 0.7333431
-#> 7   adha_before two-level 2009-11-27 -0.25173991 0.15500663 0.7774469
-#> 8   adha_before two-level 2010-11-17 -0.07425372 0.15506480 0.9284361
-#> 9   adha_before two-level 2011-11-06  0.20783365 0.21554478 1.2310084
-#> 10  adha_before two-level 2012-10-26  0.07701016 0.15617235 1.0800530
-#> 11  adha_before two-level 2013-10-15  0.34062041 0.15479406 1.4058195
-#> 12  adha_before two-level 2014-10-05  0.41880429 0.19170409 1.5201428
-#> 13  adha_before two-level 2015-09-24  0.38757676 0.15746293 1.4734060
-#> 14  adha_before two-level 2016-09-12  0.62058194 0.18568070 1.8600101
-#> 15  adha_before two-level 2017-09-01  0.21560963 0.14802529 1.2406180
-#> 16  adha_before two-level 2018-08-22  0.47648519 0.15500980 1.6104042
-#> 17  adha_before two-level 2019-08-11  0.56969518 0.19628830 1.7677281
-#> 18  adha_before two-level 2020-07-31  0.18399715 0.14859666 1.2020124
-#> 19  adha_before two-level 2021-07-20  0.41499490 0.15720564 1.5143630
-#> 20  adha_before two-level 2022-07-10  0.54385995 0.19855263 1.7226434
-#> 21  adha_before two-level 2023-06-29  0.33252478 0.14866044 1.3944845
-#> 22  adha_before two-level 2024-06-17  0.27437117 0.15474476 1.3157031
-#> 23  adha_before two-level 2025-06-06  0.39399341 0.20159054 1.4828908
-#> 24 adha_holiday  constant       <NA>  0.62444613 0.05554742 1.8672115
+#> 1   adha_before two-level 2004-02-01  0.50174511 0.17599041 1.6516010
+#> 2   adha_before two-level 2005-01-21 -0.61124085 0.16714501 0.5426771
+#> 3   adha_before two-level 2006-01-10 -1.02222100 0.41901064 0.3597949
+#> 4   adha_before two-level 2006-12-31 -0.07236056 0.15005890 0.9301954
+#> 5   adha_before two-level 2007-12-20 -0.41561416 0.15487230 0.6599349
+#> 6   adha_before two-level 2008-12-08 -0.31014467 0.29864232 0.7333409
+#> 7   adha_before two-level 2009-11-27 -0.25174199 0.15500655 0.7774453
+#> 8   adha_before two-level 2010-11-17 -0.07425576 0.15506471 0.9284342
+#> 9   adha_before two-level 2011-11-06  0.20783220 0.21554488 1.2310066
+#> 10  adha_before two-level 2012-10-26  0.07701299 0.15617232 1.0800561
+#> 11  adha_before two-level 2013-10-15  0.34062134 0.15479397 1.4058208
+#> 12  adha_before two-level 2014-10-05  0.41880422 0.19170407 1.5201427
+#> 13  adha_before two-level 2015-09-24  0.38757973 0.15746292 1.4734104
+#> 14  adha_before two-level 2016-09-12  0.62058109 0.18568069 1.8600086
+#> 15  adha_before two-level 2017-09-01  0.21560829 0.14802518 1.2406163
+#> 16  adha_before two-level 2018-08-22  0.47648924 0.15500972 1.6104107
+#> 17  adha_before two-level 2019-08-11  0.56969426 0.19628830 1.7677265
+#> 18  adha_before two-level 2020-07-31  0.18399902 0.14859657 1.2020146
+#> 19  adha_before two-level 2021-07-20  0.41499642 0.15720558 1.5143653
+#> 20  adha_before two-level 2022-07-10  0.54385970 0.19855261 1.7226429
+#> 21  adha_before two-level 2023-06-29  0.33252463 0.14866034 1.3944843
+#> 22  adha_before two-level 2024-06-17  0.27437158 0.15474467 1.3157036
+#> 23  adha_before two-level 2025-06-06  0.39399459 0.20159040 1.4828925
+#> 24 adha_holiday  constant       <NA>  0.62444762 0.05554748 1.8672143
 # }
 ```
