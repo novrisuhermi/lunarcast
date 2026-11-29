@@ -75,7 +75,9 @@ sama setiap tahun.
    sebelumnya (level 2):
    $$\hat\alpha_{h,J+1} = g(\hat\alpha_{h1}, \ldots, \hat\alpha_{hJ}),$$
    dengan $g$ dipilih dari rata-rata, rata-rata tertimbang, *random walk*,
-   SES, atau damped Holt lewat validasi silang.
+   SES, atau damped Holt lewat validasi silang. Pilihan lain adalah model
+   *local level* (`level2 = "local"`) yang memperhitungkan galat baku setiap
+   efek.
 4. **Struktur tren dan musiman.** Jenis tren ditentukan uji KPSS: tren
    stokastik selalu menjadi kandidat, sedangkan tren deterministik hanya bila
    uji menunjukkan deret stasioner di sekitar tren. Musiman (tanpa musiman,
@@ -91,7 +93,10 @@ efek konstan, satu hari raya, dan struktur yang ditetapkan.
 ## Instalasi
 
 ```r
-install.packages("pak")
+install.packages("lunarcast")
+
+# versi pengembangan
+# install.packages("pak")
 pak::pak("novrisuhermi/lunarcast")
 ```
 
@@ -102,6 +107,13 @@ library(lunarcast)
 hol <- list(adha  = holiday_dates("idul_adha"),
             fitri = holiday_dates("idul_fitri"))
 ```
+
+`holiday_dates()` memuat tanggal Idul Adha (sejak 2004), Idul Fitri, dan Imlek
+(sejak 1962) sampai 2050. Tanggal yang sudah lewat adalah ketetapan Menteri
+Agama setelah sidang isbat, tahun depan mengikuti SKB hari libur nasional, dan
+tahun-tahun berikutnya adalah proyeksi dengan kriteria MABIMS yang masih bisa
+bergeser satu hari. Status dan sumber setiap tanggal dapat dilihat dengan
+`holiday_dates("idul_fitri", details = TRUE)`.
 
 Spesifikasi otomatis penuh cukup dengan `lunarcast(sapi, hol)` (sekitar satu
 menit). Agar contoh ini cepat, jendela, tipe efek, dan struktur ditetapkan
@@ -127,7 +139,7 @@ Ramalan 13 bulan ke depan, termasuk Idul Adha 27 Mei 2026:
 ```{r}
 fc <- forecast(fit, h = 13)
 plot(fc, include = 60)
-round(cbind(ramalan = fc$mean, bawah = fc$lower[, 1], atas = fc$upper[, 1]), 1)
+round(cbind(ramalan = fc$mean, bawah = fc$lower[, "95%"], atas = fc$upper[, "95%"]), 1)
 ```
 
 Skenario: bagaimana jika Idul Adha berikutnya menggandakan level?
@@ -144,12 +156,14 @@ m6 <- calvar_classic(sapi, hol$adha, trend = "stochastic", season = "stochastic"
 m6
 ```
 
-Model yang sama dengan jendela proporsional (panjang jendela sebelum hari
-raya dipilih otomatis):
+Model yang sama dengan jendela proporsional, di sini 14 hari sebelum Idul Adha
+serta hari raya dan tiga hari tasyrik (secara bawaan panjang jendela sebelum
+hari raya dipilih otomatis dengan AICc):
 
 ```{r}
 m6w <- calvar_classic(sapi, hol$adha, trend = "stochastic", season = "stochastic",
-                      design = "window")
+                      design = "window",
+                      window = list(before = c(-14, -1), holiday = c(0, 3)))
 m6w
 ```
 
@@ -166,13 +180,12 @@ lunarcast(sapi, hol["adha"],
           window = list(adha = list(before = c(-14, -1), holiday = c(0, 3))))
 ```
 
-Pada evaluasi *rolling origin* 14 tahun (2012--2025), jendela proporsional
-memperbaiki semua struktur klasik: RMSE m6 turun dari 7,95 (dummy bulan)
-menjadi 7,30. Namun di bulan hari raya RMSE-nya hanya turun dari 20,25 menjadi
-19,66, karena efeknya tetap sama setiap tahun. lunarcast mencapai RMSE 4,94,
-dan 8,30 di bulan hari raya. Memecah Idul Adha menjadi dua jendela klasik di
-dalam lunarcast justru kurang akurat (7,76) dibanding satu jendela yang
-dipilihnya dengan AICc. Rinciannya ada di `vignette("classic-vs-lunarcast")`.
+Pada evaluasi *rolling origin* 14 tahun (2012--2025) untuk data `sapi`,
+jendela proporsional memperbaiki semua struktur klasik, tetapi galat di bulan
+hari raya hampir tidak berubah karena efeknya tetap sama setiap tahun.
+lunarcast, yang membiarkan efek berubah antarkejadian, menghasilkan galat yang
+jauh lebih kecil, terutama di bulan hari raya. Angka dan rinciannya ada di
+artikel [From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html).
 
 ## Fungsi utama
 

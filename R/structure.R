@@ -71,8 +71,10 @@
   st
 }
 
-# Approximate AICc from a CSS fit (as in auto.arima's approximation); used to
-# rank seasonal ARMA orders quickly
+# Approximate AICc from a CSS fit, used to rank seasonal ARMA orders quickly.
+# The approximation (effective sample size, number of parameters and the
+# formula) is the one of myarima() in R/newarima2.R of the 'forecast' package
+# (Hyndman and Khandakar, 2008; GPL-3).
 .aicc_css <- function(z, ord, sord, X, const) {
   fit <- tryCatch(suppressWarnings(
     Arima(z, order = ord, seasonal = sord, xreg = X, include.constant = const,
@@ -164,6 +166,8 @@
         sp$outliers <- sp$outliers[sp$outliers$t < T, , drop = FALSE]
       sp$st <- cands[[i]]
       sp$method <- "CSS"
+      sp$maxit <- 3
+      sp$tol <- 1e-3
       p <- tryCatch(suppressWarnings(
              as.numeric(forecast(do.call(.fit_spec, sp), h = h)$mean)),
            error = function(e) rep(NA_real_, h))

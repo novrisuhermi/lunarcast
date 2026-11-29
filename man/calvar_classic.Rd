@@ -18,100 +18,115 @@ calvar_classic(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly `ts`.}
+\item{y}{Monthly or quarterly \code{ts} covering at least three years.}
 
-\item{dates}{`Date` vector of holiday occurrences.}
+\item{dates}{\code{Date} vector of holiday occurrences. The dates should cover
+the series and the period to be forecast; a warning is given otherwise.}
 
-\item{trend}{`"deterministic"` or `"stochastic"`.}
+\item{trend}{\code{"deterministic"} or \code{"stochastic"}.}
 
-\item{season}{`"dummy"`, `"fourier"` or `"stochastic"`.}
+\item{season}{\code{"dummy"}, \code{"fourier"} or \code{"stochastic"}.}
 
-\item{K}{Number of Fourier pairs for `season = "fourier"` (default 5 for
+\item{K}{Number of Fourier pairs for \code{season = "fourier"} (default 5 for
 monthly data).}
 
-\item{lambda}{Box-Cox parameter; `NULL` (default) keeps the original scale,
+\item{lambda}{Box-Cox parameter; \code{NULL} (default) keeps the original scale,
 so the holiday effect is additive.}
 
-\item{design}{Calendar design: `"dummy"` (default), `"leadlag"` or
-`"window"`.}
+\item{design}{Calendar design: \code{"dummy"} (default), \code{"leadlag"} or
+\code{"window"}.}
 
-\item{window}{For `design = "window"`: a named list of windows `c(a, b)` in
+\item{window}{For \code{design = "window"}: a named list of windows \code{c(a, b)} in
 days relative to the holiday, one regressor (and one effect) per window.
-The default, `list(before = "auto", holiday = c(0, 3))`, chooses the
+The default, \code{list(before = "auto", holiday = c(0, 3))}, chooses the
 length of the window before the holiday by AICc.}
 
 \item{window_grid}{Candidate lengths \eqn{w} (days) for a window given as
-`"auto"`, which then covers the \eqn{w} days before the holiday.}
+\code{"auto"}, which then covers the \eqn{w} days before the holiday.}
 
-\item{...}{Passed to [forecast::auto.arima()].}
+\item{...}{Passed to \code{\link[forecast:auto.arima]{forecast::auto.arima()}}.}
 }
 \value{
-An object of class `"calvar_classic"`.
+An object of class \code{"calvar_classic"}: a list with the fitted
+regression with ARIMA errors (\code{fit}), the series, the holiday dates and
+the specification of the model (\code{trend}, \code{season}, \code{K}, \code{lambda},
+\code{design}, \code{window}) and, for an automatic window, the AICc of the
+candidates (\code{window_aicc}). Methods: \code{print()},
+\link[=fitted.calvar_classic]{fitted()}, \link[=residuals.calvar_classic]{residuals()}
+and \link[=forecast.calvar_classic]{forecast()}.
 }
 \description{
 Regression with ARIMA errors in which a moving holiday has the same effect
 in every year:
 \deqn{Y_t = \beta_0 + \beta_1 t + S_t + C_t + N_t,}
 where \eqn{S_t} is the seasonal component, \eqn{N_t} an ARIMA process and
-\eqn{C_t} the calendar component given by `design`:
+\eqn{C_t} the calendar component given by \code{design}:
 \describe{
-  \item{`"dummy"` (D1)}{\eqn{C_t = \alpha V_t}, with \eqn{V_t = 1} if period
-    \eqn{t} contains the holiday. This is the calendar variation model
-    commonly used in applied work.}
-  \item{`"leadlag"` (D2)}{\eqn{C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
+\item{\code{"dummy"} (D1)}{\eqn{C_t = \alpha V_t}, with \eqn{V_t = 1} if period
+\eqn{t} contains the holiday. This is the calendar variation model
+commonly used in applied work.}
+\item{\code{"leadlag"} (D2)}{\eqn{C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
     \alpha_{+1} V_{t-1}}: separate dummies for the period before, the period
-    of and the period after the holiday.}
-  \item{`"window"` (D3)}{proportional window regressors (Bell and Hillmer,
-    1983): for every window \eqn{[D + a, D + b]} in `window`, the share of
-    its days that falls in period \eqn{t}, e.g.
-    \eqn{C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
+of and the period after the holiday.}
+\item{\code{"window"} (D3)}{proportional window regressors (Bell and Hillmer,
+1983): for every window \eqn{[D + a, D + b]} in \code{window}, the share of
+its days that falls in period \eqn{t}, e.g.
+\eqn{C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
     \alpha_{\mathrm{holiday}}\,\mathrm{HOL}_t}, where \eqn{\mathrm{PRE}_t(w)}
-    is the share of the \eqn{w} days before the holiday and
-    \eqn{\mathrm{HOL}_t} the share of the holiday window (by default the
-    holiday and the three following days, the tasyrik days of Eid
-    al-Adha).}
+is the share of the \eqn{w} days before the holiday and
+\eqn{\mathrm{HOL}_t} the share of the holiday window (by default the
+holiday and the three following days, the tasyrik days of Eid
+al-Adha).}
 }
-[lunarcast()] generalises the window design: its window is chosen
+\code{\link[=lunarcast]{lunarcast()}} generalises the window design: its window is chosen
 automatically and its effect may change from one occurrence to the next.
 }
 \details{
 The six structures of the classical approach combine a trend and
 a seasonal component:
 \tabular{lll}{
-  model \tab trend \tab seasonality \cr
-  m1 \tab deterministic \tab dummy \cr
-  m2 \tab deterministic \tab Fourier \cr
-  m3 \tab stochastic \tab dummy \cr
-  m4 \tab stochastic \tab Fourier \cr
-  m5 \tab deterministic \tab stochastic (seasonal ARIMA) \cr
-  m6 \tab stochastic \tab stochastic (seasonal ARIMA)
+model \tab trend \tab seasonality \cr
+m1 \tab deterministic \tab dummy \cr
+m2 \tab deterministic \tab Fourier \cr
+m3 \tab stochastic \tab dummy \cr
+m4 \tab stochastic \tab Fourier \cr
+m5 \tab deterministic \tab stochastic (seasonal ARIMA) \cr
+m6 \tab stochastic \tab stochastic (seasonal ARIMA)
 }
 "Deterministic" adds the linear trend regressor \eqn{\beta_1 t};
 "stochastic" leaves the trend to differencing. In both cases the ARIMA
 orders, including the order of differencing, are chosen by
-[forecast::auto.arima()]. Seasonal dummies use the last season (December)
+\code{\link[forecast:auto.arima]{forecast::auto.arima()}}. Seasonal dummies use the last season (December)
 as reference.
 
-With `design = "window"`, a window given as `"auto"` (by default the
-`before` window) is chosen by AICc among \eqn{[D - w, D - 1]} for \eqn{w}
-in `window_grid`, with all other choices fixed.
+With \code{design = "window"}, a window given as \code{"auto"} (by default the
+\code{before} window) is chosen by AICc among \eqn{[D - w, D - 1]} for \eqn{w}
+in \code{window_grid}, with all other choices fixed.
 }
 \examples{
 hol <- holiday_dates("idul_adha")
-m1 <- calvar_classic(sapi, hol, trend = "deterministic", season = "dummy")
-m1
-forecast(m1, h = 12)
+y   <- window(sapi, start = c(2012, 1))
+m3  <- calvar_classic(y, hol, trend = "stochastic", season = "dummy")
+m3
+forecast(m3, h = 12)
+\donttest{
 # lead-lag dummies and proportional windows (14 days before, holiday + 3)
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
 }
+}
 \references{
-Bell, W. R. and Hillmer, S. C. (1983). Modeling time series
-  with calendar variation. *Journal of the American Statistical
-  Association*, 78, 526-534.
+Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+variation. \emph{Journal of the American Statistical Association}, 78(383),
+526-534. \doi{10.1080/01621459.1983.10478005}
+
+Lee, M. H., Suhartono and Hamzah, N. A. (2010). Calendar variation model
+based on ARIMAX for forecasting sales data with Ramadhan effect.
+\emph{Proceedings of the Regional Conference on Statistical Sciences 2010},
+349-361.
 }
 \seealso{
-[calvar_classic_all()] for the six structures at once and
-  [lunarcast()] for the proposed model.
+\code{\link[=calvar_classic_all]{calvar_classic_all()}} for the six structures at once and
+\code{\link[=lunarcast]{lunarcast()}} for the proposed model.
 }

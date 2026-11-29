@@ -15,24 +15,25 @@
 )
 }
 \arguments{
-\item{object}{A `calvar_classic` or `calvar_classic_set` object.}
+\item{object}{A \code{calvar_classic} or \code{calvar_classic_set} object.}
 
 \item{h}{Forecast horizon (periods).}
 
 \item{level}{Confidence levels (percent).}
 
-\item{...}{Passed to [forecast::forecast()].}
+\item{...}{Passed to \code{\link[forecast:reexports]{forecast::forecast()}}.}
 }
 \value{
-A `forecast` object, or a named list of `forecast` objects for a
-  `calvar_classic_set`.
+A \code{forecast} object, or a named list of \code{forecast} objects for a
+\code{calvar_classic_set}.
 }
 \description{
 Builds the future trend, seasonal and holiday regressors and forecasts
 with the fitted regression with ARIMA errors.
 }
 \examples{
-m6 <- calvar_classic(sapi, holiday_dates("idul_adha"),
-                     trend = "stochastic", season = "stochastic")
-forecast(m6, h = 12)
+y  <- window(sapi, start = c(2012, 1))
+m3 <- calvar_classic(y, holiday_dates("idul_adha"),
+                     trend = "stochastic", season = "dummy")
+forecast(m3, h = 12)
 }

@@ -1,25 +1,38 @@
 Package: lunarcast
 Type: Package
 Title: Calendar Variation Models for Time Series with Moving Holidays
-Version: 0.2.0
-Authors@R: person("Novri", "Suhermi", email = "novri.suhermi@its.ac.id",
-    role = c("aut", "cre"))
-Description: Forecasts monthly and quarterly time series affected by moving
-    holidays whose Gregorian dates change every year, such as Eid al-Fitr,
-    Eid al-Adha, the Chinese New Year and Easter. Holiday effects enter
-    through window regressors, may differ between occurrences (a two-level
-    model in which the effect of the next occurrence is forecast from past
-    effects) and are combined with a regression with ARIMA errors whose
-    trend and seasonal structure is chosen by calendar-aware
-    cross-validation. The classical calendar variation model, with a
-    constant effect entering through a holiday-month dummy, lead-lag
-    dummies or proportional windows (Bell and Hillmer, 1983), is included
-    for comparison, together with tools for rolling-origin evaluation.
+Version: 0.3.0
+Authors@R: c(
+    person("Novri", "Suhermi", email = "novri.suhermi@its.ac.id",
+           role = c("aut", "cre", "cph")),
+    person("Suhartono", role = "aut"),
+    person("Andra Eka", "Wijayanti", role = "aut"),
+    person("Dimas Wahyu", "Saputra", role = "aut"),
+    person("Rob", "Hyndman", role = c("ctb", "cph"),
+           comment = "Author of the 'forecast' package, from which the check of the ARIMA roots and the approximate information criterion were adapted"))
+Description: Models and forecasts monthly and quarterly time series affected
+    by moving holidays, whose Gregorian dates change from year to year, such
+    as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday
+    effects enter through window regressors that spread an effect over the
+    periods in proportion to the days of a window around the holiday, as in
+    Bell and Hillmer (1983) <doi:10.1080/01621459.1983.10478005>. The effects
+    may differ between occurrences: in a two-level model, related to the
+    two-level calendar variation models of Suhartono, Lee and Prastyo (2015)
+    <doi:10.1063/1.4937108>, the effect of the next occurrence is forecast
+    from the past effects. The holiday effects are combined with a regression
+    with autoregressive integrated moving average (ARIMA) errors, fitted with
+    the 'forecast' package of Hyndman and Khandakar (2008)
+    <doi:10.18637/jss.v027.i03>, whose trend and seasonal structure is chosen
+    by unit root tests and calendar-aware cross-validation. The classical
+    calendar variation model with a constant effect is included for
+    comparison, together with the dates of Indonesian moving holidays and
+    tools for rolling-origin evaluation.
 License: GPL (>= 3)
-URL: https://github.com/novrisuhermi/lunarcast,
-    https://novrisuhermi.github.io/lunarcast/
+URL: https://novrisuhermi.github.io/lunarcast/,
+    https://github.com/novrisuhermi/lunarcast
 BugReports: https://github.com/novrisuhermi/lunarcast/issues
 Encoding: UTF-8
+Language: en-US
 LazyData: true
 Depends: R (>= 4.1.0)
 Imports: forecast, graphics, stats, utils
@@ -27,4 +40,5 @@ Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/Needs/website: pkgdown
+Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.1

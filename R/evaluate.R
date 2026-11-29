@@ -15,8 +15,12 @@
 #'   holiday fell in a different month than in the previous year).
 #' @seealso [rolling_summary()]
 #' @examples
-#' \donttest{
 #' hol <- holiday_dates("idul_adha")
+#' # a naive forecast: the last observation
+#' r <- rolling_origin(sapi, hol, list(naive = function(y, h) rep(tail(y, 1), h)),
+#'                     first = 2022)
+#' head(r)
+#' \donttest{
 #' models <- list(
 #'   classic_m6 = function(y, h)
 #'     forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
@@ -26,8 +30,9 @@
 #' }
 #' @export
 rolling_origin <- function(y, dates, models, first = start(y)[1] + 8) {
-  if (frequency(y) != 12) stop("`y` must be monthly.")
-  if (is.null(names(models)) || any(names(models) == ""))
+  if (!stats::is.ts(y) || frequency(y) != 12) stop("`y` must be a monthly ts.")
+  dates <- .check_dates(dates)
+  if (!is.list(models) || is.null(names(models)) || any(names(models) == ""))
     stop("`models` must be a named list of functions.")
   mon <- as.POSIXlt(dates)$mon + 1
   yr  <- as.POSIXlt(dates)$year + 1900
@@ -58,6 +63,11 @@ rolling_origin <- function(y, dates, models, first = start(y)[1] + 8) {
 #' @return A matrix of RMSEs per model: all periods, holiday months, other
 #'   months, moving years, other (stable) years, and the mean and the median
 #'   of the yearly RMSEs.
+#' @examples
+#' hol <- holiday_dates("idul_adha")
+#' r <- rolling_origin(sapi, hol, list(naive = function(y, h) rep(tail(y, 1), h)),
+#'                     first = 2022)
+#' rolling_summary(r)
 #' @export
 rolling_summary <- function(r) {
   if (!is.factor(r$model)) r$model <- factor(r$model, levels = unique(r$model))

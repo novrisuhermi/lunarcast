@@ -7,17 +7,17 @@
 easter_dates(years, offset = 0)
 }
 \arguments{
-\item{years}{Integer vector of years.}
+\item{years}{Integer vector of years (1583 or later).}
 
 \item{offset}{Days relative to Easter Sunday.}
 }
 \value{
-A `Date` vector.
+A \code{Date} vector.
 }
 \description{
 Easter Sunday in the Gregorian calendar, computed with the anonymous
 Gregorian algorithm (Meeus/Jones/Butcher). Related holidays follow from an
-offset in days: `-2` for Good Friday, `39` for Ascension Day and `49` for
+offset in days: \code{-2} for Good Friday, \code{39} for Ascension Day and \code{49} for
 Pentecost.
 }
 \examples{

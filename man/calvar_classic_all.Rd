@@ -16,44 +16,45 @@ calvar_classic_all(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly `ts`.}
+\item{y}{Monthly or quarterly \code{ts} covering at least three years.}
 
-\item{dates}{`Date` vector of holiday occurrences.}
+\item{dates}{\code{Date} vector of holiday occurrences. The dates should cover
+the series and the period to be forecast; a warning is given otherwise.}
 
-\item{K}{Number of Fourier pairs for `season = "fourier"` (default 5 for
+\item{K}{Number of Fourier pairs for \code{season = "fourier"} (default 5 for
 monthly data).}
 
-\item{lambda}{Box-Cox parameter; `NULL` (default) keeps the original scale,
+\item{lambda}{Box-Cox parameter; \code{NULL} (default) keeps the original scale,
 so the holiday effect is additive.}
 
-\item{design}{One or more of `"dummy"`, `"leadlag"` and `"window"`. With
-several designs the models are named `m1_dummy`, `m1_leadlag`, ...}
+\item{design}{One or more of \code{"dummy"}, \code{"leadlag"} and \code{"window"}. With
+several designs the models are named \code{m1_dummy}, \code{m1_leadlag}, ...}
 
-\item{window}{For `design = "window"`: a named list of windows `c(a, b)` in
+\item{window}{For \code{design = "window"}: a named list of windows \code{c(a, b)} in
 days relative to the holiday, one regressor (and one effect) per window.
-The default, `list(before = "auto", holiday = c(0, 3))`, chooses the
+The default, \code{list(before = "auto", holiday = c(0, 3))}, chooses the
 length of the window before the holiday by AICc.}
 
 \item{window_grid}{Candidate lengths \eqn{w} (days) for a window given as
-`"auto"`, which then covers the \eqn{w} days before the holiday.}
+\code{"auto"}, which then covers the \eqn{w} days before the holiday.}
 
-\item{...}{Passed to [forecast::auto.arima()].}
+\item{...}{Passed to \code{\link[forecast:auto.arima]{forecast::auto.arima()}}.}
 }
 \value{
-An object of class `"calvar_classic_set"`: a list with the fitted
-  models (`models`), their specification (`spec`) and, for an automatic
-  window, the AICc of every structure and candidate (`window_aicc`).
+An object of class \code{"calvar_classic_set"}: a list with the fitted
+models (\code{models}), their specification (\code{spec}) and, for an automatic
+window, the AICc of every structure and candidate (\code{window_aicc}).
 }
 \description{
 Fits the six combinations of trend (deterministic or stochastic) and
-seasonality (dummy, Fourier or stochastic) of [calvar_classic()], named
-`m1` to `m6` as in its table, for one or several calendar designs.
+seasonality (dummy, Fourier or stochastic) of \code{\link[=calvar_classic]{calvar_classic()}}, named
+\code{m1} to \code{m6} as in its table, for one or several calendar designs.
 }
 \details{
-With `design = "window"` and a window given as `"auto"`, every
-  structure ranks the candidate windows by AICc, and the window chosen by
-  most structures (the shorter one in a tie) is used for all six, so that
-  their calendar regressors are the same.
+With \code{design = "window"} and a window given as \code{"auto"}, every
+structure ranks the candidate windows by AICc, and the window chosen by
+most structures (the shorter one in a tie) is used for all six, so that
+their calendar regressors are the same.
 }
 \examples{
 \donttest{
@@ -61,8 +62,5 @@ set <- calvar_classic_all(sapi, holiday_dates("idul_adha"))
 set
 fc <- forecast(set, h = 12)
 names(fc)
-# the 18 models of the three calendar designs
-all18 <- calvar_classic_all(sapi, holiday_dates("idul_adha"),
-                            design = c("dummy", "leadlag", "window"))
 }
 }

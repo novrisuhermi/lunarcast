@@ -1,10 +1,5 @@
 ---
 title: "From the classical model to lunarcast"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{From the classical model to lunarcast}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
@@ -13,10 +8,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
 options(width = 100)
 ```
 
-This vignette reproduces the classical analysis of the `sapi` series (six
+This article reproduces the classical analysis of the `sapi` series (six
 trend and seasonal structures crossed with three calendar designs, 18 models
 fitted to 2004--2024 and tested on 2025), adds lunarcast to it, and then shows
-why a single test year is not enough to compare them.
+why a single test year is not enough to compare them. It runs the fully
+automatic model selection and takes several minutes, which is why it is an
+article of the package website and not a vignette of the package.
 
 ```{r setup, message = FALSE}
 library(lunarcast)
@@ -69,16 +66,15 @@ names(aicc_w) <- c("model", paste("w =", c(7, 14, 21, 28)))
 aicc_w
 ```
 
-Five of the six structures prefer $w = 14$ days. Within every structure the
-proportional windows give the smallest AICc of the three designs (for m6,
-1593.2 against 1647.5 with the month dummy). The effect of the two weeks
-before the holiday is small (about 6 index points for a full window) but the
-holiday window carries 21 to 26 points, and it is spread correctly over two
-months when Eid al-Adha falls at the end of a month. The lead--lag dummies
-show the same thing more crudely: the months before and after the holiday
-month have small positive effects. With seasonal ARIMA errors (m5, m6) part of
-the holiday effect is carried by the seasonal autoregression, so the
-estimated effects are smaller than in m1 to m4.
+Most structures prefer $w = 14$ days, and within every structure the
+proportional windows give the smallest AICc of the three designs. The effect
+of the days before the holiday is small compared with that of the holiday
+window, which is spread correctly over two months when Eid al-Adha falls at
+the end of a month. The lead--lag dummies show the same thing more crudely:
+the months before and after the holiday month have small positive effects.
+With seasonal ARIMA errors (m5, m6) part of the holiday effect is carried by
+the seasonal autoregression, so the estimated effects are smaller than in m1
+to m4.
 
 ## lunarcast on the same data
 
@@ -112,10 +108,9 @@ legend("topright", c("observed", "classical m6, month dummy",
 
 A single test year is a fragile basis for comparison. In 2025 Eid al-Adha
 fell in June for the third year in a row, the ideal situation for a seasonal
-ARIMA model, which simply repeats last year's June, so the classical m6 model
-with the month dummy also does well, even better than with proportional
-windows. The difficult years are those in which the holiday moves to another
-month, and they do not occur every year.
+ARIMA model, which simply repeats last year's June. The difficult years are
+those in which the holiday moves to another month, and they do not occur
+every year.
 
 ## Fourteen test years: rolling origin
 
@@ -123,13 +118,18 @@ month, and they do not occur every year.
 2024 and forecasts the following year, so that 14 test years (2012 to 2025,
 167 months) are used. With proportional windows, the length of the window
 before the holiday is chosen again by AICc at every origin. Running it for all
-models takes some time; the results for `sapi` are stored in the package:
+models takes about an hour and a half, so the forecasts for `sapi` are stored
+in the package (they were computed with version 0.2.0).
 
 ```{r rolling-read}
 r <- read.csv(system.file("extdata", "rolling_sapi.csv", package = "lunarcast"))
 r$model <- factor(r$model, levels = unique(r$model))
 s <- rolling_summary(r)
 s[order(s[, "all"]), ]
+```
+
+```{r, include = FALSE}
+f2 <- function(m, col = "all") formatC(s[m, col], format = "f", digits = 2)
 ```
 
 The lunarcast rows differ only in how the seasonal structure is chosen: by
@@ -159,27 +159,26 @@ legend("topleft", c("classical m6, month dummy", "classical m6, proportional win
 What the table shows:
 
 * Proportional windows improve every classical structure. The best classical
-  model is now m6 with proportional windows, with an RMSE of 7.30 instead of
-  7.95 for the month dummy. Lead--lag dummies hardly help (8.05 for m6).
+  model is m6 with proportional windows, with an RMSE of
+  `r f2("classic_m6_window")` instead of `r f2("classic_m6")` for the month
+  dummy. Lead--lag dummies hardly help (`r f2("classic_m6_leadlag")` for m6).
 * The gain stays small in the months that matter: in holiday months the RMSE
-  of m6 falls only from 20.25 to 19.66, because the effect is still the same
-  in every year. lunarcast lowers the overall RMSE to 4.94 and the RMSE in
-  holiday months to 8.30.
-* The two classical windows do not help inside lunarcast either:
-  `lunarcast_split` has an RMSE of 7.76, against 4.94 for the single window
-  that lunarcast chooses by AICc, $(-3, +7)$, which also covers the week after
-  the holiday. The option is there to reproduce a chosen window design, not
-  as a better default.
-* Choosing the structure by AICc picks seasonal ARIMA errors at most origins
-  and gives a clearly worse forecast than cross-validation: a good in-sample
-  fit is not the same as a good forecast.
+  of m6 only changes from `r f2("classic_m6", "holiday")` to
+  `r f2("classic_m6_window", "holiday")`, because the effect is still the same
+  in every year. lunarcast has an overall RMSE of `r f2("lunarcast")` and an
+  RMSE of `r f2("lunarcast", "holiday")` in holiday months.
+* Giving Eid al-Adha the two classical windows inside lunarcast
+  (`lunarcast_split`) leads to an RMSE of `r f2("lunarcast_split")`, against
+  `r f2("lunarcast")` for the single window that lunarcast chooses by AICc.
+  The option is there to reproduce a chosen window design, not as a default.
+* Choosing the structure by AICc (`lunarcast_aicc`) gives an RMSE of
+  `r f2("lunarcast_aicc")` and no seasonal structure at all (`lunarcast_none`)
+  `r f2("lunarcast_none")`, against `r f2("lunarcast")` for cross-validation
+  with the one-standard-error rule: a good in-sample fit is not the same as a
+  good forecast.
 
-The notebook that introduced the three designs evaluated test years 2019 to
-2025 by the mean of the yearly RMSEs. On that protocol the package gives the
-same values for the month dummy and the lead--lag dummies of m6 (7.06 and
-7.20); for the proportional windows it gives 6.24 rather than 6.16, because
-here the window length is chosen again at every origin instead of once from
-the data up to 2024:
+The same comparison on the test years 2019 to 2025 only, with the mean of the
+yearly RMSEs next to the pooled RMSE:
 
 ```{r rolling-2019}
 r19 <- r[r$year >= 2019, ]
@@ -226,7 +225,8 @@ r <- rolling_origin(sapi, adha, c(classic_models, lunarcast_models), first = 201
 rolling_summary(r)
 ```
 
-The same code is in `data-raw/rolling_sapi.R` in the package repository.
+The script `data-raw/rolling_sapi.R` in the package repository does the same
+and computes the calendar selection of every origin only once.
 
 ## Reference
 

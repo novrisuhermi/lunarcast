@@ -7,21 +7,22 @@
 holiday_effects(object)
 }
 \arguments{
-\item{object}{A `lunarcast` object.}
+\item{object}{A \code{lunarcast} object.}
 }
 \value{
-A data frame with columns `holiday`, `type` (`"two-level"` or
-  `"constant"`), `event` (occurrence date), `alpha` (effect on the
-  transformed scale), `se` and, when `lambda = 0`, `ratio` (multiplicative
-  effect \eqn{e^{\alpha}}).
+A data frame with columns \code{holiday}, \code{type} (\code{"two-level"} or
+\code{"constant"}), \code{event} (occurrence date), \code{alpha} (effect on the
+transformed scale), \code{se} and, when \code{lambda = 0}, \code{ratio} (multiplicative
+effect \eqn{e^{\alpha}}).
 }
 \description{
-Collects the estimated holiday effects of a [lunarcast()] fit in one data
+Collects the estimated holiday effects of a \code{\link[=lunarcast]{lunarcast()}} fit in one data
 frame: one row per occurrence for two-level effects and one row per
 holiday for constant effects.
 }
 \examples{
-fit <- lunarcast(sapi, list(adha = holiday_dates("idul_adha")),
+y   <- window(sapi, start = c(2012, 1))
+fit <- lunarcast(y, list(adha = holiday_dates("idul_adha")),
                  window = c(-3, 7), effect = "two-level",
                  trend = "stochastic", season = "none")
 head(holiday_effects(fit))

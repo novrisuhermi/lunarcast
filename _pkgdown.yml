@@ -19,8 +19,9 @@ reference:
   - lunarcast
   - forecast.lunarcast
   - holiday_effects
+  - lunarcast-methods
 - title: Classical calendar variation model
-  desc: Holiday-month dummy with a constant effect (structures m1 to m6).
+  desc: Constant holiday effect (structures m1 to m6, three calendar designs).
   contents:
   - calvar_classic
   - calvar_classic_all
@@ -51,7 +52,7 @@ articles:
   navbar: Background
   contents:
   - theory
-  - classic-vs-lunarcast
+  - articles/classic-vs-lunarcast
 - title: Bahasa Indonesia
   navbar: Bahasa Indonesia
   contents:

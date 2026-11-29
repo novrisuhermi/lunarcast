@@ -9,12 +9,12 @@ forecast_accuracy(actual, ...)
 \arguments{
 \item{actual}{Observed values.}
 
-\item{...}{Named point forecasts: numeric vectors or `forecast` objects
-(their `mean` is used), each at least as long as `actual`.}
+\item{...}{Named point forecasts: numeric vectors or \code{forecast} objects
+(their \code{mean} is used), each at least as long as \code{actual}.}
 }
 \value{
 A data frame with one row per forecast and the RMSE, MAE, MAPE and
-  sMAPE (the last two in percent).
+sMAPE (the last two in percent).
 }
 \description{
 Forecast accuracy measures

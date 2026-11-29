@@ -46,8 +46,9 @@
 #' `before` window) is chosen by AICc among \eqn{[D - w, D - 1]} for \eqn{w}
 #' in `window_grid`, with all other choices fixed.
 #'
-#' @param y Monthly or quarterly `ts`.
-#' @param dates `Date` vector of holiday occurrences.
+#' @param y Monthly or quarterly `ts` covering at least three years.
+#' @param dates `Date` vector of holiday occurrences. The dates should cover
+#'   the series and the period to be forecast; a warning is given otherwise.
 #' @param trend `"deterministic"` or `"stochastic"`.
 #' @param season `"dummy"`, `"fourier"` or `"stochastic"`.
 #' @param K Number of Fourier pairs for `season = "fourier"` (default 5 for
@@ -63,21 +64,36 @@
 #' @param window_grid Candidate lengths \eqn{w} (days) for a window given as
 #'   `"auto"`, which then covers the \eqn{w} days before the holiday.
 #' @param ... Passed to [forecast::auto.arima()].
-#' @return An object of class `"calvar_classic"`.
-#' @references Bell, W. R. and Hillmer, S. C. (1983). Modeling time series
-#'   with calendar variation. *Journal of the American Statistical
-#'   Association*, 78, 526-534.
+#' @return An object of class `"calvar_classic"`: a list with the fitted
+#'   regression with ARIMA errors (`fit`), the series, the holiday dates and
+#'   the specification of the model (`trend`, `season`, `K`, `lambda`,
+#'   `design`, `window`) and, for an automatic window, the AICc of the
+#'   candidates (`window_aicc`). Methods: `print()`,
+#'   [fitted()][fitted.calvar_classic], [residuals()][residuals.calvar_classic]
+#'   and [forecast()][forecast.calvar_classic].
+#' @references
+#' Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+#' variation. *Journal of the American Statistical Association*, 78(383),
+#' 526-534. \doi{10.1080/01621459.1983.10478005}
+#'
+#' Lee, M. H., Suhartono and Hamzah, N. A. (2010). Calendar variation model
+#' based on ARIMAX for forecasting sales data with Ramadhan effect.
+#' *Proceedings of the Regional Conference on Statistical Sciences 2010*,
+#' 349-361.
 #' @seealso [calvar_classic_all()] for the six structures at once and
 #'   [lunarcast()] for the proposed model.
 #' @examples
 #' hol <- holiday_dates("idul_adha")
-#' m1 <- calvar_classic(sapi, hol, trend = "deterministic", season = "dummy")
-#' m1
-#' forecast(m1, h = 12)
+#' y   <- window(sapi, start = c(2012, 1))
+#' m3  <- calvar_classic(y, hol, trend = "stochastic", season = "dummy")
+#' m3
+#' forecast(m3, h = 12)
+#' \donttest{
 #' # lead-lag dummies and proportional windows (14 days before, holiday + 3)
 #' calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 #' calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
 #'                window = list(before = c(-14, -1), holiday = c(0, 3)))
+#' }
 #' @export
 calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
                            season = c("dummy", "fourier", "stochastic"),
@@ -88,7 +104,9 @@ calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
   trend  <- match.arg(trend)
   season <- match.arg(season)
   design <- match.arg(design)
-  if (!frequency(y) %in% c(4, 12)) stop("`y` must be a monthly or quarterly ts.")
+  .check_y(y, lambda, na_ok = TRUE)
+  dates <- .check_dates(dates)
+  .check_coverage(list(holiday = dates), y)
   window <- .classic_windows(design, window)
   fit_w <- function(win) {
     X <- .classic_X(y, dates, trend, season, K, design = design, window = win)
@@ -194,7 +212,6 @@ calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
               vapply(x$window, .fmt_win, ""), collapse = ", ")))
 }
 
-`%||%` <- function(a, b) if (is.null(a)) b else a
 
 # Names of the calendar regressors of a fitted classical model
 .classic_terms <- function(x) {
@@ -251,9 +268,6 @@ print.calvar_classic <- function(x, ...) {
 #' set
 #' fc <- forecast(set, h = 12)
 #' names(fc)
-#' # the 18 models of the three calendar designs
-#' all18 <- calvar_classic_all(sapi, holiday_dates("idul_adha"),
-#'                             design = c("dummy", "leadlag", "window"))
 #' }
 #' @export
 calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
@@ -357,13 +371,15 @@ print.calvar_classic_set <- function(x, ...) {
 #' @return A `forecast` object, or a named list of `forecast` objects for a
 #'   `calvar_classic_set`.
 #' @examples
-#' m6 <- calvar_classic(sapi, holiday_dates("idul_adha"),
-#'                      trend = "stochastic", season = "stochastic")
-#' forecast(m6, h = 12)
+#' y  <- window(sapi, start = c(2012, 1))
+#' m3 <- calvar_classic(y, holiday_dates("idul_adha"),
+#'                      trend = "stochastic", season = "dummy")
+#' forecast(m3, h = 12)
 #' @method forecast calvar_classic
 #' @export
 forecast.calvar_classic <- function(object, h = 2 * frequency(object$y),
                                     level = c(80, 95), ...) {
+  .check_coverage(list(holiday = object$dates), object$y, h)
   Xf <- .classic_X(object$y, object$dates, object$trend, object$season,
                    object$K, h, design = object$design %||% "dummy",
                    window = object$window)

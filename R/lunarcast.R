@@ -16,7 +16,21 @@
 #' process. With a *constant* effect \eqn{\alpha_{hj} = \alpha_h}; with a
 #' *two-level* effect every occurrence has its own \eqn{\alpha_{hj}} (level 1)
 #' and the effect of the next occurrence is forecast from the sequence of past
-#' effects (level 2). See `vignette("theory", package = "lunarcast")`.
+#' effects (level 2), in the spirit of the two-level calendar variation models
+#' of Suhartono, Lee and Prastyo (2015). See
+#' `vignette("theory", package = "lunarcast")`.
+#'
+#' @section Estimation:
+#' With `share = "level"` the model is nonlinear in the effects, because the
+#' mapped shares \eqn{\tilde w} depend on \eqn{\alpha}. It is estimated by
+#' Gauss-Newton iterations: the calendar component
+#' \eqn{g(\alpha, w) = \log\{1 + (e^{\alpha} - 1) w\}} is linearised around the
+#' current effects, the linearised model is fitted as a regression with ARIMA
+#' errors, and the steps are repeated until the effects no longer change. The
+#' estimates are therefore maximum likelihood estimates of the model above,
+#' and their standard errors take the mapping into account. An occurrence at
+#' the edge of the sample of which at most half of the window is observed
+#' shares the effect of the nearest estimated occurrence.
 #'
 #' @section Automatic specification:
 #' (1) a preliminary trend type by KPSS tests; (2) constant versus two-level
@@ -32,9 +46,11 @@
 #' (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 #' occurrence effects.
 #'
-#' @param y Monthly or quarterly `ts`.
+#' @param y Monthly or quarterly `ts` without missing values, covering at
+#'   least three years; positive when `lambda = 0`.
 #' @param holidays Named list of `Date` vectors, e.g.
-#'   `list(adha = holiday_dates("idul_adha"))`.
+#'   `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
+#'   series and the period to be forecast; a warning is given otherwise.
 #' @param effect `"auto"`, `"constant"` or `"two-level"`, or a named list.
 #' @param window `"auto"` or `c(pre, post)` in days, or a named list with one
 #'   entry per holiday. An entry may itself be a named list of several
@@ -44,8 +60,11 @@
 #'   proportional window regressor and one effect each. Settings in `effect`
 #'   and `level2` given for `adha` apply to every part.
 #' @param grid List with candidate `pre` and `post` offsets (days, >= 0).
-#' @param level2 `"auto"`, `"mean"`, `"wmean"` (precision-weighted mean),
-#'   `"rw"`, `"ses"`, `"holt"` (damped) or a fixed log effect, or a named list.
+#' @param level2 Rule that forecasts the effect of the next occurrence:
+#'   `"auto"` (default, the best of the next five by cross-validation),
+#'   `"mean"`, `"wmean"` (precision-weighted mean), `"rw"`, `"ses"`, `"holt"`
+#'   (damped), `"local"` (local level model for the effects that accounts for
+#'   their standard errors) or a fixed log effect, or a named list.
 #' @param k Number of recent occurrences used by `"mean"` and `"wmean"`.
 #' @param lambda Box-Cox parameter; `0` (default) gives multiplicative effects,
 #'   `NULL` none.
@@ -73,29 +92,46 @@
 #'   (rows beyond `length(y)` are used for forecasting).
 #' @param min_events Minimum number of occurrences for a two-level effect.
 #' @param ... Passed to [forecast::auto.arima()].
-#' @return An object of class `"lunarcast"` with, among others, the fitted
-#'   ARIMA model (`fit`), the selected windows (`window`), effect types
-#'   (`effect`) and structure (`structure`), the occurrence effects
-#'   (`effects`, see [holiday_effects()]), the level-2 rules (`level2`) and the
-#'   cross-validation table (`cv`).
+#' @return An object of class `"lunarcast"`: a list with, among others, the
+#'   fitted regression with ARIMA errors of the last Gauss-Newton step (`fit`),
+#'   the selected windows (`window`), effect types (`effect`) and structure
+#'   (`structure`), the occurrence effects (`effects`, see
+#'   [holiday_effects()]), the level-2 rules (`level2`) and the
+#'   cross-validation table (`cv`). Methods: `print()`, `plot()`,
+#'   [fitted()][fitted.lunarcast], [residuals()][residuals.lunarcast] and
+#'   [forecast()][forecast.lunarcast].
+#' @references
+#' Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+#' variation. *Journal of the American Statistical Association*, 78(383),
+#' 526-534. \doi{10.1080/01621459.1983.10478005}
+#'
+#' Hyndman, R. J. and Khandakar, Y. (2008). Automatic time series forecasting:
+#' the forecast package for R. *Journal of Statistical Software*, 27(3), 1-22.
+#' \doi{10.18637/jss.v027.i03}
+#'
+#' Suhartono, Lee, M. H. and Prastyo, D. D. (2015). Two levels ARIMAX and
+#' regression models for forecasting time series data with calendar variation
+#' effects. *AIP Conference Proceedings*, 1691, 050026.
+#' \doi{10.1063/1.4937108}
 #' @seealso [forecast.lunarcast()], [holiday_effects()], [calvar_classic()]
 #'   for the classical model and [rolling_origin()] for evaluation.
 #' @examples
-#' hol <- list(adha = holiday_dates("idul_adha"),
-#'             fitri = holiday_dates("idul_fitri"))
-#' # fixed windows and structure keep the example fast
-#' fit <- lunarcast(sapi, hol,
-#'                  window = list(adha = c(-3, 7), fitri = c(-28, 3)),
-#'                  effect = list(adha = "two-level", fitri = "constant"),
+#' y   <- window(sapi, start = c(2012, 1))
+#' hol <- list(adha = holiday_dates("idul_adha"))
+#' # a fixed window and structure keep the example fast
+#' fit <- lunarcast(y, hol, window = c(-3, 7), effect = "two-level",
 #'                  trend = "stochastic", season = "none")
 #' fit
 #' plot(fit)
 #' forecast(fit, h = 12)
 #' \donttest{
-#' # fully automatic specification (about a minute)
-#' auto <- lunarcast(sapi, hol)
+#' # fully automatic specification with two holidays (about a minute)
+#' hol2 <- list(adha  = holiday_dates("idul_adha"),
+#'              fitri = holiday_dates("idul_fitri"))
+#' auto <- lunarcast(sapi, hol2)
+#' auto
 #' # proportional windows before the holiday and for the holiday itself
-#' split <- lunarcast(sapi, hol["adha"],
+#' split <- lunarcast(sapi, hol,
 #'                    window = list(adha = list(before = c(-14, -1),
 #'                                              holiday = c(0, 3))),
 #'                    trend = "stochastic", season = "none")
@@ -117,10 +153,13 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   season <- match.arg(season)
   select <- match.arg(select)
   cv_rule <- match.arg(cv_rule)
-  if (!frequency(y) %in% c(4, 12)) stop("`y` must be a monthly or quarterly ts.")
+  series <- deparse1(substitute(y))
+  .check_y(y, lambda)
   if (inherits(holidays, "Date")) holidays <- list(holiday = holidays)
-  if (is.null(names(holidays)) || any(names(holidays) == ""))
+  if (!is.list(holidays) || is.null(names(holidays)) || any(names(holidays) == ""))
     stop("`holidays` must be a named list of Date vectors.")
+  holidays <- Map(.check_dates, holidays, names(holidays))
+  .check_coverage(holidays, y)
   sp <- .split_windows(holidays, window, effect, level2)
   holidays <- sp$holidays; window <- sp$window
   effect <- sp$effect; level2 <- sp$level2
@@ -214,6 +253,7 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   # (6)-(7) final fit (ML), occurrence effects and level-2 rules
   obj <- do.call(.fit_spec, c(spec, list(st = st, method = "ML", search = TRUE),
                               list(...)))
+  obj$series <- series
   obj$window_aicc <- wtab
   obj$cv <- cvtab
   obj$select <- if (select == "aicc") "aicc" else
@@ -222,23 +262,31 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
 }
 
 # Fit with every choice fixed (calendar, structure, outliers); `search = TRUE`
-# re-selects the non-seasonal ARIMA order with auto.arima. Window shares are
-# mapped to the log scale by iteration when share = "level".
+# re-selects the non-seasonal ARIMA order with auto.arima.
+#
+# With share = "level" the calendar component g(alpha, w) is nonlinear in the
+# effects (see .cal_g). Gauss-Newton: around the current effects a,
+#   g(alpha, w) ~ g(a, w) + D (alpha - a),  D = dg/dalpha at a,
+# so regressing z - {g(a, w) - D a} on D (and the other regressors) with ARIMA
+# errors gives the next effects. Starting from a = 0 the first step is the fit
+# with linear shares. At convergence the estimates are maximum likelihood
+# estimates and the covariance matrix of the last step is their covariance.
 .fit_spec <- function(y, holidays, win, eff, st, xreg = NULL, lambda = 0,
                       share = "level", k = 3, level2 = NULL, outliers = NULL,
-                      method = "ML", search = FALSE, ...) {
+                      method = "ML", search = FALSE, maxit = 8, tol = 1e-4, ...) {
   if (is.null(level2)) level2 <- .per("auto", names(holidays), "auto")
   n   <- length(y)
   z   <- .trans(y, lambda)
   xin <- if (is.null(xreg)) NULL else xreg[seq_len(n), , drop = FALSE]
   cb  <- .cal_fit_X(holidays, win, eff, y)
-  X   <- cbind(cb$X, .struct_X(st, y), xin, .outlier_X(outliers, n))
-  arma <- function(X, ord, sord, cst) {
+  cc  <- colnames(cb$X)
+  Xo  <- cbind(.struct_X(st, y), xin, .outlier_X(outliers, n))
+  arma <- function(r, X, ord, sord, cst) {
     # try the requested method first; a fit that fails or is not stationary
     # and invertible is re-estimated with full maximum likelihood
     best <- NULL
     for (m in unique(c(method, "CSS-ML", "ML", "CSS"))) {
-      fit <- tryCatch(suppressWarnings(Arima(z, order = ord, seasonal = sord,
+      fit <- tryCatch(suppressWarnings(Arima(r, order = ord, seasonal = sord,
                                              xreg = X, include.constant = cst,
                                              method = m)),
                       error = function(e) NULL)
@@ -249,21 +297,32 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
     if (is.null(best)) stop("ARIMA estimation failed.")
     best
   }
+  lin <- function(a) {
+    cg <- .cal_g(cb$X, a, share)
+    list(X = cbind(cg$D, Xo), offset = rowSums(cg$G) - as.numeric(cg$D %*% a))
+  }
+  a   <- setNames(numeric(length(cc)), cc)
+  cur <- lin(a)
   fit <- if (search && st$season != "stochastic")
-    auto.arima(z, xreg = X, d = st$d, seasonal = FALSE, ...)
-  else arma(X, st$order, if (st$season == "stochastic") st$sord else c(0, 0, 0),
-            st$const)
-  cc <- unlist(cb$cols, use.names = FALSE)
+    auto.arima(z, xreg = cur$X, d = st$d, seasonal = FALSE, ...)
+  else arma(z, cur$X, st$order,
+            if (st$season == "stochastic") st$sord else c(0, 0, 0), st$const)
+  iter <- 0
   if (share == "level") {
     ord <- arimaorder(fit)
     cst <- .const(fit)
-    for (i in 1:2) {
-      X2 <- X
-      X2[, cc] <- .remap(cb$X, coef(fit)[cc])
-      f2 <- tryCatch(arma(X2, ord[1:3], .sord(ord), cst), error = function(e) NULL)
+    for (i in seq_len(maxit)) {
+      step <- coef(fit)[cc] - a
+      step[!is.finite(step)] <- 0
+      if (max(abs(step)) < tol) break
+      a   <- a + pmax(pmin(step, 1), -1)      # at most one log unit per step
+      nxt <- lin(a)
+      f2  <- tryCatch(arma(z - nxt$offset, nxt$X, ord[1:3], .sord(ord), cst),
+                      error = function(e) NULL)
       if (is.null(f2)) break
-      X   <- X2
-      fit <- f2
+      cur  <- nxt
+      fit  <- f2
+      iter <- i
     }
   }
   v  <- diag(vcov(fit))
@@ -279,7 +338,8 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
     if (eff[[nm]] == "two-level")
       l2[[nm]] <- .level2_select(e$alpha, e$se, level2[[nm]], k)
   }
-  structure(list(fit = fit, y = y, X = X, holidays = holidays, effect = eff,
+  structure(list(fit = fit, y = y, X = cur$X, offset = cur$offset,
+                 iterations = iter, holidays = holidays, effect = eff,
                  window = win, structure = st, effects = effects, level2 = l2,
                  cols = cb$cols, k = k, lambda = lambda, share = share,
                  xreg = xreg, outliers = outliers), class = "lunarcast")
@@ -331,7 +391,7 @@ plot.lunarcast <- function(x, holiday = NULL, ...) {
   hi <- e$alpha + 1.96 * e$se
   nx <- x$holidays[[nm]][x$holidays[[nm]] > max(e$event)][1]   # next occurrence
   af <- .l2_forecast(e$alpha, e$se, x$level2[[nm]], x$k, 1)
-  sf <- sqrt(x$level2[[nm]]$mse)
+  sf <- sqrt(.l2_var(e$alpha, e$se, x$level2[[nm]], x$k, 1))
   plot(e$event, g(e$alpha), type = "b", pch = 19,
        xlim = range(c(e$event, nx), na.rm = TRUE),
        ylim = g(range(lo, hi, af - 1.96 * sf, af + 1.96 * sf, na.rm = TRUE)),
@@ -359,7 +419,8 @@ plot.lunarcast <- function(x, holiday = NULL, ...) {
 #'   transformed scale), `se` and, when `lambda = 0`, `ratio` (multiplicative
 #'   effect \eqn{e^{\alpha}}).
 #' @examples
-#' fit <- lunarcast(sapi, list(adha = holiday_dates("idul_adha")),
+#' y   <- window(sapi, start = c(2012, 1))
+#' fit <- lunarcast(y, list(adha = holiday_dates("idul_adha")),
 #'                  window = c(-3, 7), effect = "two-level",
 #'                  trend = "stochastic", season = "none")
 #' head(holiday_effects(fit))

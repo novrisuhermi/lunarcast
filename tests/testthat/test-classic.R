@@ -20,6 +20,8 @@ test_that("calvar_classic fits and forecasts", {
   fc <- forecast(m, h = 12)
   expect_length(fc$mean, 12)
   expect_gt(fc$mean[6], fc$mean[3])            # May 2026 contains Eid al-Adha
+  expect_equal(as.numeric(fitted(m) + residuals(m, "response")), as.numeric(sapi))
+  expect_equal(residuals(m), residuals(m$fit))
 })
 
 test_that("lead-lag dummies mark the periods around the holiday", {

@@ -7,14 +7,20 @@
 rolling_summary(r)
 }
 \arguments{
-\item{r}{Output of [rolling_origin()] (columns `year`, `model`, `actual`,
-`pred`, `holiday`, `moving`).}
+\item{r}{Output of \code{\link[=rolling_origin]{rolling_origin()}} (columns \code{year}, \code{model}, \code{actual},
+\code{pred}, \code{holiday}, \code{moving}).}
 }
 \value{
 A matrix of RMSEs per model: all periods, holiday months, other
-  months, moving years, other (stable) years, and the mean and the median
-  of the yearly RMSEs.
+months, moving years, other (stable) years, and the mean and the median
+of the yearly RMSEs.
 }
 \description{
 Summarise a rolling-origin evaluation
+}
+\examples{
+hol <- holiday_dates("idul_adha")
+r <- rolling_origin(sapi, hol, list(naive = function(y, h) rep(tail(y, 1), h)),
+                    first = 2022)
+rolling_summary(r)
 }

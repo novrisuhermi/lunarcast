@@ -7,7 +7,8 @@
 #' where \eqn{W_j} is the window around occurrence \eqn{j} and \eqn{P_t} the
 #' set of days of period \eqn{t}.
 #'
-#' @param dates `Date` vector of holiday occurrences.
+#' @param dates `Date` vector of holiday occurrences (sorted and without
+#'   duplicates on return).
 #' @param window Numeric `c(pre, post)` in days relative to each date, e.g.
 #'   `c(-3, 7)` for three days before to seven days after. `c(0, 0)`
 #'   reproduces the usual dummy for the period containing the holiday.
@@ -22,8 +23,14 @@
 #' window(w, start = c(2020, 6), end = c(2020, 9))
 #' @export
 holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE) {
+  if (!stats::is.ts(y)) stop("`y` must be a ts object.", call. = FALSE)
   f <- frequency(y)
   if (!f %in% c(4, 12)) stop("Only monthly or quarterly series are supported.")
+  if (!(is.numeric(window) && length(window) == 2 && !anyNA(window) &&
+        window[1] <= window[2]))
+    stop("`window` must be c(a, b) with a <= b (days relative to the holiday).",
+         call. = FALSE)
+  dates <- .check_dates(dates)
   n <- length(y) + h
   s <- start(y)
   X <- vapply(seq_along(dates), function(j) {
@@ -46,12 +53,23 @@ holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
 }
 
 # In-sample calendar regressors: one column per occurrence that is more than
-# half observed (two-level effect) or a single column (constant effect)
+# half observed (two-level effect) or a single column (constant effect). The
+# in-sample part of an occurrence at the edge of the sample that is at most
+# half observed cannot carry an effect of its own; it shares the effect of the
+# nearest estimated occurrence, so that its days are not left unexplained.
 .cal_fit_X <- function(holidays, win, eff, y) {
   blocks <- lapply(names(holidays), function(nm) {
     W <- .cal_block(holidays[[nm]], win[[nm]], y, nm)
-    if (eff[[nm]] == "two-level") W[, colSums(W) > 0.5, drop = FALSE]
-    else matrix(rowSums(W), ncol = 1, dimnames = list(NULL, nm))
+    if (eff[[nm]] != "two-level")
+      return(matrix(rowSums(W), ncol = 1, dimnames = list(NULL, nm)))
+    cs   <- colSums(W)
+    keep <- cs > 0.5
+    Wk   <- W[, keep, drop = FALSE]
+    if (any(keep)) for (j in which(cs > 0 & !keep)) {
+      i <- which.min(abs(as.numeric(holidays[[nm]][keep] - holidays[[nm]][j])))
+      Wk[, i] <- Wk[, i] + W[, j]
+    }
+    Wk
   })
   list(X = do.call(cbind, blocks),
        cols = setNames(lapply(blocks, colnames), names(holidays)))

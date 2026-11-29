@@ -9,3 +9,5 @@
 ^pkgdown$
 ^CODE_OF_CONDUCT\.md$
 ^cran-comments\.md$
+^vignettes/articles$
+^CRAN-SUBMISSION$

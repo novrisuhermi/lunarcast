@@ -6,6 +6,7 @@
 .is_log <- function(lambda) !is.null(lambda) && lambda == 0
 .const <- function(fit) any(c("intercept", "drift") %in% names(coef(fit)))
 .sord  <- function(ord) if (length(ord) > 3) ord[4:6] else c(0, 0, 0)
+`%||%` <- function(a, b) if (is.null(a)) b else a
 
 # Expand a per-holiday setting into a named list
 .per <- function(x, nm, default) {
@@ -19,28 +20,103 @@
   out
 }
 
-# Window shares -> log scale. If the full effect is exp(a) and a share w of
-# the window falls in a period, the level of that period rises by
-# 1 + (exp(a) - 1) w, so the consistent log-scale regressor is
-# log(1 + (exp(a) - 1) w) / a  (identical to w when w is 0 or 1).
-.remap <- function(W, alpha) {
-  alpha <- rep_len(alpha, ncol(W))
+# Calendar component on the transformed scale and its derivative with respect
+# to the effect. With share = "level" (log scale): if the full effect is
+# exp(a) and a share w of the window falls in a period, the level of that
+# period rises by 1 + (exp(a) - 1) w, so the component is
+#   g(a, w) = log(1 + (exp(a) - 1) w),  dg/da = exp(a) w / (1 + (exp(a) - 1) w),
+# equal to a * w when w is 0 or 1. Otherwise g(a, w) = a * w.
+# W has one column per effect; returns the matrices G (values) and D
+# (derivatives).
+.cal_g <- function(W, alpha, share = "level") {
+  alpha <- rep_len(as.numeric(alpha), ncol(W))
+  G <- D <- W
   for (j in seq_len(ncol(W))) {
     a <- alpha[j]
-    if (is.finite(a) && abs(a) > 1e-3) W[, j] <- log1p(expm1(a) * W[, j]) / a
+    w <- W[, j]
+    if (!is.finite(a)) a <- 0
+    if (share == "level" && abs(a) > 1e-8) {
+      den    <- 1 + expm1(a) * w
+      G[, j] <- log(den)
+      D[, j] <- exp(a) * w / den
+    } else {
+      G[, j] <- a * w
+      D[, j] <- w
+    }
   }
-  W
+  list(G = G, D = D)
 }
 
 # Occurrence date from a column name "holiday_YYYYMMDD"
 .col_date <- function(cols) as.Date(sub(".*_", "", cols), format = "%Y%m%d")
 
 # TRUE if the ARMA part is stationary and invertible (roots outside the unit
-# circle, with a small margin)
+# circle, with a small margin). The check of the last non-zero coefficient and
+# of the roots follows myarima() in R/newarima2.R of the 'forecast' package
+# (Hyndman and Khandakar, 2008; GPL-3).
 .arma_ok <- function(fit, tol = 1.001) {
   outside <- function(p) {
     p <- p[seq_len(max(c(0, which(abs(p) > 1e-10))))]
     !length(p) || all(Mod(polyroot(c(1, p))) > tol)
   }
   outside(-fit$model$phi) && outside(fit$model$theta)
+}
+
+# ---- input checks ----------------------------------------------------------
+
+.check_y <- function(y, lambda = NULL, na_ok = FALSE) {
+  if (!stats::is.ts(y) || is.matrix(y) || !is.numeric(y))
+    stop("`y` must be a univariate monthly or quarterly ts object.", call. = FALSE)
+  if (!frequency(y) %in% c(4, 12))
+    stop("`y` must be a monthly or quarterly ts.", call. = FALSE)
+  if (length(y) < 3 * frequency(y))
+    stop("`y` must cover at least three years.", call. = FALSE)
+  if (!na_ok && anyNA(y))
+    stop("`y` contains missing values, which are not supported.", call. = FALSE)
+  if (.is_log(lambda) && any(y <= 0, na.rm = TRUE))
+    stop("`y` must be positive when `lambda = 0` (log scale). Use ",
+         "`lambda = NULL` for additive effects or add a constant to `y`.",
+         call. = FALSE)
+  invisible(TRUE)
+}
+
+# Dates of one holiday: sorted, unique, no missing values
+.check_dates <- function(dates, name = "dates") {
+  d <- tryCatch(as.Date(dates), error = function(e) NULL)
+  if (is.null(d) || !length(d) || anyNA(d))
+    stop(sprintf("`%s` must be a vector of dates without missing values.", name),
+         call. = FALSE)
+  sort(unique(d))
+}
+
+# First day of period i of a monthly or quarterly series (i may exceed
+# length(y))
+.period_start <- function(y, i) {
+  f <- frequency(y)
+  s <- start(y)
+  k <- s[1] * f + s[2] - 1 + (i - 1)
+  as.Date(sprintf("%04d-%02d-01", k %/% f, (k %% f) * (12 / f) + 1))
+}
+
+# Warn when the dates of a holiday do not span the sample (h = 0) or the
+# sample and the forecast period: the occurrences outside the dates would be
+# left out silently.
+.check_coverage <- function(holidays, y, h = 0) {
+  t0 <- .period_start(y, 1)
+  t1 <- .period_start(y, length(y) + h + 1) - 1
+  for (nm in names(holidays)) {
+    d <- holidays[[nm]]
+    if (length(d) < 2) next
+    gap <- stats::median(as.numeric(diff(d)))
+    if (as.numeric(min(d) - t0) > gap)
+      warning(sprintf(paste("The dates of '%s' start on %s, after the start of",
+                            "the series (%s); earlier occurrences are not modelled."),
+                      nm, format(min(d)), format(t0)), call. = FALSE)
+    if (as.numeric(t1 - max(d)) > gap)
+      warning(sprintf(paste("The dates of '%s' end on %s, before the end of the",
+                            "%s (%s); later occurrences are not included."),
+                      nm, format(max(d)), if (h > 0) "forecast period" else "series",
+                      format(t1)), call. = FALSE)
+  }
+  invisible(TRUE)
 }

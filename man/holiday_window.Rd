@@ -7,25 +7,26 @@
 holiday_window(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
 }
 \arguments{
-\item{dates}{`Date` vector of holiday occurrences.}
+\item{dates}{\code{Date} vector of holiday occurrences (sorted and without
+duplicates on return).}
 
-\item{window}{Numeric `c(pre, post)` in days relative to each date, e.g.
-`c(-3, 7)` for three days before to seven days after. `c(0, 0)`
+\item{window}{Numeric \code{c(pre, post)} in days relative to each date, e.g.
+\code{c(-3, 7)} for three days before to seven days after. \code{c(0, 0)}
 reproduces the usual dummy for the period containing the holiday.}
 
-\item{y}{A `ts` object (frequency 12 or 4) defining start and length.}
+\item{y}{A \code{ts} object (frequency 12 or 4) defining start and length.}
 
 \item{h}{Number of future periods to append.}
 
-\item{per_event}{If `TRUE`, one column per occurrence; otherwise their sum
-(one column named `holiday`).}
+\item{per_event}{If \code{TRUE}, one column per occurrence; otherwise their sum
+(one column named \code{holiday}).}
 }
 \value{
-A `ts` matrix with `length(y) + h` rows.
+A \code{ts} matrix with \code{length(y) + h} rows.
 }
 \description{
 Computes, for every period of a monthly or quarterly series, the share of
-each holiday window `[date + window[1], date + window[2]]` (in days) that
+each holiday window \verb{[date + window[1], date + window[2]]} (in days) that
 falls in that period:
 \deqn{w_{j,t} = |W_j \cap P_t| / |W_j|,}
 where \eqn{W_j} is the window around occurrence \eqn{j} and \eqn{P_t} the

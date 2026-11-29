@@ -1,3 +1,59 @@
+# lunarcast 0.3.0
+
+## Authors
+
+* Suhartono, Andra Eka Wijayanti and Dimas Wahyu Saputra join as authors.
+  Rob Hyndman is listed as contributor for two internal helpers adapted from
+  the 'forecast' package.
+
+## Method
+
+* With `share = "level"` the model is now estimated by Gauss-Newton
+  iterations instead of two fixed-point updates of the mapped window shares.
+  The effects are the maximum likelihood estimates of the stated model and
+  their standard errors account for the mapping; the standard errors of
+  occurrences whose window is split between two periods were too large
+  before. Estimates and forecasts change slightly.
+* Prediction intervals: the uncertainty of the holiday effects is propagated
+  with the delta method; the variance of a future effect is the
+  cross-validated error of the level-2 rule net of the estimation error of
+  the effects it was evaluated on; the estimation error of an occurrence
+  whose window continues into the forecast period is included.
+* New level-2 rule `level2 = "local"`: a local level model for the effects
+  that weights every effect by its standard error and gives a model-based
+  variance for future effects. It is not among the candidates of `"auto"`.
+* A two-level occurrence at the edge of the sample of which at most half of
+  the window is observed now shares the effect of the nearest estimated
+  occurrence; its observed days were left unexplained before.
+* `forecast()` for `lunarcast` objects accepts several `level`s (default 80
+  and 95 percent, as in 'forecast'; it was 95), `fan = TRUE` and
+  `biasadj = TRUE` for mean instead of median forecasts.
+
+## Holiday dates
+
+* `holiday_dates()` now documents the source of every date and has the
+  arguments `years` and `details`. Official dates are the decisions of the
+  Minister of Religious Affairs after the isbat session (Eid al-Fitr since
+  1962, Eid al-Adha since 2004); 2027 follows the joint ministerial decree;
+  2028 to 2050 are projected with the Neo-MABIMS visibility criteria, which
+  reproduce all official dates since 2022. Chinese New Year dates run from
+  1962 to 2050. All dates of 0.2.0 were confirmed.
+* A warning is given when the holiday dates do not span the series or the
+  forecast period; such occurrences were silently left out before.
+
+## Other changes
+
+* Inputs are checked: `lunarcast()` stops with a clear message for series
+  with missing values, fewer than three years, or non-positive values on the
+  log scale, and for invalid dates and windows.
+* New methods `fitted()` and `residuals()` for `lunarcast` and
+  `calvar_classic` objects.
+* The help pages are now rendered from Markdown (code and links were shown
+  as plain text before) and every exported function has an example that runs
+  in a few seconds.
+* The comparison with the classical model moved from a vignette to an
+  article on the package website, because it takes several minutes to run.
+  The other vignettes use fixed specifications and build in seconds.
 # lunarcast 0.2.0
 
 ## Proportional windows and lead-lag dummies

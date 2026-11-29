@@ -14,30 +14,54 @@ regression with ARIMA errors by calendar-aware cross-validation.
 }
 \details{
 Main functions:
-* [lunarcast()]: automatic two-level calendar variation model;
-  [forecast.lunarcast()] for forecasts and scenarios.
-* [calvar_classic()] and [calvar_classic_all()]: the classical model with
-  a holiday-month dummy and a constant effect (six trend and seasonal
-  structures).
-* [holiday_dates()], [easter_dates()] and [holiday_window()]: holiday dates
-  and regressors.
-* [rolling_origin()], [rolling_summary()] and [forecast_accuracy()]:
-  evaluation.
+\itemize{
+\item \code{\link[=lunarcast]{lunarcast()}}: automatic two-level calendar variation model;
+\code{\link[=forecast.lunarcast]{forecast.lunarcast()}} for forecasts and scenarios.
+\item \code{\link[=calvar_classic]{calvar_classic()}} and \code{\link[=calvar_classic_all]{calvar_classic_all()}}: the classical model with
+a constant effect (six trend and seasonal structures, three calendar
+designs).
+\item \code{\link[=holiday_dates]{holiday_dates()}}, \code{\link[=easter_dates]{easter_dates()}} and \code{\link[=holiday_window]{holiday_window()}}: holiday dates
+and regressors.
+\item \code{\link[=rolling_origin]{rolling_origin()}}, \code{\link[=rolling_summary]{rolling_summary()}} and \code{\link[=forecast_accuracy]{forecast_accuracy()}}:
+evaluation.
+}
 
-Start with `vignette("lunarcast")`; the method is explained in
-`vignette("theory")`.
+Start with \code{vignette("lunarcast")}; the method is explained in
+\code{vignette("theory")}.
+}
+\references{
+Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+variation. \emph{Journal of the American Statistical Association}, 78(383),
+526-534. \doi{10.1080/01621459.1983.10478005}
+
+Suhartono, Lee, M. H. and Prastyo, D. D. (2015). Two levels ARIMAX and
+regression models for forecasting time series data with calendar variation
+effects. \emph{AIP Conference Proceedings}, 1691, 050026.
+\doi{10.1063/1.4937108}
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/novrisuhermi/lunarcast}
   \item \url{https://novrisuhermi.github.io/lunarcast/}
+  \item \url{https://github.com/novrisuhermi/lunarcast}
   \item Report bugs at \url{https://github.com/novrisuhermi/lunarcast/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Novri Suhermi \email{novri.suhermi@its.ac.id}
+\strong{Maintainer}: Novri Suhermi \email{novri.suhermi@its.ac.id} [copyright holder]
+
+Authors:
+\itemize{
+  \item Suhartono
+  \item Andra Eka Wijayanti
+  \item Dimas Wahyu Saputra
+}
+
+Other contributors:
+\itemize{
+  \item Rob Hyndman (Author of the 'forecast' package, from which the check of the ARIMA roots and the approximate information criterion were adapted) [contributor, copyright holder]
+}
 
 }
 \keyword{internal}

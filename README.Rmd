@@ -61,7 +61,7 @@ pak::pak("novrisuhermi/lunarcast")
 ```
 
 `pak::pak()` does not build the vignettes; read them online at
-<https://novrisuhermi.github.io/lunarcast/vignettes/> or install with:
+<https://novrisuhermi.github.io/lunarcast/articles/> or install with:
 
 ```r
 # install.packages("remotes")
@@ -133,7 +133,8 @@ $$
 where $D_{hj}$ is the date of occurrence $j$ of holiday $h$, $P_t$ the days of
 month $t$, $\tilde w = \log\{1 + (e^{\alpha} - 1) w\}/\alpha$ maps the window
 shares to the log scale, $\mathbf{x}_t$ holds the trend, seasonal and outlier
-regressors and $N_t$ is an ARIMA error. The next effect is forecast as
+regressors and $N_t$ is an ARIMA error. The model is estimated by maximum
+likelihood (Gauss--Newton iterations). The next effect is forecast as
 $\hat\alpha_{h,J+1} = g(\hat\alpha_{h1}, \ldots, \hat\alpha_{hJ})$, with $g$
 chosen by cross-validation among the mean, a precision-weighted mean, a random
 walk, exponential smoothing and damped Holt.
@@ -143,16 +144,22 @@ effects, is in `vignette("theory")`.
 
 ## Does it forecast better?
 
-Fourteen test years (2012 to 2025) of rolling-origin forecasts of `sapi`
-(see `vignette("classic-vs-lunarcast")`):
+Fourteen test years (2012 to 2025) of rolling-origin forecasts of `sapi` (see
+the article [From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html)):
 
-| Model | RMSE | RMSE in holiday months |
-|:--|--:|--:|
-| Classical m1 (deterministic trend, dummies), month dummy | 10.42 | 27.12 |
-| Classical m6 (stochastic trend and seasonality), month dummy | 7.95 | 20.25 |
-| Classical m6, proportional windows, best classical | 7.30 | 19.66 |
-| lunarcast, structure chosen by AICc | 5.73 | 12.28 |
-| **lunarcast (default)** | **4.94** | **8.30** |
+```{r rolling, echo = FALSE}
+r <- read.csv(system.file("extdata", "rolling_sapi.csv", package = "lunarcast"))
+r$model <- factor(r$model, levels = unique(r$model))
+s <- rolling_summary(r)
+rows <- c("Classical m1 (deterministic trend, dummies), month dummy" = "classic_m1",
+          "Classical m6 (stochastic trend and seasonality), month dummy" = "classic_m6",
+          "Classical m6, proportional windows" = "classic_m6_window",
+          "lunarcast, structure chosen by AICc" = "lunarcast_aicc",
+          "**lunarcast (default)**" = "lunarcast")
+knitr::kable(data.frame(Model = names(rows), RMSE = s[rows, "all"],
+                        `RMSE in holiday months` = s[rows, "holiday"],
+                        check.names = FALSE, row.names = NULL), digits = 2)
+```
 
 These results come from a single series; they show what the method can do,
 not a general ranking.
@@ -162,30 +169,29 @@ not a general ranking.
 | Function | Purpose |
 |:--|:--|
 | `lunarcast()` | automatic two-level calendar variation model |
-| `forecast()` | forecasts and scenarios for every model in the package |
+| `forecast()`, `fitted()`, `residuals()` | forecasts with prediction intervals, scenarios, fitted values and residuals |
 | `holiday_effects()` | effect of every holiday occurrence |
 | `calvar_classic()`, `calvar_classic_all()` | classical model: structures m1 to m6, month dummy, lead--lag dummies or proportional windows |
-| `holiday_dates()`, `easter_dates()` | Indonesian holiday dates, Easter-based holidays |
+| `holiday_dates()`, `easter_dates()` | Indonesian holiday dates (official, scheduled and projected, with their sources), Easter-based holidays |
 | `holiday_window()` | window regressors from any vector of dates |
 | `rolling_origin()`, `rolling_summary()` | calendar-aware rolling-origin evaluation |
 | `forecast_accuracy()` | RMSE, MAE, MAPE and sMAPE |
 
 ## Learn more
 
-The vignettes are available already run and rendered, as on CRAN, at
-<https://novrisuhermi.github.io/lunarcast/vignettes/>:
+The articles of the package website, <https://novrisuhermi.github.io/lunarcast/>:
 
-* [Get started with lunarcast](https://novrisuhermi.github.io/lunarcast/vignettes/lunarcast.html): a complete
-  analysis step by step.
-* [How lunarcast works](https://novrisuhermi.github.io/lunarcast/vignettes/theory.html): the theory, with
-  equations.
-* [From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/vignettes/classic-vs-lunarcast.html):
-  the classical models m1 to m6 and the evaluation.
-* [Panduan lunarcast (Bahasa Indonesia)](https://novrisuhermi.github.io/lunarcast/vignettes/panduan-indonesia.html):
-  panduan dalam Bahasa Indonesia.
+* [Get started with lunarcast](https://novrisuhermi.github.io/lunarcast/articles/lunarcast.html): a complete analysis step by
+  step.
+* [How lunarcast works](https://novrisuhermi.github.io/lunarcast/articles/theory.html): the theory, with equations.
+* [From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html): the
+  classical models m1 to m6 and the rolling-origin evaluation.
+* [Panduan lunarcast (Bahasa Indonesia)](https://novrisuhermi.github.io/lunarcast/articles/panduan-indonesia.html): panduan
+  dalam Bahasa Indonesia.
 
-The package website, <https://novrisuhermi.github.io/lunarcast/>, has the
-same articles and the reference of every function.
+The first, second and fourth are also vignettes of the package
+(`browseVignettes("lunarcast")`); the website has the reference of every
+function as well.
 
 ## Ringkasan (Bahasa Indonesia)
 

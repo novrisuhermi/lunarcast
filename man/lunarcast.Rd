@@ -27,72 +27,80 @@ lunarcast(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly `ts`.}
+\item{y}{Monthly or quarterly \code{ts} without missing values, covering at
+least three years; positive when \code{lambda = 0}.}
 
-\item{holidays}{Named list of `Date` vectors, e.g.
-`list(adha = holiday_dates("idul_adha"))`.}
+\item{holidays}{Named list of \code{Date} vectors, e.g.
+\code{list(adha = holiday_dates("idul_adha"))}. The dates should cover the
+series and the period to be forecast; a warning is given otherwise.}
 
-\item{effect}{`"auto"`, `"constant"` or `"two-level"`, or a named list.}
+\item{effect}{\code{"auto"}, \code{"constant"} or \code{"two-level"}, or a named list.}
 
-\item{window}{`"auto"` or `c(pre, post)` in days, or a named list with one
+\item{window}{\code{"auto"} or \code{c(pre, post)} in days, or a named list with one
 entry per holiday. An entry may itself be a named list of several
-windows, e.g. `list(adha = list(before = c(-14, -1), holiday = c(0, 3)))`
+windows, e.g. \code{list(adha = list(before = c(-14, -1), holiday = c(0, 3)))}
 for the days before the holiday and the holiday itself; the holiday is
-then split into parts (`adha_before`, `adha_holiday`) with one
-proportional window regressor and one effect each. Settings in `effect`
-and `level2` given for `adha` apply to every part.}
+then split into parts (\code{adha_before}, \code{adha_holiday}) with one
+proportional window regressor and one effect each. Settings in \code{effect}
+and \code{level2} given for \code{adha} apply to every part.}
 
-\item{grid}{List with candidate `pre` and `post` offsets (days, >= 0).}
+\item{grid}{List with candidate \code{pre} and \code{post} offsets (days, >= 0).}
 
-\item{level2}{`"auto"`, `"mean"`, `"wmean"` (precision-weighted mean),
-`"rw"`, `"ses"`, `"holt"` (damped) or a fixed log effect, or a named list.}
+\item{level2}{Rule that forecasts the effect of the next occurrence:
+\code{"auto"} (default, the best of the next five by cross-validation),
+\code{"mean"}, \code{"wmean"} (precision-weighted mean), \code{"rw"}, \code{"ses"}, \code{"holt"}
+(damped), \code{"local"} (local level model for the effects that accounts for
+their standard errors) or a fixed log effect, or a named list.}
 
-\item{k}{Number of recent occurrences used by `"mean"` and `"wmean"`.}
+\item{k}{Number of recent occurrences used by \code{"mean"} and \code{"wmean"}.}
 
-\item{lambda}{Box-Cox parameter; `0` (default) gives multiplicative effects,
-`NULL` none.}
+\item{lambda}{Box-Cox parameter; \code{0} (default) gives multiplicative effects,
+\code{NULL} none.}
 
-\item{share}{`"level"` maps window shares to the log scale (only for
-`lambda = 0`); `"linear"` uses them as they are.}
+\item{share}{\code{"level"} maps window shares to the log scale (only for
+\code{lambda = 0}); \code{"linear"} uses them as they are.}
 
-\item{trend}{`"auto"` (default): KPSS tests decide whether the series is
+\item{trend}{\code{"auto"} (default): KPSS tests decide whether the series is
 trend-stationary; a deterministic trend is a candidate only if they do,
-a stochastic trend (differencing) always. `"cv"` compares deterministic
-and stochastic trends by cross-validation. `"none"`, `"deterministic"`
-or `"stochastic"` fix the trend.}
+a stochastic trend (differencing) always. \code{"cv"} compares deterministic
+and stochastic trends by cross-validation. \code{"none"}, \code{"deterministic"}
+or \code{"stochastic"} fix the trend.}
 
-\item{season}{`"auto"`, `"none"`, `"dummy"`, `"fourier"` or `"stochastic"`.}
+\item{season}{\code{"auto"}, \code{"none"}, \code{"dummy"}, \code{"fourier"} or \code{"stochastic"}.}
 
-\item{select}{`"cv"` compares the candidate structures (the trends allowed
-by `trend`, each with no, Fourier, dummy or stochastic seasonality) by
-one-year-ahead forecasts from `cv_years` origins one year apart at the
-end of the sample; `"aicc"` chooses the trend by KPSS tests and the
+\item{select}{\code{"cv"} compares the candidate structures (the trends allowed
+by \code{trend}, each with no, Fourier, dummy or stochastic seasonality) by
+one-year-ahead forecasts from \code{cv_years} origins one year apart at the
+end of the sample; \code{"aicc"} chooses the trend by KPSS tests and the
 seasonality by AICc.}
 
-\item{cv_years}{Number of forecast origins for `select = "cv"`.}
+\item{cv_years}{Number of forecast origins for \code{select = "cv"}.}
 
-\item{cv_rule}{`"1se"` (default) takes the simplest structure whose
+\item{cv_rule}{\code{"1se"} (default) takes the simplest structure whose
 CV-RMSE is within one standard error (across forecast origins) of the
-smallest; `"min"` takes the structure with the smallest CV-RMSE.}
+smallest; \code{"min"} takes the structure with the smallest CV-RMSE.}
 
-\item{outliers}{If `TRUE`, additive outliers, level shifts and temporary
+\item{outliers}{If \code{TRUE}, additive outliers, level shifts and temporary
 changes are detected outside the periods of two-level holidays.}
 
 \item{cval}{Critical |t| value for outliers.}
 
-\item{xreg}{Optional extra regressors with at least `length(y) + h` rows
-(rows beyond `length(y)` are used for forecasting).}
+\item{xreg}{Optional extra regressors with at least \code{length(y) + h} rows
+(rows beyond \code{length(y)} are used for forecasting).}
 
 \item{min_events}{Minimum number of occurrences for a two-level effect.}
 
-\item{...}{Passed to [forecast::auto.arima()].}
+\item{...}{Passed to \code{\link[forecast:auto.arima]{forecast::auto.arima()}}.}
 }
 \value{
-An object of class `"lunarcast"` with, among others, the fitted
-  ARIMA model (`fit`), the selected windows (`window`), effect types
-  (`effect`) and structure (`structure`), the occurrence effects
-  (`effects`, see [holiday_effects()]), the level-2 rules (`level2`) and the
-  cross-validation table (`cv`).
+An object of class \code{"lunarcast"}: a list with, among others, the
+fitted regression with ARIMA errors of the last Gauss-Newton step (\code{fit}),
+the selected windows (\code{window}), effect types (\code{effect}) and structure
+(\code{structure}), the occurrence effects (\code{effects}, see
+\code{\link[=holiday_effects]{holiday_effects()}}), the level-2 rules (\code{level2}) and the
+cross-validation table (\code{cv}). Methods: \code{print()}, \code{plot()},
+\link[=fitted.lunarcast]{fitted()}, \link[=residuals.lunarcast]{residuals()} and
+\link[=forecast.lunarcast]{forecast()}.
 }
 \description{
 Fits a regression with ARIMA errors in which moving holidays enter through
@@ -101,7 +109,7 @@ selects the whole specification automatically.
 }
 \section{Model}{
 
-On the log scale (`lambda = 0`), with \eqn{z_t = \log y_t},
+On the log scale (\code{lambda = 0}), with \eqn{z_t = \log y_t},
 \deqn{z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} +
   \mathbf{x}_t^\top \boldsymbol\beta + N_t,}
 where \eqn{w_{hj,t}} is the share of the window
@@ -109,10 +117,26 @@ where \eqn{w_{hj,t}} is the share of the window
 \eqn{h} that falls in period \eqn{t}, mapped to the log scale by
 \eqn{\tilde w = \log\{1 + (e^{\alpha} - 1) w\} / \alpha}; \eqn{\mathbf{x}_t}
 holds the trend, seasonal and outlier regressors and \eqn{N_t} is an ARIMA
-process. With a *constant* effect \eqn{\alpha_{hj} = \alpha_h}; with a
-*two-level* effect every occurrence has its own \eqn{\alpha_{hj}} (level 1)
+process. With a \emph{constant} effect \eqn{\alpha_{hj} = \alpha_h}; with a
+\emph{two-level} effect every occurrence has its own \eqn{\alpha_{hj}} (level 1)
 and the effect of the next occurrence is forecast from the sequence of past
-effects (level 2). See `vignette("theory", package = "lunarcast")`.
+effects (level 2), in the spirit of the two-level calendar variation models
+of Suhartono, Lee and Prastyo (2015). See
+\code{vignette("theory", package = "lunarcast")}.
+}
+
+\section{Estimation}{
+
+With \code{share = "level"} the model is nonlinear in the effects, because the
+mapped shares \eqn{\tilde w} depend on \eqn{\alpha}. It is estimated by
+Gauss-Newton iterations: the calendar component
+\eqn{g(\alpha, w) = \log\{1 + (e^{\alpha} - 1) w\}} is linearised around the
+current effects, the linearised model is fitted as a regression with ARIMA
+errors, and the steps are repeated until the effects no longer change. The
+estimates are therefore maximum likelihood estimates of the model above,
+and their standard errors take the mapping into account. An occurrence at
+the edge of the sample of which at most half of the window is observed
+shares the effect of the nearest estimated occurrence.
 }
 
 \section{Automatic specification}{
@@ -124,36 +148,51 @@ effect and (3) the window of every holiday by AICc on a grid
 and seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the
 seasonality is chosen by calendar-aware cross-validation with a
-one-standard-error rule (`select = "cv"`), or by AICc
-(`select = "aicc"`); (6) the final ARIMA order by [forecast::auto.arima()]
+one-standard-error rule (\code{select = "cv"}), or by AICc
+(\code{select = "aicc"}); (6) the final ARIMA order by \code{\link[forecast:auto.arima]{forecast::auto.arima()}}
 (for stochastic seasonality the seasonal order comes from a small grid);
 (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 occurrence effects.
 }
 
 \examples{
-hol <- list(adha = holiday_dates("idul_adha"),
-            fitri = holiday_dates("idul_fitri"))
-# fixed windows and structure keep the example fast
-fit <- lunarcast(sapi, hol,
-                 window = list(adha = c(-3, 7), fitri = c(-28, 3)),
-                 effect = list(adha = "two-level", fitri = "constant"),
+y   <- window(sapi, start = c(2012, 1))
+hol <- list(adha = holiday_dates("idul_adha"))
+# a fixed window and structure keep the example fast
+fit <- lunarcast(y, hol, window = c(-3, 7), effect = "two-level",
                  trend = "stochastic", season = "none")
 fit
 plot(fit)
 forecast(fit, h = 12)
 \donttest{
-# fully automatic specification (about a minute)
-auto <- lunarcast(sapi, hol)
+# fully automatic specification with two holidays (about a minute)
+hol2 <- list(adha  = holiday_dates("idul_adha"),
+             fitri = holiday_dates("idul_fitri"))
+auto <- lunarcast(sapi, hol2)
+auto
 # proportional windows before the holiday and for the holiday itself
-split <- lunarcast(sapi, hol["adha"],
+split <- lunarcast(sapi, hol,
                    window = list(adha = list(before = c(-14, -1),
                                              holiday = c(0, 3))),
                    trend = "stochastic", season = "none")
 holiday_effects(split)
 }
 }
+\references{
+Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+variation. \emph{Journal of the American Statistical Association}, 78(383),
+526-534. \doi{10.1080/01621459.1983.10478005}
+
+Hyndman, R. J. and Khandakar, Y. (2008). Automatic time series forecasting:
+the forecast package for R. \emph{Journal of Statistical Software}, 27(3), 1-22.
+\doi{10.18637/jss.v027.i03}
+
+Suhartono, Lee, M. H. and Prastyo, D. D. (2015). Two levels ARIMAX and
+regression models for forecasting time series data with calendar variation
+effects. \emph{AIP Conference Proceedings}, 1691, 050026.
+\doi{10.1063/1.4937108}
+}
 \seealso{
-[forecast.lunarcast()], [holiday_effects()], [calvar_classic()]
-  for the classical model and [rolling_origin()] for evaluation.
+\code{\link[=forecast.lunarcast]{forecast.lunarcast()}}, \code{\link[=holiday_effects]{holiday_effects()}}, \code{\link[=calvar_classic]{calvar_classic()}}
+for the classical model and \code{\link[=rolling_origin]{rolling_origin()}} for evaluation.
 }

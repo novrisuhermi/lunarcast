@@ -7,19 +7,19 @@
 rolling_origin(y, dates, models, first = start(y)[1] + 8)
 }
 \arguments{
-\item{y}{Monthly `ts`.}
+\item{y}{Monthly \code{ts}.}
 
-\item{dates}{`Date` vector of the holiday used to flag periods.}
+\item{dates}{\code{Date} vector of the holiday used to flag periods.}
 
-\item{models}{Named list of functions `f(y_train, h)` that return point
-forecasts for the next `h` periods.}
+\item{models}{Named list of functions \code{f(y_train, h)} that return point
+forecasts for the next \code{h} periods.}
 
 \item{first}{First test year.}
 }
 \value{
-A data frame with columns `year`, `month`, `actual`, `model`,
-  `pred`, `holiday` (the month contains the holiday) and `moving` (the
-  holiday fell in a different month than in the previous year).
+A data frame with columns \code{year}, \code{month}, \code{actual}, \code{model},
+\code{pred}, \code{holiday} (the month contains the holiday) and \code{moving} (the
+holiday fell in a different month than in the previous year).
 }
 \description{
 Refits forecasting models at the end of every year and forecasts the
@@ -28,8 +28,12 @@ that contain the holiday and of the years in which the holiday moved to a
 different month than in the previous year ("moving years").
 }
 \examples{
-\donttest{
 hol <- holiday_dates("idul_adha")
+# a naive forecast: the last observation
+r <- rolling_origin(sapi, hol, list(naive = function(y, h) rep(tail(y, 1), h)),
+                    first = 2022)
+head(r)
+\donttest{
 models <- list(
   classic_m6 = function(y, h)
     forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
@@ -39,5 +43,5 @@ rolling_summary(r)
 }
 }
 \seealso{
-[rolling_summary()]
+\code{\link[=rolling_summary]{rolling_summary()}}
 }

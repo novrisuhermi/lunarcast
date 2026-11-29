@@ -4,32 +4,62 @@
 \alias{forecast.lunarcast}
 \title{Forecasts from a calendar variation model}
 \usage{
-\method{forecast}{lunarcast}(object, h = 2 * frequency(object$y), level = 95, level2 = NULL, ...)
+\method{forecast}{lunarcast}(
+  object,
+  h = 2 * frequency(object$y),
+  level = c(80, 95),
+  fan = FALSE,
+  level2 = NULL,
+  biasadj = FALSE,
+  ...
+)
 }
 \arguments{
-\item{object}{A `lunarcast` object.}
+\item{object}{A \code{lunarcast} object.}
 
 \item{h}{Forecast horizon (periods).}
 
-\item{level}{Confidence level (a single value, in percent).}
+\item{level}{Confidence levels of the prediction intervals (percent).}
 
-\item{level2}{Optional override of the level-2 rule: a method name or a
-fixed log effect (scenario), e.g. `list(adha = log(2.5))`.}
+\item{fan}{If \code{TRUE}, \code{level} is set to \code{seq(51, 99, by = 3)}, which is
+suitable for fan plots.}
+
+\item{level2}{Optional override of the level-2 rule: a rule name (see
+\code{\link[=lunarcast]{lunarcast()}}) or a fixed log effect (scenario), e.g.
+\code{list(adha = log(2.5))}.}
+
+\item{biasadj}{If \code{FALSE} (default) the point forecasts are back-transformed
+directly, which gives the median of the forecast distribution when
+\code{lambda = 0}; if \code{TRUE} they are adjusted to the mean.}
 
 \item{...}{Not used.}
 }
 \value{
-An object of class `"forecast"`. With `lambda = 0` the point
-  forecast is the median. New occurrence effects are in `$future_effects`.
+An object of class \code{"forecast"} (see \code{\link[forecast:reexports]{forecast::forecast()}}) with
+the point forecasts (\code{mean}), the prediction intervals (\code{lower},
+\code{upper}), the fitted values and the residuals of the model. The effects
+used for new occurrences, with their standard errors and the rule that
+produced them, are in \code{future_effects}.
 }
 \description{
-Future calendar regressors are built from the holiday dates. For a two-level
-effect, the effect of every new occurrence comes from the level-2 rule and
-its uncertainty (the one-step-ahead CV error of that rule, growing linearly
-with the occurrence index) is added to the ARIMA forecast variance.
+Future calendar regressors are built from the holiday dates. Occurrences
+that were estimated keep their effects; for a two-level effect, the effect
+of every new occurrence comes from the level-2 rule.
+}
+\details{
+The forecast variance on the transformed scale is the variance of the
+regression with ARIMA errors plus the uncertainty of the holiday effects in
+the forecast period, propagated through the calendar component with the
+delta method: the variance of the forecast effect of every new occurrence
+(the cross-validated mean squared error of the level-2 rule, net of the
+estimation error of the effects it was evaluated on, growing linearly with
+the occurrence index; or the variance given by the local level model for
+\code{level2 = "local"}) and the estimation variance of two-level occurrences
+whose window continues into the forecast period.
 }
 \examples{
-fit <- lunarcast(sapi, list(adha = holiday_dates("idul_adha")),
+y   <- window(sapi, start = c(2012, 1))
+fit <- lunarcast(y, list(adha = holiday_dates("idul_adha")),
                  window = c(-3, 7), effect = "two-level",
                  trend = "stochastic", season = "none")
 fc <- forecast(fit, h = 12)

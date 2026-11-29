@@ -1,13 +1,11 @@
 bibentry(
   bibtype = "Manual",
   title   = "{lunarcast}: Calendar Variation Models for Time Series with Moving Holidays",
-  author  = person("Novri", "Suhermi"),
+  author  = c(person("Novri", "Suhermi"),
+              person("Suhartono"),
+              person("Andra Eka", "Wijayanti"),
+              person("Dimas Wahyu", "Saputra")),
   year    = "2026",
   note    = sprintf("R package version %s", meta$Version),
-  url     = "https://github.com/novrisuhermi/lunarcast",
-  textVersion = paste(
-    "Suhermi, N. (2026).",
-    "lunarcast: Calendar Variation Models for Time Series with Moving Holidays.",
-    sprintf("R package version %s.", meta$Version),
-    "https://github.com/novrisuhermi/lunarcast")
+  url     = "https://github.com/novrisuhermi/lunarcast"
 )
