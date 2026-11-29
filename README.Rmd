@@ -129,79 +129,161 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 ## How it works
 
-```{r pipeline, echo = FALSE, message = FALSE, fig.width = 10, fig.height = 6.2, fig.alt = "How lunarcast works in five panels: the dates of Eid al-Adha drift through the year; a window around the holiday is split between two months; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
+```{r pipeline, echo = FALSE, message = FALSE, fig.width = 10, fig.height = 6.2, dev = "svglite", fig.ext = "svg", fig.alt = "Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
 library(ggplot2)
-library(patchwork)
-panel <- function(p, title, fill) {
-  p + labs(title = title) + theme_minimal(base_size = 9) +
-    theme(plot.background = element_rect(fill = fill, colour = "white", linewidth = 3),
-          panel.grid.minor = element_blank(), legend.position = "none",
-          plot.title = element_text(face = "bold", size = 10.5, colour = "grey15"))
-}
-blue <- "#2c5d8f"; orange <- "#d95f02"
-# A: holiday dates drift through the year
-adha <- holiday_dates("idul_adha", years = 2004:2026)
+library(grid)
+accent <- c("#3a6ea5", "#d98c2b", "#2a9d8f", "#7b6bb0", "#e76f51")
+ink  <- "#1f2a44"
+soft <- "#5a6478"
+mini <- theme_minimal(base_size = 8) +
+  theme(plot.background = element_blank(), panel.background = element_blank(),
+        panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(colour = alpha(ink, 0.07), linewidth = 0.25),
+        axis.text = element_text(colour = soft, size = 6.5),
+        axis.title = element_text(colour = soft, size = 6.5),
+        legend.position = "none", plot.margin = margin(2, 6, 2, 2))
+
+# 1 the holiday drifts through the year
+adha  <- holiday_dates("idul_adha", years = 2004:2026)
 first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
-pA <- ggplot(data.frame(year = as.numeric(format(adha, "%Y")), day = as.numeric(format(adha, "%j"))),
-             aes(year, day)) +
-  geom_hline(yintercept = first, colour = "white") +
-  geom_point(colour = blue, size = 1.6) +
-  scale_y_continuous(breaks = first[c(1, 4, 7, 10)] + 14, labels = month.abb[c(1, 4, 7, 10)]) +
-  labs(x = NULL, y = NULL, subtitle = "Eid al-Adha comes 11 days earlier every year")
-# B: a window split between two months
-d0 <- as.Date("2020-07-31")
+p1 <- ggplot(data.frame(year = as.numeric(format(adha, "%Y")),
+                        day = as.numeric(format(adha, "%j"))), aes(year, day)) +
+  geom_point(colour = accent[1], size = 1.4) +
+  scale_y_continuous(breaks = first[c(1, 4, 7, 10)] + 14,
+                     labels = month.abb[c(1, 4, 7, 10)], expand = expansion(add = 12)) +
+  labs(x = NULL, y = NULL) + mini
+
+# 2 a window split between two months
+d0   <- as.Date("2020-07-31")
 days <- data.frame(day = seq(d0 - 3, d0 + 7, by = "day"))
 days$month <- factor(format(days$day, "%B"), levels = c("July", "August"))
-sh <- data.frame(month = levels(days$month),
-                 day = as.Date(c("2020-07-29", "2020-08-04")) + c(0.5, 0),
-                 n = as.integer(table(days$month)))
-sh$label <- sprintf("%s\n%d/11 = %.2f", sh$month, sh$n, sh$n / 11)
-pB <- ggplot(days, aes(day, 1, fill = month)) +
-  geom_tile(colour = "white", height = 0.6) +
-  geom_tile(data = days[days$day == d0, ], fill = NA, colour = "grey20",
-            linewidth = 0.8, height = 0.6) +
-  annotate("text", x = d0, y = 1.48, label = "Eid al-Adha", size = 2.9) +
-  annotate("segment", x = d0, xend = d0, y = 1.42, yend = 1.32,
-           arrow = arrow(length = unit(1.5, "mm"))) +
-  geom_text(data = sh, aes(day, 0.42, label = label), size = 2.9, lineheight = 0.9,
-            inherit.aes = FALSE) +
-  scale_fill_manual(values = c(July = "#f6c48f", August = "#9ec3e6")) +
+n_m  <- table(days$month)
+sh   <- data.frame(day = c(d0 - 1.5, d0 + 4),
+                   label = sprintf("%s %d/11 = %.2f", names(n_m), as.integer(n_m),
+                                   as.integer(n_m) / 11))
+p2 <- ggplot(days, aes(day, 1, fill = month)) +
+  geom_tile(colour = "white", height = 0.55, linewidth = 0.7) +
+  geom_tile(data = days[days$day == d0, ], fill = NA, colour = ink, linewidth = 0.6,
+            height = 0.55) +
+  annotate("text", x = d0, y = 1.55, label = "Eid al-Adha", size = 2.5, colour = ink) +
+  annotate("segment", x = d0, xend = d0, y = 1.47, yend = 1.32, colour = ink,
+           linewidth = 0.3, arrow = arrow(length = unit(1.2, "mm"))) +
+  geom_text(data = sh, aes(day, 0.47, label = label), inherit.aes = FALSE, size = 2.4,
+            colour = soft) +
+  scale_fill_manual(values = c(July = alpha(accent[2], 0.55), August = alpha(accent[1], 0.4))) +
   scale_x_date(date_labels = "%d %b", breaks = d0 + c(-3, 0, 3, 7),
                expand = expansion(add = 1)) +
-  scale_y_continuous(limits = c(0.2, 1.6), breaks = NULL) +
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL, subtitle = "Window of 3 days before to 7 after, Eid 2020")
-# C: an effect for every occurrence, the next one forecast
-e <- fit$effects$idul_adha
-nx <- forecast(fit, h = 13)$future_effects$idul_adha
-pC <- ggplot(e, aes(event, ratio)) +
-  geom_hline(yintercept = 1, linetype = "dotted") +
-  geom_line(colour = "grey60") + geom_point(colour = blue, size = 1.6) +
-  geom_point(data = nx, colour = orange, size = 2.6, shape = 21, fill = "white", stroke = 1.2) +
-  labs(x = NULL, y = "ratio to usual level", subtitle = "Level 1: effect of every Eid; level 2: next")
-# D: structure chosen by cross-validation
+  scale_y_continuous(limits = c(0.3, 1.65), breaks = NULL) +
+  coord_cartesian(clip = "off") + labs(x = NULL, y = NULL) + mini
+
+# 3 the effect of every occurrence and the next one
+fc_all <- forecast(fit, h = 13)
+e  <- fit$effects$idul_adha
+nx <- fc_all$future_effects$idul_adha
+p3 <- ggplot(e, aes(event, ratio)) +
+  geom_hline(yintercept = 1, colour = alpha(ink, 0.35), linetype = "dotted") +
+  geom_line(colour = alpha(accent[3], 0.45)) +
+  geom_point(colour = accent[3], size = 1.4) +
+  geom_point(data = nx, shape = 21, fill = "white", colour = accent[5], size = 2.4,
+             stroke = 1) +
+  labs(x = NULL, y = "times the usual level") + mini
+
+# 4 the structure chosen by cross-validation
 cv <- fit$cv
-cv$chosen <- cv$structure == lunarcast:::.st_label(fit$structure)
-cv$label <- sub("stochastic trend \\+ ", "", cv$structure)
-pD <- ggplot(cv, aes(reorder(label, RMSE), RMSE, fill = chosen)) +
-  geom_col(width = 0.65) +
-  geom_errorbar(aes(ymin = RMSE - SE, ymax = RMSE + SE), width = 0.2, colour = "grey40") +
-  geom_hline(yintercept = min(cv$RMSE) + cv$SE[which.min(cv$RMSE)], linetype = "dashed") +
-  annotate("text", x = 0.55, y = min(cv$RMSE) + cv$SE[which.min(cv$RMSE)], size = 2.7,
-           hjust = 1.05, label = "best + 1 SE") +
-  scale_fill_manual(values = c(`FALSE` = "#c9c0dc", `TRUE` = "#6a51a3")) +
-  coord_flip() +
-  labs(x = NULL, y = "cross-validated RMSE", subtitle = "Simplest within one SE of the best")
-# E: forecasts follow the holiday
-pE <- autoplot(fc, include = 36, show_holidays = TRUE) +
-  labs(x = NULL, y = NULL, title = NULL, subtitle = "Forecasts with 80% and 95% intervals")
-pE <- panel(pE, "5  Forecasts", "#fde3d0") + theme(legend.position = "none")
-(panel(pA, "1  Holiday dates", "#dce9f5") | panel(pB, "2  Window regressors", "#fdf0c8") |
-   panel(pC, "3  Effects of every occurrence", "#dcefd8")) /
-  (panel(pD, "4  Trend and seasonality", "#ece3f4") | pE) +
-  plot_annotation(title = "How lunarcast works",
-                  subtitle = "Holiday dates -> window regressors -> effects (level 1 and 2) -> trend and seasonality -> forecasts",
-                  theme = theme(plot.title = element_text(face = "bold", size = 14)))
+cv$chosen <- cv$structure == glance(fit)$structure
+cv$label  <- sub("^stochastic trend \\+ ", "", cv$structure)
+lim <- min(cv$RMSE) + cv$SE[which.min(cv$RMSE)]
+p4 <- ggplot(cv, aes(reorder(label, -RMSE), RMSE)) +
+  geom_col(aes(fill = chosen), width = 0.6) +
+  geom_errorbar(aes(ymin = RMSE - SE, ymax = RMSE + SE), width = 0.18,
+                colour = alpha(ink, 0.45), linewidth = 0.3) +
+  geom_hline(yintercept = lim, linetype = "dashed", colour = ink, linewidth = 0.3) +
+  annotate("text", x = 0.4, y = lim, label = "best + 1 SE", hjust = 1.05, size = 2.3,
+           colour = ink) +
+  scale_fill_manual(values = c(`FALSE` = alpha(accent[4], 0.25), `TRUE` = accent[4])) +
+  coord_flip(clip = "off") + labs(x = NULL, y = "cross-validated RMSE") + mini
+
+# 5 forecasts that follow the holiday
+n    <- length(sapi)
+keep <- (n - 35):n
+hist <- data.frame(date = seq(as.Date("2004-01-01"), by = "month", length.out = n)[keep],
+                   y = as.numeric(sapi)[keep])
+fcd  <- data.frame(date = seq(max(hist$date), by = "month", length.out = 14)[-1],
+                   mean = as.numeric(fc_all$mean),
+                   lo80 = fc_all$lower[, 1], hi80 = fc_all$upper[, 1],
+                   lo95 = fc_all$lower[, 2], hi95 = fc_all$upper[, 2])
+eids <- adha[adha >= min(hist$date) & adha <= max(fcd$date)]
+p5 <- ggplot() +
+  geom_vline(xintercept = eids, colour = alpha(ink, 0.18), linetype = "dashed",
+             linewidth = 0.3) +
+  geom_ribbon(data = fcd, aes(date, ymin = lo95, ymax = hi95), fill = alpha(accent[5], 0.15)) +
+  geom_ribbon(data = fcd, aes(date, ymin = lo80, ymax = hi80), fill = alpha(accent[5], 0.28)) +
+  geom_line(data = hist, aes(date, y), colour = ink, linewidth = 0.4) +
+  geom_line(data = fcd, aes(date, mean), colour = accent[5], linewidth = 0.7) +
+  labs(x = NULL, y = NULL) + mini
+
+# glass cards on a soft gradient
+W <- 100; H <- 62
+cards <- data.frame(
+  id = 1:5,
+  x0 = c(2, 34.67, 67.33, 2, 51), x1 = c(32.67, 65.33, 98, 49, 98),
+  y0 = c(32.5, 32.5, 32.5, 2, 2), y1 = c(60, 60, 60, 29.5, 29.5),
+  title = c("Holiday dates", "Window regressors", "Effect of every occurrence",
+            "Trend and seasonality", "Forecasts"),
+  sub = c("Eid al-Adha comes 11 days earlier every year",
+          "The window is shared by the months it covers",
+          "Level 1: each Eid; level 2: the next one",
+          "The simplest structure within one SE of the best",
+          "With 80% and 95% prediction intervals"))
+rounded <- function(x0, y0, x1, y1, r = 1.8, n = 12) {
+  arc <- function(cx, cy, a0) {
+    a <- seq(a0, a0 + pi / 2, length.out = n)
+    cbind(cx + r * cos(a), cy + r * sin(a))
+  }
+  m <- rbind(arc(x1 - r, y1 - r, 0), arc(x0 + r, y1 - r, pi / 2),
+             arc(x0 + r, y0 + r, pi), arc(x1 - r, y0 + r, 3 * pi / 2))
+  data.frame(x = m[, 1], y = m[, 2])
+}
+shapes <- function(dx = 0, dy = 0)
+  do.call(rbind, lapply(seq_len(nrow(cards)), function(i)
+    cbind(rounded(cards$x0[i] + dx, cards$y0[i] + dy, cards$x1[i] + dx, cards$y1[i] + dy),
+          id = cards$id[i])))
+gradient <- local({
+  x <- seq(0, 1, length.out = 120)
+  y <- seq(1, 0, length.out = 75)
+  t <- outer(y, x, function(yy, xx) (xx + 1 - yy) / 2)
+  rgb_t <- colorRamp(c("#dde9f7", "#ebe5f7", "#fbe8dc"))(t)
+  glow <- outer(y, x, function(yy, xx)
+    0.45 * exp(-((xx - 0.18)^2 + (yy - 0.82)^2) / 0.04) +
+      0.35 * exp(-((xx - 0.85)^2 + (yy - 0.2)^2) / 0.05))
+  rgb_t <- rgb_t + (255 - rgb_t) * as.vector(glow)
+  matrix(rgb(rgb_t[, 1], rgb_t[, 2], rgb_t[, 3], maxColorValue = 255), nrow = length(y))
+})
+canvas <- ggplot() +
+  annotation_raster(gradient, 0, W, 0, H, interpolate = TRUE) +
+  geom_polygon(data = shapes(0.5, -0.7), aes(x, y, group = id), fill = alpha(ink, 0.05)) +
+  geom_polygon(data = shapes(0.25, -0.35), aes(x, y, group = id), fill = alpha(ink, 0.05)) +
+  geom_polygon(data = shapes(), aes(x, y, group = id), fill = alpha("white", 0.62),
+               colour = alpha("white", 0.95), linewidth = 0.6) +
+  geom_point(data = cards, aes(x0 + 3.4, y1 - 3.4), colour = accent, size = 7) +
+  geom_text(data = cards, aes(x0 + 3.4, y1 - 3.4, label = id), colour = "white",
+            fontface = "bold", size = 3.6) +
+  geom_text(data = cards, aes(x0 + 6.6, y1 - 2.5, label = title), hjust = 0,
+            fontface = "bold", size = 3.5, colour = ink) +
+  geom_text(data = cards, aes(x0 + 6.6, y1 - 5, label = sub), hjust = 0, size = 2.6,
+            colour = soft) +
+  annotate("segment", x = c(32.9, 65.55, 49.2), xend = c(34.45, 67.1, 50.8),
+           y = c(46.25, 46.25, 15.75), yend = c(46.25, 46.25, 15.75),
+           colour = alpha(ink, 0.35), linewidth = 0.5,
+           arrow = arrow(length = unit(1.6, "mm"), type = "closed")) +
+  coord_fixed(xlim = c(0, W), ylim = c(0, H), expand = FALSE) +
+  theme_void()
+plots <- list(p1, p2, p3, p4, p5)
+for (i in seq_along(plots))
+  canvas <- canvas + annotation_custom(ggplotGrob(plots[[i]]),
+                                       xmin = cards$x0[i] + 1, xmax = cards$x1[i] - 1,
+                                       ymin = cards$y0[i] + 1, ymax = cards$y1[i] - 6.8)
+canvas
 ```
 
 On the log scale, with $z_t = \log y_t$,

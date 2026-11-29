@@ -185,7 +185,7 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 ## How it works
 
-<img src="man/figures/README-pipeline-1.png" alt="How lunarcast works in five panels: the dates of Eid al-Adha drift through the year; a window around the holiday is split between two months; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%" />
+<img src="man/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%" />
 
 On the log scale, with $z_t = \log y_t$,
 
