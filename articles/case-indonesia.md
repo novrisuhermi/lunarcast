@@ -74,13 +74,13 @@ knitr::kable(summ, col.names = c("Keyword", "Window (days)", "Effect",
 
 | Keyword | Window (days) | Effect | Trend + seasonality | Latest effect (ratio) |
 |:---|:---|:---|:---|---:|
-| kurma (dates) | \[-28, +0\] | two-level | stochastic + SARMA(2,0,0) | 2.73 |
-| peci (cap) | \[-28, +0\] | constant | stochastic + none | 2.29 |
-| ketupat (rice cake) | \[-14, +14\] | constant | stochastic + SARMA(2,1,1) | 3.11 |
-| sarung (sarong) | \[-28, +0\] | two-level | stochastic + none | 2.09 |
-| sate (satay) | \[+0, +3\] | constant | stochastic + SARMA(2,0,1) | 1.87 |
-| opor ayam (chicken curry) | \[-28, +14\] | constant | stochastic + none | 5.32 |
-| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | none + SARMA(2,1,1) | 9.85 |
+| kurma (dates) | \[-28, +0\] | two-level | stochastic trend + seasonal ARMA(2,0,0) | 2.73 |
+| peci (cap) | \[-28, +0\] | constant | stochastic trend + no seasonality | 2.29 |
+| ketupat (rice cake) | \[-14, +7\] | two-level | stochastic trend + Fourier (K=5) | 3.53 |
+| sarung (sarong) | \[-28, +0\] | constant | stochastic trend + no seasonality | 1.99 |
+| sate (satay) | \[+0, +3\] | constant | stochastic trend + seasonal ARMA(2,0,1) | 1.87 |
+| opor ayam (chicken curry) | \[-28, +14\] | constant | stochastic trend + no seasonality | 5.32 |
+| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | no trend + seasonal ARMA(2,1,1) | 9.85 |
 
 The window is given in days relative to the holiday: `[-28, +0]` covers
 the last four weeks of Ramadan and Eid itself. The ratio is the factor
@@ -121,9 +121,9 @@ The last 22 months, January 2025 to October 2026, contain two Eids of
 each kind. The models are fitted to the data up to December 2024 and
 forecast these months; the table gives the RMSE over all months and over
 the months that contain the holiday or the four weeks before it. The
-classical model is m6 (stochastic trend and seasonality with a
-holiday-month dummy), and the seasonal ARIMA model has no holiday
-regressors.
+classical model is the classical model with a stochastic trend, seasonal
+ARIMA errors and a holiday-month dummy, and the seasonal ARIMA model has
+no holiday regressors.
 
 ``` r
 
@@ -137,12 +137,12 @@ knitr::kable(wide, digits = 2, row.names = FALSE,
                                             rep(unique(res$model), each = 2))))
 ```
 
-| Keyword | All: lunarcast | Holiday: lunarcast | All: classical m6 | Holiday: classical m6 | All: seasonal ARIMA | Holiday: seasonal ARIMA |
+| Keyword | All: lunarcast | Holiday: lunarcast | All: classical | Holiday: classical | All: seasonal ARIMA | Holiday: seasonal ARIMA |
 |:---|---:|---:|---:|---:|---:|---:|
 | kurma (dates) | 11.50 | 28.38 | 12.32 | 28.85 | 12.97 | 33.56 |
 | peci (cap) | 8.17 | 17.37 | 6.56 | 12.95 | 6.42 | 10.88 |
-| ketupat (rice cake) | 10.53 | 18.00 | 6.08 | 9.72 | 10.90 | 9.95 |
-| sarung (sarong) | 4.24 | 4.76 | 7.53 | 11.08 | 7.90 | 16.09 |
+| ketupat (rice cake) | 9.75 | 4.26 | 6.08 | 9.72 | 10.90 | 9.95 |
+| sarung (sarong) | 4.20 | 4.84 | 7.53 | 11.08 | 7.90 | 16.09 |
 | sate (satay) | 5.81 | 12.11 | 4.12 | 4.54 | 7.45 | 12.59 |
 | opor ayam (chicken curry) | 3.57 | 5.63 | 5.37 | 13.52 | 7.69 | 15.52 |
 | lebaran (Eid al-Fitr) | 14.32 | 4.71 | 13.53 | 31.38 | 18.43 | 44.41 |
@@ -155,10 +155,11 @@ best_hol <- tapply(seq_len(nrow(res)), res$keyword, function(i) res$model[i][whi
 
 lunarcast has the smallest error over all months for 3 of the seven
 keywords (kurma (dates), opor ayam (chicken curry), sarung (sarong)) and
-the smallest error in the holiday months for 4 (kurma (dates), lebaran
-(Eid al-Fitr), opor ayam (chicken curry), sarung (sarong)). For the
-other keywords the classical or the seasonal ARIMA model forecast better
-in this period. Two Eids are a small test, so these numbers vary from
-period to period; the [rolling-origin evaluation of
+the smallest error in the holiday months for 5 (ketupat (rice cake),
+kurma (dates), lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
+(sarong)). For the other keywords the classical or the seasonal ARIMA
+model forecast better in this period. Two Eids are a small test, so
+these numbers vary from period to period; the [rolling-origin evaluation
+of
 sapi](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.md)
 over fourteen years is a more reliable comparison.

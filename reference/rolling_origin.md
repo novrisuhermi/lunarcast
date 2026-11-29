@@ -57,13 +57,13 @@ head(r)
 #> 6 2022     6     36 naive   28   FALSE  FALSE
 # \donttest{
 models <- list(
-  classic_m6 = function(y, h)
+  classic = function(y, h)
     forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
   snaive = function(y, h) forecast::snaive(y, h = h)$mean)
 r <- rolling_origin(sapi, hol, models, first = 2023)
 rolling_summary(r)
-#>             all holiday other moving stable mean_year median_year
-#> classic_m6 4.43    6.02  4.25   4.17   4.56      4.16        4.17
-#> snaive     9.24   14.84  8.53  12.60   6.86      8.25        9.00
+#>          all holiday other moving stable mean_year median_year
+#> classic 4.43    6.02  4.25   4.17   4.56      4.16        4.17
+#> snaive  9.24   14.84  8.53  12.60   6.86      8.25        9.00
 # }
 ```

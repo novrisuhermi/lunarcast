@@ -3,26 +3,25 @@
 Regression with ARIMA errors in which a moving holiday has the same
 effect in every year: \$\$Y_t = \beta_0 + \beta_1 t + S_t + C_t +
 N_t,\$\$ where \\S_t\\ is the seasonal component, \\N_t\\ an ARIMA
-process and \\C_t\\ the calendar component given by `design`:
+process and \\C_t\\ the holiday component given by `design`:
 
-- `"dummy"` (D1):
+- `"month"` (holiday-month dummy):
 
   \\C_t = \alpha V_t\\, with \\V_t = 1\\ if period \\t\\ contains the
-  holiday. This is the calendar variation model commonly used in applied
-  work.
+  holiday: the calendar variation model of Liu (1980) and of much
+  applied work (e.g. Lee, Suhartono and Hamzah, 2010).
 
-- `"leadlag"` (D2):
+- `"leadlag"` (lead and lag dummies):
 
   \\C_t = \alpha\_{-1} V\_{t+1} + \alpha_0 V_t + \alpha\_{+1}
   V\_{t-1}\\: separate dummies for the period before, the period of and
   the period after the holiday.
 
-- `"window"` (D3):
+- `"window"` (proportional windows):
 
-  proportional window regressors (Bell and Hillmer, 1983): for every
-  window \\\[D + a, D + b\]\\ in `window`, the share of its days that
-  falls in period \\t\\, e.g. \\C_t =
-  \alpha\_{\mathrm{before}}\\\mathrm{PRE}\_t(w) +
+  window regressors (Bell and Hillmer, 1983): for every window \\\[D +
+  a, D + b\]\\ in `window`, the share of its days that falls in period
+  \\t\\, e.g. \\C_t = \alpha\_{\mathrm{before}}\\\mathrm{PRE}\_t(w) +
   \alpha\_{\mathrm{holiday}}\\\mathrm{HOL}\_t\\, where
   \\\mathrm{PRE}\_t(w)\\ is the share of the \\w\\ days before the
   holiday and \\\mathrm{HOL}\_t\\ the share of the holiday window (by
@@ -39,11 +38,11 @@ its effect may change from one occurrence to the next.
 calvar_classic(
   y,
   dates,
-  trend = c("deterministic", "stochastic"),
-  season = c("dummy", "fourier", "stochastic"),
+  trend = c("linear", "stochastic"),
+  season = c("dummies", "fourier", "sarima"),
   K = frequency(y)/2 - 1,
   lambda = NULL,
-  design = c("dummy", "leadlag", "window"),
+  design = c("month", "leadlag", "window"),
   window = list(before = "auto", holiday = c(0, 3)),
   window_grid = c(7, 14, 21, 28),
   ...
@@ -64,11 +63,13 @@ calvar_classic(
 
 - trend:
 
-  `"deterministic"` or `"stochastic"`.
+  `"linear"` (a linear trend regressor) or `"stochastic"`
+  (differencing).
 
 - season:
 
-  `"dummy"`, `"fourier"` or `"stochastic"`.
+  `"dummies"` (seasonal dummies), `"fourier"` (Fourier terms) or
+  `"sarima"` (seasonal ARIMA errors).
 
 - K:
 
@@ -82,7 +83,8 @@ calvar_classic(
 
 - design:
 
-  Calendar design: `"dummy"` (default), `"leadlag"` or `"window"`.
+  Holiday design: `"month"` (holiday-month dummy, default), `"leadlag"`
+  (lead and lag dummies) or `"window"` (proportional windows).
 
 - window:
 
@@ -116,30 +118,53 @@ and
 
 ## Details
 
-The six structures of the classical approach combine a trend and a
-seasonal component:
+The trend and the seasonal component combine into six structures, named
+by their parts:
 
-|       |               |                             |
-|-------|---------------|-----------------------------|
-| model | trend         | seasonality                 |
-| m1    | deterministic | dummy                       |
-| m2    | deterministic | Fourier                     |
-| m3    | stochastic    | dummy                       |
-| m4    | stochastic    | Fourier                     |
-| m5    | deterministic | stochastic (seasonal ARIMA) |
-| m6    | stochastic    | stochastic (seasonal ARIMA) |
+|                      |                           |                       |
+|----------------------|---------------------------|-----------------------|
+| name                 | trend                     | seasonality           |
+| `linear_dummies`     | linear                    | seasonal dummies      |
+| `linear_fourier`     | linear                    | Fourier terms         |
+| `stochastic_dummies` | stochastic (differencing) | seasonal dummies      |
+| `stochastic_fourier` | stochastic                | Fourier terms         |
+| `linear_sarima`      | linear                    | seasonal ARIMA errors |
+| `stochastic_sarima`  | stochastic                | seasonal ARIMA errors |
 
-"Deterministic" adds the linear trend regressor \\\beta_1 t\\;
-"stochastic" leaves the trend to differencing. In both cases the ARIMA
-orders, including the order of differencing, are chosen by
+A linear trend adds the regressor \\\beta_1 t\\; a stochastic trend is
+left to differencing. In both cases the ARIMA orders, including the
+order of differencing, are chosen by
 [`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
-Seasonal dummies use the last season (December) as reference.
+Seasonal dummies use the last season (December) as reference. Each part
+is standard: regression with ARIMA errors for holiday effects (Bell and
+Hillmer, 1983; Findley et al., 1998), seasonal dummies and Fourier terms
+in dynamic regression (Hyndman and Athanasopoulos, 2021) and time series
+regression with holiday dummies (Lee, Suhartono and Hamzah, 2010). The
+earlier names of the arguments (`"deterministic"`, `"dummy"`,
+`"stochastic"` for the seasonality) are still accepted.
 
 With `design = "window"`, a window given as `"auto"` (by default the
 `before` window) is chosen by AICc among \\\[D - w, D - 1\]\\ for \\w\\
 in `window_grid`, with all other choices fixed.
 
 ## References
+
+Liu, L.-M. (1980). Analysis of time series with calendar effects.
+*Management Science*, 26(1), 106-112.
+[doi:10.1287/mnsc.26.1.106](https://doi.org/10.1287/mnsc.26.1.106)
+
+Cleveland, W. S. and Devlin, S. J. (1982). Calendar effects in monthly
+time series: modeling and adjustment. *Journal of the American
+Statistical Association*, 77(379), 520-528.
+
+Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C. and Chen, B.-C.
+(1998). New capabilities and methods of the X-12-ARIMA
+seasonal-adjustment program. *Journal of Business & Economic
+Statistics*, 16(2), 127-152.
+[doi:10.1080/07350015.1998.10524743](https://doi.org/10.1080/07350015.1998.10524743)
+
+Hyndman, R. J. and Athanasopoulos, G. (2021). *Forecasting: Principles
+and Practice* (3rd ed.). OTexts. <https://otexts.com/fpp3/>
 
 Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with
 calendar variation. *Journal of the American Statistical Association*,
@@ -163,15 +188,15 @@ for the proposed model.
 ``` r
 hol <- holiday_dates("idul_adha")
 y   <- window(sapi, start = c(2012, 1))
-m3  <- calvar_classic(y, hol, trend = "stochastic", season = "dummy")
-m3
-#> Classical calendar variation model: stochastic trend + dummy seasonality 
-#> Calendar design: holiday dummy 
+m <- calvar_classic(y, hol, trend = "stochastic", season = "dummies")
+m
+#> Classical calendar variation model: stochastic trend + seasonal dummies 
+#> Calendar design: holiday-month dummy 
 #> Regression with ARIMA(0,1,2) errors | AICc = 1119 
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
 #>  holiday     43.3 1.848
-forecast(m3, h = 12)
+forecast(m, h = 12)
 #>          Point Forecast     Lo 80    Hi 80     Lo 95    Hi 95
 #> Dec 2025       16.52016  8.023296 25.01703  3.525328 29.51499
 #> Jan 2026       17.15412  8.656851 25.65139  4.158669 30.14957
@@ -188,8 +213,8 @@ forecast(m3, h = 12)
 # \donttest{
 # lead-lag dummies and proportional windows (14 days before, holiday + 3)
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
-#> Classical calendar variation model: stochastic trend + dummy seasonality 
-#> Calendar design: lead-lag dummies (period before, of and after the holiday) 
+#> Classical calendar variation model: stochastic trend + seasonal dummies 
+#> Calendar design: lead and lag dummies (period before, of and after the holiday) 
 #> Regression with ARIMA(2,1,1) errors | AICc = 1825.3 
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
@@ -198,7 +223,7 @@ calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 #>    after    6.661 1.550
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
-#> Classical calendar variation model: stochastic trend + dummy seasonality 
+#> Classical calendar variation model: stochastic trend + seasonal dummies 
 #> Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
 #> Regression with ARIMA(3,1,3) errors | AICc = 1767.8 
 #> Holiday effects (same every year, original scale):

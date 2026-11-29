@@ -27,6 +27,7 @@ of every new occurrence comes from the level-2 rule."><meta property="og:image" 
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -61,7 +62,7 @@ of every new occurrence comes from the level-2 rule.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'lunarcast'</span></span>
 <span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span></span>
 <span>  <span class="va">object</span>,</span>
-<span>  h <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">frequency</a></span><span class="op">(</span><span class="va">object</span><span class="op">$</span><span class="va">y</span><span class="op">)</span>,</span>
+<span>  h <span class="op">=</span> <span class="fu">.default_h</span><span class="op">(</span><span class="va">object</span><span class="op">$</span><span class="va">y</span><span class="op">)</span>,</span>
 <span>  level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">95</span><span class="op">)</span>,</span>
 <span>  fan <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  level2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -79,7 +80,9 @@ of every new occurrence comes from the level-2 rule.</p>
 
 
 <dt id="arg-h">h<a class="anchor" aria-label="anchor" href="#arg-h"></a></dt>
-<dd><p>Forecast horizon (periods).</p></dd>
+<dd><p>Forecast horizon in periods (default: two years of monthly or
+quarterly data, one year of weekly data, eight weeks of daily data, one
+week of hourly data and one day of minute data).</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>

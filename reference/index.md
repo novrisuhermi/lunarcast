@@ -34,6 +34,8 @@ Constant holiday effect (structures m1 to m6, three calendar designs).
   : Dates of moving holidays
 - [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
   : Catalogue of the available moving holidays
+- [`country_holidays()`](https://novrisuhermi.github.io/lunarcast/reference/country_holidays.md)
+  : Candidate moving holidays of a country
 - [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
   : Dates of Easter and related moveable feasts
 - [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)
@@ -52,8 +54,10 @@ Constant holiday effect (structures m1 to m6, three calendar designs).
   [`augment(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
   : Tidy summaries of calendar variation models
 
-## Evaluation
+## Evaluation and benchmarks
 
+- [`benchmark_models()`](https://novrisuhermi.github.io/lunarcast/reference/benchmark_models.md)
+  : Compare standard forecasting models
 - [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md)
   : Calendar-aware rolling-origin evaluation
 - [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md)

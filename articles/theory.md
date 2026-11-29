@@ -68,7 +68,7 @@ The trend is either *deterministic* (the regressor \beta_1 t) or
 *stochastic* (differencing in N_t). The seasonality is a set of monthly
 dummies, Fourier terms \sum\_{k=1}^{K}\\a_k \sin(2\pi k t/12) + b_k
 \cos(2\pi k t/12)\\, or a seasonal ARIMA error. Crossing the two choices
-gives six structures, m1 to m6, available in
+gives six structures, available in
 [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
 and
 [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md).
@@ -298,9 +298,9 @@ seasonal ARIMA errors. Three design choices matter.
 
 - **Dummies are Fourier terms.** With K = s/2 (six for monthly data) the
   Fourier terms span exactly the same space as s - 1 seasonal dummies,
-  so the dummy and Fourier models are nested. This is why m1 and m2 (or
-  m3 and m4) of the classical approach give almost the same fit with K =
-  5.
+  so the dummy and Fourier models are nested. This is why the classical
+  models with dummies and with Fourier terms (K = 5) give almost the
+  same fit.
 - **The calendar comes first.** The windows and effect types are
   selected before the seasonal structure. With a poor calendar
   component, a seasonal ARMA error absorbs the holiday misfit and looks

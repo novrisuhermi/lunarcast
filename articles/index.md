@@ -11,6 +11,8 @@
   works](https://novrisuhermi.github.io/lunarcast/articles/theory.md):
 - [Holiday
   calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.md):
+- [Frequencies, automatic detection and
+  fallbacks](https://novrisuhermi.github.io/lunarcast/articles/frequencies.md):
 - [From the classical model to
   lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.md):
 

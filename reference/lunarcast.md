@@ -9,9 +9,11 @@ occurrence, and selects the whole specification automatically.
 ``` r
 lunarcast(
   y,
-  holidays,
+  holidays = "auto",
+  country = NULL,
   effect = "auto",
   window = "auto",
+  detect = 10,
   grid = list(pre = c(0, 3, 7, 14, 28), post = c(0, 3, 7, 14)),
   level2 = "auto",
   k = 3,
@@ -40,9 +42,19 @@ lunarcast(
 
 - holidays:
 
-  Named list of `Date` vectors, e.g.
+  The holidays to consider: `"auto"` (default) for the moving holidays
+  of `country` (see
+  [`country_holidays()`](https://novrisuhermi.github.io/lunarcast/reference/country_holidays.md)),
+  a character vector of names from
+  [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md),
+  or a named list of `Date` vectors, e.g.
   `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
   series and the period to be forecast; a warning is given otherwise.
+
+- country:
+
+  Country whose moving holidays are the candidates when
+  `holidays = "auto"`, for example `"Indonesia"`, `"China"` or `"KR"`.
 
 - effect:
 
@@ -57,6 +69,17 @@ lunarcast(
   split into parts (`adha_before`, `adha_holiday`) with one proportional
   window regressor and one effect each. Settings in `effect` and
   `level2` given for `adha` apply to every part.
+
+- detect:
+
+  Minimum decrease of the AICc for a holiday whose effect is chosen
+  automatically to be kept (default 10, which guards against effects
+  found by chance in the search over windows). The decrease is computed
+  with a fixed seasonal pattern in both models. Holidays that do not
+  reach it are reported as not found; with `Inf` every holiday is kept.
+  When no holiday is found the model has no holiday regressors, and
+  [`benchmark_models()`](https://novrisuhermi.github.io/lunarcast/reference/benchmark_models.md)
+  compares it with standard models.
 
 - grid:
 
@@ -182,11 +205,31 @@ above, and their standard errors take the mapping into account. An
 occurrence at the edge of the sample of which at most half of the window
 is observed shares the effect of the nearest estimated occurrence.
 
+## Data frequency
+
+Monthly and quarterly data can be a `ts`. Weekly, daily and sub-daily
+data (hourly, minutes or any regular step) must be a tsibble, or a data
+frame with one `Date` or `POSIXct` column and one numeric column, so
+that the holidays can be placed in time. The rules: (1) a window
+regressor is the share of the window in a period, relative to the window
+for monthly and quarterly data (Bell and Hillmer, 1983) and relative to
+the shorter of the window and the period for weekly and finer data, so
+that a day or an hour inside the window gets the whole effect; (2) the
+seasonality of monthly and quarterly data is none, Fourier terms,
+dummies or seasonal ARMA errors, chosen by cross-validation; for weekly
+and finer data it is Fourier terms for the periods of one day, one week
+and one year (those covered at least twice), with harmonics chosen by
+AICc; (3) the holidays of weekly and finer data are selected given a
+preliminary seasonal structure. The article "Frequencies, automatic
+detection and fallbacks" on the package website gives the details.
+
 ## Automatic specification
 
 \(1\) a preliminary trend type by KPSS tests; (2) constant versus
 two-level effect and (3) the window of every holiday by AICc on a grid
-(coordinate-wise, linear window shares, non-seasonal ARIMA errors); (4)
+(coordinate-wise, linear window shares, non-seasonal ARIMA errors); (3b)
+which holidays have an effect at all: a holiday whose effect is chosen
+automatically is kept only if it lowers the AICc by `detect`; (4)
 optionally outliers outside two-level holiday periods; (5) the trend and
 seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the
@@ -233,10 +276,16 @@ hol <- list(adha = holiday_dates("idul_adha"))
 fit <- lunarcast(y, hol, window = c(-3, 7), effect = "two-level",
                  trend = "stochastic", season = "none")
 fit
-#> lunarcast: Regression with ARIMA(1,1,1) errors | AICc = -227.3 
-#> Structure (fixed): stochastic + none, d = 1
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 167 observations from 2012-01 to 2025-11
 #> 
-#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.11)
+#> Calendar effects:
+#>   adha              two-level window [-3, +7] days; effects x2.31 to x3.68, next x2.54
+#> 
+#> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
+#> Model: Regression with ARIMA(1,1,1) errors, AICc = -227.3
+#> 
+#> Effect of every occurrence of adha (level 2 rule: wmean):
 #>       event alpha     se ratio
 #>  2012-10-26 0.869 0.1084  2.38
 #>  2013-10-15 0.923 0.0894  2.52
@@ -274,16 +323,24 @@ hol2 <- list(adha  = holiday_dates("idul_adha"),
              fitri = holiday_dates("idul_fitri"))
 auto <- lunarcast(sapi, hol2)
 auto
-#> lunarcast: Regression with ARIMA(5,1,1)(2,0,0)[12] errors | AICc = -296.9 
-#> Structure (cv, 1se): stochastic + SARMA(2,0,0), d = 1
-#> Cross-validated RMSE of the candidate structures:
-#>                  structure RMSE    SE
-#>  stochastic + SARMA(2,0,0) 4.51 1.017
-#>  stochastic + fourier(K=4) 5.02 0.801
-#>         stochastic + dummy 5.04 0.778
-#>          stochastic + none 5.56 0.811
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 263 observations from 2004-01 to 2025-11
 #> 
-#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.13)
+#> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
+#>   adha              two-level window [-3, +7] days; effects x0.58 to x3.33, next x2.54; AICc gain 388.2
+#>   fitri             constant  window [-28, +3] days; effect x1.16 (+16%); AICc gain 23.0
+#> 
+#> Trend and seasonality: stochastic trend + seasonal ARMA(2,0,0) (chosen by cross-validation, one-standard-error rule)
+#> Model: Regression with ARIMA(5,1,1)(2,0,0)[12] errors, AICc = -296.9
+#> 
+#> Cross-validated RMSE of the candidate structures:
+#>                                structure RMSE    SE
+#>  stochastic trend + seasonal ARMA(2,0,0) 4.51 1.017
+#>         stochastic trend + Fourier (K=4) 5.02 0.801
+#>      stochastic trend + seasonal dummies 5.04 0.778
+#>        stochastic trend + no seasonality 5.56 0.811
+#> 
+#> Effect of every occurrence of adha (level 2 rule: wmean):
 #>       event   alpha     se ratio
 #>  2004-02-01 -0.0698 0.1832 0.933
 #>  2005-01-21  0.1656 0.1200 1.180
@@ -308,10 +365,6 @@ auto
 #>  2023-06-29  1.1719 0.1148 3.228
 #>  2024-06-17  0.8364 0.1015 2.308
 #>  2025-06-06  0.8330 0.1060 2.300
-#> 
-#> fitri: constant effect, window [-28, +3] days
-#>  alpha     se ratio
-#>  0.148 0.0342  1.16
 # proportional windows before the holiday and for the holiday itself
 split <- lunarcast(sapi, hol,
                    window = list(adha = list(before = c(-14, -1),

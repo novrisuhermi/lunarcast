@@ -43,6 +43,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -99,44 +100,49 @@ website and not a vignette of the package.</p>
 so the holiday effects are additive and the same in every year. The six
 structures combine a trend and a seasonal component:</p>
 <table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
 <thead><tr class="header">
-<th align="left">Model</th>
+<th align="left">Name</th>
 <th align="left">Trend</th>
 <th align="left">Seasonality</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">m1</td>
-<td align="left">deterministic (<span class="math inline">\beta_0 +
-\beta_1 t</span>)</td>
+<td align="left"><code>linear_dummies</code></td>
+<td align="left">linear (<span class="math inline">\beta_0 + \beta_1
+t</span>)</td>
 <td align="left">11 monthly dummies</td>
 </tr>
 <tr class="even">
-<td align="left">m2</td>
-<td align="left">deterministic</td>
+<td align="left"><code>linear_fourier</code></td>
+<td align="left">linear</td>
 <td align="left">Fourier terms, <span class="math inline">K =
 5</span>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">m3</td>
+<td align="left"><code>stochastic_dummies</code></td>
 <td align="left">stochastic (differencing)</td>
 <td align="left">11 monthly dummies</td>
 </tr>
 <tr class="even">
-<td align="left">m4</td>
+<td align="left"><code>stochastic_fourier</code></td>
 <td align="left">stochastic</td>
 <td align="left">Fourier terms, <span class="math inline">K =
 5</span>
 </td>
 </tr>
 <tr class="odd">
-<td align="left">m5</td>
-<td align="left">deterministic</td>
+<td align="left"><code>linear_sarima</code></td>
+<td align="left">linear</td>
 <td align="left">seasonal ARIMA</td>
 </tr>
 <tr class="even">
-<td align="left">m6</td>
+<td align="left"><code>stochastic_sarima</code></td>
 <td align="left">stochastic</td>
 <td align="left">seasonal ARIMA</td>
 </tr>
@@ -158,57 +164,74 @@ designs:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">D1, month dummy</td>
-<td align="left"><code>"dummy"</code></td>
+<td align="left">holiday-month dummy</td>
+<td align="left"><code>"month"</code></td>
 <td align="left">
 <span class="math inline">\alpha V_t</span>, with <span class="math inline">V_t = 1</span> if month <span class="math inline">t</span> contains Eid al-Adha</td>
 </tr>
 <tr class="even">
-<td align="left">D2, lead–lag dummies</td>
+<td align="left">lead and lag dummies</td>
 <td align="left"><code>"leadlag"</code></td>
 <td align="left"><span class="math inline">\alpha_{-1} V_{t+1} +
 \alpha_0 V_t + \alpha_{+1} V_{t-1}</span></td>
 </tr>
 <tr class="odd">
-<td align="left">D3, proportional windows</td>
+<td align="left">proportional windows</td>
 <td align="left"><code>"window"</code></td>
 <td align="left"><span class="math inline">\alpha_{\text{before}}\,\mathrm{PRE}_t(w) +
 \alpha_{\text{holiday}}\,\mathrm{HOL}_t</span></td>
 </tr>
 </tbody>
 </table>
-<p>In D3, <span class="math inline">\mathrm{PRE}_t(w)</span> is the
-share of the <span class="math inline">w</span> days before Eid al-Adha
-that falls in month <span class="math inline">t</span> and <span class="math inline">\mathrm{HOL}_t</span> the share of the holiday and
+<p>With proportional windows, <span class="math inline">\mathrm{PRE}_t(w)</span> is the share of the <span class="math inline">w</span> days before Eid al-Adha that falls in month
+<span class="math inline">t</span> and <span class="math inline">\mathrm{HOL}_t</span> the share of the holiday and
 the three tasyrik days (Bell and Hillmer, 1983). The window length <span class="math inline">w</span> is chosen from 7, 14, 21 and 28 days: every
 structure ranks the four by AICc, and the length chosen by most
 structures is used for all six.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic_all.html">calvar_classic_all</a></span><span class="op">(</span><span class="va">train</span>, <span class="va">adha</span>, design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dummy"</span>, <span class="st">"leadlag"</span>, <span class="st">"window"</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic_all.html">calvar_classic_all</a></span><span class="op">(</span><span class="va">train</span>, <span class="va">adha</span>, design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"month"</span>, <span class="st">"leadlag"</span>, <span class="st">"window"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">classic</span></span>
 <span><span class="co">#&gt; 18 classical calendar variation models</span></span>
-<span><span class="co">#&gt;  model      trend  season  ARIMA              AICc   before      holiday      after      </span></span>
-<span><span class="co">#&gt;  m1_dummy   det.   dummy   (3,0,2)            1783.9             29.83 (1.81)            </span></span>
-<span><span class="co">#&gt;  m2_dummy   det.   Fourier (3,0,2)            1781.5             29.68 (1.80)            </span></span>
-<span><span class="co">#&gt;  m3_dummy   stoch. dummy   (2,1,2)            1774.4             29.69 (1.81)            </span></span>
-<span><span class="co">#&gt;  m4_dummy   stoch. Fourier (2,1,2)            1772.2             29.70 (1.82)            </span></span>
-<span><span class="co">#&gt;  m5_dummy   det.   stoch.  (1,0,2)(2,0,0)[12] 1655.8             17.53 (1.95)            </span></span>
-<span><span class="co">#&gt;  m6_dummy   stoch. stoch.  (1,1,1)(1,0,2)[12] 1647.5             18.90 (2.06)            </span></span>
-<span><span class="co">#&gt;  m1_leadlag det.   dummy   (5,0,2)            1755.0 2.80 (1.65) 29.39 (1.75) 6.44 (1.83)</span></span>
-<span><span class="co">#&gt;  m2_leadlag det.   Fourier (5,0,2)            1768.7 3.24 (1.60) 30.51 (1.64) 7.67 (1.67)</span></span>
-<span><span class="co">#&gt;  m3_leadlag stoch. dummy   (5,1,2)            1734.8 2.39 (1.67) 28.16 (1.68) 3.98 (1.78)</span></span>
-<span><span class="co">#&gt;  m4_leadlag stoch. Fourier (5,1,2)            1732.6 2.39 (1.68) 28.15 (1.68) 3.98 (1.78)</span></span>
-<span><span class="co">#&gt;  m5_leadlag det.   stoch.  (1,0,2)(2,0,0)[12] 1649.4 5.39 (1.88) 20.52 (2.01) 4.67 (1.85)</span></span>
-<span><span class="co">#&gt;  m6_leadlag stoch. stoch.  (2,1,2)(0,0,2)[12] 1640.9 7.10 (1.95) 21.51 (1.97) 3.91 (1.80)</span></span>
-<span><span class="co">#&gt;  m1_window  det.   dummy   (4,0,3)            1711.8 5.61 (2.41) 25.59 (2.27)            </span></span>
-<span><span class="co">#&gt;  m2_window  det.   Fourier (4,0,3)            1709.4 5.60 (2.41) 25.60 (2.27)            </span></span>
-<span><span class="co">#&gt;  m3_window  stoch. dummy   (3,1,3)            1701.6 5.62 (2.41) 25.58 (2.27)            </span></span>
-<span><span class="co">#&gt;  m4_window  stoch. Fourier (3,1,3)            1699.3 5.61 (2.41) 25.59 (2.27)            </span></span>
-<span><span class="co">#&gt;  m5_window  det.   stoch.  (1,0,1)(2,0,0)[12] 1598.6 7.32 (2.33) 21.10 (1.64)            </span></span>
-<span><span class="co">#&gt;  m6_window  stoch. stoch.  (2,1,2)(2,0,0)[12] 1593.2 6.46 (2.31) 21.83 (1.68)            </span></span>
+<span><span class="co">#&gt;  model                      trend      season         ARIMA              AICc   before     </span></span>
+<span><span class="co">#&gt;  linear_dummies_month       linear     dummies        (3,0,2)            1783.9            </span></span>
+<span><span class="co">#&gt;  linear_fourier_month       linear     Fourier        (3,0,2)            1781.5            </span></span>
+<span><span class="co">#&gt;  stochastic_dummies_month   stochastic dummies        (2,1,2)            1774.4            </span></span>
+<span><span class="co">#&gt;  stochastic_fourier_month   stochastic Fourier        (2,1,2)            1772.2            </span></span>
+<span><span class="co">#&gt;  linear_sarima_month        linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1655.8            </span></span>
+<span><span class="co">#&gt;  stochastic_sarima_month    stochastic seasonal ARIMA (1,1,1)(1,0,2)[12] 1647.5            </span></span>
+<span><span class="co">#&gt;  linear_dummies_leadlag     linear     dummies        (5,0,2)            1755.0 2.80 (1.65)</span></span>
+<span><span class="co">#&gt;  linear_fourier_leadlag     linear     Fourier        (5,0,2)            1768.7 3.24 (1.60)</span></span>
+<span><span class="co">#&gt;  stochastic_dummies_leadlag stochastic dummies        (5,1,2)            1734.8 2.39 (1.67)</span></span>
+<span><span class="co">#&gt;  stochastic_fourier_leadlag stochastic Fourier        (5,1,2)            1732.6 2.39 (1.68)</span></span>
+<span><span class="co">#&gt;  linear_sarima_leadlag      linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1649.4 5.39 (1.88)</span></span>
+<span><span class="co">#&gt;  stochastic_sarima_leadlag  stochastic seasonal ARIMA (2,1,2)(0,0,2)[12] 1640.9 7.10 (1.95)</span></span>
+<span><span class="co">#&gt;  linear_dummies_window      linear     dummies        (4,0,3)            1711.8 5.61 (2.41)</span></span>
+<span><span class="co">#&gt;  linear_fourier_window      linear     Fourier        (4,0,3)            1709.4 5.60 (2.41)</span></span>
+<span><span class="co">#&gt;  stochastic_dummies_window  stochastic dummies        (3,1,3)            1701.6 5.62 (2.41)</span></span>
+<span><span class="co">#&gt;  stochastic_fourier_window  stochastic Fourier        (3,1,3)            1699.3 5.61 (2.41)</span></span>
+<span><span class="co">#&gt;  linear_sarima_window       linear     seasonal ARIMA (1,0,1)(2,0,0)[12] 1598.6 7.32 (2.33)</span></span>
+<span><span class="co">#&gt;  stochastic_sarima_window   stochastic seasonal ARIMA (2,1,2)(2,0,0)[12] 1593.2 6.46 (2.31)</span></span>
+<span><span class="co">#&gt;  holiday      after      </span></span>
+<span><span class="co">#&gt;  29.83 (1.81)            </span></span>
+<span><span class="co">#&gt;  29.68 (1.80)            </span></span>
+<span><span class="co">#&gt;  29.69 (1.81)            </span></span>
+<span><span class="co">#&gt;  29.70 (1.82)            </span></span>
+<span><span class="co">#&gt;  17.53 (1.95)            </span></span>
+<span><span class="co">#&gt;  18.90 (2.06)            </span></span>
+<span><span class="co">#&gt;  29.39 (1.75) 6.44 (1.83)</span></span>
+<span><span class="co">#&gt;  30.51 (1.64) 7.67 (1.67)</span></span>
+<span><span class="co">#&gt;  28.16 (1.68) 3.98 (1.78)</span></span>
+<span><span class="co">#&gt;  28.15 (1.68) 3.98 (1.78)</span></span>
+<span><span class="co">#&gt;  20.52 (2.01) 4.67 (1.85)</span></span>
+<span><span class="co">#&gt;  21.51 (1.97) 3.91 (1.80)</span></span>
+<span><span class="co">#&gt;  25.59 (2.27)            </span></span>
+<span><span class="co">#&gt;  25.60 (2.27)            </span></span>
+<span><span class="co">#&gt;  25.58 (2.27)            </span></span>
+<span><span class="co">#&gt;  25.59 (2.27)            </span></span>
+<span><span class="co">#&gt;  21.10 (1.64)            </span></span>
+<span><span class="co">#&gt;  21.83 (1.68)            </span></span>
 <span><span class="co">#&gt; Windows: before [-14, -1] days, holiday [0, +3] days </span></span>
-<span><span class="co">#&gt; Trend: det. = deterministic, stoch. = stochastic; seasonality: stoch. = seasonal ARIMA.</span></span>
-<span><span class="co">#&gt; Holiday effects: estimate (s.e.); with the window design they are effects of a full window.</span></span>
+<span><span class="co">#&gt; Holiday effects: estimate (s.e.); with proportional windows they are effects of a full window.</span></span>
 <span><span class="co">#&gt; Note: AICc is comparable only between models with the same order of differencing.</span></span></code></pre></div>
 <p>The AICc of the window lengths:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -216,13 +239,13 @@ structures is used for all six.</p>
 <span>                  idvar <span class="op">=</span> <span class="st">"model"</span>, timevar <span class="op">=</span> <span class="st">"w"</span>, direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">aicc_w</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"model"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"w ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">14</span>, <span class="fl">21</span>, <span class="fl">28</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">aicc_w</span></span>
-<span><span class="co">#&gt;    model    w = 7   w = 14   w = 21   w = 28</span></span>
-<span><span class="co">#&gt; 1     m1 1711.970 1711.780 1713.540 1740.679</span></span>
-<span><span class="co">#&gt; 5     m2 1746.501 1709.425 1711.181 1712.199</span></span>
-<span><span class="co">#&gt; 9     m3 1701.816 1701.624 1705.233 1704.420</span></span>
-<span><span class="co">#&gt; 13    m4 1699.495 1699.327 1701.089 1702.116</span></span>
-<span><span class="co">#&gt; 17    m5 1602.238 1598.647 1598.365 1599.603</span></span>
-<span><span class="co">#&gt; 21    m6 1598.094 1593.170 1594.908 1596.227</span></span></code></pre></div>
+<span><span class="co">#&gt;                 model    w = 7   w = 14   w = 21   w = 28</span></span>
+<span><span class="co">#&gt; 1      linear_dummies 1711.970 1711.780 1713.540 1740.679</span></span>
+<span><span class="co">#&gt; 5      linear_fourier 1746.501 1709.425 1711.181 1712.199</span></span>
+<span><span class="co">#&gt; 9  stochastic_dummies 1701.816 1701.624 1705.233 1704.420</span></span>
+<span><span class="co">#&gt; 13 stochastic_fourier 1699.495 1699.327 1701.089 1702.116</span></span>
+<span><span class="co">#&gt; 17      linear_sarima 1602.238 1598.647 1598.365 1599.603</span></span>
+<span><span class="co">#&gt; 21  stochastic_sarima 1598.094 1593.170 1594.908 1596.227</span></span></code></pre></div>
 <p>Most structures prefer <span class="math inline">w = 14</span> days,
 and within every structure the proportional windows give the smallest
 AICc of the three designs. The effect of the days before the holiday is
@@ -230,9 +253,9 @@ small compared with that of the holiday window, which is spread
 correctly over two months when Eid al-Adha falls at the end of a month.
 The lead–lag dummies show the same thing more crudely: the months before
 and after the holiday month have small positive effects. With seasonal
-ARIMA errors (m5, m6) part of the holiday effect is carried by the
-seasonal autoregression, so the estimated effects are smaller than in m1
-to m4.</p>
+ARIMA errors part of the holiday effect is carried by the seasonal
+autoregression, so the estimated effects are smaller than with seasonal
+dummies or Fourier terms.</p>
 </div>
 <div class="section level2">
 <h2 id="lunarcast-on-the-same-data">lunarcast on the same data<a class="anchor" aria-label="anchor" href="#lunarcast-on-the-same-data"></a>
@@ -240,16 +263,24 @@ to m4.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">train</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="va">adha</span>, fitri <span class="op">=</span> <span class="va">fitri</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">lc</span></span>
-<span><span class="co">#&gt; lunarcast: Regression with ARIMA(5,1,1) errors | AICc = -264.4 </span></span>
-<span><span class="co">#&gt; Structure (cv, 1se): stochastic + none, d = 1</span></span>
-<span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
-<span><span class="co">#&gt;                  structure RMSE   SE</span></span>
-<span><span class="co">#&gt;          stochastic + none 6.50 1.05</span></span>
-<span><span class="co">#&gt;         stochastic + dummy 6.59 1.17</span></span>
-<span><span class="co">#&gt;  stochastic + fourier(K=2) 6.67 1.27</span></span>
-<span><span class="co">#&gt;  stochastic + SARMA(2,0,0) 7.63 2.00</span></span>
+<span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
+<span><span class="co">#&gt; Monthly data, 252 observations from 2004-01 to 2024-12</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; adha: two-level effect, window [-3, +7] days, level 2 = ses (CV-RMSE 0.15)</span></span>
+<span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
+<span><span class="co">#&gt;   adha              two-level window [-3, +7] days; effects x0.66 to x3.74, next x2.55; AICc gain 381.9</span></span>
+<span><span class="co">#&gt;   fitri             constant  window [-28, +3] days; effect x1.18 (+18%); AICc gain 26.2</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span></span>
+<span><span class="co">#&gt; Model: Regression with ARIMA(5,1,1) errors, AICc = -264.4</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
+<span><span class="co">#&gt;                                structure RMSE   SE</span></span>
+<span><span class="co">#&gt;        stochastic trend + no seasonality 6.50 1.05</span></span>
+<span><span class="co">#&gt;      stochastic trend + seasonal dummies 6.59 1.17</span></span>
+<span><span class="co">#&gt;         stochastic trend + Fourier (K=2) 6.67 1.27</span></span>
+<span><span class="co">#&gt;  stochastic trend + seasonal ARMA(2,0,0) 7.63 2.00</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Effect of every occurrence of adha (level 2 rule: ses):</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.222 0.1937 0.801</span></span>
 <span><span class="co">#&gt;  2005-01-21  0.148 0.1123 1.160</span></span>
@@ -272,11 +303,7 @@ to m4.</p>
 <span><span class="co">#&gt;  2021-07-20  0.999 0.0998 2.716</span></span>
 <span><span class="co">#&gt;  2022-07-10  0.956 0.1003 2.601</span></span>
 <span><span class="co">#&gt;  2023-06-29  1.149 0.1221 3.155</span></span>
-<span><span class="co">#&gt;  2024-06-17  0.890 0.1003 2.434</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; fitri: constant effect, window [-28, +3] days</span></span>
-<span><span class="co">#&gt;  alpha    se ratio</span></span>
-<span><span class="co">#&gt;  0.163 0.031  1.18</span></span></code></pre></div>
+<span><span class="co">#&gt;  2024-06-17  0.890 0.1003 2.434</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="one-test-year-2025">One test year: 2025<a class="anchor" aria-label="anchor" href="#one-test-year-2025"></a>
@@ -288,34 +315,35 @@ to m4.</p>
 <span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>actual <span class="op">=</span> <span class="va">test</span><span class="op">)</span>, <span class="va">fc_classic</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lunarcast <span class="op">=</span> <span class="va">fc_lc</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">acc</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">acc</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">acc</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">acc</span><span class="op">$</span><span class="va">RMSE</span><span class="op">)</span>, <span class="op">]</span></span>
-<span><span class="co">#&gt;         model RMSE  MAE  MAPE sMAPE</span></span>
-<span><span class="co">#&gt; 6    m6_dummy 2.43 1.72  6.65  7.15</span></span>
-<span><span class="co">#&gt; 19  lunarcast 2.53 2.27  9.95  9.59</span></span>
-<span><span class="co">#&gt; 12 m6_leadlag 2.63 1.86  7.92  7.90</span></span>
-<span><span class="co">#&gt; 18  m6_window 3.14 2.64 10.46 10.59</span></span>
-<span><span class="co">#&gt; 5    m5_dummy 3.55 2.68 12.70 11.49</span></span>
-<span><span class="co">#&gt; 11 m5_leadlag 3.85 3.07 14.40 12.98</span></span>
-<span><span class="co">#&gt; 16  m4_window 3.90 3.27 14.88 13.66</span></span>
-<span><span class="co">#&gt; 15  m3_window 3.91 3.29 14.92 13.69</span></span>
-<span><span class="co">#&gt; 10 m4_leadlag 4.36 3.48 15.94 14.27</span></span>
-<span><span class="co">#&gt; 17  m5_window 4.39 3.69 16.64 14.94</span></span>
-<span><span class="co">#&gt; 9  m3_leadlag 4.40 3.48 15.91 14.20</span></span>
-<span><span class="co">#&gt; 3    m3_dummy 4.67 3.57 17.25 15.19</span></span>
-<span><span class="co">#&gt; 4    m4_dummy 4.67 3.58 17.34 15.29</span></span>
-<span><span class="co">#&gt; 14  m2_window 4.99 4.02 19.14 16.60</span></span>
-<span><span class="co">#&gt; 13  m1_window 5.01 4.04 19.19 16.63</span></span>
-<span><span class="co">#&gt; 1    m1_dummy 6.13 4.54 22.07 18.25</span></span>
-<span><span class="co">#&gt; 2    m2_dummy 6.64 4.95 23.91 19.48</span></span>
-<span><span class="co">#&gt; 8  m2_leadlag 6.91 5.34 25.34 20.95</span></span>
-<span><span class="co">#&gt; 7  m1_leadlag 7.05 5.29 25.92 21.34</span></span></code></pre></div>
+<span><span class="co">#&gt;                         model RMSE  MAE  MAPE sMAPE</span></span>
+<span><span class="co">#&gt; 6     stochastic_sarima_month 2.43 1.72  6.65  7.15</span></span>
+<span><span class="co">#&gt; 19                  lunarcast 2.53 2.27  9.95  9.59</span></span>
+<span><span class="co">#&gt; 12  stochastic_sarima_leadlag 2.63 1.86  7.92  7.90</span></span>
+<span><span class="co">#&gt; 18   stochastic_sarima_window 3.14 2.64 10.46 10.59</span></span>
+<span><span class="co">#&gt; 5         linear_sarima_month 3.55 2.68 12.70 11.49</span></span>
+<span><span class="co">#&gt; 11      linear_sarima_leadlag 3.85 3.07 14.40 12.98</span></span>
+<span><span class="co">#&gt; 16  stochastic_fourier_window 3.90 3.27 14.88 13.66</span></span>
+<span><span class="co">#&gt; 15  stochastic_dummies_window 3.91 3.29 14.92 13.69</span></span>
+<span><span class="co">#&gt; 10 stochastic_fourier_leadlag 4.36 3.48 15.94 14.27</span></span>
+<span><span class="co">#&gt; 17       linear_sarima_window 4.39 3.69 16.64 14.94</span></span>
+<span><span class="co">#&gt; 9  stochastic_dummies_leadlag 4.40 3.48 15.91 14.20</span></span>
+<span><span class="co">#&gt; 3    stochastic_dummies_month 4.67 3.57 17.25 15.19</span></span>
+<span><span class="co">#&gt; 4    stochastic_fourier_month 4.67 3.58 17.34 15.29</span></span>
+<span><span class="co">#&gt; 14      linear_fourier_window 4.99 4.02 19.14 16.60</span></span>
+<span><span class="co">#&gt; 13      linear_dummies_window 5.01 4.04 19.19 16.63</span></span>
+<span><span class="co">#&gt; 1        linear_dummies_month 6.13 4.54 22.07 18.25</span></span>
+<span><span class="co">#&gt; 2        linear_fourier_month 6.64 4.95 23.91 19.48</span></span>
+<span><span class="co">#&gt; 8      linear_fourier_leadlag 6.91 5.34 25.34 20.95</span></span>
+<span><span class="co">#&gt; 7      linear_dummies_leadlag 7.05 5.29 25.92 21.34</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="va">ts_dates</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%d-%02d-01"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">time</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1e-6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">cycle</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"observed"</span>, <span class="st">"classical m6, month dummy"</span>,</span>
-<span>         <span class="st">"classical m6, proportional windows"</span>, <span class="st">"lunarcast"</span><span class="op">)</span></span>
+<span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"observed"</span>, <span class="st">"classical, holiday-month dummy"</span>,</span>
+<span>         <span class="st">"classical, proportional windows"</span>, <span class="st">"lunarcast"</span><span class="op">)</span></span>
 <span><span class="va">d25</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  date   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu">ts_dates</span><span class="op">(</span><span class="va">test</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span>,</span>
-<span>  value  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">test</span>, <span class="va">fc_classic</span><span class="op">$</span><span class="va">m6_dummy</span><span class="op">$</span><span class="va">mean</span>, <span class="va">fc_classic</span><span class="op">$</span><span class="va">m6_window</span><span class="op">$</span><span class="va">mean</span>, <span class="va">fc_lc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span>,</span>
+<span>  value  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">test</span>, <span class="va">fc_classic</span><span class="op">$</span><span class="va">stochastic_sarima_month</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>                 <span class="va">fc_classic</span><span class="op">$</span><span class="va">stochastic_sarima_window</span><span class="op">$</span><span class="va">mean</span>, <span class="va">fc_lc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span>,</span>
 <span>  series <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="va">lab</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">test</span><span class="op">)</span><span class="op">)</span>, <span class="va">lab</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">d25</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">value</span>, colour <span class="op">=</span> <span class="va">series</span>, linetype <span class="op">=</span> <span class="va">series</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
@@ -351,29 +379,29 @@ version 0.2.0.</p>
 <span><span class="va">r</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">model</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
 <span><span class="va">s</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">s</span><span class="op">[</span>, <span class="st">"all"</span><span class="op">]</span><span class="op">)</span>, <span class="op">]</span></span>
-<span><span class="co">#&gt;                      all holiday other moving stable mean_year median_year</span></span>
-<span><span class="co">#&gt; lunarcast           4.93    8.54  4.46   6.04   4.19      4.52        4.61</span></span>
-<span><span class="co">#&gt; lunarcast_none      4.98    9.02  4.43   5.70   4.52      4.71        4.89</span></span>
-<span><span class="co">#&gt; lunarcast_aicc      5.68   12.00  4.70   6.08   5.44      5.21        4.57</span></span>
-<span><span class="co">#&gt; classic_m6_window   7.30   19.66  4.77   9.10   6.06      6.61        5.11</span></span>
-<span><span class="co">#&gt; classic_m5_window   7.31   20.04  4.64   8.89   6.25      6.80        5.94</span></span>
-<span><span class="co">#&gt; classic_m6          7.95   20.25  5.61   8.82   7.42      7.00        5.75</span></span>
-<span><span class="co">#&gt; classic_m5_leadlag  8.01   20.27  5.69   8.80   7.52      7.19        5.59</span></span>
-<span><span class="co">#&gt; classic_m5          8.04   20.54  5.65   8.75   7.61      7.20        5.68</span></span>
-<span><span class="co">#&gt; classic_m6_leadlag  8.05   21.09  5.48   9.00   7.47      7.25        5.97</span></span>
-<span><span class="co">#&gt; lunarcast_split     8.07   20.23  5.80   8.79   7.64      7.31        6.35</span></span>
-<span><span class="co">#&gt; classic_m3_window   9.26   25.25  5.93   9.33   9.22      8.87        9.20</span></span>
-<span><span class="co">#&gt; classic_m4_window   9.27   25.16  5.98   9.28   9.26      8.87        9.23</span></span>
-<span><span class="co">#&gt; classic_m4_leadlag  9.41   24.56  6.43   9.55   9.33      8.89        9.40</span></span>
-<span><span class="co">#&gt; classic_m3_leadlag  9.43   24.65  6.44   9.61   9.33      8.92        9.32</span></span>
-<span><span class="co">#&gt; classic_m2_window   9.68   27.27  5.85  10.16   9.39      9.27        9.57</span></span>
-<span><span class="co">#&gt; classic_m4          9.73   25.83  6.50  10.38   9.34      9.31       10.31</span></span>
-<span><span class="co">#&gt; classic_m3          9.75   25.91  6.50  10.43   9.34      9.33       10.27</span></span>
-<span><span class="co">#&gt; classic_m1_window   9.82   27.26  6.11  10.27   9.56      9.43        9.47</span></span>
-<span><span class="co">#&gt; classic_m1_leadlag  9.92   26.00  6.75  10.31   9.69      9.57        9.81</span></span>
-<span><span class="co">#&gt; classic_m2_leadlag 10.06   26.46  6.81  10.36   9.88      9.67       10.25</span></span>
-<span><span class="co">#&gt; classic_m2         10.27   26.55  7.12  11.18   9.73      9.86        9.94</span></span>
-<span><span class="co">#&gt; classic_m1         10.42   27.12  7.15  11.29   9.90      9.98       10.30</span></span></code></pre></div>
+<span><span class="co">#&gt;                                      all holiday other moving stable mean_year median_year</span></span>
+<span><span class="co">#&gt; lunarcast                           4.93    8.54  4.46   6.04   4.19      4.52        4.61</span></span>
+<span><span class="co">#&gt; lunarcast_none                      4.98    9.02  4.43   5.70   4.52      4.71        4.89</span></span>
+<span><span class="co">#&gt; lunarcast_aicc                      5.68   12.00  4.70   6.08   5.44      5.21        4.57</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_window    7.30   19.66  4.77   9.10   6.06      6.61        5.11</span></span>
+<span><span class="co">#&gt; classic_linear_sarima_window        7.31   20.04  4.64   8.89   6.25      6.80        5.94</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_month     7.95   20.25  5.61   8.82   7.42      7.00        5.75</span></span>
+<span><span class="co">#&gt; classic_linear_sarima_leadlag       8.01   20.27  5.69   8.80   7.52      7.19        5.59</span></span>
+<span><span class="co">#&gt; classic_linear_sarima_month         8.04   20.54  5.65   8.75   7.61      7.20        5.68</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_leadlag   8.05   21.09  5.48   9.00   7.47      7.25        5.97</span></span>
+<span><span class="co">#&gt; lunarcast_split                     8.07   20.23  5.80   8.79   7.64      7.31        6.35</span></span>
+<span><span class="co">#&gt; classic_stochastic_dummies_window   9.26   25.25  5.93   9.33   9.22      8.87        9.20</span></span>
+<span><span class="co">#&gt; classic_stochastic_fourier_window   9.27   25.16  5.98   9.28   9.26      8.87        9.23</span></span>
+<span><span class="co">#&gt; classic_stochastic_fourier_leadlag  9.41   24.56  6.43   9.55   9.33      8.89        9.40</span></span>
+<span><span class="co">#&gt; classic_stochastic_dummies_leadlag  9.43   24.65  6.44   9.61   9.33      8.92        9.32</span></span>
+<span><span class="co">#&gt; classic_linear_fourier_window       9.68   27.27  5.85  10.16   9.39      9.27        9.57</span></span>
+<span><span class="co">#&gt; classic_stochastic_fourier_month    9.73   25.83  6.50  10.38   9.34      9.31       10.31</span></span>
+<span><span class="co">#&gt; classic_stochastic_dummies_month    9.75   25.91  6.50  10.43   9.34      9.33       10.27</span></span>
+<span><span class="co">#&gt; classic_linear_dummies_window       9.82   27.26  6.11  10.27   9.56      9.43        9.47</span></span>
+<span><span class="co">#&gt; classic_linear_dummies_leadlag      9.92   26.00  6.75  10.31   9.69      9.57        9.81</span></span>
+<span><span class="co">#&gt; classic_linear_fourier_leadlag     10.06   26.46  6.81  10.36   9.88      9.67       10.25</span></span>
+<span><span class="co">#&gt; classic_linear_fourier_month       10.27   26.55  7.12  11.18   9.73      9.86        9.94</span></span>
+<span><span class="co">#&gt; classic_linear_dummies_month       10.42   27.12  7.15  11.29   9.90      9.98       10.30</span></span></code></pre></div>
 <p>The lunarcast rows differ only in how the seasonal structure is
 chosen: by AICc (<code>lunarcast_aicc</code>), fixed without seasonality
 (<code>lunarcast_none</code>) or by cross-validation with the
@@ -385,8 +413,8 @@ the file is shown at the end of this vignette.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">yearly</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>se <span class="op">=</span> <span class="op">(</span><span class="va">pred</span> <span class="op">-</span> <span class="va">actual</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">~</span> <span class="va">year</span> <span class="op">+</span> <span class="va">model</span>, data <span class="op">=</span> <span class="va">r</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
 <span><span class="va">yearly</span><span class="op">$</span><span class="va">rmse</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">yearly</span><span class="op">$</span><span class="va">se</span><span class="op">)</span></span>
-<span><span class="va">show</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>classic_m6 <span class="op">=</span> <span class="st">"classical m6, month dummy"</span>,</span>
-<span>          classic_m6_window <span class="op">=</span> <span class="st">"classical m6, proportional windows"</span>,</span>
+<span><span class="va">show</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>classic_stochastic_sarima_month <span class="op">=</span> <span class="st">"classical, holiday-month dummy"</span>,</span>
+<span>          classic_stochastic_sarima_window <span class="op">=</span> <span class="st">"classical, proportional windows"</span>,</span>
 <span>          lunarcast <span class="op">=</span> <span class="st">"lunarcast"</span><span class="op">)</span></span>
 <span><span class="va">yearly</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">yearly</span>, <span class="va">model</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">show</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">yearly</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">show</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">yearly</span><span class="op">$</span><span class="va">model</span><span class="op">)</span><span class="op">]</span>, <span class="va">show</span><span class="op">)</span></span>
@@ -403,13 +431,13 @@ the file is shown at the end of this vignette.</p>
 <p>What the table shows:</p>
 <ul>
 <li>Proportional windows improve every classical structure. The best
-classical model is m6 with proportional windows, with an RMSE of 7.30
-instead of 7.95 for the month dummy. Lead–lag dummies hardly help (8.05
-for m6).</li>
+classical model has a stochastic trend, seasonal ARIMA errors and
+proportional windows, with an RMSE of 7.30 instead of 7.95 with the
+holiday-month dummy. Lead and lag dummies hardly help (8.05).</li>
 <li>The gain stays small in the months that matter: in holiday months
-the RMSE of m6 only changes from 20.25 to 19.66, because the effect is
-still the same in every year. lunarcast has an overall RMSE of 4.93 and
-an RMSE of 8.54 in holiday months.</li>
+the RMSE of this model only changes from 20.25 to 19.66, because the
+effect is still the same in every year. lunarcast has an overall RMSE of
+4.93 and an RMSE of 8.54 in holiday months.</li>
 <li>Giving Eid al-Adha the two classical windows inside lunarcast
 (<code>lunarcast_split</code>) leads to an RMSE of 8.07, against 4.93
 for the single window that lunarcast chooses by AICc. The option is
@@ -425,13 +453,15 @@ mean of the yearly RMSEs next to the pooled RMSE:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r19</span> <span class="op">&lt;-</span> <span class="va">r</span><span class="op">[</span><span class="va">r</span><span class="op">$</span><span class="va">year</span> <span class="op">&gt;=</span> <span class="fl">2019</span>, <span class="op">]</span></span>
 <span><span class="va">r19</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/droplevels.html" class="external-link">droplevels</a></span><span class="op">(</span><span class="va">r19</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r19</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"classic_m6"</span>, <span class="st">"classic_m6_leadlag"</span>, <span class="st">"classic_m6_window"</span>,</span>
+<span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r19</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"classic_stochastic_sarima_month"</span>,</span>
+<span>                       <span class="st">"classic_stochastic_sarima_leadlag"</span>,</span>
+<span>                       <span class="st">"classic_stochastic_sarima_window"</span>,</span>
 <span>                       <span class="st">"lunarcast"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"mean_year"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;                     all mean_year</span></span>
-<span><span class="co">#&gt; classic_m6         8.31      7.06</span></span>
-<span><span class="co">#&gt; classic_m6_leadlag 8.23      7.20</span></span>
-<span><span class="co">#&gt; classic_m6_window  6.94      6.24</span></span>
-<span><span class="co">#&gt; lunarcast          5.70      5.27</span></span></code></pre></div>
+<span><span class="co">#&gt;                                    all mean_year</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_month   8.31      7.06</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_leadlag 8.23      7.20</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_window  6.94      6.24</span></span>
+<span><span class="co">#&gt; lunarcast                         5.70      5.27</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="how-the-rolling-origin-results-were-produced">How the rolling-origin results were produced<a class="anchor" aria-label="anchor" href="#how-the-rolling-origin-results-were-produced"></a>
@@ -480,6 +510,49 @@ origin only once.</p>
 <p>Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with
 calendar variation. <em>Journal of the American Statistical
 Association</em>, 78(383), 526–534.</p>
+</div>
+<div class="section level2">
+<h2 id="checks-against-other-software">Checks against other software<a class="anchor" aria-label="anchor" href="#checks-against-other-software"></a>
+</h2>
+<p>The classical model uses standard pieces, and they can be checked
+against independent implementations. The proportional window regressors
+agree with <code>genhol()</code> of the seasonal package, which prepares
+holiday regressors for X-13ARIMA-SEATS:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">w_lc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_window.html">holiday_window</a></span><span class="op">(</span><span class="va">adha</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, <span class="va">sapi</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">w_gh</span> <span class="op">&lt;-</span> <span class="fu">seasonal</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/seasonal/man/genhol.html" class="external-link">genhol</a></span><span class="op">(</span><span class="va">adha</span>, start <span class="op">=</span> <span class="op">-</span><span class="fl">14</span>, end <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, frequency <span class="op">=</span> <span class="fl">12</span>, center <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span><span class="va">w_gh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></span><span class="op">(</span><span class="va">w_gh</span>, start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/start.html" class="external-link">start</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span>, end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/start.html" class="external-link">end</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">w_lc</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">w_gh</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>The holiday-month dummy is the indicator of the months that contain
+the holiday, and the whole classical model is a regression with ARIMA
+errors: refitting it with <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima()</a></code> and regressors
+built by hand gives the same estimates.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"dummies"</span><span class="op">)</span></span>
+<span><span class="va">months</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2004-01-01"</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"month"</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span><span class="op">)</span>, <span class="st">"%Y-%m"</span><span class="op">)</span></span>
+<span><span class="va">holiday</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">months</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">adha</span>, <span class="st">"%Y-%m"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu">forecast</span><span class="fu">::</span><span class="fu"><a href="https://pkg.robjhyndman.com/forecast/reference/seasonaldummy.html" class="external-link">seasonaldummy</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="va">holiday</span><span class="op">)</span></span>
+<span><span class="va">ord</span> <span class="op">&lt;-</span> <span class="fu">forecast</span><span class="fu">::</span><span class="fu"><a href="https://pkg.robjhyndman.com/forecast/reference/arimaorder.html" class="external-link">arimaorder</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="va">refit</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/arima.html" class="external-link">arima</a></span><span class="op">(</span><span class="va">sapi</span>, order <span class="op">=</span> <span class="va">ord</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, xreg <span class="op">=</span> <span class="va">X</span>, method <span class="op">=</span> <span class="st">"ML"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>lunarcast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span>, stats <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">refit</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         lunarcast   stats</span></span>
+<span><span class="co">#&gt; ar1       -0.2221 -0.2202</span></span>
+<span><span class="co">#&gt; ar2       -0.0459 -0.0456</span></span>
+<span><span class="co">#&gt; ma1       -0.7548 -0.7567</span></span>
+<span><span class="co">#&gt; ma2       -0.0816 -0.0800</span></span>
+<span><span class="co">#&gt; Jan        0.6545  0.6559</span></span>
+<span><span class="co">#&gt; Feb        2.0660  2.0675</span></span>
+<span><span class="co">#&gt; Mar        4.7484  4.7487</span></span>
+<span><span class="co">#&gt; Apr        4.9848  4.9857</span></span>
+<span><span class="co">#&gt; May        6.5876  6.5890</span></span>
+<span><span class="co">#&gt; Jun        5.6278  5.6288</span></span>
+<span><span class="co">#&gt; Jul        7.3652  7.3670</span></span>
+<span><span class="co">#&gt; Aug        9.2301  9.2305</span></span>
+<span><span class="co">#&gt; Sep        7.9313  7.9329</span></span>
+<span><span class="co">#&gt; Oct        4.8109  4.8117</span></span>
+<span><span class="co">#&gt; Nov        2.0717  2.0731</span></span>
+<span><span class="co">#&gt; holiday   29.7787 29.7795</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

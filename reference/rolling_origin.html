@@ -29,6 +29,7 @@ different month than in the previous year (&quot;moving years&quot;)."><meta pro
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -112,14 +113,14 @@ holiday fell in a different month than in the previous year).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 2022     6     36 naive   28   FALSE  FALSE</span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  classic_m6 <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  classic <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span></span>
 <span class="r-in"><span>  snaive <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu">forecast</span><span class="fu">::</span><span class="fu"><a href="https://pkg.robjhyndman.com/forecast/reference/forecast.rw_model.html" class="external-link">snaive</a></span><span class="op">(</span><span class="va">y</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">rolling_origin</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>, <span class="va">models</span>, first <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             all holiday other moving stable mean_year median_year</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> classic_m6 4.43    6.02  4.25   4.17   4.56      4.16        4.17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> snaive     9.24   14.84  8.53  12.60   6.86      8.25        9.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          all holiday other moving stable mean_year median_year</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> classic 4.43    6.02  4.25   4.17   4.56      4.16        4.17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> snaive  9.24   14.84  8.53  12.60   6.86      8.25        9.00</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

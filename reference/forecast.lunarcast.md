@@ -10,7 +10,7 @@ effect of every new occurrence comes from the level-2 rule.
 # S3 method for class 'lunarcast'
 forecast(
   object,
-  h = 2 * frequency(object$y),
+  h = .default_h(object$y),
   level = c(80, 95),
   fan = FALSE,
   level2 = NULL,
@@ -27,7 +27,9 @@ forecast(
 
 - h:
 
-  Forecast horizon (periods).
+  Forecast horizon in periods (default: two years of monthly or
+  quarterly data, one year of weekly data, eight weeks of daily data,
+  one week of hourly data and one day of minute data).
 
 - level:
 

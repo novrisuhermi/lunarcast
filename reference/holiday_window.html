@@ -33,6 +33,7 @@ set of days of period \(t\)."><meta property="og:image" content="https://novrisu
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -86,7 +87,9 @@ reproduces the usual dummy for the period containing the holiday.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>A <code>ts</code> object (frequency 12 or 4) defining start and length.</p></dd>
+<dd><p>The series that defines the periods: a monthly or quarterly <code>ts</code>,
+or a tsibble or data frame with a date or time column for weekly, daily
+or sub-daily data.</p></dd>
 
 
 <dt id="arg-h">h<a class="anchor" aria-label="anchor" href="#arg-h"></a></dt>

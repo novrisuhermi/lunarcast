@@ -46,9 +46,9 @@ A `forecast` object, or a named list of `forecast` objects for a
 
 ``` r
 y  <- window(sapi, start = c(2012, 1))
-m3 <- calvar_classic(y, holiday_dates("idul_adha"),
+m <- calvar_classic(y, holiday_dates("idul_adha"),
                      trend = "stochastic", season = "dummy")
-forecast(m3, h = 12)
+forecast(m, h = 12)
 #>          Point Forecast     Lo 80    Hi 80     Lo 95    Hi 95
 #> Dec 2025       16.52016  8.023296 25.01703  3.525328 29.51499
 #> Jan 2026       17.15412  8.656851 25.65139  4.158669 30.14957

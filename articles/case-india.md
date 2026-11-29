@@ -28,25 +28,28 @@ ggplot(iip, aes(date, value)) +
 
 fit <- lunarcast(india_iip, diwali)
 fit
-#> lunarcast: Regression with ARIMA(0,1,4)(2,1,1)[12] errors | AICc = -467.1 
-#> Structure (cv, 1se): stochastic + SARMA(2,1,1), d = 1
-#> Cross-validated RMSE of the candidate structures:
-#>                  structure  RMSE    SE
-#>  stochastic + SARMA(2,1,1)  6.09 0.819
-#>         stochastic + dummy  7.26 1.096
-#>  stochastic + fourier(K=5)  7.56 1.257
-#>          stochastic + none 11.44 1.103
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 116 observations from 2005-04 to 2014-11
 #> 
-#> diwali: constant effect, window [-3, +7] days
-#>    alpha      se ratio
-#>  -0.0411 0.00702  0.96
+#> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
+#>   diwali            constant  window [0, +7] days; effect x0.96 (-4%); AICc gain 24.3
+#> 
+#> Trend and seasonality: stochastic trend + seasonal ARMA(2,1,1) (chosen by cross-validation, one-standard-error rule)
+#> Model: Regression with ARIMA(2,1,3)(2,1,1)[12] errors, AICc = -470.3
+#> 
+#> Cross-validated RMSE of the candidate structures:
+#>                                structure  RMSE    SE
+#>         stochastic trend + Fourier (K=5)  7.16 1.069
+#>      stochastic trend + seasonal dummies  7.43 1.099
+#>  stochastic trend + seasonal ARMA(2,1,1)  7.49 0.980
+#>        stochastic trend + no seasonality 10.84 0.849
 ```
 
 The window chosen by lunarcast runs from three days before to a week
 after Diwali, and the effect is the same every year: a month that
-contains the whole window has production about 4% below its usual level.
-The effect is small next to the other movements of the series, but it is
-estimated precisely (standard error 0.007 on the log scale).
+contains the whole window has production about 3.8% below its usual
+level. The effect is small next to the other movements of the series,
+but it is estimated precisely (standard error 0.0061 on the log scale).
 
 ``` r
 
@@ -70,7 +73,7 @@ knitr::kable(res, digits = 2, col.names = c("Model", "RMSE, all months",
 | Model          | RMSE, all months | RMSE, holiday months |
 |:---------------|-----------------:|---------------------:|
 | lunarcast      |            16.93 |                23.80 |
-| classical m6   |            10.29 |                17.08 |
+| classical      |            10.29 |                17.08 |
 | seasonal ARIMA |             7.82 |                13.36 |
 
 Here the seasonal ARIMA model has the smallest error over all months and

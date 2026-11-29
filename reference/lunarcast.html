@@ -27,6 +27,7 @@ selects the whole specification automatically."><meta property="og:image" conten
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -60,9 +61,11 @@ selects the whole specification automatically.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">lunarcast</span><span class="op">(</span></span>
 <span>  <span class="va">y</span>,</span>
-<span>  <span class="va">holidays</span>,</span>
+<span>  holidays <span class="op">=</span> <span class="st">"auto"</span>,</span>
+<span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  effect <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  window <span class="op">=</span> <span class="st">"auto"</span>,</span>
+<span>  detect <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pre <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">7</span>, <span class="fl">14</span>, <span class="fl">28</span><span class="op">)</span>, post <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">7</span>, <span class="fl">14</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  level2 <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  k <span class="op">=</span> <span class="fl">3</span>,</span>
@@ -92,9 +95,16 @@ covering at least three years; positive when <code>lambda = 0</code>.</p></dd>
 
 
 <dt id="arg-holidays">holidays<a class="anchor" aria-label="anchor" href="#arg-holidays"></a></dt>
-<dd><p>Named list of <code>Date</code> vectors, e.g.
+<dd><p>The holidays to consider: <code>"auto"</code> (default) for the moving
+holidays of <code>country</code> (see <code><a href="country_holidays.html">country_holidays()</a></code>), a character vector of
+names from <code><a href="holiday_catalog.html">holiday_catalog()</a></code>, or a named list of <code>Date</code> vectors, e.g.
 <code>list(adha = holiday_dates("idul_adha"))</code>. The dates should cover the
 series and the period to be forecast; a warning is given otherwise.</p></dd>
+
+
+<dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
+<dd><p>Country whose moving holidays are the candidates when
+<code>holidays = "auto"</code>, for example <code>"Indonesia"</code>, <code>"China"</code> or <code>"KR"</code>.</p></dd>
 
 
 <dt id="arg-effect">effect<a class="anchor" aria-label="anchor" href="#arg-effect"></a></dt>
@@ -109,6 +119,16 @@ for the days before the holiday and the holiday itself; the holiday is
 then split into parts (<code>adha_before</code>, <code>adha_holiday</code>) with one
 proportional window regressor and one effect each. Settings in <code>effect</code>
 and <code>level2</code> given for <code>adha</code> apply to every part.</p></dd>
+
+
+<dt id="arg-detect">detect<a class="anchor" aria-label="anchor" href="#arg-detect"></a></dt>
+<dd><p>Minimum decrease of the AICc for a holiday whose effect is
+chosen automatically to be kept (default 10, which guards against
+effects found by chance in the search over windows). The decrease is
+computed with a fixed seasonal pattern in both models. Holidays that do not reach
+it are reported as not found; with <code>Inf</code> every holiday is kept. When no
+holiday is found the model has no holiday regressors, and
+<code><a href="benchmark_models.html">benchmark_models()</a></code> compares it with standard models.</p></dd>
 
 
 <dt id="arg-grid">grid<a class="anchor" aria-label="anchor" href="#arg-grid"></a></dt>
@@ -235,12 +255,34 @@ the edge of the sample of which at most half of the window is observed
 shares the effect of the nearest estimated occurrence.</p>
     </div>
     <div class="section level2">
+    <h2 id="data-frequency">Data frequency<a class="anchor" aria-label="anchor" href="#data-frequency"></a></h2>
+
+
+<p>Monthly and quarterly data can be a <code>ts</code>. Weekly, daily and sub-daily data
+(hourly, minutes or any regular step) must be a tsibble, or a data frame
+with one <code>Date</code> or <code>POSIXct</code> column and one numeric column, so that the
+holidays can be placed in time. The rules: (1) a window regressor is the
+share of the window in a period, relative to the window for monthly and
+quarterly data (Bell and Hillmer, 1983) and relative to the shorter of the
+window and the period for weekly and finer data, so that a day or an hour
+inside the window gets the whole effect; (2) the seasonality of monthly
+and quarterly data is none, Fourier terms, dummies or seasonal ARMA errors,
+chosen by cross-validation; for weekly and finer data it is Fourier terms
+for the periods of one day, one week and one year (those covered at least
+twice), with harmonics chosen by AICc; (3) the holidays of weekly and
+finer data are selected given a preliminary seasonal structure. The
+article "Frequencies, automatic detection and fallbacks" on the package
+website gives the details.</p>
+    </div>
+    <div class="section level2">
     <h2 id="automatic-specification">Automatic specification<a class="anchor" aria-label="anchor" href="#automatic-specification"></a></h2>
 
 
 <p>(1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 effect and (3) the window of every holiday by AICc on a grid
 (coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+(3b) which holidays have an effect at all: a holiday whose effect is
+chosen automatically is kept only if it lowers the AICc by <code>detect</code>;
 (4) optionally outliers outside two-level holiday periods; (5) the trend
 and seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the
@@ -278,10 +320,16 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">lunarcast</span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, effect <span class="op">=</span> <span class="st">"two-level"</span>,</span></span>
 <span class="r-in"><span>                 trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fit</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lunarcast: Regression with ARIMA(1,1,1) errors | AICc = -227.3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Structure (fixed): stochastic + none, d = 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lunarcast: automatic calendar variation model</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Monthly data, 167 observations from 2012-01 to 2025-11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.11)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar effects:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   adha              two-level window [-3, +7] days; effects x2.31 to x3.68, next x2.54</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Model: Regression with ARIMA(1,1,1) errors, AICc = -227.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha (level 2 rule: wmean):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       event alpha     se ratio</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2012-10-26 0.869 0.1084  2.38</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2013-10-15 0.923 0.0894  2.52</span>
@@ -319,16 +367,24 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-in"><span>             fitri <span class="op">=</span> <span class="fu"><a href="holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_fitri"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">auto</span> <span class="op">&lt;-</span> <span class="fu">lunarcast</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">auto</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lunarcast: Regression with ARIMA(5,1,1)(2,0,0)[12] errors | AICc = -296.9 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Structure (cv, 1se): stochastic + SARMA(2,0,0), d = 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Cross-validated RMSE of the candidate structures:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  structure RMSE    SE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic + SARMA(2,0,0) 4.51 1.017</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic + fourier(K=4) 5.02 0.801</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         stochastic + dummy 5.04 0.778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          stochastic + none 5.56 0.811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lunarcast: automatic calendar variation model</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Monthly data, 263 observations from 2004-01 to 2025-11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.13)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   adha              two-level window [-3, +7] days; effects x0.58 to x3.33, next x2.54; AICc gain 388.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   fitri             constant  window [-28, +3] days; effect x1.16 (+16%); AICc gain 23.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Trend and seasonality: stochastic trend + seasonal ARMA(2,0,0) (chosen by cross-validation, one-standard-error rule)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Model: Regression with ARIMA(5,1,1)(2,0,0)[12] errors, AICc = -296.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Cross-validated RMSE of the candidate structures:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                structure RMSE    SE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic trend + seasonal ARMA(2,0,0) 4.51 1.017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         stochastic trend + Fourier (K=4) 5.02 0.801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      stochastic trend + seasonal dummies 5.04 0.778</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        stochastic trend + no seasonality 5.56 0.811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha (level 2 rule: wmean):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       event   alpha     se ratio</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2004-02-01 -0.0698 0.1832 0.933</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2005-01-21  0.1656 0.1200 1.180</span>
@@ -353,10 +409,6 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2023-06-29  1.1719 0.1148 3.228</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2024-06-17  0.8364 0.1015 2.308</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2025-06-06  0.8330 0.1060 2.300</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> fitri: constant effect, window [-28, +3] days</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     se ratio</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.148 0.0342  1.16</span>
 <span class="r-in"><span><span class="co"># proportional windows before the holiday and for the holiday itself</span></span></span>
 <span class="r-in"><span><span class="va">split</span> <span class="op">&lt;-</span> <span class="fu">lunarcast</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>,</span></span>
 <span class="r-in"><span>                   window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>,</span></span>

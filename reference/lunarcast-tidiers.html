@@ -29,6 +29,7 @@ package. They return data frames that work well with 'ggplot2' and the
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -135,8 +136,10 @@ innovation residuals on the transformed scale (<code>.innov</code>).</p>
 <span class="r-in"><span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nobs     sigma2   logLik       AIC      AICc       BIC</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                 model         structure holidays lambda</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Regression with ARIMA(1,1,1) errors stochastic + none     adha      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                 model                         structure</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Regression with ARIMA(1,1,1) errors stochastic trend + no seasonality</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   holidays lambda</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     adha      0</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date .observed  .fitted        .resid        .innov</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2012-01-01        17 16.95190  4.809643e-02  2.833212e-03</span>

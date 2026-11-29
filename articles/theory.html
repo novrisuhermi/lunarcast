@@ -43,6 +43,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -137,8 +138,8 @@ the holiday,}\\ 0 &amp; \text{otherwise.} \end{cases}
 (differencing in <span class="math inline">N_t</span>). The seasonality
 is a set of monthly dummies, Fourier terms <span class="math inline">\sum_{k=1}^{K}\{a_k \sin(2\pi k t/12) + b_k
 \cos(2\pi k t/12)\}</span>, or a seasonal ARIMA error. Crossing the two
-choices gives six structures, m1 to m6, available in
-<code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> and <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code>.</p>
+choices gives six structures, available in <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code>
+and <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code>.</p>
 <p>Two other calendar designs are common in applied work and are
 available through the argument <code>design</code>:</p>
 <ul>
@@ -402,8 +403,8 @@ seasonal ARIMA errors. Three design choices matter.</p>
 <strong>Dummies are Fourier terms.</strong> With <span class="math inline">K = s/2</span> (six for monthly data) the Fourier
 terms span exactly the same space as <span class="math inline">s -
 1</span> seasonal dummies, so the dummy and Fourier models are nested.
-This is why m1 and m2 (or m3 and m4) of the classical approach give
-almost the same fit with <span class="math inline">K = 5</span>.</li>
+This is why the classical models with dummies and with Fourier terms
+(<span class="math inline">K = 5</span>) give almost the same fit.</li>
 <li>
 <strong>The calendar comes first.</strong> The windows and effect
 types are selected before the seasonal structure. With a poor calendar

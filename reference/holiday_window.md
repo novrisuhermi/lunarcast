@@ -27,7 +27,9 @@ holiday_window(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
 
 - y:
 
-  A `ts` object (frequency 12 or 4) defining start and length.
+  The series that defines the periods: a monthly or quarterly `ts`, or a
+  tsibble or data frame with a date or time column for weekly, daily or
+  sub-daily data.
 
 - h:
 

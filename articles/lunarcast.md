@@ -100,14 +100,65 @@ does it and chooses the window.
 
 ## Step 3: fit the model
 
-The automatic model needs only the series and the holiday dates:
+The automatic model needs only the series and the country:
 
 ``` r
 
-hol <- list(adha  = holiday_dates("idul_adha"),
-            fitri = holiday_dates("idul_fitri"))
-fit <- lunarcast(sapi, hol)   # fully automatic, about a minute
+fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minute
 ```
+
+lunarcast tries the moving holidays of the country, given by
+`country_holidays("Indonesia")`, and keeps a holiday only if it lowers
+the AICc by at least 10 compared with the same model without it; the
+printed summary lists the holidays that were found and those that were
+not. With the trend and seasonality fixed this step takes seconds:
+
+``` r
+
+country_holidays("Indonesia")
+#> [1] "idul_fitri"       "idul_adha"        "chinese_new_year" "easter"
+found <- lunarcast(sapi, country = "Indonesia", trend = "stochastic", season = "none")
+found
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 263 observations from 2004-01 to 2025-11
+#> 
+#> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
+#>   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8
+#>   idul_adha         two-level window [-3, +7] days; effects x0.66 to x3.74, next x2.56; AICc gain 390.2
+#>   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)
+#> 
+#> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
+#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4
+#> 
+#> Effect of every occurrence of idul_adha (level 2 rule: wmean):
+#>       event  alpha     se ratio
+#>  2004-02-01 -0.242 0.1925 0.785
+#>  2005-01-21  0.132 0.1112 1.141
+#>  2006-01-10 -0.193 0.1042 0.825
+#>  2006-12-31 -0.419 0.2082 0.658
+#>  2007-12-20  0.217 0.0991 1.242
+#>  2008-12-08  0.265 0.0991 1.303
+#>  2009-11-27  0.535 0.1413 1.707
+#>  2010-11-17  0.519 0.1000 1.680
+#>  2011-11-06  0.600 0.1002 1.822
+#>  2012-10-26  0.857 0.1205 2.357
+#>  2013-10-15  0.968 0.0996 2.632
+#>  2014-10-05  0.885 0.0998 2.422
+#>  2015-09-24  1.084 0.1122 2.957
+#>  2016-09-12  1.137 0.0992 3.116
+#>  2017-09-01  1.319 0.1179 3.741
+#>  2018-08-22  1.120 0.0991 3.064
+#>  2019-08-11  1.149 0.1000 3.155
+#>  2020-07-31  1.026 0.1280 2.791
+#>  2021-07-20  0.998 0.0991 2.712
+#>  2022-07-10  0.952 0.0994 2.592
+#>  2023-06-29  1.150 0.1218 3.158
+#>  2024-06-17  0.887 0.0992 2.427
+#>  2025-06-06  0.849 0.1008 2.337
+```
+
+For `sapi` both Eids are found, and the Chinese New Year and Easter are
+not.
 
 It chooses the window and the type of effect of every holiday, the trend
 and the seasonal structure. For `sapi` it selects a window from 3 days
@@ -126,10 +177,17 @@ fit <- lunarcast(sapi, hol,
                  effect = list(adha = "two-level", fitri = "constant"),
                  trend = "stochastic", season = "none")
 fit
-#> lunarcast: Regression with ARIMA(5,1,1) errors | AICc = -281.2 
-#> Structure (fixed): stochastic + none, d = 1
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 263 observations from 2004-01 to 2025-11
 #> 
-#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.12)
+#> Calendar effects:
+#>   adha              two-level window [-3, +7] days; effects x0.66 to x3.73, next x2.57
+#>   fitri             constant  window [-28, +3] days; effect x1.17 (+17%)
+#> 
+#> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
+#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.2
+#> 
+#> Effect of every occurrence of adha (level 2 rule: wmean):
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.228 0.1923 0.796
 #>  2005-01-21  0.139 0.1118 1.149
@@ -154,10 +212,6 @@ fit
 #>  2023-06-29  1.149 0.1215 3.155
 #>  2024-06-17  0.891 0.0995 2.438
 #>  2025-06-06  0.855 0.1012 2.350
-#> 
-#> fitri: constant effect, window [-28, +3] days
-#>  alpha     se ratio
-#>   0.16 0.0298  1.17
 ```
 
 How to read the output:
@@ -271,15 +325,16 @@ much faster.
 ## The classical model
 
 The classical calendar variation model, with a dummy for the holiday
-month and the same effect every year, is available in the six structures
-m1 to m6:
+month and the same effect every year, is available in six trend and
+seasonal structures, for example with a stochastic trend and seasonal
+ARIMA errors:
 
 ``` r
 
-m6 <- calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic")
-m6
-#> Classical calendar variation model: stochastic trend + stochastic seasonality 
-#> Calendar design: holiday dummy 
+classic <- calvar_classic(sapi, adha, trend = "stochastic", season = "sarima")
+classic
+#> Classical calendar variation model: stochastic trend + seasonal ARIMA 
+#> Calendar design: holiday-month dummy 
 #> Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 
 #> Holiday effects (same every year, original scale):
 #>     term estimate   se
@@ -298,7 +353,7 @@ days before the holiday is chosen by AICc):
 calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
                design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
-#> Classical calendar variation model: stochastic trend + stochastic seasonality 
+#> Classical calendar variation model: stochastic trend + seasonal ARIMA 
 #> Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
 #> Regression with ARIMA(2,1,2)(2,0,0)[12] errors | AICc = 1654 
 #> Holiday effects (same every year, original scale):
@@ -337,8 +392,10 @@ head(tidy(fit))
 #> 5  ar5     arima    <NA>  <NA> -0.17917941 0.07406541  -2.4192050
 #> 6  ma1     arima    <NA>  <NA> -0.75513411 0.06800839 -11.1035434
 glance(fit)[, c("nobs", "AICc", "model", "structure")]
-#>   nobs      AICc                               model         structure
-#> 1  263 -281.2127 Regression with ARIMA(5,1,1) errors stochastic + none
+#>   nobs      AICc                               model
+#> 1  263 -281.2127 Regression with ARIMA(5,1,1) errors
+#>                           structure
+#> 1 stochastic trend + no seasonality
 aug <- augment(fit)
 head(aug)
 #>         date .observed  .fitted      .resid       .innov
@@ -408,7 +465,7 @@ RMSEs.
 ``` r
 
 models <- list(
-  classic_m6 = function(y, h)
+  classic = function(y, h)
     forecast(calvar_classic(y, adha, "stochastic", "stochastic"), h = h)$mean,
   lunarcast  = function(y, h) forecast(lunarcast(y, hol), h = h)$mean
 )

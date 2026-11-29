@@ -43,6 +43,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -184,11 +185,11 @@ structure.</p>
 <span>                                 <span class="st">"Trend + seasonality"</span>, <span class="st">"Latest effect (ratio)"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="26%">
-<col width="14%">
-<col width="10%">
-<col width="26%">
-<col width="22%">
+<col width="23%">
+<col width="12%">
+<col width="8%">
+<col width="35%">
+<col width="19%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Keyword</th>
@@ -202,49 +203,49 @@ structure.</p>
 <td align="left">kurma (dates)</td>
 <td align="left">[-28, +0]</td>
 <td align="left">two-level</td>
-<td align="left">stochastic + SARMA(2,0,0)</td>
+<td align="left">stochastic trend + seasonal ARMA(2,0,0)</td>
 <td align="right">2.73</td>
 </tr>
 <tr class="even">
 <td align="left">peci (cap)</td>
 <td align="left">[-28, +0]</td>
 <td align="left">constant</td>
-<td align="left">stochastic + none</td>
+<td align="left">stochastic trend + no seasonality</td>
 <td align="right">2.29</td>
 </tr>
 <tr class="odd">
 <td align="left">ketupat (rice cake)</td>
-<td align="left">[-14, +14]</td>
-<td align="left">constant</td>
-<td align="left">stochastic + SARMA(2,1,1)</td>
-<td align="right">3.11</td>
+<td align="left">[-14, +7]</td>
+<td align="left">two-level</td>
+<td align="left">stochastic trend + Fourier (K=5)</td>
+<td align="right">3.53</td>
 </tr>
 <tr class="even">
 <td align="left">sarung (sarong)</td>
 <td align="left">[-28, +0]</td>
-<td align="left">two-level</td>
-<td align="left">stochastic + none</td>
-<td align="right">2.09</td>
+<td align="left">constant</td>
+<td align="left">stochastic trend + no seasonality</td>
+<td align="right">1.99</td>
 </tr>
 <tr class="odd">
 <td align="left">sate (satay)</td>
 <td align="left">[+0, +3]</td>
 <td align="left">constant</td>
-<td align="left">stochastic + SARMA(2,0,1)</td>
+<td align="left">stochastic trend + seasonal ARMA(2,0,1)</td>
 <td align="right">1.87</td>
 </tr>
 <tr class="even">
 <td align="left">opor ayam (chicken curry)</td>
 <td align="left">[-28, +14]</td>
 <td align="left">constant</td>
-<td align="left">stochastic + none</td>
+<td align="left">stochastic trend + no seasonality</td>
 <td align="right">5.32</td>
 </tr>
 <tr class="odd">
 <td align="left">lebaran (Eid al-Fitr)</td>
 <td align="left">[-28, +7]</td>
 <td align="left">constant</td>
-<td align="left">none + SARMA(2,1,1)</td>
+<td align="left">no trend + seasonal ARMA(2,1,1)</td>
 <td align="right">9.85</td>
 </tr>
 </tbody>
@@ -279,9 +280,9 @@ for “lebaran”:</p>
 each kind. The models are fitted to the data up to December 2024 and
 forecast these months; the table gives the RMSE over all months and over
 the months that contain the holiday or the four weeks before it. The
-classical model is m6 (stochastic trend and seasonality with a
-holiday-month dummy), and the seasonal ARIMA model has no holiday
-regressors.</p>
+classical model is the classical model with a stochastic trend, seasonal
+ARIMA errors and a holiday-month dummy, and the seasonal ARIMA model has
+no holiday regressors.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">kw</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="va">holiday_of</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span></span>
@@ -296,17 +297,17 @@ regressors.</p>
 <col width="18%">
 <col width="10%">
 <col width="13%">
-<col width="12%">
-<col width="15%">
+<col width="10%">
 <col width="13%">
-<col width="16%">
+<col width="14%">
+<col width="17%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Keyword</th>
 <th align="right">All: lunarcast</th>
 <th align="right">Holiday: lunarcast</th>
-<th align="right">All: classical m6</th>
-<th align="right">Holiday: classical m6</th>
+<th align="right">All: classical</th>
+<th align="right">Holiday: classical</th>
 <th align="right">All: seasonal ARIMA</th>
 <th align="right">Holiday: seasonal ARIMA</th>
 </tr></thead>
@@ -331,8 +332,8 @@ regressors.</p>
 </tr>
 <tr class="odd">
 <td align="left">ketupat (rice cake)</td>
-<td align="right">10.53</td>
-<td align="right">18.00</td>
+<td align="right">9.75</td>
+<td align="right">4.26</td>
 <td align="right">6.08</td>
 <td align="right">9.72</td>
 <td align="right">10.90</td>
@@ -340,8 +341,8 @@ regressors.</p>
 </tr>
 <tr class="even">
 <td align="left">sarung (sarong)</td>
-<td align="right">4.24</td>
-<td align="right">4.76</td>
+<td align="right">4.20</td>
+<td align="right">4.84</td>
 <td align="right">7.53</td>
 <td align="right">11.08</td>
 <td align="right">7.90</td>
@@ -381,13 +382,12 @@ regressors.</p>
 <span><span class="va">best_hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">holiday</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p>lunarcast has the smallest error over all months for 3 of the seven
 keywords (kurma (dates), opor ayam (chicken curry), sarung (sarong)) and
-the smallest error in the holiday months for 4 (kurma (dates), lebaran
-(Eid al-Fitr), opor ayam (chicken curry), sarung (sarong)). For the
-other keywords the classical or the seasonal ARIMA model forecast better
-in this period. Two Eids are a small test, so these numbers vary from
-period to period; the <a href="classic-vs-lunarcast.html">rolling-origin
-evaluation of sapi</a> over fourteen years is a more reliable
-comparison.</p>
+the smallest error in the holiday months for 5 (ketupat (rice cake),
+kurma (dates), lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
+(sarong)). For the other keywords the classical or the seasonal ARIMA
+model forecast better in this period. Two Eids are a small test, so
+these numbers vary from period to period; the <a href="classic-vs-lunarcast.html">rolling-origin evaluation of sapi</a>
+over fourteen years is a more reliable comparison.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

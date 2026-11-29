@@ -23,6 +23,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -59,6 +60,18 @@
 <li>A two-level occurrence at the edge of the sample of which at most half of the window is observed now shares the effect of the nearest estimated occurrence; its observed days were left unexplained before.</li>
 <li>
 <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> for <code>lunarcast</code> objects accepts several <code>level</code>s (default 80 and 95 percent, as in ‘forecast’; it was 95), <code>fan = TRUE</code> and <code>biasadj = TRUE</code> for mean instead of median forecasts.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="automatic-detection-other-frequencies-and-fallbacks-0-3-0">Automatic detection, other frequencies and fallbacks<a class="anchor" aria-label="anchor" href="#automatic-detection-other-frequencies-and-fallbacks-0-3-0"></a></h3>
+<ul><li>
+<code><a href="../reference/lunarcast.html">lunarcast()</a></code> finds out which holidays affect a series. With <code>holidays = "auto"</code> and <code>country</code> it tries the moving holidays of the country (<code><a href="../reference/country_holidays.html">country_holidays()</a></code>, about 45 countries); holiday names from <code><a href="../reference/holiday_catalog.html">holiday_catalog()</a></code> or a list of dates work as before. A holiday whose effect is chosen automatically is kept only if it lowers the AICc by at least <code>detect</code> (10), with a fixed seasonal pattern in both models. The printed summary starts with the holidays found, their windows, effects and AICc gains, and the holidays not found.</li>
+<li>Weekly, daily, hourly and other regular data, given as a tsibble or a data frame with a date or time column: window regressors relative to the shorter of the window and the period, Fourier seasonality for the day, the week and the year, selection by AICc. See the article “Frequencies, automatic detection and fallbacks”.</li>
+<li>When no holiday is found the model has no holiday regressors, and the new <code><a href="../reference/benchmark_models.html">benchmark_models()</a></code> compares standard models (seasonal naive, ARIMA, exponential smoothing, STL, Theta) on held-out data.</li>
+<li>Clearly seasonal monthly and quarterly series keep seasonal dummies while the holidays are selected, so that a holiday cannot stand in for the seasonal pattern.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="classical-model-0-3-0">Classical model<a class="anchor" aria-label="anchor" href="#classical-model-0-3-0"></a></h3>
+<ul><li>The structures and designs have descriptive names instead of m1 to m6 and D1 to D3: <code>trend = "linear"</code> or <code>"stochastic"</code>, <code>season = "dummies"</code>, <code>"fourier"</code> or <code>"sarima"</code>, <code>design = "month"</code>, <code>"leadlag"</code> or <code>"window"</code> (the earlier names are still accepted). The documentation gives references for every part, and an article section checks the regressors against <code><a href="https://rdrr.io/pkg/seasonal/man/genhol.html" class="external-link">seasonal::genhol()</a></code> and the fit against <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima()</a></code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="holiday-dates-0-3-0">Holiday dates<a class="anchor" aria-label="anchor" href="#holiday-dates-0-3-0"></a></h3>

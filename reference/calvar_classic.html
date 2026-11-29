@@ -3,21 +3,22 @@
 in every year:
 $$Y_t = \beta_0 + \beta_1 t + S_t + C_t + N_t,$$
 where \(S_t\) is the seasonal component, \(N_t\) an ARIMA process and
-\(C_t\) the calendar component given by design:
-&quot;dummy&quot; (D1)
-\(C_t = \alpha V_t\), with \(V_t = 1\) if period
-\(t\) contains the holiday. This is the calendar variation model
-commonly used in applied work.
+\(C_t\) the holiday component given by design:
+&quot;month&quot; (holiday-month dummy)
+\(C_t = \alpha V_t\), with
+\(V_t = 1\) if period \(t\) contains the holiday: the calendar
+variation model of Liu (1980) and of much applied work (e.g. Lee,
+Suhartono and Hamzah, 2010).
 
-&quot;leadlag&quot; (D2)
-\(C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
-    \alpha_{+1} V_{t-1}\): separate dummies for the period before, the period
-of and the period after the holiday.
+&quot;leadlag&quot; (lead and lag dummies)
+\(C_t = \alpha_{-1} V_{t+1} +
+    \alpha_0 V_t + \alpha_{+1} V_{t-1}\): separate dummies for the period
+before, the period of and the period after the holiday.
 
-&quot;window&quot; (D3)
-proportional window regressors (Bell and Hillmer,
-1983): for every window \([D + a, D + b]\) in window, the share of
-its days that falls in period \(t\), e.g.
+&quot;window&quot; (proportional windows)
+window regressors (Bell and
+Hillmer, 1983): for every window \([D + a, D + b]\) in window, the
+share of its days that falls in period \(t\), e.g.
 \(C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
     \alpha_{\mathrm{holiday}}\,\mathrm{HOL}_t\), where \(\mathrm{PRE}_t(w)\)
 is the share of the \(w\) days before the holiday and
@@ -31,21 +32,22 @@ automatically and its effect may change from one occurrence to the next."><meta 
 in every year:
 $$Y_t = \beta_0 + \beta_1 t + S_t + C_t + N_t,$$
 where \(S_t\) is the seasonal component, \(N_t\) an ARIMA process and
-\(C_t\) the calendar component given by design:
-&quot;dummy&quot; (D1)
-\(C_t = \alpha V_t\), with \(V_t = 1\) if period
-\(t\) contains the holiday. This is the calendar variation model
-commonly used in applied work.
+\(C_t\) the holiday component given by design:
+&quot;month&quot; (holiday-month dummy)
+\(C_t = \alpha V_t\), with
+\(V_t = 1\) if period \(t\) contains the holiday: the calendar
+variation model of Liu (1980) and of much applied work (e.g. Lee,
+Suhartono and Hamzah, 2010).
 
-&quot;leadlag&quot; (D2)
-\(C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
-    \alpha_{+1} V_{t-1}\): separate dummies for the period before, the period
-of and the period after the holiday.
+&quot;leadlag&quot; (lead and lag dummies)
+\(C_t = \alpha_{-1} V_{t+1} +
+    \alpha_0 V_t + \alpha_{+1} V_{t-1}\): separate dummies for the period
+before, the period of and the period after the holiday.
 
-&quot;window&quot; (D3)
-proportional window regressors (Bell and Hillmer,
-1983): for every window \([D + a, D + b]\) in window, the share of
-its days that falls in period \(t\), e.g.
+&quot;window&quot; (proportional windows)
+window regressors (Bell and
+Hillmer, 1983): for every window \([D + a, D + b]\) in window, the
+share of its days that falls in period \(t\), e.g.
 \(C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
     \alpha_{\mathrm{holiday}}\,\mathrm{HOL}_t\), where \(\mathrm{PRE}_t(w)\)
 is the share of the \(w\) days before the holiday and
@@ -79,6 +81,7 @@ automatically and its effect may change from one occurrence to the next."><meta 
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
     <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
+    <li><a class="dropdown-item" href="../articles/frequencies.html">Frequencies, automatic detection and fallbacks</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
@@ -107,20 +110,21 @@ automatically and its effect may change from one occurrence to the next."><meta 
 in every year:
 $$Y_t = \beta_0 + \beta_1 t + S_t + C_t + N_t,$$
 where \(S_t\) is the seasonal component, \(N_t\) an ARIMA process and
-\(C_t\) the calendar component given by <code>design</code>:</p><dl><dt><code>"dummy"</code> (D1)</dt>
-<dd><p>\(C_t = \alpha V_t\), with \(V_t = 1\) if period
-\(t\) contains the holiday. This is the calendar variation model
-commonly used in applied work.</p></dd>
+\(C_t\) the holiday component given by <code>design</code>:</p><dl><dt><code>"month"</code> (holiday-month dummy)</dt>
+<dd><p>\(C_t = \alpha V_t\), with
+\(V_t = 1\) if period \(t\) contains the holiday: the calendar
+variation model of Liu (1980) and of much applied work (e.g. Lee,
+Suhartono and Hamzah, 2010).</p></dd>
 
-<dt><code>"leadlag"</code> (D2)</dt>
-<dd><p>\(C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
-    \alpha_{+1} V_{t-1}\): separate dummies for the period before, the period
-of and the period after the holiday.</p></dd>
+<dt><code>"leadlag"</code> (lead and lag dummies)</dt>
+<dd><p>\(C_t = \alpha_{-1} V_{t+1} +
+    \alpha_0 V_t + \alpha_{+1} V_{t-1}\): separate dummies for the period
+before, the period of and the period after the holiday.</p></dd>
 
-<dt><code>"window"</code> (D3)</dt>
-<dd><p>proportional window regressors (Bell and Hillmer,
-1983): for every window \([D + a, D + b]\) in <code>window</code>, the share of
-its days that falls in period \(t\), e.g.
+<dt><code>"window"</code> (proportional windows)</dt>
+<dd><p>window regressors (Bell and
+Hillmer, 1983): for every window \([D + a, D + b]\) in <code>window</code>, the
+share of its days that falls in period \(t\), e.g.
 \(C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
     \alpha_{\mathrm{holiday}}\,\mathrm{HOL}_t\), where \(\mathrm{PRE}_t(w)\)
 is the share of the \(w\) days before the holiday and
@@ -138,11 +142,11 @@ automatically and its effect may change from one occurrence to the next.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">calvar_classic</span><span class="op">(</span></span>
 <span>  <span class="va">y</span>,</span>
 <span>  <span class="va">dates</span>,</span>
-<span>  trend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"deterministic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>,</span>
-<span>  season <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dummy"</span>, <span class="st">"fourier"</span>, <span class="st">"stochastic"</span><span class="op">)</span>,</span>
+<span>  trend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"linear"</span>, <span class="st">"stochastic"</span><span class="op">)</span>,</span>
+<span>  season <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dummies"</span>, <span class="st">"fourier"</span>, <span class="st">"sarima"</span><span class="op">)</span>,</span>
 <span>  K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">frequency</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span> <span class="op">-</span> <span class="fl">1</span>,</span>
 <span>  lambda <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dummy"</span>, <span class="st">"leadlag"</span>, <span class="st">"window"</span><span class="op">)</span>,</span>
+<span>  design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"month"</span>, <span class="st">"leadlag"</span>, <span class="st">"window"</span><span class="op">)</span>,</span>
 <span>  window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="st">"auto"</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  window_grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">14</span>, <span class="fl">21</span>, <span class="fl">28</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -164,11 +168,13 @@ the series and the period to be forecast; a warning is given otherwise.</p></dd>
 
 
 <dt id="arg-trend">trend<a class="anchor" aria-label="anchor" href="#arg-trend"></a></dt>
-<dd><p><code>"deterministic"</code> or <code>"stochastic"</code>.</p></dd>
+<dd><p><code>"linear"</code> (a linear trend regressor) or <code>"stochastic"</code>
+(differencing).</p></dd>
 
 
 <dt id="arg-season">season<a class="anchor" aria-label="anchor" href="#arg-season"></a></dt>
-<dd><p><code>"dummy"</code>, <code>"fourier"</code> or <code>"stochastic"</code>.</p></dd>
+<dd><p><code>"dummies"</code> (seasonal dummies), <code>"fourier"</code> (Fourier terms) or
+<code>"sarima"</code> (seasonal ARIMA errors).</p></dd>
 
 
 <dt id="arg-k">K<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
@@ -182,8 +188,8 @@ so the holiday effect is additive.</p></dd>
 
 
 <dt id="arg-design">design<a class="anchor" aria-label="anchor" href="#arg-design"></a></dt>
-<dd><p>Calendar design: <code>"dummy"</code> (default), <code>"leadlag"</code> or
-<code>"window"</code>.</p></dd>
+<dd><p>Holiday design: <code>"month"</code> (holiday-month dummy, default),
+<code>"leadlag"</code> (lead and lag dummies) or <code>"window"</code> (proportional windows).</p></dd>
 
 
 <dt id="arg-window">window<a class="anchor" aria-label="anchor" href="#arg-window"></a></dt>
@@ -214,19 +220,35 @@ and <a href="forecast.calvar_classic.html">forecast()</a>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The six structures of the classical approach combine a trend and
-a seasonal component:</p><table class="table table"><tr><td>model</td><td>trend</td><td>seasonality</td></tr><tr><td>m1</td><td>deterministic</td><td>dummy</td></tr><tr><td>m2</td><td>deterministic</td><td>Fourier</td></tr><tr><td>m3</td><td>stochastic</td><td>dummy</td></tr><tr><td>m4</td><td>stochastic</td><td>Fourier</td></tr><tr><td>m5</td><td>deterministic</td><td>stochastic (seasonal ARIMA)</td></tr><tr><td>m6</td><td>stochastic</td><td>stochastic (seasonal ARIMA)</td></tr></table><p>"Deterministic" adds the linear trend regressor \(\beta_1 t\);
-"stochastic" leaves the trend to differencing. In both cases the ARIMA
-orders, including the order of differencing, are chosen by
-<code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>. Seasonal dummies use the last season (December)
-as reference.</p>
+    <p>The trend and the seasonal component combine into six
+structures, named by their parts:</p><table class="table table"><tr><td>name</td><td>trend</td><td>seasonality</td></tr><tr><td><code>linear_dummies</code></td><td>linear</td><td>seasonal dummies</td></tr><tr><td><code>linear_fourier</code></td><td>linear</td><td>Fourier terms</td></tr><tr><td><code>stochastic_dummies</code></td><td>stochastic (differencing)</td><td>seasonal dummies</td></tr><tr><td><code>stochastic_fourier</code></td><td>stochastic</td><td>Fourier terms</td></tr><tr><td><code>linear_sarima</code></td><td>linear</td><td>seasonal ARIMA errors</td></tr><tr><td><code>stochastic_sarima</code></td><td>stochastic</td><td>seasonal ARIMA errors</td></tr></table><p>A linear trend adds the regressor \(\beta_1 t\); a stochastic trend is
+left to differencing. In both cases the ARIMA orders, including the order
+of differencing, are chosen by <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>. Seasonal dummies
+use the last season (December) as reference. Each part is standard:
+regression with ARIMA errors for holiday effects (Bell and Hillmer, 1983;
+Findley et al., 1998), seasonal dummies and Fourier terms in dynamic
+regression (Hyndman and Athanasopoulos, 2021) and time series regression
+with holiday dummies (Lee, Suhartono and Hamzah, 2010). The earlier
+names of the arguments (<code>"deterministic"</code>, <code>"dummy"</code>, <code>"stochastic"</code> for
+the seasonality) are still accepted.</p>
 <p>With <code>design = "window"</code>, a window given as <code>"auto"</code> (by default the
 <code>before</code> window) is chosen by AICc among \([D - w, D - 1]\) for \(w\)
 in <code>window_grid</code>, with all other choices fixed.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
+    <p>Liu, L.-M. (1980). Analysis of time series with calendar effects.
+<em>Management Science</em>, 26(1), 106-112. <a href="https://doi.org/10.1287/mnsc.26.1.106" class="external-link">doi:10.1287/mnsc.26.1.106</a></p>
+<p>Cleveland, W. S. and Devlin, S. J. (1982). Calendar effects in monthly
+time series: modeling and adjustment. <em>Journal of the American Statistical
+Association</em>, 77(379), 520-528.</p>
+<p>Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C. and Chen, B.-C.
+(1998). New capabilities and methods of the X-12-ARIMA seasonal-adjustment
+program. <em>Journal of Business &amp; Economic Statistics</em>, 16(2), 127-152.
+<a href="https://doi.org/10.1080/07350015.1998.10524743" class="external-link">doi:10.1080/07350015.1998.10524743</a></p>
+<p>Hyndman, R. J. and Athanasopoulos, G. (2021). <em>Forecasting: Principles and
+Practice</em> (3rd ed.). OTexts. <a href="https://otexts.com/fpp3/" class="external-link">https://otexts.com/fpp3/</a></p>
+<p>Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
 variation. <em>Journal of the American Statistical Association</em>, 78(383),
 526-534. <a href="https://doi.org/10.1080/01621459.1983.10478005" class="external-link">doi:10.1080/01621459.1983.10478005</a></p>
 <p>Lee, M. H., Suhartono and Hamzah, N. A. (2010). Calendar variation model
@@ -244,15 +266,15 @@ based on ARIMAX for forecasting sales data with Ramadhan effect.
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">y</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></span><span class="op">(</span><span class="va">sapi</span>, start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2012</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">m3</span>  <span class="op">&lt;-</span> <span class="fu">calvar_classic</span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"dummy"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">m3</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + dummy seasonality </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar design: holiday dummy </span>
+<span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu">calvar_classic</span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"dummies"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">m</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + seasonal dummies </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar design: holiday-month dummy </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Regression with ARIMA(0,1,2) errors | AICc = 1119 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects (same every year, original scale):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     term estimate    se</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  holiday     43.3 1.848</span>
-<span class="r-in"><span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">m3</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">m</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Point Forecast     Lo 80    Hi 80     Lo 95    Hi 95</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Dec 2025       16.52016  8.023296 25.01703  3.525328 29.51499</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Jan 2026       17.15412  8.656851 25.65139  4.158669 30.14957</span>
@@ -269,8 +291,8 @@ based on ARIMAX for forecasting sales data with Ramadhan effect.
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># lead-lag dummies and proportional windows (14 days before, holiday + 3)</span></span></span>
 <span class="r-in"><span><span class="fu">calvar_classic</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>, <span class="st">"stochastic"</span>, <span class="st">"dummy"</span>, design <span class="op">=</span> <span class="st">"leadlag"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + dummy seasonality </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar design: lead-lag dummies (period before, of and after the holiday) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + seasonal dummies </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Calendar design: lead and lag dummies (period before, of and after the holiday) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Regression with ARIMA(2,1,1) errors | AICc = 1825.3 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects (same every year, original scale):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     term estimate    se</span>
@@ -279,7 +301,7 @@ based on ARIMAX for forecasting sales data with Ramadhan effect.
 <span class="r-out co"><span class="r-pr">#&gt;</span>    after    6.661 1.550</span>
 <span class="r-in"><span><span class="fu">calvar_classic</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>, <span class="st">"stochastic"</span>, <span class="st">"dummy"</span>, design <span class="op">=</span> <span class="st">"window"</span>,</span></span>
 <span class="r-in"><span>               window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + dummy seasonality </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Classical calendar variation model: stochastic trend + seasonal dummies </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Regression with ARIMA(3,1,3) errors | AICc = 1767.8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects (same every year, original scale):</span>

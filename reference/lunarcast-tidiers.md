@@ -88,8 +88,10 @@ head(tidy(fit))
 glance(fit)
 #>   nobs     sigma2   logLik       AIC      AICc       BIC
 #> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129
-#>                                 model         structure holidays lambda
-#> 1 Regression with ARIMA(1,1,1) errors stochastic + none     adha      0
+#>                                 model                         structure
+#> 1 Regression with ARIMA(1,1,1) errors stochastic trend + no seasonality
+#>   holidays lambda
+#> 1     adha      0
 head(augment(fit))
 #>         date .observed  .fitted        .resid        .innov
 #> 1 2012-01-01        17 16.95190  4.809643e-02  2.833212e-03
