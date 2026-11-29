@@ -80,14 +80,21 @@ res <- rbind(cbind(series = "exports", holdout(china_trade[, "exports"], cny, 24
              cbind(series = "imports", holdout(china_trade[, "imports"], cny, 24)))
 knitr::kable(res, digits = 1, col.names = c("Series", "Model", "RMSE, all months",
                                             "RMSE, holiday months"))
+best <- function(s, col) {
+  r <- res[res$series == s, ]
+  r$model[which.min(r[[col]])]
+}
 ```
 
-In this test the classical model on the original scale has the smallest
-overall error for exports. Both log-scale models, lunarcast and the seasonal
-ARIMA model, extrapolated the fast growth of 2010 and 2011 into 2012 and 2013,
-when trade slowed down; the holiday effect itself is the same in all models.
-For data with a strong trend it is worth comparing the scales, for example
-with `lambda = NULL` (additive effects on the original scale) in `lunarcast()`.
+The results are mixed. Over all months the smallest error is that of the
+`r best("exports", "all")` for exports and of the `r best("imports", "all")`
+for imports; in the New Year months it is that of the
+`r best("exports", "holiday")` for exports and of the
+`r best("imports", "holiday")` for imports. With two New Years in the test
+period such comparisons are noisy. The classical model is fitted on the
+original scale and the other two on the log scale; for series with a strong
+trend it is worth comparing both, for example with `lambda = NULL` (additive
+effects on the original scale) in `lunarcast()`.
 
 For seasonal adjustment rather than forecasting, X-13ARIMA-SEATS offers
 Chinese New Year regressors through `genhol()` in the R package seasonal

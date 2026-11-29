@@ -66,14 +66,20 @@ holiday_dates("idul_fitri", years = 2025:2030, details = TRUE)
 
 The other Islamic holidays follow the Umm al-Qura calendar of Saudi Arabia.
 The day of Eid is decided by moon sighting in every country, so the dates of
-two countries can differ by one day. Indonesia and Saudi Arabia, for example,
-agreed in about half of the years since 2004:
+two countries can differ by a day. Indonesia compared with the Umm al-Qura
+calendar:
 
 ```{r eid-compare}
 fitri_id <- holiday_dates("idul_fitri", years = 2004:2026)
 fitri_uq <- holiday_dates("eid_al_fitr", years = 2004:2026)
 table(`Indonesia minus Umm al-Qura (days)` = as.numeric(fitri_id - fitri_uq))
 ```
+
+The dates agree in `r sum(fitri_id == fitri_uq)` of the `r length(fitri_id)`
+years from 2004 to 2026; in the other years Eid al-Fitr in Indonesia fell
+`r paste(sort(unique(abs(as.numeric(fitri_id - fitri_uq)[fitri_id != fitri_uq]))), collapse = " or ")`
+day(s) later. For an Indonesian series the official Indonesian dates are the
+right choice.
 
 The Chinese, Korean and Vietnamese calendars use the same rules but the time
 zones of Beijing, Seoul and Hanoi. A new moon shortly before midnight in one

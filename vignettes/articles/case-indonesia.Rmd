@@ -79,10 +79,12 @@ knitr::kable(summ, col.names = c("Keyword", "Window (days)", "Effect",
 The window is given in days relative to the holiday: `[-28, +0]` covers the
 last four weeks of Ramadan and Eid itself. The ratio is the factor by which
 the holiday multiplies the usual level of a month that contains the whole
-window. Searches for the holiday itself and for its dishes rise many times,
-those for clothing and dates about two to three times. For Eid al-Fitr, most
-keywords have windows that start well before the holiday: people search for
-what they need during Ramadan.
+window; for an effect that differs between occurrences it is the effect of
+the latest one. The ratios range from
+`r round(min(summ$ratio), 1)` (`r summ$keyword[which.min(summ$ratio)]`) to
+`r round(max(summ$ratio), 1)` (`r summ$keyword[which.max(summ$ratio)]`). For
+Eid al-Fitr the windows start two to four weeks before the holiday: people
+search for what they need during Ramadan.
 
 Where the effect differs between occurrences, `autoplot()` shows how it has
 changed and what lunarcast expects for the next Eid:
@@ -124,11 +126,11 @@ best_hol <- tapply(seq_len(nrow(res)), res$keyword, function(i) res$model[i][whi
 ```
 
 lunarcast has the smallest error over all months for
-`r sum(best_all == "lunarcast")` of the seven keywords and the smallest error
-in the holiday months for `r sum(best_hol == "lunarcast")`. It does best
-where the effect changes from year to year or is spread over two months,
-which the classical dummy cannot represent; where the peak is stable and the
-holiday stays in the same month, a classical or seasonal ARIMA model can be
-just as good. Two Eids are a small test, so these numbers vary from period
+`r sum(best_all == "lunarcast")` of the seven keywords
+(`r paste(names(best_all)[best_all == "lunarcast"], collapse = ", ")`) and the
+smallest error in the holiday months for `r sum(best_hol == "lunarcast")`
+(`r paste(names(best_hol)[best_hol == "lunarcast"], collapse = ", ")`). For
+the other keywords the classical or the seasonal ARIMA model forecast better
+in this period. Two Eids are a small test, so these numbers vary from period
 to period; the [rolling-origin evaluation of sapi](classic-vs-lunarcast.html)
 over fourteen years is a more reliable comparison.

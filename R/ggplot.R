@@ -69,11 +69,12 @@ autoplot.lunarcast <- function(object, holiday = NULL, level = 95, ...) {
   pal <- c("estimated effect" = "#2c5d8f", "forecast of the next effect" = "#d95f02")
   p <- ggplot2::ggplot(df, ggplot2::aes(.data$event, .data$value)) +
     ggplot2::geom_hline(yintercept = g(0), linetype = "dotted", colour = "grey45") +
-    ggplot2::geom_line(data = df[df$type == "estimated effect", ], colour = "grey70") +
+    ggplot2::geom_line(data = df[df$type == "estimated effect", ], colour = "grey70",
+                       na.rm = TRUE) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = .data$lower, ymax = .data$upper,
-                                         colour = .data$type)) +
+                                         colour = .data$type), na.rm = TRUE) +
     ggplot2::geom_point(ggplot2::aes(colour = .data$type, shape = .data$type),
-                        size = 2.2, fill = "white", stroke = 1) +
+                        size = 2.2, fill = "white", stroke = 1, na.rm = TRUE) +
     ggplot2::scale_colour_manual(values = pal, drop = FALSE) +
     ggplot2::scale_shape_manual(values = c(16, 21), drop = FALSE) +
     ggplot2::labs(x = NULL, y = if (lg) "Effect (ratio to the usual level)" else "Effect",
