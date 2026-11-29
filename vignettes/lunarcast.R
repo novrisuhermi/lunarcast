@@ -22,9 +22,13 @@ w <- holiday_window(adha, window = c(-3, 7), y = sapi)
 window(w, start = c(2020, 6), end = c(2020, 9))
 
 ## ----auto, eval = FALSE-------------------------------------------------------
-# hol <- list(adha  = holiday_dates("idul_adha"),
-#             fitri = holiday_dates("idul_fitri"))
-# fit <- lunarcast(sapi, hol)   # fully automatic, about a minute
+# fit <- lunarcast(sapi)                          # tries one holiday of every calendar
+# fit <- lunarcast(sapi, country = "Indonesia")   # the moving holidays of Indonesia
+
+## ----detect-------------------------------------------------------------------
+country_holidays("Indonesia")
+found <- lunarcast(sapi, country = "Indonesia", trend = "stochastic", season = "none")
+found
 
 ## ----fit----------------------------------------------------------------------
 hol <- list(adha  = holiday_dates("idul_adha"),
@@ -52,8 +56,8 @@ sc <- forecast(fit, h = 13, level2 = list(adha = log(2)))
 round(cbind(model = fc$mean, scenario = sc$mean)[5:7, ], 1)
 
 ## ----classic------------------------------------------------------------------
-m6 <- calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic")
-m6
+classic <- calvar_classic(sapi, adha, trend = "stochastic", season = "sarima")
+classic
 
 ## ----classic-window-----------------------------------------------------------
 calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
@@ -62,7 +66,7 @@ calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
 
 ## ----tidy---------------------------------------------------------------------
 head(tidy(fit))
-glance(fit)[, c("nobs", "AICc", "model", "structure")]
+glance(fit)[, c("nobs", "AICc", "errors", "structure")]
 aug <- augment(fit)
 head(aug)
 
@@ -84,7 +88,7 @@ all.equal(holiday_effects(fit_tbl), holiday_effects(fit))
 
 ## ----rolling, eval = FALSE----------------------------------------------------
 # models <- list(
-#   classic_m6 = function(y, h)
+#   classic = function(y, h)
 #     forecast(calvar_classic(y, adha, "stochastic", "stochastic"), h = h)$mean,
 #   lunarcast  = function(y, h) forecast(lunarcast(y, hol), h = h)$mean
 # )

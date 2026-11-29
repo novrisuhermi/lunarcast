@@ -386,22 +386,23 @@ the month that contains the holiday:</p>
 <p><span class="math display">\[Y_t = \underbrace{\beta_0 + \beta_1
 t}_{\text{trend}} + \underbrace{S_t}_{\text{seasonality}}
       + \underbrace{\alpha V_t}_{\text{holiday}} +
-\underbrace{N_t}_{\text{ARIMA error}},
-\qquad V_t = \begin{cases} 1 &amp; \text{if month } t \text{ contains
-the holiday,}\\ 0 &amp; \text{otherwise.} \end{cases}\]</span></p>
+\underbrace{N_t}_{\text{ARIMA error}},\]</span></p>
+<p><span class="math display">\[V_t = \begin{cases} 1 &amp; \text{if
+month } t \text{ contains the holiday,}\\ 0 &amp; \text{otherwise.}
+\end{cases}\]</span></p>
 <p>The trend is either <em>deterministic</em> (the regressor <span class="math inline">\(\beta_1 t\)</span>) or <em>stochastic</em>
 (differencing in <span class="math inline">\(N_t\)</span>). The
 seasonality is a set of monthly dummies, Fourier terms <span class="math inline">\(\sum_{k=1}^{K}\{a_k \sin(2\pi k t/12) + b_k
 \cos(2\pi k t/12)\}\)</span>, or a seasonal ARIMA error. Crossing the
-two choices gives six structures, m1 to m6, available in
+two choices gives six structures, available in
 <code>calvar_classic()</code> and <code>calvar_classic_all()</code>.</p>
 <p>Two other calendar designs are common in applied work and are
 available through the argument <code>design</code>:</p>
 <ul>
-<li><strong>Lead–lag dummies</strong> (<code>design = &quot;leadlag&quot;</code>):
-separate dummies for the month before, the month of and the month after
-the holiday, <span class="math inline">\(\alpha_{-1} V_{t+1} + \alpha_0
-V_t + \alpha_{+1} V_{t-1}\)</span>.</li>
+<li><strong>Lead and lag dummies</strong>
+(<code>design = &quot;leadlag&quot;</code>): separate dummies for the month
+before, the month of and the month after the holiday, <span class="math inline">\(\alpha_{-1} V_{t+1} + \alpha_0 V_t + \alpha_{+1}
+V_{t-1}\)</span>.</li>
 <li><strong>Proportional windows</strong>
 (<code>design = &quot;window&quot;</code>; Bell and Hillmer, 1983; Lin and Liu,
 2003): the share of the days of a window that falls in month <span class="math inline">\(t\)</span>. For Eid al-Adha the default uses a
@@ -410,13 +411,11 @@ holiday, when the sacrificial animals are bought, and one for the
 holiday and the three tasyrik days:</li>
 </ul>
 <p><span class="math display">\[\alpha_{\text{before}}\,\mathrm{PRE}_t(w) +
-\alpha_{\text{holiday}}\,\mathrm{HOL}_t,
-\qquad
-\mathrm{PRE}_t(w) = \frac{\#\{\text{days of } [D - w,\, D - 1] \text{ in
-month } t\}}{w},
-\qquad
-\mathrm{HOL}_t = \frac{\#\{\text{days of } [D,\, D + 3] \text{ in month
-} t\}}{4}.\]</span></p>
+\alpha_{\text{holiday}}\,\mathrm{HOL}_t,\]</span></p>
+<p><span class="math display">\[\mathrm{PRE}_t(w) = \frac{\#\{\text{days
+of } [D - w,\, D - 1] \text{ in month } t\}}{w},\]</span></p>
+<p><span class="math display">\[\mathrm{HOL}_t = \frac{\#\{\text{days of
+} [D,\, D + 3] \text{ in month } t\}}{4}.\]</span></p>
 <p>The length <span class="math inline">\(w\)</span> is chosen by AICc
 from 7, 14, 21 and 28 days. The three designs crossed with the six
 structures give 18 models:
@@ -516,8 +515,9 @@ the level of the month is multiplied by <span class="math inline">\(1 +
 (e^{\alpha} - 1)\,w\)</span>. On the log scale this is achieved with the
 regressor</p>
 <p><span class="math display">\[\tilde w = \frac{\log\{1 + (e^{\alpha} -
-1)\,w\}}{\alpha},
-\qquad \alpha\,\tilde w = \log\{1 + (e^{\alpha} - 1)\,w\}.\]</span></p>
+1)\,w\}}{\alpha},\]</span></p>
+<p><span class="math display">\[\alpha\,\tilde w = \log\{1 + (e^{\alpha}
+- 1)\,w\}.\]</span></p>
 <p>For example, if the full effect triples the level (<span class="math inline">\(e^{\alpha} = 3\)</span>) and 64% of the window is
 in August, August rises by <span class="math inline">\(1 + 2 \times 0.64
 = 2.28\)</span> times, not by <span class="math inline">\(3^{0.64} =
@@ -611,10 +611,9 @@ estimated effect is the true effect plus an estimation error with the
 standard error from level 1, and the true effect follows a random
 walk,</p>
 <p><span class="math display">\[\hat\alpha_{hj} = \alpha_{hj} + e_{hj},
-\quad e_{hj} \sim N(0, \mathrm{se}_{hj}^2),
-\qquad
-\alpha_{hj} = \alpha_{h,j-1} + \eta_{hj}, \quad \eta_{hj} \sim N(0,
-q_h).\]</span></p>
+\quad e_{hj} \sim N(0, \mathrm{se}_{hj}^2),\]</span></p>
+<p><span class="math display">\[\alpha_{hj} = \alpha_{h,j-1} +
+\eta_{hj}, \quad \eta_{hj} \sim N(0, q_h).\]</span></p>
 <p>The Kalman filter gives the forecast of the next effect, in which
 precisely estimated occurrences count more, and its variance; <span class="math inline">\(q_h\)</span> is estimated by maximum likelihood
 (Harvey, 1989).</p>
@@ -633,8 +632,8 @@ seasonal ARIMA errors. Three design choices matter.</p>
 <ul>
 <li><strong>Dummies are Fourier terms.</strong> With <span class="math inline">\(K = s/2\)</span> (six for monthly data) the
 Fourier terms span exactly the same space as <span class="math inline">\(s - 1\)</span> seasonal dummies, so the dummy and
-Fourier models are nested. This is why m1 and m2 (or m3 and m4) of the
-classical approach give almost the same fit with <span class="math inline">\(K = 5\)</span>.</li>
+Fourier models are nested. This is why a model with Fourier terms comes
+close to one with dummies when the number of harmonics approaches <span class="math inline">\(s/2\)</span>.</li>
 <li><strong>The calendar comes first.</strong> The windows and effect
 types are selected before the seasonal structure. With a poor calendar
 component, a seasonal ARMA error absorbs the holiday misfit and looks
@@ -691,8 +690,9 @@ z_{T+\ell})\)</span>, which is the median of the forecast distribution,
 and the forecast variance on the log scale is</p>
 <p><span class="math display">\[\mathrm{Var}(\hat z_{T+\ell}) =
 \sigma^2_{\ell}
-  + \sum_{m} m\,v_g\; d(\hat\alpha_{h,J+m}, w_{h,J+m,T+\ell})^2,
-\qquad v_g = \widehat{\mathrm{MSE}}_g -
+  + \sum_{m} m\,v_g\; d(\hat\alpha_{h,J+m},
+w_{h,J+m,T+\ell})^2,\]</span></p>
+<p><span class="math display">\[v_g = \widehat{\mathrm{MSE}}_g -
 \overline{\mathrm{se}^2},\]</span></p>
 <p>the ARIMA variance plus the uncertainty of the effect of each new
 occurrence <span class="math inline">\(m\)</span> in that month, carried
@@ -734,16 +734,22 @@ regressors of <code>calvar_classic(design = &quot;window&quot;)</code>.</p>
 <div id="the-algorithm-in-one-list" class="section level2">
 <h2>11. The algorithm in one list</h2>
 <p><code>lunarcast()</code> runs these steps:</p>
-<ol style="list-style-type: decimal">
+<ol start="0" style="list-style-type: decimal">
+<li>Take the candidate holidays: those given, the moving holidays of
+<code>country</code>, or one holiday of every calendar.</li>
 <li>Choose a preliminary trend type with KPSS tests on the series
 adjusted for a simple calendar.</li>
 <li>For every holiday, choose a constant or two-level effect by
 AICc.</li>
-<li>For every holiday, choose the window <span class="math inline">\((a_h, b_h)\)</span> on a grid by AICc.</li>
+<li>For every holiday, choose the window <span class="math inline">\((a_h, b_h)\)</span> on a grid by AICc, and keep
+the holiday only if it lowers the AICc by at least <code>detect</code>
+(10) compared with the model without it, with a fixed seasonal pattern
+in both.</li>
 <li>Optionally, detect outliers outside the two-level holiday
 periods.</li>
 <li>Choose the trend type with KPSS tests and the seasonal structure by
-calendar-aware cross-validation with the one-standard-error rule.</li>
+calendar-aware cross-validation with the one-standard-error rule (by
+AICc for weekly and finer data; see the article on frequencies).</li>
 <li>Fit the final model by maximum likelihood, with the ARIMA order
 chosen by <code>auto.arima()</code> and Gauss–Newton iterations for the
 log-scale mapping of the window shares.</li>

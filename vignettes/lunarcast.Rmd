@@ -89,13 +89,30 @@ chooses the window.
 
 ## Step 3: fit the model
 
-The automatic model needs only the series and the holiday dates:
+The automatic model needs only the series; lunarcast also finds the
+holidays:
 
 ```{r auto, eval = FALSE}
-hol <- list(adha  = holiday_dates("idul_adha"),
-            fitri = holiday_dates("idul_fitri"))
-fit <- lunarcast(sapi, hol)   # fully automatic, about a minute
+fit <- lunarcast(sapi)                          # tries one holiday of every calendar
+fit <- lunarcast(sapi, country = "Indonesia")   # the moving holidays of Indonesia
 ```
+
+Giving the country is better when you know it: lunarcast then tries the
+moving holidays of that country, given by `country_holidays("Indonesia")`,
+with their official dates where the package has them (the Indonesian dates
+of Eid, for example, differ from the Umm al-Qura dates in some years). It
+keeps a holiday only if it lowers the
+AICc by at least 10 compared with the same model without it; the printed
+summary lists the holidays that were found and those that were not. With the
+trend and seasonality fixed this step takes seconds:
+
+```{r detect}
+country_holidays("Indonesia")
+found <- lunarcast(sapi, country = "Indonesia", trend = "stochastic", season = "none")
+found
+```
+
+For `sapi` both Eids are found, and the Chinese New Year and Easter are not.
 
 It chooses the window and the type of effect of every holiday, the trend and
 the seasonal structure. For `sapi` it selects a window from 3 days before to
@@ -187,11 +204,12 @@ faster.
 ## The classical model
 
 The classical calendar variation model, with a dummy for the holiday month
-and the same effect every year, is available in the six structures m1 to m6:
+and the same effect every year, is available in six trend and seasonal
+structures, for example with a stochastic trend and seasonal ARIMA errors:
 
 ```{r classic}
-m6 <- calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic")
-m6
+classic <- calvar_classic(sapi, adha, trend = "stochastic", season = "sarima")
+classic
 ```
 
 Besides the holiday-month dummy, the classical model has two other calendar
@@ -223,7 +241,7 @@ into data frames, as the broom package does for other models:
 
 ```{r tidy}
 head(tidy(fit))
-glance(fit)[, c("nobs", "AICc", "model", "structure")]
+glance(fit)[, c("nobs", "AICc", "errors", "structure")]
 aug <- augment(fit)
 head(aug)
 ```
@@ -261,7 +279,7 @@ the yearly RMSEs.
 
 ```{r rolling, eval = FALSE}
 models <- list(
-  classic_m6 = function(y, h)
+  classic = function(y, h)
     forecast(calvar_classic(y, adha, "stochastic", "stochastic"), h = h)$mean,
   lunarcast  = function(y, h) forecast(lunarcast(y, hol), h = h)$mean
 )
