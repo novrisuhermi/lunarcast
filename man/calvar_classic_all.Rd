@@ -16,7 +16,8 @@ calvar_classic_all(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly \code{ts} covering at least three years.}
+\item{y}{Monthly or quarterly \code{ts} (or a tsibble with one series) covering
+at least three years.}
 
 \item{dates}{\code{Date} vector of holiday occurrences. The dates should cover
 the series and the period to be forecast; a warning is given otherwise.}

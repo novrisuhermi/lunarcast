@@ -4,23 +4,27 @@
 \alias{easter_dates}
 \title{Dates of Easter and related moveable feasts}
 \usage{
-easter_dates(years, offset = 0)
+easter_dates(years, offset = 0, type = c("western", "orthodox"))
 }
 \arguments{
 \item{years}{Integer vector of years (1583 or later).}
 
 \item{offset}{Days relative to Easter Sunday.}
+
+\item{type}{\code{"western"} (default) or \code{"orthodox"}.}
 }
 \value{
 A \code{Date} vector.
 }
 \description{
 Easter Sunday in the Gregorian calendar, computed with the anonymous
-Gregorian algorithm (Meeus/Jones/Butcher). Related holidays follow from an
-offset in days: \code{-2} for Good Friday, \code{39} for Ascension Day and \code{49} for
-Pentecost.
+Gregorian algorithm (Meeus/Jones/Butcher), or Orthodox Easter, computed
+with the Julian computus and converted to the Gregorian calendar. Related
+holidays follow from an offset in days: \code{-2} for Good Friday, \code{39} for
+Ascension Day and \code{49} for Pentecost.
 }
 \examples{
 easter_dates(2024:2027)
 easter_dates(2024:2027, offset = -2)   # Good Friday
+easter_dates(2024:2027, type = "orthodox")
 }

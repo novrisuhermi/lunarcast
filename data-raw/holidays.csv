@@ -1,0 +1,2244 @@
+holiday,date,calendar_year,status,source,close_call
+chinese_new_year,1950-02-17,4647,calendar,Chinese calendar,FALSE
+chinese_new_year,1951-02-06,4648,calendar,Chinese calendar,FALSE
+chinese_new_year,1952-01-27,4649,calendar,Chinese calendar,FALSE
+chinese_new_year,1953-02-14,4650,calendar,Chinese calendar,FALSE
+chinese_new_year,1954-02-03,4651,calendar,Chinese calendar,FALSE
+chinese_new_year,1955-01-24,4652,calendar,Chinese calendar,FALSE
+chinese_new_year,1956-02-12,4653,calendar,Chinese calendar,FALSE
+chinese_new_year,1957-01-31,4654,calendar,Chinese calendar,FALSE
+chinese_new_year,1958-02-18,4655,calendar,Chinese calendar,FALSE
+chinese_new_year,1959-02-08,4656,calendar,Chinese calendar,FALSE
+chinese_new_year,1960-01-28,4657,calendar,Chinese calendar,FALSE
+chinese_new_year,1961-02-15,4658,calendar,Chinese calendar,FALSE
+chinese_new_year,1962-02-05,4659,calendar,Chinese calendar,FALSE
+chinese_new_year,1963-01-25,4660,calendar,Chinese calendar,FALSE
+chinese_new_year,1964-02-13,4661,calendar,Chinese calendar,FALSE
+chinese_new_year,1965-02-02,4662,calendar,Chinese calendar,FALSE
+chinese_new_year,1966-01-21,4663,calendar,Chinese calendar,FALSE
+chinese_new_year,1967-02-09,4664,calendar,Chinese calendar,FALSE
+chinese_new_year,1968-01-30,4665,calendar,Chinese calendar,FALSE
+chinese_new_year,1969-02-17,4666,calendar,Chinese calendar,FALSE
+chinese_new_year,1970-02-06,4667,calendar,Chinese calendar,FALSE
+chinese_new_year,1971-01-27,4668,calendar,Chinese calendar,FALSE
+chinese_new_year,1972-02-15,4669,calendar,Chinese calendar,FALSE
+chinese_new_year,1973-02-03,4670,calendar,Chinese calendar,FALSE
+chinese_new_year,1974-01-23,4671,calendar,Chinese calendar,FALSE
+chinese_new_year,1975-02-11,4672,calendar,Chinese calendar,FALSE
+chinese_new_year,1976-01-31,4673,calendar,Chinese calendar,FALSE
+chinese_new_year,1977-02-18,4674,calendar,Chinese calendar,FALSE
+chinese_new_year,1978-02-07,4675,calendar,Chinese calendar,FALSE
+chinese_new_year,1979-01-28,4676,calendar,Chinese calendar,FALSE
+chinese_new_year,1980-02-16,4677,calendar,Chinese calendar,FALSE
+chinese_new_year,1981-02-05,4678,calendar,Chinese calendar,FALSE
+chinese_new_year,1982-01-25,4679,calendar,Chinese calendar,FALSE
+chinese_new_year,1983-02-13,4680,calendar,Chinese calendar,FALSE
+chinese_new_year,1984-02-02,4681,calendar,Chinese calendar,FALSE
+chinese_new_year,1985-02-20,4682,calendar,Chinese calendar,FALSE
+chinese_new_year,1986-02-09,4683,calendar,Chinese calendar,FALSE
+chinese_new_year,1987-01-29,4684,calendar,Chinese calendar,FALSE
+chinese_new_year,1988-02-17,4685,calendar,Chinese calendar,FALSE
+chinese_new_year,1989-02-06,4686,calendar,Chinese calendar,FALSE
+chinese_new_year,1990-01-27,4687,calendar,Chinese calendar,FALSE
+chinese_new_year,1991-02-15,4688,calendar,Chinese calendar,FALSE
+chinese_new_year,1992-02-04,4689,calendar,Chinese calendar,FALSE
+chinese_new_year,1993-01-23,4690,calendar,Chinese calendar,FALSE
+chinese_new_year,1994-02-10,4691,calendar,Chinese calendar,FALSE
+chinese_new_year,1995-01-31,4692,calendar,Chinese calendar,FALSE
+chinese_new_year,1996-02-19,4693,calendar,Chinese calendar,FALSE
+chinese_new_year,1997-02-07,4694,calendar,Chinese calendar,FALSE
+chinese_new_year,1998-01-28,4695,calendar,Chinese calendar,FALSE
+chinese_new_year,1999-02-16,4696,calendar,Chinese calendar,FALSE
+chinese_new_year,2000-02-05,4697,calendar,Chinese calendar,FALSE
+chinese_new_year,2001-01-24,4698,calendar,Chinese calendar,FALSE
+chinese_new_year,2002-02-12,4699,calendar,Chinese calendar,FALSE
+chinese_new_year,2003-02-01,4700,calendar,Chinese calendar,FALSE
+chinese_new_year,2004-01-22,4701,calendar,Chinese calendar,FALSE
+chinese_new_year,2005-02-09,4702,calendar,Chinese calendar,FALSE
+chinese_new_year,2006-01-29,4703,calendar,Chinese calendar,FALSE
+chinese_new_year,2007-02-18,4704,calendar,Chinese calendar,FALSE
+chinese_new_year,2008-02-07,4705,calendar,Chinese calendar,FALSE
+chinese_new_year,2009-01-26,4706,calendar,Chinese calendar,FALSE
+chinese_new_year,2010-02-14,4707,calendar,Chinese calendar,FALSE
+chinese_new_year,2011-02-03,4708,calendar,Chinese calendar,FALSE
+chinese_new_year,2012-01-23,4709,calendar,Chinese calendar,FALSE
+chinese_new_year,2013-02-10,4710,calendar,Chinese calendar,FALSE
+chinese_new_year,2014-01-31,4711,calendar,Chinese calendar,FALSE
+chinese_new_year,2015-02-19,4712,calendar,Chinese calendar,FALSE
+chinese_new_year,2016-02-08,4713,calendar,Chinese calendar,FALSE
+chinese_new_year,2017-01-28,4714,calendar,Chinese calendar,FALSE
+chinese_new_year,2018-02-16,4715,calendar,Chinese calendar,FALSE
+chinese_new_year,2019-02-05,4716,calendar,Chinese calendar,FALSE
+chinese_new_year,2020-01-25,4717,calendar,Chinese calendar,FALSE
+chinese_new_year,2021-02-12,4718,calendar,Chinese calendar,FALSE
+chinese_new_year,2022-02-01,4719,calendar,Chinese calendar,FALSE
+chinese_new_year,2023-01-22,4720,calendar,Chinese calendar,FALSE
+chinese_new_year,2024-02-10,4721,calendar,Chinese calendar,FALSE
+chinese_new_year,2025-01-29,4722,calendar,Chinese calendar,FALSE
+chinese_new_year,2026-02-17,4723,calendar,Chinese calendar,FALSE
+chinese_new_year,2027-02-06,4724,calendar,Chinese calendar,FALSE
+chinese_new_year,2028-01-26,4725,calendar,Chinese calendar,FALSE
+chinese_new_year,2029-02-13,4726,calendar,Chinese calendar,FALSE
+chinese_new_year,2030-02-03,4727,calendar,Chinese calendar,FALSE
+chinese_new_year,2031-01-23,4728,calendar,Chinese calendar,FALSE
+chinese_new_year,2032-02-11,4729,calendar,Chinese calendar,FALSE
+chinese_new_year,2033-01-31,4730,calendar,Chinese calendar,FALSE
+chinese_new_year,2034-02-19,4731,calendar,Chinese calendar,FALSE
+chinese_new_year,2035-02-08,4732,calendar,Chinese calendar,FALSE
+chinese_new_year,2036-01-28,4733,calendar,Chinese calendar,FALSE
+chinese_new_year,2037-02-15,4734,calendar,Chinese calendar,FALSE
+chinese_new_year,2038-02-04,4735,calendar,Chinese calendar,FALSE
+chinese_new_year,2039-01-24,4736,calendar,Chinese calendar,FALSE
+chinese_new_year,2040-02-12,4737,calendar,Chinese calendar,FALSE
+chinese_new_year,2041-02-01,4738,calendar,Chinese calendar,FALSE
+chinese_new_year,2042-01-22,4739,calendar,Chinese calendar,FALSE
+chinese_new_year,2043-02-10,4740,calendar,Chinese calendar,FALSE
+chinese_new_year,2044-01-30,4741,calendar,Chinese calendar,FALSE
+chinese_new_year,2045-02-17,4742,calendar,Chinese calendar,FALSE
+chinese_new_year,2046-02-06,4743,calendar,Chinese calendar,FALSE
+chinese_new_year,2047-01-26,4744,calendar,Chinese calendar,FALSE
+chinese_new_year,2048-02-14,4745,calendar,Chinese calendar,FALSE
+chinese_new_year,2049-02-02,4746,calendar,Chinese calendar,FALSE
+chinese_new_year,2050-01-23,4747,calendar,Chinese calendar,FALSE
+chuseok,1950-09-26,4283,calendar,KASI,FALSE
+chuseok,1951-09-15,4284,calendar,KASI,FALSE
+chuseok,1952-10-03,4285,calendar,KASI,FALSE
+chuseok,1953-09-22,4286,calendar,KASI,FALSE
+chuseok,1954-09-11,4287,calendar,KASI,FALSE
+chuseok,1955-09-30,4288,calendar,KASI,FALSE
+chuseok,1956-09-19,4289,calendar,KASI,FALSE
+chuseok,1957-09-08,4290,calendar,KASI,FALSE
+chuseok,1958-09-27,4291,calendar,KASI,FALSE
+chuseok,1959-09-17,4292,calendar,KASI,FALSE
+chuseok,1960-10-05,4293,calendar,KASI,FALSE
+chuseok,1961-09-24,4294,calendar,KASI,FALSE
+chuseok,1962-09-13,4295,calendar,KASI,FALSE
+chuseok,1963-10-02,4296,calendar,KASI,FALSE
+chuseok,1964-09-20,4297,calendar,KASI,FALSE
+chuseok,1965-09-10,4298,calendar,KASI,FALSE
+chuseok,1966-09-29,4299,calendar,KASI,FALSE
+chuseok,1967-09-18,4300,calendar,KASI,FALSE
+chuseok,1968-10-06,4301,calendar,KASI,FALSE
+chuseok,1969-09-26,4302,calendar,KASI,FALSE
+chuseok,1970-09-15,4303,calendar,KASI,FALSE
+chuseok,1971-10-03,4304,calendar,KASI,FALSE
+chuseok,1972-09-22,4305,calendar,KASI,FALSE
+chuseok,1973-09-11,4306,calendar,KASI,FALSE
+chuseok,1974-09-30,4307,calendar,KASI,FALSE
+chuseok,1975-09-20,4308,calendar,KASI,FALSE
+chuseok,1976-09-08,4309,calendar,KASI,FALSE
+chuseok,1977-09-27,4310,calendar,KASI,FALSE
+chuseok,1978-09-17,4311,calendar,KASI,FALSE
+chuseok,1979-10-05,4312,calendar,KASI,FALSE
+chuseok,1980-09-23,4313,calendar,KASI,FALSE
+chuseok,1981-09-12,4314,calendar,KASI,FALSE
+chuseok,1982-10-01,4315,calendar,KASI,FALSE
+chuseok,1983-09-21,4316,calendar,KASI,FALSE
+chuseok,1984-09-10,4317,calendar,KASI,FALSE
+chuseok,1985-09-29,4318,calendar,KASI,FALSE
+chuseok,1986-09-18,4319,calendar,KASI,FALSE
+chuseok,1987-10-07,4320,calendar,KASI,FALSE
+chuseok,1988-09-25,4321,calendar,KASI,FALSE
+chuseok,1989-09-14,4322,calendar,KASI,FALSE
+chuseok,1990-10-03,4323,calendar,KASI,FALSE
+chuseok,1991-09-22,4324,calendar,KASI,FALSE
+chuseok,1992-09-11,4325,calendar,KASI,FALSE
+chuseok,1993-09-30,4326,calendar,KASI,FALSE
+chuseok,1994-09-20,4327,calendar,KASI,FALSE
+chuseok,1995-09-09,4328,calendar,KASI,FALSE
+chuseok,1996-09-27,4329,calendar,KASI,FALSE
+chuseok,1997-09-16,4330,calendar,KASI,FALSE
+chuseok,1998-10-05,4331,calendar,KASI,FALSE
+chuseok,1999-09-24,4332,calendar,KASI,FALSE
+chuseok,2000-09-12,4333,calendar,KASI,FALSE
+chuseok,2001-10-01,4334,calendar,KASI,FALSE
+chuseok,2002-09-21,4335,calendar,KASI,FALSE
+chuseok,2003-09-11,4336,calendar,KASI,FALSE
+chuseok,2004-09-28,4337,calendar,KASI,FALSE
+chuseok,2005-09-18,4338,calendar,KASI,FALSE
+chuseok,2006-10-06,4339,calendar,KASI,FALSE
+chuseok,2007-09-25,4340,calendar,KASI,FALSE
+chuseok,2008-09-14,4341,calendar,KASI,FALSE
+chuseok,2009-10-03,4342,calendar,KASI,FALSE
+chuseok,2010-09-22,4343,calendar,KASI,FALSE
+chuseok,2011-09-12,4344,calendar,KASI,FALSE
+chuseok,2012-09-30,4345,calendar,KASI,FALSE
+chuseok,2013-09-19,4346,calendar,KASI,FALSE
+chuseok,2014-09-08,4347,calendar,KASI,FALSE
+chuseok,2015-09-27,4348,calendar,KASI,FALSE
+chuseok,2016-09-15,4349,calendar,KASI,FALSE
+chuseok,2017-10-04,4350,calendar,KASI,FALSE
+chuseok,2018-09-24,4351,calendar,KASI,FALSE
+chuseok,2019-09-13,4352,calendar,KASI,FALSE
+chuseok,2020-10-01,4353,calendar,KASI,FALSE
+chuseok,2021-09-21,4354,calendar,KASI,FALSE
+chuseok,2022-09-10,4355,calendar,KASI,FALSE
+chuseok,2023-09-29,4356,calendar,KASI,FALSE
+chuseok,2024-09-17,4357,calendar,KASI,FALSE
+chuseok,2025-10-06,4358,calendar,KASI,FALSE
+chuseok,2026-09-25,4359,calendar,KASI,FALSE
+chuseok,2027-09-15,4360,calendar,KASI,FALSE
+chuseok,2028-10-03,4361,calendar,KASI,FALSE
+chuseok,2029-09-22,4362,calendar,KASI,FALSE
+chuseok,2030-09-12,4363,calendar,KASI,FALSE
+chuseok,2031-10-01,4364,calendar,KASI,FALSE
+chuseok,2032-09-19,4365,calendar,KASI,FALSE
+chuseok,2033-09-08,4366,calendar,KASI,FALSE
+chuseok,2034-09-27,4367,calendar,KASI,FALSE
+chuseok,2035-09-16,4368,calendar,KASI,FALSE
+chuseok,2036-10-04,4369,calendar,KASI,FALSE
+chuseok,2037-09-24,4370,calendar,KASI,FALSE
+chuseok,2038-09-13,4371,calendar,KASI,FALSE
+chuseok,2039-10-02,4372,calendar,KASI,FALSE
+chuseok,2040-09-21,4373,calendar,KASI,FALSE
+chuseok,2041-09-10,4374,calendar,KASI,FALSE
+chuseok,2042-09-28,4375,calendar,KASI,FALSE
+chuseok,2043-09-17,4376,calendar,KASI,FALSE
+chuseok,2044-10-05,4377,calendar,KASI,FALSE
+chuseok,2045-09-25,4378,calendar,KASI,FALSE
+chuseok,2046-09-15,4379,calendar,KASI,FALSE
+chuseok,2047-10-04,4380,calendar,KASI,FALSE
+chuseok,2048-09-22,4381,calendar,KASI,FALSE
+chuseok,2049-09-11,4382,calendar,KASI,FALSE
+chuseok,2050-09-30,4383,calendar,KASI,FALSE
+diwali,1950-11-09,1950,table,seasonal,FALSE
+diwali,1951-10-30,1951,table,seasonal,FALSE
+diwali,1952-10-18,1952,table,seasonal,FALSE
+diwali,1953-11-06,1953,table,seasonal,FALSE
+diwali,1954-10-26,1954,table,seasonal,FALSE
+diwali,1955-11-14,1955,table,seasonal,FALSE
+diwali,1956-11-02,1956,table,seasonal,FALSE
+diwali,1957-10-23,1957,table,seasonal,FALSE
+diwali,1958-11-11,1958,table,seasonal,FALSE
+diwali,1959-10-31,1959,table,seasonal,FALSE
+diwali,1960-10-20,1960,table,seasonal,FALSE
+diwali,1961-11-08,1961,table,seasonal,FALSE
+diwali,1962-10-28,1962,table,seasonal,FALSE
+diwali,1963-10-17,1963,table,seasonal,FALSE
+diwali,1964-11-04,1964,table,seasonal,FALSE
+diwali,1965-10-24,1965,table,seasonal,FALSE
+diwali,1966-11-12,1966,table,seasonal,FALSE
+diwali,1967-11-02,1967,table,seasonal,FALSE
+diwali,1968-10-21,1968,table,seasonal,FALSE
+diwali,1969-11-09,1969,table,seasonal,FALSE
+diwali,1970-10-30,1970,table,seasonal,FALSE
+diwali,1971-10-19,1971,table,seasonal,FALSE
+diwali,1972-11-06,1972,table,seasonal,FALSE
+diwali,1973-10-26,1973,table,seasonal,FALSE
+diwali,1974-11-14,1974,table,seasonal,FALSE
+diwali,1975-11-03,1975,table,seasonal,FALSE
+diwali,1976-10-23,1976,table,seasonal,FALSE
+diwali,1977-11-11,1977,table,seasonal,FALSE
+diwali,1978-10-31,1978,table,seasonal,FALSE
+diwali,1979-10-21,1979,table,seasonal,FALSE
+diwali,1980-11-07,1980,table,seasonal,FALSE
+diwali,1981-10-27,1981,table,seasonal,FALSE
+diwali,1982-11-15,1982,table,seasonal,FALSE
+diwali,1983-11-04,1983,table,seasonal,FALSE
+diwali,1984-10-24,1984,table,seasonal,FALSE
+diwali,1985-11-12,1985,table,seasonal,FALSE
+diwali,1986-11-01,1986,table,seasonal,FALSE
+diwali,1987-10-22,1987,table,seasonal,FALSE
+diwali,1988-11-09,1988,table,seasonal,FALSE
+diwali,1989-10-29,1989,table,seasonal,FALSE
+diwali,1990-10-18,1990,table,seasonal,FALSE
+diwali,1991-11-06,1991,table,seasonal,FALSE
+diwali,1992-10-25,1992,table,seasonal,FALSE
+diwali,1993-11-13,1993,table,seasonal,FALSE
+diwali,1994-11-03,1994,table,seasonal,FALSE
+diwali,1995-10-23,1995,table,seasonal,FALSE
+diwali,1996-11-10,1996,table,seasonal,FALSE
+diwali,1997-10-30,1997,table,seasonal,FALSE
+diwali,1998-10-19,1998,table,seasonal,FALSE
+diwali,1999-11-07,1999,table,seasonal,FALSE
+diwali,2000-10-26,2000,table,seasonal,FALSE
+diwali,2001-11-14,2001,table,seasonal,FALSE
+diwali,2002-11-04,2002,table,seasonal,FALSE
+diwali,2003-10-25,2003,table,seasonal,FALSE
+diwali,2004-11-12,2004,table,seasonal,FALSE
+diwali,2005-11-01,2005,table,seasonal,FALSE
+diwali,2006-10-21,2006,table,seasonal,FALSE
+diwali,2007-11-09,2007,table,seasonal,FALSE
+diwali,2008-10-28,2008,table,seasonal,FALSE
+diwali,2009-10-17,2009,table,seasonal,FALSE
+diwali,2010-11-05,2010,table,seasonal,FALSE
+diwali,2011-10-26,2011,table,seasonal,FALSE
+diwali,2012-11-13,2012,table,seasonal,FALSE
+diwali,2013-11-02,2013,table,seasonal,FALSE
+diwali,2014-10-22,2014,table,seasonal,FALSE
+diwali,2015-11-11,2015,table,seasonal,FALSE
+diwali,2016-10-30,2016,table,seasonal,FALSE
+diwali,2017-10-19,2017,table,seasonal,FALSE
+diwali,2018-11-07,2018,table,seasonal,FALSE
+diwali,2019-10-27,2019,table,seasonal,FALSE
+diwali,2020-11-14,2020,table,seasonal,FALSE
+diwali,2021-11-04,2021,table,seasonal,FALSE
+diwali,2022-10-24,2022,table,seasonal,FALSE
+diwali,2023-11-12,2023,table,seasonal,FALSE
+diwali,2024-11-01,2024,table,seasonal,FALSE
+diwali,2025-10-21,2025,table,seasonal,FALSE
+diwali,2026-11-08,2026,table,seasonal,FALSE
+diwali,2027-10-29,2027,table,seasonal,FALSE
+diwali,2028-10-17,2028,table,seasonal,FALSE
+diwali,2029-11-05,2029,table,seasonal,FALSE
+diwali,2030-10-26,2030,table,seasonal,FALSE
+dragon_boat,1950-06-19,4647,calendar,Chinese calendar,FALSE
+dragon_boat,1951-06-09,4648,calendar,Chinese calendar,FALSE
+dragon_boat,1952-05-28,4649,calendar,Chinese calendar,FALSE
+dragon_boat,1953-06-15,4650,calendar,Chinese calendar,FALSE
+dragon_boat,1954-06-05,4651,calendar,Chinese calendar,FALSE
+dragon_boat,1955-06-24,4652,calendar,Chinese calendar,FALSE
+dragon_boat,1956-06-13,4653,calendar,Chinese calendar,FALSE
+dragon_boat,1957-06-02,4654,calendar,Chinese calendar,FALSE
+dragon_boat,1958-06-21,4655,calendar,Chinese calendar,FALSE
+dragon_boat,1959-06-10,4656,calendar,Chinese calendar,FALSE
+dragon_boat,1960-05-29,4657,calendar,Chinese calendar,FALSE
+dragon_boat,1961-06-17,4658,calendar,Chinese calendar,FALSE
+dragon_boat,1962-06-06,4659,calendar,Chinese calendar,FALSE
+dragon_boat,1963-06-25,4660,calendar,Chinese calendar,FALSE
+dragon_boat,1964-06-14,4661,calendar,Chinese calendar,FALSE
+dragon_boat,1965-06-04,4662,calendar,Chinese calendar,FALSE
+dragon_boat,1966-06-23,4663,calendar,Chinese calendar,FALSE
+dragon_boat,1967-06-12,4664,calendar,Chinese calendar,FALSE
+dragon_boat,1968-05-31,4665,calendar,Chinese calendar,FALSE
+dragon_boat,1969-06-19,4666,calendar,Chinese calendar,FALSE
+dragon_boat,1970-06-08,4667,calendar,Chinese calendar,FALSE
+dragon_boat,1971-05-28,4668,calendar,Chinese calendar,FALSE
+dragon_boat,1972-06-15,4669,calendar,Chinese calendar,FALSE
+dragon_boat,1973-06-05,4670,calendar,Chinese calendar,FALSE
+dragon_boat,1974-06-24,4671,calendar,Chinese calendar,FALSE
+dragon_boat,1975-06-14,4672,calendar,Chinese calendar,FALSE
+dragon_boat,1976-06-02,4673,calendar,Chinese calendar,FALSE
+dragon_boat,1977-06-21,4674,calendar,Chinese calendar,FALSE
+dragon_boat,1978-06-10,4675,calendar,Chinese calendar,FALSE
+dragon_boat,1979-05-30,4676,calendar,Chinese calendar,FALSE
+dragon_boat,1980-06-17,4677,calendar,Chinese calendar,FALSE
+dragon_boat,1981-06-06,4678,calendar,Chinese calendar,FALSE
+dragon_boat,1982-06-25,4679,calendar,Chinese calendar,FALSE
+dragon_boat,1983-06-15,4680,calendar,Chinese calendar,FALSE
+dragon_boat,1984-06-04,4681,calendar,Chinese calendar,FALSE
+dragon_boat,1985-06-22,4682,calendar,Chinese calendar,FALSE
+dragon_boat,1986-06-11,4683,calendar,Chinese calendar,FALSE
+dragon_boat,1987-05-31,4684,calendar,Chinese calendar,FALSE
+dragon_boat,1988-06-18,4685,calendar,Chinese calendar,FALSE
+dragon_boat,1989-06-08,4686,calendar,Chinese calendar,FALSE
+dragon_boat,1990-05-28,4687,calendar,Chinese calendar,FALSE
+dragon_boat,1991-06-16,4688,calendar,Chinese calendar,FALSE
+dragon_boat,1992-06-05,4689,calendar,Chinese calendar,FALSE
+dragon_boat,1993-06-24,4690,calendar,Chinese calendar,FALSE
+dragon_boat,1994-06-13,4691,calendar,Chinese calendar,FALSE
+dragon_boat,1995-06-02,4692,calendar,Chinese calendar,FALSE
+dragon_boat,1996-06-20,4693,calendar,Chinese calendar,FALSE
+dragon_boat,1997-06-09,4694,calendar,Chinese calendar,FALSE
+dragon_boat,1998-05-30,4695,calendar,Chinese calendar,FALSE
+dragon_boat,1999-06-18,4696,calendar,Chinese calendar,FALSE
+dragon_boat,2000-06-06,4697,calendar,Chinese calendar,FALSE
+dragon_boat,2001-06-25,4698,calendar,Chinese calendar,FALSE
+dragon_boat,2002-06-15,4699,calendar,Chinese calendar,FALSE
+dragon_boat,2003-06-04,4700,calendar,Chinese calendar,FALSE
+dragon_boat,2004-06-22,4701,calendar,Chinese calendar,FALSE
+dragon_boat,2005-06-11,4702,calendar,Chinese calendar,FALSE
+dragon_boat,2006-05-31,4703,calendar,Chinese calendar,FALSE
+dragon_boat,2007-06-19,4704,calendar,Chinese calendar,FALSE
+dragon_boat,2008-06-08,4705,calendar,Chinese calendar,FALSE
+dragon_boat,2009-05-28,4706,calendar,Chinese calendar,FALSE
+dragon_boat,2010-06-16,4707,calendar,Chinese calendar,FALSE
+dragon_boat,2011-06-06,4708,calendar,Chinese calendar,FALSE
+dragon_boat,2012-06-23,4709,calendar,Chinese calendar,FALSE
+dragon_boat,2013-06-12,4710,calendar,Chinese calendar,FALSE
+dragon_boat,2014-06-02,4711,calendar,Chinese calendar,FALSE
+dragon_boat,2015-06-20,4712,calendar,Chinese calendar,FALSE
+dragon_boat,2016-06-09,4713,calendar,Chinese calendar,FALSE
+dragon_boat,2017-05-30,4714,calendar,Chinese calendar,FALSE
+dragon_boat,2018-06-18,4715,calendar,Chinese calendar,FALSE
+dragon_boat,2019-06-07,4716,calendar,Chinese calendar,FALSE
+dragon_boat,2020-06-25,4717,calendar,Chinese calendar,FALSE
+dragon_boat,2021-06-14,4718,calendar,Chinese calendar,FALSE
+dragon_boat,2022-06-03,4719,calendar,Chinese calendar,FALSE
+dragon_boat,2023-06-22,4720,calendar,Chinese calendar,FALSE
+dragon_boat,2024-06-10,4721,calendar,Chinese calendar,FALSE
+dragon_boat,2025-05-31,4722,calendar,Chinese calendar,FALSE
+dragon_boat,2026-06-19,4723,calendar,Chinese calendar,FALSE
+dragon_boat,2027-06-09,4724,calendar,Chinese calendar,FALSE
+dragon_boat,2028-05-28,4725,calendar,Chinese calendar,FALSE
+dragon_boat,2029-06-16,4726,calendar,Chinese calendar,FALSE
+dragon_boat,2030-06-05,4727,calendar,Chinese calendar,FALSE
+dragon_boat,2031-06-24,4728,calendar,Chinese calendar,FALSE
+dragon_boat,2032-06-12,4729,calendar,Chinese calendar,FALSE
+dragon_boat,2033-06-01,4730,calendar,Chinese calendar,FALSE
+dragon_boat,2034-06-20,4731,calendar,Chinese calendar,FALSE
+dragon_boat,2035-06-10,4732,calendar,Chinese calendar,FALSE
+dragon_boat,2036-05-30,4733,calendar,Chinese calendar,FALSE
+dragon_boat,2037-06-18,4734,calendar,Chinese calendar,FALSE
+dragon_boat,2038-06-07,4735,calendar,Chinese calendar,FALSE
+dragon_boat,2039-05-27,4736,calendar,Chinese calendar,FALSE
+dragon_boat,2040-06-14,4737,calendar,Chinese calendar,FALSE
+dragon_boat,2041-06-03,4738,calendar,Chinese calendar,FALSE
+dragon_boat,2042-06-22,4739,calendar,Chinese calendar,FALSE
+dragon_boat,2043-06-11,4740,calendar,Chinese calendar,FALSE
+dragon_boat,2044-05-31,4741,calendar,Chinese calendar,FALSE
+dragon_boat,2045-06-19,4742,calendar,Chinese calendar,FALSE
+dragon_boat,2046-06-08,4743,calendar,Chinese calendar,FALSE
+dragon_boat,2047-05-29,4744,calendar,Chinese calendar,FALSE
+dragon_boat,2048-06-15,4745,calendar,Chinese calendar,FALSE
+dragon_boat,2049-06-04,4746,calendar,Chinese calendar,FALSE
+dragon_boat,2050-06-23,4747,calendar,Chinese calendar,FALSE
+eid_al_adha,1950-09-23,1369,calendar,Umm al-Qura,FALSE
+eid_al_adha,1951-09-12,1370,calendar,Umm al-Qura,FALSE
+eid_al_adha,1952-08-31,1371,calendar,Umm al-Qura,FALSE
+eid_al_adha,1953-08-20,1372,calendar,Umm al-Qura,FALSE
+eid_al_adha,1954-08-09,1373,calendar,Umm al-Qura,FALSE
+eid_al_adha,1955-07-30,1374,calendar,Umm al-Qura,FALSE
+eid_al_adha,1956-07-19,1375,calendar,Umm al-Qura,FALSE
+eid_al_adha,1957-07-08,1376,calendar,Umm al-Qura,FALSE
+eid_al_adha,1958-06-27,1377,calendar,Umm al-Qura,FALSE
+eid_al_adha,1959-06-17,1378,calendar,Umm al-Qura,FALSE
+eid_al_adha,1960-06-04,1379,calendar,Umm al-Qura,FALSE
+eid_al_adha,1961-05-25,1380,calendar,Umm al-Qura,FALSE
+eid_al_adha,1962-05-14,1381,calendar,Umm al-Qura,FALSE
+eid_al_adha,1963-05-03,1382,calendar,Umm al-Qura,FALSE
+eid_al_adha,1964-04-22,1383,calendar,Umm al-Qura,FALSE
+eid_al_adha,1965-04-11,1384,calendar,Umm al-Qura,FALSE
+eid_al_adha,1966-04-01,1385,calendar,Umm al-Qura,FALSE
+eid_al_adha,1967-03-21,1386,calendar,Umm al-Qura,FALSE
+eid_al_adha,1968-03-09,1387,calendar,Umm al-Qura,FALSE
+eid_al_adha,1969-02-27,1388,calendar,Umm al-Qura,FALSE
+eid_al_adha,1970-02-16,1389,calendar,Umm al-Qura,FALSE
+eid_al_adha,1971-02-06,1390,calendar,Umm al-Qura,FALSE
+eid_al_adha,1972-01-26,1391,calendar,Umm al-Qura,FALSE
+eid_al_adha,1973-01-14,1392,calendar,Umm al-Qura,FALSE
+eid_al_adha,1974-01-03,1393,calendar,Umm al-Qura,FALSE
+eid_al_adha,1974-12-24,1394,calendar,Umm al-Qura,FALSE
+eid_al_adha,1975-12-13,1395,calendar,Umm al-Qura,FALSE
+eid_al_adha,1976-12-01,1396,calendar,Umm al-Qura,FALSE
+eid_al_adha,1977-11-21,1397,calendar,Umm al-Qura,FALSE
+eid_al_adha,1978-11-10,1398,calendar,Umm al-Qura,FALSE
+eid_al_adha,1979-10-31,1399,calendar,Umm al-Qura,FALSE
+eid_al_adha,1980-10-19,1400,calendar,Umm al-Qura,FALSE
+eid_al_adha,1981-10-08,1401,calendar,Umm al-Qura,FALSE
+eid_al_adha,1982-09-27,1402,calendar,Umm al-Qura,FALSE
+eid_al_adha,1983-09-17,1403,calendar,Umm al-Qura,FALSE
+eid_al_adha,1984-09-05,1404,calendar,Umm al-Qura,FALSE
+eid_al_adha,1985-08-26,1405,calendar,Umm al-Qura,FALSE
+eid_al_adha,1986-08-15,1406,calendar,Umm al-Qura,FALSE
+eid_al_adha,1987-08-04,1407,calendar,Umm al-Qura,FALSE
+eid_al_adha,1988-07-23,1408,calendar,Umm al-Qura,FALSE
+eid_al_adha,1989-07-13,1409,calendar,Umm al-Qura,FALSE
+eid_al_adha,1990-07-02,1410,calendar,Umm al-Qura,FALSE
+eid_al_adha,1991-06-22,1411,calendar,Umm al-Qura,FALSE
+eid_al_adha,1992-06-11,1412,calendar,Umm al-Qura,FALSE
+eid_al_adha,1993-05-31,1413,calendar,Umm al-Qura,FALSE
+eid_al_adha,1994-05-20,1414,calendar,Umm al-Qura,FALSE
+eid_al_adha,1995-05-09,1415,calendar,Umm al-Qura,FALSE
+eid_al_adha,1996-04-27,1416,calendar,Umm al-Qura,FALSE
+eid_al_adha,1997-04-17,1417,calendar,Umm al-Qura,FALSE
+eid_al_adha,1998-04-07,1418,calendar,Umm al-Qura,FALSE
+eid_al_adha,1999-03-27,1419,calendar,Umm al-Qura,FALSE
+eid_al_adha,2000-03-16,1420,calendar,Umm al-Qura,FALSE
+eid_al_adha,2001-03-05,1421,calendar,Umm al-Qura,FALSE
+eid_al_adha,2002-02-22,1422,calendar,Umm al-Qura,FALSE
+eid_al_adha,2003-02-11,1423,calendar,Umm al-Qura,FALSE
+eid_al_adha,2004-02-01,1424,calendar,Umm al-Qura,FALSE
+eid_al_adha,2005-01-21,1425,calendar,Umm al-Qura,FALSE
+eid_al_adha,2006-01-10,1426,calendar,Umm al-Qura,FALSE
+eid_al_adha,2006-12-31,1427,calendar,Umm al-Qura,FALSE
+eid_al_adha,2007-12-20,1428,calendar,Umm al-Qura,FALSE
+eid_al_adha,2008-12-08,1429,calendar,Umm al-Qura,FALSE
+eid_al_adha,2009-11-27,1430,calendar,Umm al-Qura,FALSE
+eid_al_adha,2010-11-16,1431,calendar,Umm al-Qura,FALSE
+eid_al_adha,2011-11-06,1432,calendar,Umm al-Qura,FALSE
+eid_al_adha,2012-10-26,1433,calendar,Umm al-Qura,FALSE
+eid_al_adha,2013-10-15,1434,calendar,Umm al-Qura,FALSE
+eid_al_adha,2014-10-04,1435,calendar,Umm al-Qura,FALSE
+eid_al_adha,2015-09-23,1436,calendar,Umm al-Qura,FALSE
+eid_al_adha,2016-09-11,1437,calendar,Umm al-Qura,FALSE
+eid_al_adha,2017-09-01,1438,calendar,Umm al-Qura,FALSE
+eid_al_adha,2018-08-21,1439,calendar,Umm al-Qura,FALSE
+eid_al_adha,2019-08-11,1440,calendar,Umm al-Qura,FALSE
+eid_al_adha,2020-07-31,1441,calendar,Umm al-Qura,FALSE
+eid_al_adha,2021-07-20,1442,calendar,Umm al-Qura,FALSE
+eid_al_adha,2022-07-09,1443,calendar,Umm al-Qura,FALSE
+eid_al_adha,2023-06-28,1444,calendar,Umm al-Qura,FALSE
+eid_al_adha,2024-06-16,1445,calendar,Umm al-Qura,FALSE
+eid_al_adha,2025-06-06,1446,calendar,Umm al-Qura,FALSE
+eid_al_adha,2026-05-27,1447,calendar,Umm al-Qura,FALSE
+eid_al_adha,2027-05-16,1448,calendar,Umm al-Qura,FALSE
+eid_al_adha,2028-05-05,1449,calendar,Umm al-Qura,FALSE
+eid_al_adha,2029-04-24,1450,calendar,Umm al-Qura,FALSE
+eid_al_adha,2030-04-13,1451,calendar,Umm al-Qura,FALSE
+eid_al_adha,2031-04-02,1452,calendar,Umm al-Qura,FALSE
+eid_al_adha,2032-03-22,1453,calendar,Umm al-Qura,FALSE
+eid_al_adha,2033-03-11,1454,calendar,Umm al-Qura,FALSE
+eid_al_adha,2034-03-01,1455,calendar,Umm al-Qura,FALSE
+eid_al_adha,2035-02-18,1456,calendar,Umm al-Qura,FALSE
+eid_al_adha,2036-02-07,1457,calendar,Umm al-Qura,FALSE
+eid_al_adha,2037-01-26,1458,calendar,Umm al-Qura,FALSE
+eid_al_adha,2038-01-16,1459,calendar,Umm al-Qura,FALSE
+eid_al_adha,2039-01-05,1460,calendar,Umm al-Qura,FALSE
+eid_al_adha,2039-12-26,1461,calendar,Umm al-Qura,FALSE
+eid_al_adha,2040-12-14,1462,calendar,Umm al-Qura,FALSE
+eid_al_adha,2041-12-04,1463,calendar,Umm al-Qura,FALSE
+eid_al_adha,2042-11-23,1464,calendar,Umm al-Qura,FALSE
+eid_al_adha,2043-11-12,1465,calendar,Umm al-Qura,FALSE
+eid_al_adha,2044-10-31,1466,calendar,Umm al-Qura,FALSE
+eid_al_adha,2045-10-21,1467,calendar,Umm al-Qura,FALSE
+eid_al_adha,2046-10-10,1468,calendar,Umm al-Qura,FALSE
+eid_al_adha,2047-09-30,1469,calendar,Umm al-Qura,FALSE
+eid_al_adha,2048-09-19,1470,calendar,Umm al-Qura,FALSE
+eid_al_adha,2049-09-08,1471,calendar,Umm al-Qura,FALSE
+eid_al_adha,2050-08-28,1472,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1950-07-16,1369,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1951-07-06,1370,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1952-06-23,1371,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1953-06-13,1372,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1954-06-02,1373,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1955-05-23,1374,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1956-05-11,1375,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1957-05-01,1376,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1958-04-20,1377,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1959-04-10,1378,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1960-03-28,1379,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1961-03-18,1380,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1962-03-07,1381,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1963-02-24,1382,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1964-02-14,1383,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1965-02-02,1384,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1966-01-22,1385,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1967-01-12,1386,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1968-01-01,1387,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1968-12-21,1388,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1969-12-10,1389,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1970-11-30,1390,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1971-11-19,1391,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1972-11-07,1392,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1973-10-27,1393,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1974-10-16,1394,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1975-10-06,1395,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1976-09-24,1396,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1977-09-14,1397,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1978-09-03,1398,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1979-08-23,1399,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1980-08-12,1400,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1981-08-01,1401,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1982-07-21,1402,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1983-07-11,1403,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1984-06-30,1404,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1985-06-19,1405,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1986-06-08,1406,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1987-05-28,1407,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1988-05-16,1408,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1989-05-06,1409,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1990-04-26,1410,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1991-04-15,1411,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1992-04-04,1412,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1993-03-24,1413,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1994-03-13,1414,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1995-03-02,1415,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1996-02-19,1416,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1997-02-08,1417,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1998-01-29,1418,calendar,Umm al-Qura,FALSE
+eid_al_fitr,1999-01-18,1419,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2000-01-08,1420,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2000-12-27,1421,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2001-12-16,1422,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2002-12-05,1423,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2003-11-25,1424,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2004-11-14,1425,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2005-11-03,1426,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2006-10-23,1427,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2007-10-13,1428,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2008-10-01,1429,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2009-09-20,1430,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2010-09-10,1431,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2011-08-30,1432,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2012-08-19,1433,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2013-08-08,1434,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2014-07-28,1435,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2015-07-17,1436,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2016-07-06,1437,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2017-06-25,1438,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2018-06-15,1439,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2019-06-04,1440,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2020-05-24,1441,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2021-05-13,1442,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2022-05-02,1443,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2023-04-21,1444,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2024-04-10,1445,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2025-03-30,1446,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2026-03-20,1447,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2027-03-09,1448,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2028-02-26,1449,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2029-02-14,1450,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2030-02-04,1451,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2031-01-24,1452,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2032-01-14,1453,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2033-01-02,1454,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2033-12-23,1455,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2034-12-12,1456,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2035-12-01,1457,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2036-11-19,1458,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2037-11-08,1459,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2038-10-29,1460,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2039-10-19,1461,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2040-10-07,1462,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2041-09-26,1463,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2042-09-15,1464,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2043-09-04,1465,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2044-08-24,1466,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2045-08-14,1467,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2046-08-03,1468,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2047-07-24,1469,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2048-07-12,1470,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2049-07-01,1471,calendar,Umm al-Qura,FALSE
+eid_al_fitr,2050-06-20,1472,calendar,Umm al-Qura,FALSE
+hanukkah,1950-12-04,5711,calendar,Hebrew calendar,FALSE
+hanukkah,1951-12-24,5712,calendar,Hebrew calendar,FALSE
+hanukkah,1952-12-13,5713,calendar,Hebrew calendar,FALSE
+hanukkah,1953-12-02,5714,calendar,Hebrew calendar,FALSE
+hanukkah,1954-12-20,5715,calendar,Hebrew calendar,FALSE
+hanukkah,1955-12-10,5716,calendar,Hebrew calendar,FALSE
+hanukkah,1956-11-29,5717,calendar,Hebrew calendar,FALSE
+hanukkah,1957-12-18,5718,calendar,Hebrew calendar,FALSE
+hanukkah,1958-12-07,5719,calendar,Hebrew calendar,FALSE
+hanukkah,1959-12-26,5720,calendar,Hebrew calendar,FALSE
+hanukkah,1960-12-14,5721,calendar,Hebrew calendar,FALSE
+hanukkah,1961-12-03,5722,calendar,Hebrew calendar,FALSE
+hanukkah,1962-12-22,5723,calendar,Hebrew calendar,FALSE
+hanukkah,1963-12-11,5724,calendar,Hebrew calendar,FALSE
+hanukkah,1964-11-30,5725,calendar,Hebrew calendar,FALSE
+hanukkah,1965-12-19,5726,calendar,Hebrew calendar,FALSE
+hanukkah,1966-12-08,5727,calendar,Hebrew calendar,FALSE
+hanukkah,1967-12-27,5728,calendar,Hebrew calendar,FALSE
+hanukkah,1968-12-16,5729,calendar,Hebrew calendar,FALSE
+hanukkah,1969-12-05,5730,calendar,Hebrew calendar,FALSE
+hanukkah,1970-12-23,5731,calendar,Hebrew calendar,FALSE
+hanukkah,1971-12-13,5732,calendar,Hebrew calendar,FALSE
+hanukkah,1972-12-01,5733,calendar,Hebrew calendar,FALSE
+hanukkah,1973-12-20,5734,calendar,Hebrew calendar,FALSE
+hanukkah,1974-12-09,5735,calendar,Hebrew calendar,FALSE
+hanukkah,1975-11-29,5736,calendar,Hebrew calendar,FALSE
+hanukkah,1976-12-17,5737,calendar,Hebrew calendar,FALSE
+hanukkah,1977-12-05,5738,calendar,Hebrew calendar,FALSE
+hanukkah,1978-12-25,5739,calendar,Hebrew calendar,FALSE
+hanukkah,1979-12-15,5740,calendar,Hebrew calendar,FALSE
+hanukkah,1980-12-03,5741,calendar,Hebrew calendar,FALSE
+hanukkah,1981-12-21,5742,calendar,Hebrew calendar,FALSE
+hanukkah,1982-12-11,5743,calendar,Hebrew calendar,FALSE
+hanukkah,1983-12-01,5744,calendar,Hebrew calendar,FALSE
+hanukkah,1984-12-19,5745,calendar,Hebrew calendar,FALSE
+hanukkah,1985-12-08,5746,calendar,Hebrew calendar,FALSE
+hanukkah,1986-12-27,5747,calendar,Hebrew calendar,FALSE
+hanukkah,1987-12-16,5748,calendar,Hebrew calendar,FALSE
+hanukkah,1988-12-04,5749,calendar,Hebrew calendar,FALSE
+hanukkah,1989-12-23,5750,calendar,Hebrew calendar,FALSE
+hanukkah,1990-12-12,5751,calendar,Hebrew calendar,FALSE
+hanukkah,1991-12-02,5752,calendar,Hebrew calendar,FALSE
+hanukkah,1992-12-20,5753,calendar,Hebrew calendar,FALSE
+hanukkah,1993-12-09,5754,calendar,Hebrew calendar,FALSE
+hanukkah,1994-11-28,5755,calendar,Hebrew calendar,FALSE
+hanukkah,1995-12-18,5756,calendar,Hebrew calendar,FALSE
+hanukkah,1996-12-06,5757,calendar,Hebrew calendar,FALSE
+hanukkah,1997-12-24,5758,calendar,Hebrew calendar,FALSE
+hanukkah,1998-12-14,5759,calendar,Hebrew calendar,FALSE
+hanukkah,1999-12-04,5760,calendar,Hebrew calendar,FALSE
+hanukkah,2000-12-22,5761,calendar,Hebrew calendar,FALSE
+hanukkah,2001-12-10,5762,calendar,Hebrew calendar,FALSE
+hanukkah,2002-11-30,5763,calendar,Hebrew calendar,FALSE
+hanukkah,2003-12-20,5764,calendar,Hebrew calendar,FALSE
+hanukkah,2004-12-08,5765,calendar,Hebrew calendar,FALSE
+hanukkah,2005-12-26,5766,calendar,Hebrew calendar,FALSE
+hanukkah,2006-12-16,5767,calendar,Hebrew calendar,FALSE
+hanukkah,2007-12-05,5768,calendar,Hebrew calendar,FALSE
+hanukkah,2008-12-22,5769,calendar,Hebrew calendar,FALSE
+hanukkah,2009-12-12,5770,calendar,Hebrew calendar,FALSE
+hanukkah,2010-12-02,5771,calendar,Hebrew calendar,FALSE
+hanukkah,2011-12-21,5772,calendar,Hebrew calendar,FALSE
+hanukkah,2012-12-09,5773,calendar,Hebrew calendar,FALSE
+hanukkah,2013-11-28,5774,calendar,Hebrew calendar,FALSE
+hanukkah,2014-12-17,5775,calendar,Hebrew calendar,FALSE
+hanukkah,2015-12-07,5776,calendar,Hebrew calendar,FALSE
+hanukkah,2016-12-25,5777,calendar,Hebrew calendar,FALSE
+hanukkah,2017-12-13,5778,calendar,Hebrew calendar,FALSE
+hanukkah,2018-12-03,5779,calendar,Hebrew calendar,FALSE
+hanukkah,2019-12-23,5780,calendar,Hebrew calendar,FALSE
+hanukkah,2020-12-11,5781,calendar,Hebrew calendar,FALSE
+hanukkah,2021-11-29,5782,calendar,Hebrew calendar,FALSE
+hanukkah,2022-12-19,5783,calendar,Hebrew calendar,FALSE
+hanukkah,2023-12-08,5784,calendar,Hebrew calendar,FALSE
+hanukkah,2024-12-26,5785,calendar,Hebrew calendar,FALSE
+hanukkah,2025-12-15,5786,calendar,Hebrew calendar,FALSE
+hanukkah,2026-12-05,5787,calendar,Hebrew calendar,FALSE
+hanukkah,2027-12-25,5788,calendar,Hebrew calendar,FALSE
+hanukkah,2028-12-13,5789,calendar,Hebrew calendar,FALSE
+hanukkah,2029-12-02,5790,calendar,Hebrew calendar,FALSE
+hanukkah,2030-12-21,5791,calendar,Hebrew calendar,FALSE
+hanukkah,2031-12-10,5792,calendar,Hebrew calendar,FALSE
+hanukkah,2032-11-28,5793,calendar,Hebrew calendar,FALSE
+hanukkah,2033-12-17,5794,calendar,Hebrew calendar,FALSE
+hanukkah,2034-12-07,5795,calendar,Hebrew calendar,FALSE
+hanukkah,2035-12-26,5796,calendar,Hebrew calendar,FALSE
+hanukkah,2036-12-14,5797,calendar,Hebrew calendar,FALSE
+hanukkah,2037-12-03,5798,calendar,Hebrew calendar,FALSE
+hanukkah,2038-12-22,5799,calendar,Hebrew calendar,FALSE
+hanukkah,2039-12-12,5800,calendar,Hebrew calendar,FALSE
+hanukkah,2040-11-30,5801,calendar,Hebrew calendar,FALSE
+hanukkah,2041-12-18,5802,calendar,Hebrew calendar,FALSE
+hanukkah,2042-12-08,5803,calendar,Hebrew calendar,FALSE
+hanukkah,2043-12-27,5804,calendar,Hebrew calendar,FALSE
+hanukkah,2044-12-15,5805,calendar,Hebrew calendar,FALSE
+hanukkah,2045-12-04,5806,calendar,Hebrew calendar,FALSE
+hanukkah,2046-12-24,5807,calendar,Hebrew calendar,FALSE
+hanukkah,2047-12-13,5808,calendar,Hebrew calendar,FALSE
+hanukkah,2048-11-30,5809,calendar,Hebrew calendar,FALSE
+hanukkah,2049-12-20,5810,calendar,Hebrew calendar,FALSE
+hanukkah,2050-12-10,5811,calendar,Hebrew calendar,FALSE
+idul_adha,2004-02-01,1424,official,KMA,FALSE
+idul_adha,2005-01-21,1425,official,KMA,FALSE
+idul_adha,2006-01-10,1426,official,KMA,FALSE
+idul_adha,2006-12-31,1427,official,KMA,FALSE
+idul_adha,2007-12-20,1428,official,KMA,FALSE
+idul_adha,2008-12-08,1429,official,KMA,FALSE
+idul_adha,2009-11-27,1430,official,KMA,FALSE
+idul_adha,2010-11-17,1431,official,KMA,FALSE
+idul_adha,2011-11-06,1432,official,KMA,FALSE
+idul_adha,2012-10-26,1433,official,KMA,FALSE
+idul_adha,2013-10-15,1434,official,KMA,FALSE
+idul_adha,2014-10-05,1435,official,KMA,FALSE
+idul_adha,2015-09-24,1436,official,KMA,FALSE
+idul_adha,2016-09-12,1437,official,KMA,FALSE
+idul_adha,2017-09-01,1438,official,KMA,FALSE
+idul_adha,2018-08-22,1439,official,KMA,FALSE
+idul_adha,2019-08-11,1440,official,KMA,FALSE
+idul_adha,2020-07-31,1441,official,KMA,FALSE
+idul_adha,2021-07-20,1442,official,KMA,FALSE
+idul_adha,2022-07-10,1443,official,KMA,FALSE
+idul_adha,2023-06-29,1444,official,KMA,FALSE
+idul_adha,2024-06-17,1445,official,KMA,FALSE
+idul_adha,2025-06-06,1446,official,KMA,FALSE
+idul_adha,2026-05-27,1447,official,KMA,FALSE
+idul_adha,2027-05-17,1448,scheduled,SKB,FALSE
+idul_adha,2028-05-05,1449,projected,MABIMS,FALSE
+idul_adha,2029-04-24,1450,projected,MABIMS,TRUE
+idul_adha,2030-04-13,1451,projected,MABIMS,TRUE
+idul_adha,2031-04-03,1452,projected,MABIMS,FALSE
+idul_adha,2032-03-22,1453,projected,MABIMS,FALSE
+idul_adha,2033-03-12,1454,projected,MABIMS,FALSE
+idul_adha,2034-03-01,1455,projected,MABIMS,FALSE
+idul_adha,2035-02-19,1456,projected,MABIMS,FALSE
+idul_adha,2036-02-08,1457,projected,MABIMS,FALSE
+idul_adha,2037-01-27,1458,projected,MABIMS,FALSE
+idul_adha,2038-01-16,1459,projected,MABIMS,FALSE
+idul_adha,2039-01-06,1460,projected,MABIMS,TRUE
+idul_adha,2039-12-26,1461,projected,MABIMS,FALSE
+idul_adha,2040-12-15,1462,projected,MABIMS,FALSE
+idul_adha,2041-12-04,1463,projected,MABIMS,FALSE
+idul_adha,2042-11-23,1464,projected,MABIMS,FALSE
+idul_adha,2043-11-12,1465,projected,MABIMS,FALSE
+idul_adha,2044-11-01,1466,projected,MABIMS,TRUE
+idul_adha,2045-10-21,1467,projected,MABIMS,FALSE
+idul_adha,2046-10-11,1468,projected,MABIMS,FALSE
+idul_adha,2047-09-30,1469,projected,MABIMS,FALSE
+idul_adha,2048-09-19,1470,projected,MABIMS,FALSE
+idul_adha,2049-09-08,1471,projected,MABIMS,FALSE
+idul_adha,2050-08-28,1472,projected,MABIMS,FALSE
+idul_fitri,1962-03-08,1381,official,KMA,FALSE
+idul_fitri,1963-02-25,1382,official,KMA,FALSE
+idul_fitri,1964-02-15,1383,official,KMA,FALSE
+idul_fitri,1965-02-03,1384,official,KMA,FALSE
+idul_fitri,1966-01-23,1385,official,KMA,FALSE
+idul_fitri,1967-01-12,1386,official,KMA,FALSE
+idul_fitri,1968-01-01,1387,official,KMA,FALSE
+idul_fitri,1968-12-21,1388,official,KMA,FALSE
+idul_fitri,1969-12-11,1389,official,KMA,FALSE
+idul_fitri,1970-11-30,1390,official,KMA,FALSE
+idul_fitri,1971-11-19,1391,official,KMA,FALSE
+idul_fitri,1972-11-07,1392,official,KMA,FALSE
+idul_fitri,1973-10-27,1393,official,KMA,FALSE
+idul_fitri,1974-10-17,1394,official,KMA,FALSE
+idul_fitri,1975-10-06,1395,official,KMA,FALSE
+idul_fitri,1976-09-25,1396,official,KMA,FALSE
+idul_fitri,1977-09-15,1397,official,KMA,FALSE
+idul_fitri,1978-09-04,1398,official,KMA,FALSE
+idul_fitri,1979-08-24,1399,official,KMA,FALSE
+idul_fitri,1980-08-12,1400,official,KMA,FALSE
+idul_fitri,1981-08-01,1401,official,KMA,FALSE
+idul_fitri,1982-07-22,1402,official,KMA,FALSE
+idul_fitri,1983-07-12,1403,official,KMA,FALSE
+idul_fitri,1984-06-30,1404,official,KMA,FALSE
+idul_fitri,1985-06-20,1405,official,KMA,FALSE
+idul_fitri,1986-06-09,1406,official,KMA,FALSE
+idul_fitri,1987-05-29,1407,official,KMA,FALSE
+idul_fitri,1988-05-17,1408,official,KMA,FALSE
+idul_fitri,1989-05-07,1409,official,KMA,FALSE
+idul_fitri,1990-04-26,1410,official,KMA,FALSE
+idul_fitri,1991-04-16,1411,official,KMA,FALSE
+idul_fitri,1992-04-05,1412,official,KMA,FALSE
+idul_fitri,1993-03-25,1413,official,KMA,FALSE
+idul_fitri,1994-03-14,1414,official,KMA,FALSE
+idul_fitri,1995-03-03,1415,official,KMA,FALSE
+idul_fitri,1996-02-20,1416,official,KMA,FALSE
+idul_fitri,1997-02-09,1417,official,KMA,FALSE
+idul_fitri,1998-01-30,1418,official,KMA,FALSE
+idul_fitri,1999-01-19,1419,official,KMA,FALSE
+idul_fitri,2000-01-08,1420,official,KMA,FALSE
+idul_fitri,2000-12-27,1421,official,KMA,FALSE
+idul_fitri,2001-12-16,1422,official,KMA,FALSE
+idul_fitri,2002-12-06,1423,official,KMA,FALSE
+idul_fitri,2003-11-25,1424,official,KMA,FALSE
+idul_fitri,2004-11-14,1425,official,KMA,FALSE
+idul_fitri,2005-11-03,1426,official,KMA,FALSE
+idul_fitri,2006-10-24,1427,official,KMA,FALSE
+idul_fitri,2007-10-13,1428,official,KMA,FALSE
+idul_fitri,2008-10-01,1429,official,KMA,FALSE
+idul_fitri,2009-09-20,1430,official,KMA,FALSE
+idul_fitri,2010-09-10,1431,official,KMA,FALSE
+idul_fitri,2011-08-31,1432,official,KMA,FALSE
+idul_fitri,2012-08-19,1433,official,KMA,FALSE
+idul_fitri,2013-08-08,1434,official,KMA,FALSE
+idul_fitri,2014-07-28,1435,official,KMA,FALSE
+idul_fitri,2015-07-17,1436,official,KMA,FALSE
+idul_fitri,2016-07-06,1437,official,KMA,FALSE
+idul_fitri,2017-06-25,1438,official,KMA,FALSE
+idul_fitri,2018-06-15,1439,official,KMA,FALSE
+idul_fitri,2019-06-05,1440,official,KMA,FALSE
+idul_fitri,2020-05-24,1441,official,KMA,FALSE
+idul_fitri,2021-05-13,1442,official,KMA,FALSE
+idul_fitri,2022-05-02,1443,official,KMA,FALSE
+idul_fitri,2023-04-22,1444,official,KMA,FALSE
+idul_fitri,2024-04-10,1445,official,KMA,FALSE
+idul_fitri,2025-03-31,1446,official,KMA,FALSE
+idul_fitri,2026-03-21,1447,official,KMA,FALSE
+idul_fitri,2027-03-10,1448,scheduled,SKB,FALSE
+idul_fitri,2028-02-27,1449,projected,MABIMS,FALSE
+idul_fitri,2029-02-15,1450,projected,MABIMS,FALSE
+idul_fitri,2030-02-04,1451,projected,MABIMS,FALSE
+idul_fitri,2031-01-25,1452,projected,MABIMS,FALSE
+idul_fitri,2032-01-14,1453,projected,MABIMS,FALSE
+idul_fitri,2033-01-03,1454,projected,MABIMS,FALSE
+idul_fitri,2033-12-23,1455,projected,MABIMS,FALSE
+idul_fitri,2034-12-12,1456,projected,MABIMS,FALSE
+idul_fitri,2035-12-01,1457,projected,MABIMS,FALSE
+idul_fitri,2036-11-19,1458,projected,MABIMS,FALSE
+idul_fitri,2037-11-09,1459,projected,MABIMS,FALSE
+idul_fitri,2038-10-30,1460,projected,MABIMS,TRUE
+idul_fitri,2039-10-19,1461,projected,MABIMS,FALSE
+idul_fitri,2040-10-08,1462,projected,MABIMS,FALSE
+idul_fitri,2041-09-27,1463,projected,MABIMS,FALSE
+idul_fitri,2042-09-16,1464,projected,MABIMS,FALSE
+idul_fitri,2043-09-05,1465,projected,MABIMS,FALSE
+idul_fitri,2044-08-25,1466,projected,MABIMS,TRUE
+idul_fitri,2045-08-14,1467,projected,MABIMS,FALSE
+idul_fitri,2046-08-04,1468,projected,MABIMS,FALSE
+idul_fitri,2047-07-24,1469,projected,MABIMS,FALSE
+idul_fitri,2048-07-13,1470,projected,MABIMS,FALSE
+idul_fitri,2049-07-02,1471,projected,MABIMS,FALSE
+idul_fitri,2050-06-21,1472,projected,MABIMS,FALSE
+islamic_new_year,1950-10-13,1370,calendar,Umm al-Qura,FALSE
+islamic_new_year,1951-10-02,1371,calendar,Umm al-Qura,FALSE
+islamic_new_year,1952-09-21,1372,calendar,Umm al-Qura,FALSE
+islamic_new_year,1953-09-10,1373,calendar,Umm al-Qura,FALSE
+islamic_new_year,1954-08-30,1374,calendar,Umm al-Qura,FALSE
+islamic_new_year,1955-08-20,1375,calendar,Umm al-Qura,FALSE
+islamic_new_year,1956-08-08,1376,calendar,Umm al-Qura,FALSE
+islamic_new_year,1957-07-28,1377,calendar,Umm al-Qura,FALSE
+islamic_new_year,1958-07-18,1378,calendar,Umm al-Qura,FALSE
+islamic_new_year,1959-07-07,1379,calendar,Umm al-Qura,FALSE
+islamic_new_year,1960-06-25,1380,calendar,Umm al-Qura,FALSE
+islamic_new_year,1961-06-14,1381,calendar,Umm al-Qura,FALSE
+islamic_new_year,1962-06-03,1382,calendar,Umm al-Qura,FALSE
+islamic_new_year,1963-05-24,1383,calendar,Umm al-Qura,FALSE
+islamic_new_year,1964-05-12,1384,calendar,Umm al-Qura,FALSE
+islamic_new_year,1965-05-01,1385,calendar,Umm al-Qura,FALSE
+islamic_new_year,1966-04-21,1386,calendar,Umm al-Qura,FALSE
+islamic_new_year,1967-04-11,1387,calendar,Umm al-Qura,FALSE
+islamic_new_year,1968-03-30,1388,calendar,Umm al-Qura,FALSE
+islamic_new_year,1969-03-19,1389,calendar,Umm al-Qura,FALSE
+islamic_new_year,1970-03-09,1390,calendar,Umm al-Qura,FALSE
+islamic_new_year,1971-02-26,1391,calendar,Umm al-Qura,FALSE
+islamic_new_year,1972-02-16,1392,calendar,Umm al-Qura,FALSE
+islamic_new_year,1973-02-04,1393,calendar,Umm al-Qura,FALSE
+islamic_new_year,1974-01-24,1394,calendar,Umm al-Qura,FALSE
+islamic_new_year,1975-01-13,1395,calendar,Umm al-Qura,FALSE
+islamic_new_year,1976-01-02,1396,calendar,Umm al-Qura,FALSE
+islamic_new_year,1976-12-22,1397,calendar,Umm al-Qura,FALSE
+islamic_new_year,1977-12-11,1398,calendar,Umm al-Qura,FALSE
+islamic_new_year,1978-12-01,1399,calendar,Umm al-Qura,FALSE
+islamic_new_year,1979-11-20,1400,calendar,Umm al-Qura,FALSE
+islamic_new_year,1980-11-09,1401,calendar,Umm al-Qura,FALSE
+islamic_new_year,1981-10-28,1402,calendar,Umm al-Qura,FALSE
+islamic_new_year,1982-10-18,1403,calendar,Umm al-Qura,FALSE
+islamic_new_year,1983-10-07,1404,calendar,Umm al-Qura,FALSE
+islamic_new_year,1984-09-26,1405,calendar,Umm al-Qura,FALSE
+islamic_new_year,1985-09-15,1406,calendar,Umm al-Qura,FALSE
+islamic_new_year,1986-09-05,1407,calendar,Umm al-Qura,FALSE
+islamic_new_year,1987-08-25,1408,calendar,Umm al-Qura,FALSE
+islamic_new_year,1988-08-13,1409,calendar,Umm al-Qura,FALSE
+islamic_new_year,1989-08-02,1410,calendar,Umm al-Qura,FALSE
+islamic_new_year,1990-07-23,1411,calendar,Umm al-Qura,FALSE
+islamic_new_year,1991-07-12,1412,calendar,Umm al-Qura,FALSE
+islamic_new_year,1992-07-01,1413,calendar,Umm al-Qura,FALSE
+islamic_new_year,1993-06-21,1414,calendar,Umm al-Qura,FALSE
+islamic_new_year,1994-06-10,1415,calendar,Umm al-Qura,FALSE
+islamic_new_year,1995-05-30,1416,calendar,Umm al-Qura,FALSE
+islamic_new_year,1996-05-18,1417,calendar,Umm al-Qura,FALSE
+islamic_new_year,1997-05-07,1418,calendar,Umm al-Qura,FALSE
+islamic_new_year,1998-04-27,1419,calendar,Umm al-Qura,FALSE
+islamic_new_year,1999-04-17,1420,calendar,Umm al-Qura,FALSE
+islamic_new_year,2000-04-06,1421,calendar,Umm al-Qura,FALSE
+islamic_new_year,2001-03-26,1422,calendar,Umm al-Qura,FALSE
+islamic_new_year,2002-03-15,1423,calendar,Umm al-Qura,FALSE
+islamic_new_year,2003-03-04,1424,calendar,Umm al-Qura,FALSE
+islamic_new_year,2004-02-21,1425,calendar,Umm al-Qura,FALSE
+islamic_new_year,2005-02-10,1426,calendar,Umm al-Qura,FALSE
+islamic_new_year,2006-01-31,1427,calendar,Umm al-Qura,FALSE
+islamic_new_year,2007-01-20,1428,calendar,Umm al-Qura,FALSE
+islamic_new_year,2008-01-10,1429,calendar,Umm al-Qura,FALSE
+islamic_new_year,2008-12-29,1430,calendar,Umm al-Qura,FALSE
+islamic_new_year,2009-12-18,1431,calendar,Umm al-Qura,FALSE
+islamic_new_year,2010-12-07,1432,calendar,Umm al-Qura,FALSE
+islamic_new_year,2011-11-26,1433,calendar,Umm al-Qura,FALSE
+islamic_new_year,2012-11-15,1434,calendar,Umm al-Qura,FALSE
+islamic_new_year,2013-11-04,1435,calendar,Umm al-Qura,FALSE
+islamic_new_year,2014-10-25,1436,calendar,Umm al-Qura,FALSE
+islamic_new_year,2015-10-14,1437,calendar,Umm al-Qura,FALSE
+islamic_new_year,2016-10-02,1438,calendar,Umm al-Qura,FALSE
+islamic_new_year,2017-09-21,1439,calendar,Umm al-Qura,FALSE
+islamic_new_year,2018-09-11,1440,calendar,Umm al-Qura,FALSE
+islamic_new_year,2019-08-31,1441,calendar,Umm al-Qura,FALSE
+islamic_new_year,2020-08-20,1442,calendar,Umm al-Qura,FALSE
+islamic_new_year,2021-08-09,1443,calendar,Umm al-Qura,FALSE
+islamic_new_year,2022-07-30,1444,calendar,Umm al-Qura,FALSE
+islamic_new_year,2023-07-19,1445,calendar,Umm al-Qura,FALSE
+islamic_new_year,2024-07-07,1446,calendar,Umm al-Qura,FALSE
+islamic_new_year,2025-06-26,1447,calendar,Umm al-Qura,FALSE
+islamic_new_year,2026-06-16,1448,calendar,Umm al-Qura,FALSE
+islamic_new_year,2027-06-06,1449,calendar,Umm al-Qura,FALSE
+islamic_new_year,2028-05-25,1450,calendar,Umm al-Qura,FALSE
+islamic_new_year,2029-05-14,1451,calendar,Umm al-Qura,FALSE
+islamic_new_year,2030-05-03,1452,calendar,Umm al-Qura,FALSE
+islamic_new_year,2031-04-23,1453,calendar,Umm al-Qura,FALSE
+islamic_new_year,2032-04-11,1454,calendar,Umm al-Qura,FALSE
+islamic_new_year,2033-04-01,1455,calendar,Umm al-Qura,FALSE
+islamic_new_year,2034-03-21,1456,calendar,Umm al-Qura,FALSE
+islamic_new_year,2035-03-11,1457,calendar,Umm al-Qura,FALSE
+islamic_new_year,2036-02-28,1458,calendar,Umm al-Qura,FALSE
+islamic_new_year,2037-02-16,1459,calendar,Umm al-Qura,FALSE
+islamic_new_year,2038-02-05,1460,calendar,Umm al-Qura,FALSE
+islamic_new_year,2039-01-26,1461,calendar,Umm al-Qura,FALSE
+islamic_new_year,2040-01-15,1462,calendar,Umm al-Qura,FALSE
+islamic_new_year,2041-01-04,1463,calendar,Umm al-Qura,FALSE
+islamic_new_year,2041-12-24,1464,calendar,Umm al-Qura,FALSE
+islamic_new_year,2042-12-14,1465,calendar,Umm al-Qura,FALSE
+islamic_new_year,2043-12-03,1466,calendar,Umm al-Qura,FALSE
+islamic_new_year,2044-11-21,1467,calendar,Umm al-Qura,FALSE
+islamic_new_year,2045-11-10,1468,calendar,Umm al-Qura,FALSE
+islamic_new_year,2046-10-31,1469,calendar,Umm al-Qura,FALSE
+islamic_new_year,2047-10-20,1470,calendar,Umm al-Qura,FALSE
+islamic_new_year,2048-10-09,1471,calendar,Umm al-Qura,FALSE
+islamic_new_year,2049-09-28,1472,calendar,Umm al-Qura,FALSE
+islamic_new_year,2050-09-17,1473,calendar,Umm al-Qura,FALSE
+isra_miraj,1950-05-14,1369,calendar,Umm al-Qura,FALSE
+isra_miraj,1951-05-04,1370,calendar,Umm al-Qura,FALSE
+isra_miraj,1952-04-22,1371,calendar,Umm al-Qura,FALSE
+isra_miraj,1953-04-12,1372,calendar,Umm al-Qura,FALSE
+isra_miraj,1954-04-01,1373,calendar,Umm al-Qura,FALSE
+isra_miraj,1955-03-21,1374,calendar,Umm al-Qura,FALSE
+isra_miraj,1956-03-10,1375,calendar,Umm al-Qura,FALSE
+isra_miraj,1957-02-27,1376,calendar,Umm al-Qura,FALSE
+isra_miraj,1958-02-16,1377,calendar,Umm al-Qura,FALSE
+isra_miraj,1959-02-06,1378,calendar,Umm al-Qura,FALSE
+isra_miraj,1960-01-26,1379,calendar,Umm al-Qura,FALSE
+isra_miraj,1961-01-14,1380,calendar,Umm al-Qura,FALSE
+isra_miraj,1962-01-04,1381,calendar,Umm al-Qura,FALSE
+isra_miraj,1962-12-24,1382,calendar,Umm al-Qura,FALSE
+isra_miraj,1963-12-13,1383,calendar,Umm al-Qura,FALSE
+isra_miraj,1964-12-01,1384,calendar,Umm al-Qura,FALSE
+isra_miraj,1965-11-20,1385,calendar,Umm al-Qura,FALSE
+isra_miraj,1966-11-10,1386,calendar,Umm al-Qura,FALSE
+isra_miraj,1967-10-30,1387,calendar,Umm al-Qura,FALSE
+isra_miraj,1968-10-19,1388,calendar,Umm al-Qura,FALSE
+isra_miraj,1969-10-08,1389,calendar,Umm al-Qura,FALSE
+isra_miraj,1970-09-28,1390,calendar,Umm al-Qura,FALSE
+isra_miraj,1971-09-17,1391,calendar,Umm al-Qura,FALSE
+isra_miraj,1972-09-05,1392,calendar,Umm al-Qura,FALSE
+isra_miraj,1973-08-25,1393,calendar,Umm al-Qura,FALSE
+isra_miraj,1974-08-15,1394,calendar,Umm al-Qura,FALSE
+isra_miraj,1975-08-05,1395,calendar,Umm al-Qura,FALSE
+isra_miraj,1976-07-24,1396,calendar,Umm al-Qura,FALSE
+isra_miraj,1977-07-13,1397,calendar,Umm al-Qura,FALSE
+isra_miraj,1978-07-02,1398,calendar,Umm al-Qura,FALSE
+isra_miraj,1979-06-22,1399,calendar,Umm al-Qura,FALSE
+isra_miraj,1980-06-10,1400,calendar,Umm al-Qura,FALSE
+isra_miraj,1981-05-31,1401,calendar,Umm al-Qura,FALSE
+isra_miraj,1982-05-20,1402,calendar,Umm al-Qura,FALSE
+isra_miraj,1983-05-10,1403,calendar,Umm al-Qura,FALSE
+isra_miraj,1984-04-28,1404,calendar,Umm al-Qura,FALSE
+isra_miraj,1985-04-17,1405,calendar,Umm al-Qura,FALSE
+isra_miraj,1986-04-06,1406,calendar,Umm al-Qura,FALSE
+isra_miraj,1987-03-27,1407,calendar,Umm al-Qura,FALSE
+isra_miraj,1988-03-15,1408,calendar,Umm al-Qura,FALSE
+isra_miraj,1989-03-05,1409,calendar,Umm al-Qura,FALSE
+isra_miraj,1990-02-22,1410,calendar,Umm al-Qura,FALSE
+isra_miraj,1991-02-11,1411,calendar,Umm al-Qura,FALSE
+isra_miraj,1992-01-31,1412,calendar,Umm al-Qura,FALSE
+isra_miraj,1993-01-20,1413,calendar,Umm al-Qura,FALSE
+isra_miraj,1994-01-09,1414,calendar,Umm al-Qura,FALSE
+isra_miraj,1994-12-29,1415,calendar,Umm al-Qura,FALSE
+isra_miraj,1995-12-19,1416,calendar,Umm al-Qura,FALSE
+isra_miraj,1996-12-08,1417,calendar,Umm al-Qura,FALSE
+isra_miraj,1997-11-27,1418,calendar,Umm al-Qura,FALSE
+isra_miraj,1998-11-16,1419,calendar,Umm al-Qura,FALSE
+isra_miraj,1999-11-05,1420,calendar,Umm al-Qura,FALSE
+isra_miraj,2000-10-24,1421,calendar,Umm al-Qura,FALSE
+isra_miraj,2001-10-14,1422,calendar,Umm al-Qura,FALSE
+isra_miraj,2002-10-04,1423,calendar,Umm al-Qura,FALSE
+isra_miraj,2003-09-24,1424,calendar,Umm al-Qura,FALSE
+isra_miraj,2004-09-12,1425,calendar,Umm al-Qura,FALSE
+isra_miraj,2005-09-01,1426,calendar,Umm al-Qura,FALSE
+isra_miraj,2006-08-21,1427,calendar,Umm al-Qura,FALSE
+isra_miraj,2007-08-10,1428,calendar,Umm al-Qura,FALSE
+isra_miraj,2008-07-30,1429,calendar,Umm al-Qura,FALSE
+isra_miraj,2009-07-20,1430,calendar,Umm al-Qura,FALSE
+isra_miraj,2010-07-09,1431,calendar,Umm al-Qura,FALSE
+isra_miraj,2011-06-29,1432,calendar,Umm al-Qura,FALSE
+isra_miraj,2012-06-17,1433,calendar,Umm al-Qura,FALSE
+isra_miraj,2013-06-06,1434,calendar,Umm al-Qura,FALSE
+isra_miraj,2014-05-26,1435,calendar,Umm al-Qura,FALSE
+isra_miraj,2015-05-16,1436,calendar,Umm al-Qura,FALSE
+isra_miraj,2016-05-04,1437,calendar,Umm al-Qura,FALSE
+isra_miraj,2017-04-24,1438,calendar,Umm al-Qura,FALSE
+isra_miraj,2018-04-13,1439,calendar,Umm al-Qura,FALSE
+isra_miraj,2019-04-03,1440,calendar,Umm al-Qura,FALSE
+isra_miraj,2020-03-22,1441,calendar,Umm al-Qura,FALSE
+isra_miraj,2021-03-11,1442,calendar,Umm al-Qura,FALSE
+isra_miraj,2022-02-28,1443,calendar,Umm al-Qura,FALSE
+isra_miraj,2023-02-18,1444,calendar,Umm al-Qura,FALSE
+isra_miraj,2024-02-08,1445,calendar,Umm al-Qura,FALSE
+isra_miraj,2025-01-27,1446,calendar,Umm al-Qura,FALSE
+isra_miraj,2026-01-16,1447,calendar,Umm al-Qura,FALSE
+isra_miraj,2027-01-05,1448,calendar,Umm al-Qura,FALSE
+isra_miraj,2027-12-25,1449,calendar,Umm al-Qura,FALSE
+isra_miraj,2028-12-14,1450,calendar,Umm al-Qura,FALSE
+isra_miraj,2029-12-03,1451,calendar,Umm al-Qura,FALSE
+isra_miraj,2030-11-23,1452,calendar,Umm al-Qura,FALSE
+isra_miraj,2031-11-12,1453,calendar,Umm al-Qura,FALSE
+isra_miraj,2032-11-01,1454,calendar,Umm al-Qura,FALSE
+isra_miraj,2033-10-21,1455,calendar,Umm al-Qura,FALSE
+isra_miraj,2034-10-10,1456,calendar,Umm al-Qura,FALSE
+isra_miraj,2035-09-29,1457,calendar,Umm al-Qura,FALSE
+isra_miraj,2036-09-18,1458,calendar,Umm al-Qura,FALSE
+isra_miraj,2037-09-07,1459,calendar,Umm al-Qura,FALSE
+isra_miraj,2038-08-28,1460,calendar,Umm al-Qura,FALSE
+isra_miraj,2039-08-17,1461,calendar,Umm al-Qura,FALSE
+isra_miraj,2040-08-05,1462,calendar,Umm al-Qura,FALSE
+isra_miraj,2041-07-25,1463,calendar,Umm al-Qura,FALSE
+isra_miraj,2042-07-15,1464,calendar,Umm al-Qura,FALSE
+isra_miraj,2043-07-04,1465,calendar,Umm al-Qura,FALSE
+isra_miraj,2044-06-23,1466,calendar,Umm al-Qura,FALSE
+isra_miraj,2045-06-13,1467,calendar,Umm al-Qura,FALSE
+isra_miraj,2046-06-02,1468,calendar,Umm al-Qura,FALSE
+isra_miraj,2047-05-22,1469,calendar,Umm al-Qura,FALSE
+isra_miraj,2048-05-10,1470,calendar,Umm al-Qura,FALSE
+isra_miraj,2049-04-29,1471,calendar,Umm al-Qura,FALSE
+isra_miraj,2050-04-19,1472,calendar,Umm al-Qura,FALSE
+lantern_festival,1950-03-03,4647,calendar,Chinese calendar,FALSE
+lantern_festival,1951-02-20,4648,calendar,Chinese calendar,FALSE
+lantern_festival,1952-02-10,4649,calendar,Chinese calendar,FALSE
+lantern_festival,1953-02-28,4650,calendar,Chinese calendar,FALSE
+lantern_festival,1954-02-17,4651,calendar,Chinese calendar,FALSE
+lantern_festival,1955-02-07,4652,calendar,Chinese calendar,FALSE
+lantern_festival,1956-02-26,4653,calendar,Chinese calendar,FALSE
+lantern_festival,1957-02-14,4654,calendar,Chinese calendar,FALSE
+lantern_festival,1958-03-04,4655,calendar,Chinese calendar,FALSE
+lantern_festival,1959-02-22,4656,calendar,Chinese calendar,FALSE
+lantern_festival,1960-02-11,4657,calendar,Chinese calendar,FALSE
+lantern_festival,1961-03-01,4658,calendar,Chinese calendar,FALSE
+lantern_festival,1962-02-19,4659,calendar,Chinese calendar,FALSE
+lantern_festival,1963-02-08,4660,calendar,Chinese calendar,FALSE
+lantern_festival,1964-02-27,4661,calendar,Chinese calendar,FALSE
+lantern_festival,1965-02-16,4662,calendar,Chinese calendar,FALSE
+lantern_festival,1966-02-04,4663,calendar,Chinese calendar,FALSE
+lantern_festival,1967-02-23,4664,calendar,Chinese calendar,FALSE
+lantern_festival,1968-02-13,4665,calendar,Chinese calendar,FALSE
+lantern_festival,1969-03-03,4666,calendar,Chinese calendar,FALSE
+lantern_festival,1970-02-20,4667,calendar,Chinese calendar,FALSE
+lantern_festival,1971-02-10,4668,calendar,Chinese calendar,FALSE
+lantern_festival,1972-02-29,4669,calendar,Chinese calendar,FALSE
+lantern_festival,1973-02-17,4670,calendar,Chinese calendar,FALSE
+lantern_festival,1974-02-06,4671,calendar,Chinese calendar,FALSE
+lantern_festival,1975-02-25,4672,calendar,Chinese calendar,FALSE
+lantern_festival,1976-02-14,4673,calendar,Chinese calendar,FALSE
+lantern_festival,1977-03-04,4674,calendar,Chinese calendar,FALSE
+lantern_festival,1978-02-21,4675,calendar,Chinese calendar,FALSE
+lantern_festival,1979-02-11,4676,calendar,Chinese calendar,FALSE
+lantern_festival,1980-03-01,4677,calendar,Chinese calendar,FALSE
+lantern_festival,1981-02-19,4678,calendar,Chinese calendar,FALSE
+lantern_festival,1982-02-08,4679,calendar,Chinese calendar,FALSE
+lantern_festival,1983-02-27,4680,calendar,Chinese calendar,FALSE
+lantern_festival,1984-02-16,4681,calendar,Chinese calendar,FALSE
+lantern_festival,1985-03-06,4682,calendar,Chinese calendar,FALSE
+lantern_festival,1986-02-23,4683,calendar,Chinese calendar,FALSE
+lantern_festival,1987-02-12,4684,calendar,Chinese calendar,FALSE
+lantern_festival,1988-03-02,4685,calendar,Chinese calendar,FALSE
+lantern_festival,1989-02-20,4686,calendar,Chinese calendar,FALSE
+lantern_festival,1990-02-10,4687,calendar,Chinese calendar,FALSE
+lantern_festival,1991-03-01,4688,calendar,Chinese calendar,FALSE
+lantern_festival,1992-02-18,4689,calendar,Chinese calendar,FALSE
+lantern_festival,1993-02-06,4690,calendar,Chinese calendar,FALSE
+lantern_festival,1994-02-24,4691,calendar,Chinese calendar,FALSE
+lantern_festival,1995-02-14,4692,calendar,Chinese calendar,FALSE
+lantern_festival,1996-03-04,4693,calendar,Chinese calendar,FALSE
+lantern_festival,1997-02-21,4694,calendar,Chinese calendar,FALSE
+lantern_festival,1998-02-11,4695,calendar,Chinese calendar,FALSE
+lantern_festival,1999-03-02,4696,calendar,Chinese calendar,FALSE
+lantern_festival,2000-02-19,4697,calendar,Chinese calendar,FALSE
+lantern_festival,2001-02-07,4698,calendar,Chinese calendar,FALSE
+lantern_festival,2002-02-26,4699,calendar,Chinese calendar,FALSE
+lantern_festival,2003-02-15,4700,calendar,Chinese calendar,FALSE
+lantern_festival,2004-02-05,4701,calendar,Chinese calendar,FALSE
+lantern_festival,2005-02-23,4702,calendar,Chinese calendar,FALSE
+lantern_festival,2006-02-12,4703,calendar,Chinese calendar,FALSE
+lantern_festival,2007-03-04,4704,calendar,Chinese calendar,FALSE
+lantern_festival,2008-02-21,4705,calendar,Chinese calendar,FALSE
+lantern_festival,2009-02-09,4706,calendar,Chinese calendar,FALSE
+lantern_festival,2010-02-28,4707,calendar,Chinese calendar,FALSE
+lantern_festival,2011-02-17,4708,calendar,Chinese calendar,FALSE
+lantern_festival,2012-02-06,4709,calendar,Chinese calendar,FALSE
+lantern_festival,2013-02-24,4710,calendar,Chinese calendar,FALSE
+lantern_festival,2014-02-14,4711,calendar,Chinese calendar,FALSE
+lantern_festival,2015-03-05,4712,calendar,Chinese calendar,FALSE
+lantern_festival,2016-02-22,4713,calendar,Chinese calendar,FALSE
+lantern_festival,2017-02-11,4714,calendar,Chinese calendar,FALSE
+lantern_festival,2018-03-02,4715,calendar,Chinese calendar,FALSE
+lantern_festival,2019-02-19,4716,calendar,Chinese calendar,FALSE
+lantern_festival,2020-02-08,4717,calendar,Chinese calendar,FALSE
+lantern_festival,2021-02-26,4718,calendar,Chinese calendar,FALSE
+lantern_festival,2022-02-15,4719,calendar,Chinese calendar,FALSE
+lantern_festival,2023-02-05,4720,calendar,Chinese calendar,FALSE
+lantern_festival,2024-02-24,4721,calendar,Chinese calendar,FALSE
+lantern_festival,2025-02-12,4722,calendar,Chinese calendar,FALSE
+lantern_festival,2026-03-03,4723,calendar,Chinese calendar,FALSE
+lantern_festival,2027-02-20,4724,calendar,Chinese calendar,FALSE
+lantern_festival,2028-02-09,4725,calendar,Chinese calendar,FALSE
+lantern_festival,2029-02-27,4726,calendar,Chinese calendar,FALSE
+lantern_festival,2030-02-17,4727,calendar,Chinese calendar,FALSE
+lantern_festival,2031-02-06,4728,calendar,Chinese calendar,FALSE
+lantern_festival,2032-02-25,4729,calendar,Chinese calendar,FALSE
+lantern_festival,2033-02-14,4730,calendar,Chinese calendar,FALSE
+lantern_festival,2034-03-05,4731,calendar,Chinese calendar,FALSE
+lantern_festival,2035-02-22,4732,calendar,Chinese calendar,FALSE
+lantern_festival,2036-02-11,4733,calendar,Chinese calendar,FALSE
+lantern_festival,2037-03-01,4734,calendar,Chinese calendar,FALSE
+lantern_festival,2038-02-18,4735,calendar,Chinese calendar,FALSE
+lantern_festival,2039-02-07,4736,calendar,Chinese calendar,FALSE
+lantern_festival,2040-02-26,4737,calendar,Chinese calendar,FALSE
+lantern_festival,2041-02-15,4738,calendar,Chinese calendar,FALSE
+lantern_festival,2042-02-05,4739,calendar,Chinese calendar,FALSE
+lantern_festival,2043-02-24,4740,calendar,Chinese calendar,FALSE
+lantern_festival,2044-02-13,4741,calendar,Chinese calendar,FALSE
+lantern_festival,2045-03-03,4742,calendar,Chinese calendar,FALSE
+lantern_festival,2046-02-20,4743,calendar,Chinese calendar,FALSE
+lantern_festival,2047-02-09,4744,calendar,Chinese calendar,FALSE
+lantern_festival,2048-02-28,4745,calendar,Chinese calendar,FALSE
+lantern_festival,2049-02-16,4746,calendar,Chinese calendar,FALSE
+lantern_festival,2050-02-06,4747,calendar,Chinese calendar,FALSE
+mawlid,1950-01-01,1369,calendar,Umm al-Qura,FALSE
+mawlid,1950-12-22,1370,calendar,Umm al-Qura,FALSE
+mawlid,1951-12-11,1371,calendar,Umm al-Qura,FALSE
+mawlid,1952-11-30,1372,calendar,Umm al-Qura,FALSE
+mawlid,1953-11-19,1373,calendar,Umm al-Qura,FALSE
+mawlid,1954-11-08,1374,calendar,Umm al-Qura,FALSE
+mawlid,1955-10-29,1375,calendar,Umm al-Qura,FALSE
+mawlid,1956-10-17,1376,calendar,Umm al-Qura,FALSE
+mawlid,1957-10-06,1377,calendar,Umm al-Qura,FALSE
+mawlid,1958-09-26,1378,calendar,Umm al-Qura,FALSE
+mawlid,1959-09-15,1379,calendar,Umm al-Qura,FALSE
+mawlid,1960-09-03,1380,calendar,Umm al-Qura,FALSE
+mawlid,1961-08-23,1381,calendar,Umm al-Qura,FALSE
+mawlid,1962-08-12,1382,calendar,Umm al-Qura,FALSE
+mawlid,1963-08-02,1383,calendar,Umm al-Qura,FALSE
+mawlid,1964-07-21,1384,calendar,Umm al-Qura,FALSE
+mawlid,1965-07-10,1385,calendar,Umm al-Qura,FALSE
+mawlid,1966-07-01,1386,calendar,Umm al-Qura,FALSE
+mawlid,1967-06-19,1387,calendar,Umm al-Qura,FALSE
+mawlid,1968-06-08,1388,calendar,Umm al-Qura,FALSE
+mawlid,1969-05-28,1389,calendar,Umm al-Qura,FALSE
+mawlid,1970-05-18,1390,calendar,Umm al-Qura,FALSE
+mawlid,1971-05-07,1391,calendar,Umm al-Qura,FALSE
+mawlid,1972-04-25,1392,calendar,Umm al-Qura,FALSE
+mawlid,1973-04-15,1393,calendar,Umm al-Qura,FALSE
+mawlid,1974-04-04,1394,calendar,Umm al-Qura,FALSE
+mawlid,1975-03-24,1395,calendar,Umm al-Qura,FALSE
+mawlid,1976-03-12,1396,calendar,Umm al-Qura,FALSE
+mawlid,1977-03-02,1397,calendar,Umm al-Qura,FALSE
+mawlid,1978-02-19,1398,calendar,Umm al-Qura,FALSE
+mawlid,1979-02-09,1399,calendar,Umm al-Qura,FALSE
+mawlid,1980-01-30,1400,calendar,Umm al-Qura,FALSE
+mawlid,1981-01-18,1401,calendar,Umm al-Qura,FALSE
+mawlid,1982-01-07,1402,calendar,Umm al-Qura,FALSE
+mawlid,1982-12-27,1403,calendar,Umm al-Qura,FALSE
+mawlid,1983-12-16,1404,calendar,Umm al-Qura,FALSE
+mawlid,1984-12-04,1405,calendar,Umm al-Qura,FALSE
+mawlid,1985-11-24,1406,calendar,Umm al-Qura,FALSE
+mawlid,1986-11-14,1407,calendar,Umm al-Qura,FALSE
+mawlid,1987-11-03,1408,calendar,Umm al-Qura,FALSE
+mawlid,1988-10-22,1409,calendar,Umm al-Qura,FALSE
+mawlid,1989-10-11,1410,calendar,Umm al-Qura,FALSE
+mawlid,1990-10-01,1411,calendar,Umm al-Qura,FALSE
+mawlid,1991-09-20,1412,calendar,Umm al-Qura,FALSE
+mawlid,1992-09-09,1413,calendar,Umm al-Qura,FALSE
+mawlid,1993-08-29,1414,calendar,Umm al-Qura,FALSE
+mawlid,1994-08-19,1415,calendar,Umm al-Qura,FALSE
+mawlid,1995-08-08,1416,calendar,Umm al-Qura,FALSE
+mawlid,1996-07-27,1417,calendar,Umm al-Qura,FALSE
+mawlid,1997-07-16,1418,calendar,Umm al-Qura,FALSE
+mawlid,1998-07-06,1419,calendar,Umm al-Qura,FALSE
+mawlid,1999-06-26,1420,calendar,Umm al-Qura,FALSE
+mawlid,2000-06-14,1421,calendar,Umm al-Qura,FALSE
+mawlid,2001-06-04,1422,calendar,Umm al-Qura,FALSE
+mawlid,2002-05-24,1423,calendar,Umm al-Qura,FALSE
+mawlid,2003-05-13,1424,calendar,Umm al-Qura,FALSE
+mawlid,2004-05-01,1425,calendar,Umm al-Qura,FALSE
+mawlid,2005-04-21,1426,calendar,Umm al-Qura,FALSE
+mawlid,2006-04-10,1427,calendar,Umm al-Qura,FALSE
+mawlid,2007-03-31,1428,calendar,Umm al-Qura,FALSE
+mawlid,2008-03-20,1429,calendar,Umm al-Qura,FALSE
+mawlid,2009-03-09,1430,calendar,Umm al-Qura,FALSE
+mawlid,2010-02-26,1431,calendar,Umm al-Qura,FALSE
+mawlid,2011-02-15,1432,calendar,Umm al-Qura,FALSE
+mawlid,2012-02-04,1433,calendar,Umm al-Qura,FALSE
+mawlid,2013-01-24,1434,calendar,Umm al-Qura,FALSE
+mawlid,2014-01-13,1435,calendar,Umm al-Qura,FALSE
+mawlid,2015-01-03,1436,calendar,Umm al-Qura,FALSE
+mawlid,2015-12-23,1437,calendar,Umm al-Qura,FALSE
+mawlid,2016-12-11,1438,calendar,Umm al-Qura,FALSE
+mawlid,2017-11-30,1439,calendar,Umm al-Qura,FALSE
+mawlid,2018-11-20,1440,calendar,Umm al-Qura,FALSE
+mawlid,2019-11-09,1441,calendar,Umm al-Qura,FALSE
+mawlid,2020-10-29,1442,calendar,Umm al-Qura,FALSE
+mawlid,2021-10-18,1443,calendar,Umm al-Qura,FALSE
+mawlid,2022-10-08,1444,calendar,Umm al-Qura,FALSE
+mawlid,2023-09-27,1445,calendar,Umm al-Qura,FALSE
+mawlid,2024-09-15,1446,calendar,Umm al-Qura,FALSE
+mawlid,2025-09-04,1447,calendar,Umm al-Qura,FALSE
+mawlid,2026-08-25,1448,calendar,Umm al-Qura,FALSE
+mawlid,2027-08-14,1449,calendar,Umm al-Qura,FALSE
+mawlid,2028-08-03,1450,calendar,Umm al-Qura,FALSE
+mawlid,2029-07-24,1451,calendar,Umm al-Qura,FALSE
+mawlid,2030-07-13,1452,calendar,Umm al-Qura,FALSE
+mawlid,2031-07-02,1453,calendar,Umm al-Qura,FALSE
+mawlid,2032-06-20,1454,calendar,Umm al-Qura,FALSE
+mawlid,2033-06-09,1455,calendar,Umm al-Qura,FALSE
+mawlid,2034-05-30,1456,calendar,Umm al-Qura,FALSE
+mawlid,2035-05-20,1457,calendar,Umm al-Qura,FALSE
+mawlid,2036-05-08,1458,calendar,Umm al-Qura,FALSE
+mawlid,2037-04-28,1459,calendar,Umm al-Qura,FALSE
+mawlid,2038-04-17,1460,calendar,Umm al-Qura,FALSE
+mawlid,2039-04-06,1461,calendar,Umm al-Qura,FALSE
+mawlid,2040-03-25,1462,calendar,Umm al-Qura,FALSE
+mawlid,2041-03-15,1463,calendar,Umm al-Qura,FALSE
+mawlid,2042-03-04,1464,calendar,Umm al-Qura,FALSE
+mawlid,2043-02-22,1465,calendar,Umm al-Qura,FALSE
+mawlid,2044-02-11,1466,calendar,Umm al-Qura,FALSE
+mawlid,2045-01-30,1467,calendar,Umm al-Qura,FALSE
+mawlid,2046-01-19,1468,calendar,Umm al-Qura,FALSE
+mawlid,2047-01-08,1469,calendar,Umm al-Qura,FALSE
+mawlid,2047-12-29,1470,calendar,Umm al-Qura,FALSE
+mawlid,2048-12-18,1471,calendar,Umm al-Qura,FALSE
+mawlid,2049-12-07,1472,calendar,Umm al-Qura,FALSE
+mawlid,2050-11-26,1473,calendar,Umm al-Qura,FALSE
+mid_autumn,1950-09-26,4647,calendar,Chinese calendar,FALSE
+mid_autumn,1951-09-15,4648,calendar,Chinese calendar,FALSE
+mid_autumn,1952-10-03,4649,calendar,Chinese calendar,FALSE
+mid_autumn,1953-09-22,4650,calendar,Chinese calendar,FALSE
+mid_autumn,1954-09-11,4651,calendar,Chinese calendar,FALSE
+mid_autumn,1955-09-30,4652,calendar,Chinese calendar,FALSE
+mid_autumn,1956-09-19,4653,calendar,Chinese calendar,FALSE
+mid_autumn,1957-09-08,4654,calendar,Chinese calendar,FALSE
+mid_autumn,1958-09-27,4655,calendar,Chinese calendar,FALSE
+mid_autumn,1959-09-17,4656,calendar,Chinese calendar,FALSE
+mid_autumn,1960-10-05,4657,calendar,Chinese calendar,FALSE
+mid_autumn,1961-09-24,4658,calendar,Chinese calendar,FALSE
+mid_autumn,1962-09-13,4659,calendar,Chinese calendar,FALSE
+mid_autumn,1963-10-02,4660,calendar,Chinese calendar,FALSE
+mid_autumn,1964-09-20,4661,calendar,Chinese calendar,FALSE
+mid_autumn,1965-09-10,4662,calendar,Chinese calendar,FALSE
+mid_autumn,1966-09-29,4663,calendar,Chinese calendar,FALSE
+mid_autumn,1967-09-18,4664,calendar,Chinese calendar,FALSE
+mid_autumn,1968-10-06,4665,calendar,Chinese calendar,FALSE
+mid_autumn,1969-09-26,4666,calendar,Chinese calendar,FALSE
+mid_autumn,1970-09-15,4667,calendar,Chinese calendar,FALSE
+mid_autumn,1971-10-03,4668,calendar,Chinese calendar,FALSE
+mid_autumn,1972-09-22,4669,calendar,Chinese calendar,FALSE
+mid_autumn,1973-09-11,4670,calendar,Chinese calendar,FALSE
+mid_autumn,1974-09-30,4671,calendar,Chinese calendar,FALSE
+mid_autumn,1975-09-20,4672,calendar,Chinese calendar,FALSE
+mid_autumn,1976-09-08,4673,calendar,Chinese calendar,FALSE
+mid_autumn,1977-09-27,4674,calendar,Chinese calendar,FALSE
+mid_autumn,1978-09-17,4675,calendar,Chinese calendar,FALSE
+mid_autumn,1979-10-05,4676,calendar,Chinese calendar,FALSE
+mid_autumn,1980-09-23,4677,calendar,Chinese calendar,FALSE
+mid_autumn,1981-09-12,4678,calendar,Chinese calendar,FALSE
+mid_autumn,1982-10-01,4679,calendar,Chinese calendar,FALSE
+mid_autumn,1983-09-21,4680,calendar,Chinese calendar,FALSE
+mid_autumn,1984-09-10,4681,calendar,Chinese calendar,FALSE
+mid_autumn,1985-09-29,4682,calendar,Chinese calendar,FALSE
+mid_autumn,1986-09-18,4683,calendar,Chinese calendar,FALSE
+mid_autumn,1987-10-07,4684,calendar,Chinese calendar,FALSE
+mid_autumn,1988-09-25,4685,calendar,Chinese calendar,FALSE
+mid_autumn,1989-09-14,4686,calendar,Chinese calendar,FALSE
+mid_autumn,1990-10-03,4687,calendar,Chinese calendar,FALSE
+mid_autumn,1991-09-22,4688,calendar,Chinese calendar,FALSE
+mid_autumn,1992-09-11,4689,calendar,Chinese calendar,FALSE
+mid_autumn,1993-09-30,4690,calendar,Chinese calendar,FALSE
+mid_autumn,1994-09-20,4691,calendar,Chinese calendar,FALSE
+mid_autumn,1995-09-09,4692,calendar,Chinese calendar,FALSE
+mid_autumn,1996-09-27,4693,calendar,Chinese calendar,FALSE
+mid_autumn,1997-09-16,4694,calendar,Chinese calendar,FALSE
+mid_autumn,1998-10-05,4695,calendar,Chinese calendar,FALSE
+mid_autumn,1999-09-24,4696,calendar,Chinese calendar,FALSE
+mid_autumn,2000-09-12,4697,calendar,Chinese calendar,FALSE
+mid_autumn,2001-10-01,4698,calendar,Chinese calendar,FALSE
+mid_autumn,2002-09-21,4699,calendar,Chinese calendar,FALSE
+mid_autumn,2003-09-11,4700,calendar,Chinese calendar,FALSE
+mid_autumn,2004-09-28,4701,calendar,Chinese calendar,FALSE
+mid_autumn,2005-09-18,4702,calendar,Chinese calendar,FALSE
+mid_autumn,2006-10-06,4703,calendar,Chinese calendar,FALSE
+mid_autumn,2007-09-25,4704,calendar,Chinese calendar,FALSE
+mid_autumn,2008-09-14,4705,calendar,Chinese calendar,FALSE
+mid_autumn,2009-10-03,4706,calendar,Chinese calendar,FALSE
+mid_autumn,2010-09-22,4707,calendar,Chinese calendar,FALSE
+mid_autumn,2011-09-12,4708,calendar,Chinese calendar,FALSE
+mid_autumn,2012-09-30,4709,calendar,Chinese calendar,FALSE
+mid_autumn,2013-09-19,4710,calendar,Chinese calendar,FALSE
+mid_autumn,2014-09-08,4711,calendar,Chinese calendar,FALSE
+mid_autumn,2015-09-27,4712,calendar,Chinese calendar,FALSE
+mid_autumn,2016-09-15,4713,calendar,Chinese calendar,FALSE
+mid_autumn,2017-10-04,4714,calendar,Chinese calendar,FALSE
+mid_autumn,2018-09-24,4715,calendar,Chinese calendar,FALSE
+mid_autumn,2019-09-13,4716,calendar,Chinese calendar,FALSE
+mid_autumn,2020-10-01,4717,calendar,Chinese calendar,FALSE
+mid_autumn,2021-09-21,4718,calendar,Chinese calendar,FALSE
+mid_autumn,2022-09-10,4719,calendar,Chinese calendar,FALSE
+mid_autumn,2023-09-29,4720,calendar,Chinese calendar,FALSE
+mid_autumn,2024-09-17,4721,calendar,Chinese calendar,FALSE
+mid_autumn,2025-10-06,4722,calendar,Chinese calendar,FALSE
+mid_autumn,2026-09-25,4723,calendar,Chinese calendar,FALSE
+mid_autumn,2027-09-15,4724,calendar,Chinese calendar,FALSE
+mid_autumn,2028-10-03,4725,calendar,Chinese calendar,FALSE
+mid_autumn,2029-09-22,4726,calendar,Chinese calendar,FALSE
+mid_autumn,2030-09-12,4727,calendar,Chinese calendar,FALSE
+mid_autumn,2031-10-01,4728,calendar,Chinese calendar,FALSE
+mid_autumn,2032-09-19,4729,calendar,Chinese calendar,FALSE
+mid_autumn,2033-09-08,4730,calendar,Chinese calendar,FALSE
+mid_autumn,2034-09-27,4731,calendar,Chinese calendar,FALSE
+mid_autumn,2035-09-16,4732,calendar,Chinese calendar,FALSE
+mid_autumn,2036-10-04,4733,calendar,Chinese calendar,FALSE
+mid_autumn,2037-09-24,4734,calendar,Chinese calendar,FALSE
+mid_autumn,2038-09-13,4735,calendar,Chinese calendar,FALSE
+mid_autumn,2039-10-02,4736,calendar,Chinese calendar,FALSE
+mid_autumn,2040-09-20,4737,calendar,Chinese calendar,FALSE
+mid_autumn,2041-09-10,4738,calendar,Chinese calendar,FALSE
+mid_autumn,2042-09-28,4739,calendar,Chinese calendar,FALSE
+mid_autumn,2043-09-17,4740,calendar,Chinese calendar,FALSE
+mid_autumn,2044-10-05,4741,calendar,Chinese calendar,FALSE
+mid_autumn,2045-09-25,4742,calendar,Chinese calendar,FALSE
+mid_autumn,2046-09-15,4743,calendar,Chinese calendar,FALSE
+mid_autumn,2047-10-04,4744,calendar,Chinese calendar,FALSE
+mid_autumn,2048-09-22,4745,calendar,Chinese calendar,FALSE
+mid_autumn,2049-09-11,4746,calendar,Chinese calendar,FALSE
+mid_autumn,2050-09-30,4747,calendar,Chinese calendar,FALSE
+passover,1950-04-02,5710,calendar,Hebrew calendar,FALSE
+passover,1951-04-21,5711,calendar,Hebrew calendar,FALSE
+passover,1952-04-10,5712,calendar,Hebrew calendar,FALSE
+passover,1953-03-31,5713,calendar,Hebrew calendar,FALSE
+passover,1954-04-18,5714,calendar,Hebrew calendar,FALSE
+passover,1955-04-07,5715,calendar,Hebrew calendar,FALSE
+passover,1956-03-27,5716,calendar,Hebrew calendar,FALSE
+passover,1957-04-16,5717,calendar,Hebrew calendar,FALSE
+passover,1958-04-05,5718,calendar,Hebrew calendar,FALSE
+passover,1959-04-23,5719,calendar,Hebrew calendar,FALSE
+passover,1960-04-12,5720,calendar,Hebrew calendar,FALSE
+passover,1961-04-01,5721,calendar,Hebrew calendar,FALSE
+passover,1962-04-19,5722,calendar,Hebrew calendar,FALSE
+passover,1963-04-09,5723,calendar,Hebrew calendar,FALSE
+passover,1964-03-28,5724,calendar,Hebrew calendar,FALSE
+passover,1965-04-17,5725,calendar,Hebrew calendar,FALSE
+passover,1966-04-05,5726,calendar,Hebrew calendar,FALSE
+passover,1967-04-25,5727,calendar,Hebrew calendar,FALSE
+passover,1968-04-13,5728,calendar,Hebrew calendar,FALSE
+passover,1969-04-03,5729,calendar,Hebrew calendar,FALSE
+passover,1970-04-21,5730,calendar,Hebrew calendar,FALSE
+passover,1971-04-10,5731,calendar,Hebrew calendar,FALSE
+passover,1972-03-30,5732,calendar,Hebrew calendar,FALSE
+passover,1973-04-17,5733,calendar,Hebrew calendar,FALSE
+passover,1974-04-07,5734,calendar,Hebrew calendar,FALSE
+passover,1975-03-27,5735,calendar,Hebrew calendar,FALSE
+passover,1976-04-15,5736,calendar,Hebrew calendar,FALSE
+passover,1977-04-03,5737,calendar,Hebrew calendar,FALSE
+passover,1978-04-22,5738,calendar,Hebrew calendar,FALSE
+passover,1979-04-12,5739,calendar,Hebrew calendar,FALSE
+passover,1980-04-01,5740,calendar,Hebrew calendar,FALSE
+passover,1981-04-19,5741,calendar,Hebrew calendar,FALSE
+passover,1982-04-08,5742,calendar,Hebrew calendar,FALSE
+passover,1983-03-29,5743,calendar,Hebrew calendar,FALSE
+passover,1984-04-17,5744,calendar,Hebrew calendar,FALSE
+passover,1985-04-06,5745,calendar,Hebrew calendar,FALSE
+passover,1986-04-24,5746,calendar,Hebrew calendar,FALSE
+passover,1987-04-14,5747,calendar,Hebrew calendar,FALSE
+passover,1988-04-02,5748,calendar,Hebrew calendar,FALSE
+passover,1989-04-20,5749,calendar,Hebrew calendar,FALSE
+passover,1990-04-10,5750,calendar,Hebrew calendar,FALSE
+passover,1991-03-30,5751,calendar,Hebrew calendar,FALSE
+passover,1992-04-18,5752,calendar,Hebrew calendar,FALSE
+passover,1993-04-06,5753,calendar,Hebrew calendar,FALSE
+passover,1994-03-27,5754,calendar,Hebrew calendar,FALSE
+passover,1995-04-15,5755,calendar,Hebrew calendar,FALSE
+passover,1996-04-04,5756,calendar,Hebrew calendar,FALSE
+passover,1997-04-22,5757,calendar,Hebrew calendar,FALSE
+passover,1998-04-11,5758,calendar,Hebrew calendar,FALSE
+passover,1999-04-01,5759,calendar,Hebrew calendar,FALSE
+passover,2000-04-20,5760,calendar,Hebrew calendar,FALSE
+passover,2001-04-08,5761,calendar,Hebrew calendar,FALSE
+passover,2002-03-28,5762,calendar,Hebrew calendar,FALSE
+passover,2003-04-17,5763,calendar,Hebrew calendar,FALSE
+passover,2004-04-06,5764,calendar,Hebrew calendar,FALSE
+passover,2005-04-24,5765,calendar,Hebrew calendar,FALSE
+passover,2006-04-13,5766,calendar,Hebrew calendar,FALSE
+passover,2007-04-03,5767,calendar,Hebrew calendar,FALSE
+passover,2008-04-20,5768,calendar,Hebrew calendar,FALSE
+passover,2009-04-09,5769,calendar,Hebrew calendar,FALSE
+passover,2010-03-30,5770,calendar,Hebrew calendar,FALSE
+passover,2011-04-19,5771,calendar,Hebrew calendar,FALSE
+passover,2012-04-07,5772,calendar,Hebrew calendar,FALSE
+passover,2013-03-26,5773,calendar,Hebrew calendar,FALSE
+passover,2014-04-15,5774,calendar,Hebrew calendar,FALSE
+passover,2015-04-04,5775,calendar,Hebrew calendar,FALSE
+passover,2016-04-23,5776,calendar,Hebrew calendar,FALSE
+passover,2017-04-11,5777,calendar,Hebrew calendar,FALSE
+passover,2018-03-31,5778,calendar,Hebrew calendar,FALSE
+passover,2019-04-20,5779,calendar,Hebrew calendar,FALSE
+passover,2020-04-09,5780,calendar,Hebrew calendar,FALSE
+passover,2021-03-28,5781,calendar,Hebrew calendar,FALSE
+passover,2022-04-16,5782,calendar,Hebrew calendar,FALSE
+passover,2023-04-06,5783,calendar,Hebrew calendar,FALSE
+passover,2024-04-23,5784,calendar,Hebrew calendar,FALSE
+passover,2025-04-13,5785,calendar,Hebrew calendar,FALSE
+passover,2026-04-02,5786,calendar,Hebrew calendar,FALSE
+passover,2027-04-22,5787,calendar,Hebrew calendar,FALSE
+passover,2028-04-11,5788,calendar,Hebrew calendar,FALSE
+passover,2029-03-31,5789,calendar,Hebrew calendar,FALSE
+passover,2030-04-18,5790,calendar,Hebrew calendar,FALSE
+passover,2031-04-08,5791,calendar,Hebrew calendar,FALSE
+passover,2032-03-27,5792,calendar,Hebrew calendar,FALSE
+passover,2033-04-14,5793,calendar,Hebrew calendar,FALSE
+passover,2034-04-04,5794,calendar,Hebrew calendar,FALSE
+passover,2035-04-24,5795,calendar,Hebrew calendar,FALSE
+passover,2036-04-12,5796,calendar,Hebrew calendar,FALSE
+passover,2037-03-31,5797,calendar,Hebrew calendar,FALSE
+passover,2038-04-20,5798,calendar,Hebrew calendar,FALSE
+passover,2039-04-09,5799,calendar,Hebrew calendar,FALSE
+passover,2040-03-29,5800,calendar,Hebrew calendar,FALSE
+passover,2041-04-16,5801,calendar,Hebrew calendar,FALSE
+passover,2042-04-05,5802,calendar,Hebrew calendar,FALSE
+passover,2043-04-25,5803,calendar,Hebrew calendar,FALSE
+passover,2044-04-12,5804,calendar,Hebrew calendar,FALSE
+passover,2045-04-02,5805,calendar,Hebrew calendar,FALSE
+passover,2046-04-21,5806,calendar,Hebrew calendar,FALSE
+passover,2047-04-11,5807,calendar,Hebrew calendar,FALSE
+passover,2048-03-29,5808,calendar,Hebrew calendar,FALSE
+passover,2049-04-17,5809,calendar,Hebrew calendar,FALSE
+passover,2050-04-07,5810,calendar,Hebrew calendar,FALSE
+qingming,1950-04-05,4647,calendar,Chinese calendar,FALSE
+qingming,1951-04-05,4648,calendar,Chinese calendar,FALSE
+qingming,1952-04-05,4649,calendar,Chinese calendar,FALSE
+qingming,1953-04-05,4650,calendar,Chinese calendar,FALSE
+qingming,1954-04-05,4651,calendar,Chinese calendar,FALSE
+qingming,1955-04-05,4652,calendar,Chinese calendar,FALSE
+qingming,1956-04-05,4653,calendar,Chinese calendar,FALSE
+qingming,1957-04-05,4654,calendar,Chinese calendar,FALSE
+qingming,1958-04-05,4655,calendar,Chinese calendar,FALSE
+qingming,1959-04-05,4656,calendar,Chinese calendar,FALSE
+qingming,1960-04-05,4657,calendar,Chinese calendar,FALSE
+qingming,1961-04-05,4658,calendar,Chinese calendar,FALSE
+qingming,1962-04-05,4659,calendar,Chinese calendar,FALSE
+qingming,1963-04-05,4660,calendar,Chinese calendar,FALSE
+qingming,1964-04-05,4661,calendar,Chinese calendar,FALSE
+qingming,1965-04-05,4662,calendar,Chinese calendar,FALSE
+qingming,1966-04-05,4663,calendar,Chinese calendar,FALSE
+qingming,1967-04-05,4664,calendar,Chinese calendar,FALSE
+qingming,1968-04-05,4665,calendar,Chinese calendar,FALSE
+qingming,1969-04-05,4666,calendar,Chinese calendar,FALSE
+qingming,1970-04-05,4667,calendar,Chinese calendar,FALSE
+qingming,1971-04-05,4668,calendar,Chinese calendar,FALSE
+qingming,1972-04-05,4669,calendar,Chinese calendar,FALSE
+qingming,1973-04-05,4670,calendar,Chinese calendar,FALSE
+qingming,1974-04-05,4671,calendar,Chinese calendar,FALSE
+qingming,1975-04-05,4672,calendar,Chinese calendar,FALSE
+qingming,1976-04-04,4673,calendar,Chinese calendar,FALSE
+qingming,1977-04-05,4674,calendar,Chinese calendar,FALSE
+qingming,1978-04-05,4675,calendar,Chinese calendar,FALSE
+qingming,1979-04-05,4676,calendar,Chinese calendar,FALSE
+qingming,1980-04-04,4677,calendar,Chinese calendar,FALSE
+qingming,1981-04-05,4678,calendar,Chinese calendar,FALSE
+qingming,1982-04-05,4679,calendar,Chinese calendar,FALSE
+qingming,1983-04-05,4680,calendar,Chinese calendar,FALSE
+qingming,1984-04-04,4681,calendar,Chinese calendar,FALSE
+qingming,1985-04-05,4682,calendar,Chinese calendar,FALSE
+qingming,1986-04-05,4683,calendar,Chinese calendar,FALSE
+qingming,1987-04-05,4684,calendar,Chinese calendar,FALSE
+qingming,1988-04-04,4685,calendar,Chinese calendar,FALSE
+qingming,1989-04-05,4686,calendar,Chinese calendar,FALSE
+qingming,1990-04-05,4687,calendar,Chinese calendar,FALSE
+qingming,1991-04-05,4688,calendar,Chinese calendar,FALSE
+qingming,1992-04-04,4689,calendar,Chinese calendar,FALSE
+qingming,1993-04-05,4690,calendar,Chinese calendar,FALSE
+qingming,1994-04-05,4691,calendar,Chinese calendar,FALSE
+qingming,1995-04-05,4692,calendar,Chinese calendar,FALSE
+qingming,1996-04-04,4693,calendar,Chinese calendar,FALSE
+qingming,1997-04-05,4694,calendar,Chinese calendar,FALSE
+qingming,1998-04-05,4695,calendar,Chinese calendar,FALSE
+qingming,1999-04-05,4696,calendar,Chinese calendar,FALSE
+qingming,2000-04-04,4697,calendar,Chinese calendar,FALSE
+qingming,2001-04-05,4698,calendar,Chinese calendar,FALSE
+qingming,2002-04-05,4699,calendar,Chinese calendar,FALSE
+qingming,2003-04-05,4700,calendar,Chinese calendar,FALSE
+qingming,2004-04-04,4701,calendar,Chinese calendar,FALSE
+qingming,2005-04-05,4702,calendar,Chinese calendar,FALSE
+qingming,2006-04-05,4703,calendar,Chinese calendar,FALSE
+qingming,2007-04-05,4704,calendar,Chinese calendar,FALSE
+qingming,2008-04-04,4705,calendar,Chinese calendar,FALSE
+qingming,2009-04-04,4706,calendar,Chinese calendar,FALSE
+qingming,2010-04-05,4707,calendar,Chinese calendar,FALSE
+qingming,2011-04-05,4708,calendar,Chinese calendar,FALSE
+qingming,2012-04-04,4709,calendar,Chinese calendar,FALSE
+qingming,2013-04-04,4710,calendar,Chinese calendar,FALSE
+qingming,2014-04-05,4711,calendar,Chinese calendar,FALSE
+qingming,2015-04-05,4712,calendar,Chinese calendar,FALSE
+qingming,2016-04-04,4713,calendar,Chinese calendar,FALSE
+qingming,2017-04-04,4714,calendar,Chinese calendar,FALSE
+qingming,2018-04-05,4715,calendar,Chinese calendar,FALSE
+qingming,2019-04-05,4716,calendar,Chinese calendar,FALSE
+qingming,2020-04-04,4717,calendar,Chinese calendar,FALSE
+qingming,2021-04-04,4718,calendar,Chinese calendar,FALSE
+qingming,2022-04-05,4719,calendar,Chinese calendar,FALSE
+qingming,2023-04-05,4720,calendar,Chinese calendar,FALSE
+qingming,2024-04-04,4721,calendar,Chinese calendar,FALSE
+qingming,2025-04-04,4722,calendar,Chinese calendar,FALSE
+qingming,2026-04-05,4723,calendar,Chinese calendar,FALSE
+qingming,2027-04-05,4724,calendar,Chinese calendar,FALSE
+qingming,2028-04-04,4725,calendar,Chinese calendar,FALSE
+qingming,2029-04-04,4726,calendar,Chinese calendar,FALSE
+qingming,2030-04-05,4727,calendar,Chinese calendar,FALSE
+qingming,2031-04-05,4728,calendar,Chinese calendar,FALSE
+qingming,2032-04-04,4729,calendar,Chinese calendar,FALSE
+qingming,2033-04-04,4730,calendar,Chinese calendar,FALSE
+qingming,2034-04-05,4731,calendar,Chinese calendar,FALSE
+qingming,2035-04-05,4732,calendar,Chinese calendar,FALSE
+qingming,2036-04-04,4733,calendar,Chinese calendar,FALSE
+qingming,2037-04-04,4734,calendar,Chinese calendar,FALSE
+qingming,2038-04-05,4735,calendar,Chinese calendar,FALSE
+qingming,2039-04-05,4736,calendar,Chinese calendar,FALSE
+qingming,2040-04-04,4737,calendar,Chinese calendar,FALSE
+qingming,2041-04-04,4738,calendar,Chinese calendar,FALSE
+qingming,2042-04-04,4739,calendar,Chinese calendar,FALSE
+qingming,2043-04-05,4740,calendar,Chinese calendar,FALSE
+qingming,2044-04-04,4741,calendar,Chinese calendar,FALSE
+qingming,2045-04-04,4742,calendar,Chinese calendar,FALSE
+qingming,2046-04-04,4743,calendar,Chinese calendar,FALSE
+qingming,2047-04-05,4744,calendar,Chinese calendar,FALSE
+qingming,2048-04-04,4745,calendar,Chinese calendar,FALSE
+qingming,2049-04-04,4746,calendar,Chinese calendar,FALSE
+qingming,2050-04-04,4747,calendar,Chinese calendar,FALSE
+ramadan_start,1950-06-17,1369,calendar,Umm al-Qura,FALSE
+ramadan_start,1951-06-06,1370,calendar,Umm al-Qura,FALSE
+ramadan_start,1952-05-25,1371,calendar,Umm al-Qura,FALSE
+ramadan_start,1953-05-14,1372,calendar,Umm al-Qura,FALSE
+ramadan_start,1954-05-04,1373,calendar,Umm al-Qura,FALSE
+ramadan_start,1955-04-24,1374,calendar,Umm al-Qura,FALSE
+ramadan_start,1956-04-12,1375,calendar,Umm al-Qura,FALSE
+ramadan_start,1957-04-01,1376,calendar,Umm al-Qura,FALSE
+ramadan_start,1958-03-21,1377,calendar,Umm al-Qura,FALSE
+ramadan_start,1959-03-11,1378,calendar,Umm al-Qura,FALSE
+ramadan_start,1960-02-28,1379,calendar,Umm al-Qura,FALSE
+ramadan_start,1961-02-16,1380,calendar,Umm al-Qura,FALSE
+ramadan_start,1962-02-05,1381,calendar,Umm al-Qura,FALSE
+ramadan_start,1963-01-26,1382,calendar,Umm al-Qura,FALSE
+ramadan_start,1964-01-15,1383,calendar,Umm al-Qura,FALSE
+ramadan_start,1965-01-03,1384,calendar,Umm al-Qura,FALSE
+ramadan_start,1965-12-23,1385,calendar,Umm al-Qura,FALSE
+ramadan_start,1966-12-13,1386,calendar,Umm al-Qura,FALSE
+ramadan_start,1967-12-02,1387,calendar,Umm al-Qura,FALSE
+ramadan_start,1968-11-21,1388,calendar,Umm al-Qura,FALSE
+ramadan_start,1969-11-10,1389,calendar,Umm al-Qura,FALSE
+ramadan_start,1970-11-01,1390,calendar,Umm al-Qura,FALSE
+ramadan_start,1971-10-20,1391,calendar,Umm al-Qura,FALSE
+ramadan_start,1972-10-08,1392,calendar,Umm al-Qura,FALSE
+ramadan_start,1973-09-27,1393,calendar,Umm al-Qura,FALSE
+ramadan_start,1974-09-17,1394,calendar,Umm al-Qura,FALSE
+ramadan_start,1975-09-06,1395,calendar,Umm al-Qura,FALSE
+ramadan_start,1976-08-26,1396,calendar,Umm al-Qura,FALSE
+ramadan_start,1977-08-15,1397,calendar,Umm al-Qura,FALSE
+ramadan_start,1978-08-05,1398,calendar,Umm al-Qura,FALSE
+ramadan_start,1979-07-25,1399,calendar,Umm al-Qura,FALSE
+ramadan_start,1980-07-13,1400,calendar,Umm al-Qura,FALSE
+ramadan_start,1981-07-02,1401,calendar,Umm al-Qura,FALSE
+ramadan_start,1982-06-22,1402,calendar,Umm al-Qura,FALSE
+ramadan_start,1983-06-12,1403,calendar,Umm al-Qura,FALSE
+ramadan_start,1984-05-31,1404,calendar,Umm al-Qura,FALSE
+ramadan_start,1985-05-20,1405,calendar,Umm al-Qura,FALSE
+ramadan_start,1986-05-09,1406,calendar,Umm al-Qura,FALSE
+ramadan_start,1987-04-29,1407,calendar,Umm al-Qura,FALSE
+ramadan_start,1988-04-17,1408,calendar,Umm al-Qura,FALSE
+ramadan_start,1989-04-07,1409,calendar,Umm al-Qura,FALSE
+ramadan_start,1990-03-27,1410,calendar,Umm al-Qura,FALSE
+ramadan_start,1991-03-17,1411,calendar,Umm al-Qura,FALSE
+ramadan_start,1992-03-05,1412,calendar,Umm al-Qura,FALSE
+ramadan_start,1993-02-22,1413,calendar,Umm al-Qura,FALSE
+ramadan_start,1994-02-11,1414,calendar,Umm al-Qura,FALSE
+ramadan_start,1995-01-31,1415,calendar,Umm al-Qura,FALSE
+ramadan_start,1996-01-21,1416,calendar,Umm al-Qura,FALSE
+ramadan_start,1997-01-10,1417,calendar,Umm al-Qura,FALSE
+ramadan_start,1997-12-30,1418,calendar,Umm al-Qura,FALSE
+ramadan_start,1998-12-19,1419,calendar,Umm al-Qura,FALSE
+ramadan_start,1999-12-09,1420,calendar,Umm al-Qura,FALSE
+ramadan_start,2000-11-27,1421,calendar,Umm al-Qura,FALSE
+ramadan_start,2001-11-16,1422,calendar,Umm al-Qura,FALSE
+ramadan_start,2002-11-06,1423,calendar,Umm al-Qura,FALSE
+ramadan_start,2003-10-26,1424,calendar,Umm al-Qura,FALSE
+ramadan_start,2004-10-15,1425,calendar,Umm al-Qura,FALSE
+ramadan_start,2005-10-04,1426,calendar,Umm al-Qura,FALSE
+ramadan_start,2006-09-24,1427,calendar,Umm al-Qura,FALSE
+ramadan_start,2007-09-13,1428,calendar,Umm al-Qura,FALSE
+ramadan_start,2008-09-01,1429,calendar,Umm al-Qura,FALSE
+ramadan_start,2009-08-22,1430,calendar,Umm al-Qura,FALSE
+ramadan_start,2010-08-11,1431,calendar,Umm al-Qura,FALSE
+ramadan_start,2011-08-01,1432,calendar,Umm al-Qura,FALSE
+ramadan_start,2012-07-20,1433,calendar,Umm al-Qura,FALSE
+ramadan_start,2013-07-09,1434,calendar,Umm al-Qura,FALSE
+ramadan_start,2014-06-28,1435,calendar,Umm al-Qura,FALSE
+ramadan_start,2015-06-18,1436,calendar,Umm al-Qura,FALSE
+ramadan_start,2016-06-06,1437,calendar,Umm al-Qura,FALSE
+ramadan_start,2017-05-27,1438,calendar,Umm al-Qura,FALSE
+ramadan_start,2018-05-16,1439,calendar,Umm al-Qura,FALSE
+ramadan_start,2019-05-06,1440,calendar,Umm al-Qura,FALSE
+ramadan_start,2020-04-24,1441,calendar,Umm al-Qura,FALSE
+ramadan_start,2021-04-13,1442,calendar,Umm al-Qura,FALSE
+ramadan_start,2022-04-02,1443,calendar,Umm al-Qura,FALSE
+ramadan_start,2023-03-23,1444,calendar,Umm al-Qura,FALSE
+ramadan_start,2024-03-11,1445,calendar,Umm al-Qura,FALSE
+ramadan_start,2025-03-01,1446,calendar,Umm al-Qura,FALSE
+ramadan_start,2026-02-18,1447,calendar,Umm al-Qura,FALSE
+ramadan_start,2027-02-08,1448,calendar,Umm al-Qura,FALSE
+ramadan_start,2028-01-28,1449,calendar,Umm al-Qura,FALSE
+ramadan_start,2029-01-16,1450,calendar,Umm al-Qura,FALSE
+ramadan_start,2030-01-05,1451,calendar,Umm al-Qura,FALSE
+ramadan_start,2030-12-26,1452,calendar,Umm al-Qura,FALSE
+ramadan_start,2031-12-15,1453,calendar,Umm al-Qura,FALSE
+ramadan_start,2032-12-04,1454,calendar,Umm al-Qura,FALSE
+ramadan_start,2033-11-23,1455,calendar,Umm al-Qura,FALSE
+ramadan_start,2034-11-12,1456,calendar,Umm al-Qura,FALSE
+ramadan_start,2035-11-01,1457,calendar,Umm al-Qura,FALSE
+ramadan_start,2036-10-20,1458,calendar,Umm al-Qura,FALSE
+ramadan_start,2037-10-10,1459,calendar,Umm al-Qura,FALSE
+ramadan_start,2038-09-30,1460,calendar,Umm al-Qura,FALSE
+ramadan_start,2039-09-19,1461,calendar,Umm al-Qura,FALSE
+ramadan_start,2040-09-07,1462,calendar,Umm al-Qura,FALSE
+ramadan_start,2041-08-28,1463,calendar,Umm al-Qura,FALSE
+ramadan_start,2042-08-17,1464,calendar,Umm al-Qura,FALSE
+ramadan_start,2043-08-06,1465,calendar,Umm al-Qura,FALSE
+ramadan_start,2044-07-26,1466,calendar,Umm al-Qura,FALSE
+ramadan_start,2045-07-15,1467,calendar,Umm al-Qura,FALSE
+ramadan_start,2046-07-05,1468,calendar,Umm al-Qura,FALSE
+ramadan_start,2047-06-24,1469,calendar,Umm al-Qura,FALSE
+ramadan_start,2048-06-12,1470,calendar,Umm al-Qura,FALSE
+ramadan_start,2049-06-02,1471,calendar,Umm al-Qura,FALSE
+ramadan_start,2050-05-22,1472,calendar,Umm al-Qura,FALSE
+rosh_hashanah,1950-09-12,5711,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1951-10-01,5712,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1952-09-20,5713,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1953-09-10,5714,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1954-09-28,5715,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1955-09-17,5716,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1956-09-06,5717,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1957-09-26,5718,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1958-09-15,5719,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1959-10-03,5720,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1960-09-22,5721,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1961-09-11,5722,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1962-09-29,5723,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1963-09-19,5724,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1964-09-07,5725,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1965-09-27,5726,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1966-09-15,5727,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1967-10-05,5728,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1968-09-23,5729,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1969-09-13,5730,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1970-10-01,5731,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1971-09-20,5732,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1972-09-09,5733,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1973-09-27,5734,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1974-09-17,5735,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1975-09-06,5736,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1976-09-25,5737,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1977-09-13,5738,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1978-10-02,5739,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1979-09-22,5740,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1980-09-11,5741,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1981-09-29,5742,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1982-09-18,5743,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1983-09-08,5744,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1984-09-27,5745,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1985-09-16,5746,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1986-10-04,5747,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1987-09-24,5748,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1988-09-12,5749,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1989-09-30,5750,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1990-09-20,5751,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1991-09-09,5752,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1992-09-28,5753,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1993-09-16,5754,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1994-09-06,5755,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1995-09-25,5756,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1996-09-14,5757,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1997-10-02,5758,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1998-09-21,5759,calendar,Hebrew calendar,FALSE
+rosh_hashanah,1999-09-11,5760,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2000-09-30,5761,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2001-09-18,5762,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2002-09-07,5763,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2003-09-27,5764,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2004-09-16,5765,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2005-10-04,5766,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2006-09-23,5767,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2007-09-13,5768,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2008-09-30,5769,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2009-09-19,5770,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2010-09-09,5771,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2011-09-29,5772,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2012-09-17,5773,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2013-09-05,5774,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2014-09-25,5775,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2015-09-14,5776,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2016-10-03,5777,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2017-09-21,5778,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2018-09-10,5779,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2019-09-30,5780,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2020-09-19,5781,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2021-09-07,5782,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2022-09-26,5783,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2023-09-16,5784,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2024-10-03,5785,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2025-09-23,5786,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2026-09-12,5787,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2027-10-02,5788,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2028-09-21,5789,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2029-09-10,5790,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2030-09-28,5791,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2031-09-18,5792,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2032-09-06,5793,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2033-09-24,5794,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2034-09-14,5795,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2035-10-04,5796,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2036-09-22,5797,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2037-09-10,5798,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2038-09-30,5799,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2039-09-19,5800,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2040-09-08,5801,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2041-09-26,5802,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2042-09-15,5803,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2043-10-05,5804,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2044-09-22,5805,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2045-09-12,5806,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2046-10-01,5807,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2047-09-21,5808,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2048-09-08,5809,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2049-09-27,5810,calendar,Hebrew calendar,FALSE
+rosh_hashanah,2050-09-17,5811,calendar,Hebrew calendar,FALSE
+seollal,1950-02-17,4283,calendar,KASI,FALSE
+seollal,1951-02-06,4284,calendar,KASI,FALSE
+seollal,1952-01-27,4285,calendar,KASI,FALSE
+seollal,1953-02-14,4286,calendar,KASI,FALSE
+seollal,1954-02-04,4287,calendar,KASI,FALSE
+seollal,1955-01-24,4288,calendar,KASI,FALSE
+seollal,1956-02-12,4289,calendar,KASI,FALSE
+seollal,1957-01-31,4290,calendar,KASI,FALSE
+seollal,1958-02-19,4291,calendar,KASI,FALSE
+seollal,1959-02-08,4292,calendar,KASI,FALSE
+seollal,1960-01-28,4293,calendar,KASI,FALSE
+seollal,1961-02-15,4294,calendar,KASI,FALSE
+seollal,1962-02-05,4295,calendar,KASI,FALSE
+seollal,1963-01-25,4296,calendar,KASI,FALSE
+seollal,1964-02-13,4297,calendar,KASI,FALSE
+seollal,1965-02-02,4298,calendar,KASI,FALSE
+seollal,1966-01-22,4299,calendar,KASI,FALSE
+seollal,1967-02-09,4300,calendar,KASI,FALSE
+seollal,1968-01-30,4301,calendar,KASI,FALSE
+seollal,1969-02-17,4302,calendar,KASI,FALSE
+seollal,1970-02-06,4303,calendar,KASI,FALSE
+seollal,1971-01-27,4304,calendar,KASI,FALSE
+seollal,1972-02-15,4305,calendar,KASI,FALSE
+seollal,1973-02-03,4306,calendar,KASI,FALSE
+seollal,1974-01-23,4307,calendar,KASI,FALSE
+seollal,1975-02-11,4308,calendar,KASI,FALSE
+seollal,1976-01-31,4309,calendar,KASI,FALSE
+seollal,1977-02-18,4310,calendar,KASI,FALSE
+seollal,1978-02-07,4311,calendar,KASI,FALSE
+seollal,1979-01-28,4312,calendar,KASI,FALSE
+seollal,1980-02-16,4313,calendar,KASI,FALSE
+seollal,1981-02-05,4314,calendar,KASI,FALSE
+seollal,1982-01-25,4315,calendar,KASI,FALSE
+seollal,1983-02-13,4316,calendar,KASI,FALSE
+seollal,1984-02-02,4317,calendar,KASI,FALSE
+seollal,1985-02-20,4318,calendar,KASI,FALSE
+seollal,1986-02-09,4319,calendar,KASI,FALSE
+seollal,1987-01-29,4320,calendar,KASI,FALSE
+seollal,1988-02-18,4321,calendar,KASI,FALSE
+seollal,1989-02-06,4322,calendar,KASI,FALSE
+seollal,1990-01-27,4323,calendar,KASI,FALSE
+seollal,1991-02-15,4324,calendar,KASI,FALSE
+seollal,1992-02-04,4325,calendar,KASI,FALSE
+seollal,1993-01-23,4326,calendar,KASI,FALSE
+seollal,1994-02-10,4327,calendar,KASI,FALSE
+seollal,1995-01-31,4328,calendar,KASI,FALSE
+seollal,1996-02-19,4329,calendar,KASI,FALSE
+seollal,1997-02-08,4330,calendar,KASI,FALSE
+seollal,1998-01-28,4331,calendar,KASI,FALSE
+seollal,1999-02-16,4332,calendar,KASI,FALSE
+seollal,2000-02-05,4333,calendar,KASI,FALSE
+seollal,2001-01-24,4334,calendar,KASI,FALSE
+seollal,2002-02-12,4335,calendar,KASI,FALSE
+seollal,2003-02-01,4336,calendar,KASI,FALSE
+seollal,2004-01-22,4337,calendar,KASI,FALSE
+seollal,2005-02-09,4338,calendar,KASI,FALSE
+seollal,2006-01-29,4339,calendar,KASI,FALSE
+seollal,2007-02-18,4340,calendar,KASI,FALSE
+seollal,2008-02-07,4341,calendar,KASI,FALSE
+seollal,2009-01-26,4342,calendar,KASI,FALSE
+seollal,2010-02-14,4343,calendar,KASI,FALSE
+seollal,2011-02-03,4344,calendar,KASI,FALSE
+seollal,2012-01-23,4345,calendar,KASI,FALSE
+seollal,2013-02-10,4346,calendar,KASI,FALSE
+seollal,2014-01-31,4347,calendar,KASI,FALSE
+seollal,2015-02-19,4348,calendar,KASI,FALSE
+seollal,2016-02-08,4349,calendar,KASI,FALSE
+seollal,2017-01-28,4350,calendar,KASI,FALSE
+seollal,2018-02-16,4351,calendar,KASI,FALSE
+seollal,2019-02-05,4352,calendar,KASI,FALSE
+seollal,2020-01-25,4353,calendar,KASI,FALSE
+seollal,2021-02-12,4354,calendar,KASI,FALSE
+seollal,2022-02-01,4355,calendar,KASI,FALSE
+seollal,2023-01-22,4356,calendar,KASI,FALSE
+seollal,2024-02-10,4357,calendar,KASI,FALSE
+seollal,2025-01-29,4358,calendar,KASI,FALSE
+seollal,2026-02-17,4359,calendar,KASI,FALSE
+seollal,2027-02-07,4360,calendar,KASI,FALSE
+seollal,2028-01-27,4361,calendar,KASI,FALSE
+seollal,2029-02-13,4362,calendar,KASI,FALSE
+seollal,2030-02-03,4363,calendar,KASI,FALSE
+seollal,2031-01-23,4364,calendar,KASI,FALSE
+seollal,2032-02-11,4365,calendar,KASI,FALSE
+seollal,2033-01-31,4366,calendar,KASI,FALSE
+seollal,2034-02-19,4367,calendar,KASI,FALSE
+seollal,2035-02-08,4368,calendar,KASI,FALSE
+seollal,2036-01-28,4369,calendar,KASI,FALSE
+seollal,2037-02-15,4370,calendar,KASI,FALSE
+seollal,2038-02-04,4371,calendar,KASI,FALSE
+seollal,2039-01-24,4372,calendar,KASI,FALSE
+seollal,2040-02-12,4373,calendar,KASI,FALSE
+seollal,2041-02-01,4374,calendar,KASI,FALSE
+seollal,2042-01-22,4375,calendar,KASI,FALSE
+seollal,2043-02-10,4376,calendar,KASI,FALSE
+seollal,2044-01-30,4377,calendar,KASI,FALSE
+seollal,2045-02-17,4378,calendar,KASI,FALSE
+seollal,2046-02-06,4379,calendar,KASI,FALSE
+seollal,2047-01-26,4380,calendar,KASI,FALSE
+seollal,2048-02-14,4381,calendar,KASI,FALSE
+seollal,2049-02-02,4382,calendar,KASI,FALSE
+seollal,2050-01-23,4383,calendar,KASI,FALSE
+shavuot,1950-05-22,5710,calendar,Hebrew calendar,FALSE
+shavuot,1951-06-10,5711,calendar,Hebrew calendar,FALSE
+shavuot,1952-05-30,5712,calendar,Hebrew calendar,FALSE
+shavuot,1953-05-20,5713,calendar,Hebrew calendar,FALSE
+shavuot,1954-06-07,5714,calendar,Hebrew calendar,FALSE
+shavuot,1955-05-27,5715,calendar,Hebrew calendar,FALSE
+shavuot,1956-05-16,5716,calendar,Hebrew calendar,FALSE
+shavuot,1957-06-05,5717,calendar,Hebrew calendar,FALSE
+shavuot,1958-05-25,5718,calendar,Hebrew calendar,FALSE
+shavuot,1959-06-12,5719,calendar,Hebrew calendar,FALSE
+shavuot,1960-06-01,5720,calendar,Hebrew calendar,FALSE
+shavuot,1961-05-21,5721,calendar,Hebrew calendar,FALSE
+shavuot,1962-06-08,5722,calendar,Hebrew calendar,FALSE
+shavuot,1963-05-29,5723,calendar,Hebrew calendar,FALSE
+shavuot,1964-05-17,5724,calendar,Hebrew calendar,FALSE
+shavuot,1965-06-06,5725,calendar,Hebrew calendar,FALSE
+shavuot,1966-05-25,5726,calendar,Hebrew calendar,FALSE
+shavuot,1967-06-14,5727,calendar,Hebrew calendar,FALSE
+shavuot,1968-06-02,5728,calendar,Hebrew calendar,FALSE
+shavuot,1969-05-23,5729,calendar,Hebrew calendar,FALSE
+shavuot,1970-06-10,5730,calendar,Hebrew calendar,FALSE
+shavuot,1971-05-30,5731,calendar,Hebrew calendar,FALSE
+shavuot,1972-05-19,5732,calendar,Hebrew calendar,FALSE
+shavuot,1973-06-06,5733,calendar,Hebrew calendar,FALSE
+shavuot,1974-05-27,5734,calendar,Hebrew calendar,FALSE
+shavuot,1975-05-16,5735,calendar,Hebrew calendar,FALSE
+shavuot,1976-06-04,5736,calendar,Hebrew calendar,FALSE
+shavuot,1977-05-23,5737,calendar,Hebrew calendar,FALSE
+shavuot,1978-06-11,5738,calendar,Hebrew calendar,FALSE
+shavuot,1979-06-01,5739,calendar,Hebrew calendar,FALSE
+shavuot,1980-05-21,5740,calendar,Hebrew calendar,FALSE
+shavuot,1981-06-08,5741,calendar,Hebrew calendar,FALSE
+shavuot,1982-05-28,5742,calendar,Hebrew calendar,FALSE
+shavuot,1983-05-18,5743,calendar,Hebrew calendar,FALSE
+shavuot,1984-06-06,5744,calendar,Hebrew calendar,FALSE
+shavuot,1985-05-26,5745,calendar,Hebrew calendar,FALSE
+shavuot,1986-06-13,5746,calendar,Hebrew calendar,FALSE
+shavuot,1987-06-03,5747,calendar,Hebrew calendar,FALSE
+shavuot,1988-05-22,5748,calendar,Hebrew calendar,FALSE
+shavuot,1989-06-09,5749,calendar,Hebrew calendar,FALSE
+shavuot,1990-05-30,5750,calendar,Hebrew calendar,FALSE
+shavuot,1991-05-19,5751,calendar,Hebrew calendar,FALSE
+shavuot,1992-06-07,5752,calendar,Hebrew calendar,FALSE
+shavuot,1993-05-26,5753,calendar,Hebrew calendar,FALSE
+shavuot,1994-05-16,5754,calendar,Hebrew calendar,FALSE
+shavuot,1995-06-04,5755,calendar,Hebrew calendar,FALSE
+shavuot,1996-05-24,5756,calendar,Hebrew calendar,FALSE
+shavuot,1997-06-11,5757,calendar,Hebrew calendar,FALSE
+shavuot,1998-05-31,5758,calendar,Hebrew calendar,FALSE
+shavuot,1999-05-21,5759,calendar,Hebrew calendar,FALSE
+shavuot,2000-06-09,5760,calendar,Hebrew calendar,FALSE
+shavuot,2001-05-28,5761,calendar,Hebrew calendar,FALSE
+shavuot,2002-05-17,5762,calendar,Hebrew calendar,FALSE
+shavuot,2003-06-06,5763,calendar,Hebrew calendar,FALSE
+shavuot,2004-05-26,5764,calendar,Hebrew calendar,FALSE
+shavuot,2005-06-13,5765,calendar,Hebrew calendar,FALSE
+shavuot,2006-06-02,5766,calendar,Hebrew calendar,FALSE
+shavuot,2007-05-23,5767,calendar,Hebrew calendar,FALSE
+shavuot,2008-06-09,5768,calendar,Hebrew calendar,FALSE
+shavuot,2009-05-29,5769,calendar,Hebrew calendar,FALSE
+shavuot,2010-05-19,5770,calendar,Hebrew calendar,FALSE
+shavuot,2011-06-08,5771,calendar,Hebrew calendar,FALSE
+shavuot,2012-05-27,5772,calendar,Hebrew calendar,FALSE
+shavuot,2013-05-15,5773,calendar,Hebrew calendar,FALSE
+shavuot,2014-06-04,5774,calendar,Hebrew calendar,FALSE
+shavuot,2015-05-24,5775,calendar,Hebrew calendar,FALSE
+shavuot,2016-06-12,5776,calendar,Hebrew calendar,FALSE
+shavuot,2017-05-31,5777,calendar,Hebrew calendar,FALSE
+shavuot,2018-05-20,5778,calendar,Hebrew calendar,FALSE
+shavuot,2019-06-09,5779,calendar,Hebrew calendar,FALSE
+shavuot,2020-05-29,5780,calendar,Hebrew calendar,FALSE
+shavuot,2021-05-17,5781,calendar,Hebrew calendar,FALSE
+shavuot,2022-06-05,5782,calendar,Hebrew calendar,FALSE
+shavuot,2023-05-26,5783,calendar,Hebrew calendar,FALSE
+shavuot,2024-06-12,5784,calendar,Hebrew calendar,FALSE
+shavuot,2025-06-02,5785,calendar,Hebrew calendar,FALSE
+shavuot,2026-05-22,5786,calendar,Hebrew calendar,FALSE
+shavuot,2027-06-11,5787,calendar,Hebrew calendar,FALSE
+shavuot,2028-05-31,5788,calendar,Hebrew calendar,FALSE
+shavuot,2029-05-20,5789,calendar,Hebrew calendar,FALSE
+shavuot,2030-06-07,5790,calendar,Hebrew calendar,FALSE
+shavuot,2031-05-28,5791,calendar,Hebrew calendar,FALSE
+shavuot,2032-05-16,5792,calendar,Hebrew calendar,FALSE
+shavuot,2033-06-03,5793,calendar,Hebrew calendar,FALSE
+shavuot,2034-05-24,5794,calendar,Hebrew calendar,FALSE
+shavuot,2035-06-13,5795,calendar,Hebrew calendar,FALSE
+shavuot,2036-06-01,5796,calendar,Hebrew calendar,FALSE
+shavuot,2037-05-20,5797,calendar,Hebrew calendar,FALSE
+shavuot,2038-06-09,5798,calendar,Hebrew calendar,FALSE
+shavuot,2039-05-29,5799,calendar,Hebrew calendar,FALSE
+shavuot,2040-05-18,5800,calendar,Hebrew calendar,FALSE
+shavuot,2041-06-05,5801,calendar,Hebrew calendar,FALSE
+shavuot,2042-05-25,5802,calendar,Hebrew calendar,FALSE
+shavuot,2043-06-14,5803,calendar,Hebrew calendar,FALSE
+shavuot,2044-06-01,5804,calendar,Hebrew calendar,FALSE
+shavuot,2045-05-22,5805,calendar,Hebrew calendar,FALSE
+shavuot,2046-06-10,5806,calendar,Hebrew calendar,FALSE
+shavuot,2047-05-31,5807,calendar,Hebrew calendar,FALSE
+shavuot,2048-05-18,5808,calendar,Hebrew calendar,FALSE
+shavuot,2049-06-06,5809,calendar,Hebrew calendar,FALSE
+shavuot,2050-05-27,5810,calendar,Hebrew calendar,FALSE
+sukkot,1950-09-26,5711,calendar,Hebrew calendar,FALSE
+sukkot,1951-10-15,5712,calendar,Hebrew calendar,FALSE
+sukkot,1952-10-04,5713,calendar,Hebrew calendar,FALSE
+sukkot,1953-09-24,5714,calendar,Hebrew calendar,FALSE
+sukkot,1954-10-12,5715,calendar,Hebrew calendar,FALSE
+sukkot,1955-10-01,5716,calendar,Hebrew calendar,FALSE
+sukkot,1956-09-20,5717,calendar,Hebrew calendar,FALSE
+sukkot,1957-10-10,5718,calendar,Hebrew calendar,FALSE
+sukkot,1958-09-29,5719,calendar,Hebrew calendar,FALSE
+sukkot,1959-10-17,5720,calendar,Hebrew calendar,FALSE
+sukkot,1960-10-06,5721,calendar,Hebrew calendar,FALSE
+sukkot,1961-09-25,5722,calendar,Hebrew calendar,FALSE
+sukkot,1962-10-13,5723,calendar,Hebrew calendar,FALSE
+sukkot,1963-10-03,5724,calendar,Hebrew calendar,FALSE
+sukkot,1964-09-21,5725,calendar,Hebrew calendar,FALSE
+sukkot,1965-10-11,5726,calendar,Hebrew calendar,FALSE
+sukkot,1966-09-29,5727,calendar,Hebrew calendar,FALSE
+sukkot,1967-10-19,5728,calendar,Hebrew calendar,FALSE
+sukkot,1968-10-07,5729,calendar,Hebrew calendar,FALSE
+sukkot,1969-09-27,5730,calendar,Hebrew calendar,FALSE
+sukkot,1970-10-15,5731,calendar,Hebrew calendar,FALSE
+sukkot,1971-10-04,5732,calendar,Hebrew calendar,FALSE
+sukkot,1972-09-23,5733,calendar,Hebrew calendar,FALSE
+sukkot,1973-10-11,5734,calendar,Hebrew calendar,FALSE
+sukkot,1974-10-01,5735,calendar,Hebrew calendar,FALSE
+sukkot,1975-09-20,5736,calendar,Hebrew calendar,FALSE
+sukkot,1976-10-09,5737,calendar,Hebrew calendar,FALSE
+sukkot,1977-09-27,5738,calendar,Hebrew calendar,FALSE
+sukkot,1978-10-16,5739,calendar,Hebrew calendar,FALSE
+sukkot,1979-10-06,5740,calendar,Hebrew calendar,FALSE
+sukkot,1980-09-25,5741,calendar,Hebrew calendar,FALSE
+sukkot,1981-10-13,5742,calendar,Hebrew calendar,FALSE
+sukkot,1982-10-02,5743,calendar,Hebrew calendar,FALSE
+sukkot,1983-09-22,5744,calendar,Hebrew calendar,FALSE
+sukkot,1984-10-11,5745,calendar,Hebrew calendar,FALSE
+sukkot,1985-09-30,5746,calendar,Hebrew calendar,FALSE
+sukkot,1986-10-18,5747,calendar,Hebrew calendar,FALSE
+sukkot,1987-10-08,5748,calendar,Hebrew calendar,FALSE
+sukkot,1988-09-26,5749,calendar,Hebrew calendar,FALSE
+sukkot,1989-10-14,5750,calendar,Hebrew calendar,FALSE
+sukkot,1990-10-04,5751,calendar,Hebrew calendar,FALSE
+sukkot,1991-09-23,5752,calendar,Hebrew calendar,FALSE
+sukkot,1992-10-12,5753,calendar,Hebrew calendar,FALSE
+sukkot,1993-09-30,5754,calendar,Hebrew calendar,FALSE
+sukkot,1994-09-20,5755,calendar,Hebrew calendar,FALSE
+sukkot,1995-10-09,5756,calendar,Hebrew calendar,FALSE
+sukkot,1996-09-28,5757,calendar,Hebrew calendar,FALSE
+sukkot,1997-10-16,5758,calendar,Hebrew calendar,FALSE
+sukkot,1998-10-05,5759,calendar,Hebrew calendar,FALSE
+sukkot,1999-09-25,5760,calendar,Hebrew calendar,FALSE
+sukkot,2000-10-14,5761,calendar,Hebrew calendar,FALSE
+sukkot,2001-10-02,5762,calendar,Hebrew calendar,FALSE
+sukkot,2002-09-21,5763,calendar,Hebrew calendar,FALSE
+sukkot,2003-10-11,5764,calendar,Hebrew calendar,FALSE
+sukkot,2004-09-30,5765,calendar,Hebrew calendar,FALSE
+sukkot,2005-10-18,5766,calendar,Hebrew calendar,FALSE
+sukkot,2006-10-07,5767,calendar,Hebrew calendar,FALSE
+sukkot,2007-09-27,5768,calendar,Hebrew calendar,FALSE
+sukkot,2008-10-14,5769,calendar,Hebrew calendar,FALSE
+sukkot,2009-10-03,5770,calendar,Hebrew calendar,FALSE
+sukkot,2010-09-23,5771,calendar,Hebrew calendar,FALSE
+sukkot,2011-10-13,5772,calendar,Hebrew calendar,FALSE
+sukkot,2012-10-01,5773,calendar,Hebrew calendar,FALSE
+sukkot,2013-09-19,5774,calendar,Hebrew calendar,FALSE
+sukkot,2014-10-09,5775,calendar,Hebrew calendar,FALSE
+sukkot,2015-09-28,5776,calendar,Hebrew calendar,FALSE
+sukkot,2016-10-17,5777,calendar,Hebrew calendar,FALSE
+sukkot,2017-10-05,5778,calendar,Hebrew calendar,FALSE
+sukkot,2018-09-24,5779,calendar,Hebrew calendar,FALSE
+sukkot,2019-10-14,5780,calendar,Hebrew calendar,FALSE
+sukkot,2020-10-03,5781,calendar,Hebrew calendar,FALSE
+sukkot,2021-09-21,5782,calendar,Hebrew calendar,FALSE
+sukkot,2022-10-10,5783,calendar,Hebrew calendar,FALSE
+sukkot,2023-09-30,5784,calendar,Hebrew calendar,FALSE
+sukkot,2024-10-17,5785,calendar,Hebrew calendar,FALSE
+sukkot,2025-10-07,5786,calendar,Hebrew calendar,FALSE
+sukkot,2026-09-26,5787,calendar,Hebrew calendar,FALSE
+sukkot,2027-10-16,5788,calendar,Hebrew calendar,FALSE
+sukkot,2028-10-05,5789,calendar,Hebrew calendar,FALSE
+sukkot,2029-09-24,5790,calendar,Hebrew calendar,FALSE
+sukkot,2030-10-12,5791,calendar,Hebrew calendar,FALSE
+sukkot,2031-10-02,5792,calendar,Hebrew calendar,FALSE
+sukkot,2032-09-20,5793,calendar,Hebrew calendar,FALSE
+sukkot,2033-10-08,5794,calendar,Hebrew calendar,FALSE
+sukkot,2034-09-28,5795,calendar,Hebrew calendar,FALSE
+sukkot,2035-10-18,5796,calendar,Hebrew calendar,FALSE
+sukkot,2036-10-06,5797,calendar,Hebrew calendar,FALSE
+sukkot,2037-09-24,5798,calendar,Hebrew calendar,FALSE
+sukkot,2038-10-14,5799,calendar,Hebrew calendar,FALSE
+sukkot,2039-10-03,5800,calendar,Hebrew calendar,FALSE
+sukkot,2040-09-22,5801,calendar,Hebrew calendar,FALSE
+sukkot,2041-10-10,5802,calendar,Hebrew calendar,FALSE
+sukkot,2042-09-29,5803,calendar,Hebrew calendar,FALSE
+sukkot,2043-10-19,5804,calendar,Hebrew calendar,FALSE
+sukkot,2044-10-06,5805,calendar,Hebrew calendar,FALSE
+sukkot,2045-09-26,5806,calendar,Hebrew calendar,FALSE
+sukkot,2046-10-15,5807,calendar,Hebrew calendar,FALSE
+sukkot,2047-10-05,5808,calendar,Hebrew calendar,FALSE
+sukkot,2048-09-22,5809,calendar,Hebrew calendar,FALSE
+sukkot,2049-10-11,5810,calendar,Hebrew calendar,FALSE
+sukkot,2050-10-01,5811,calendar,Hebrew calendar,FALSE
+tet,1968-01-29,1968,calendar,Vietnamese calendar,FALSE
+tet,1969-02-16,1969,calendar,Vietnamese calendar,FALSE
+tet,1970-02-06,1970,calendar,Vietnamese calendar,FALSE
+tet,1971-01-27,1971,calendar,Vietnamese calendar,FALSE
+tet,1972-02-15,1972,calendar,Vietnamese calendar,FALSE
+tet,1973-02-03,1973,calendar,Vietnamese calendar,FALSE
+tet,1974-01-23,1974,calendar,Vietnamese calendar,FALSE
+tet,1975-02-11,1975,calendar,Vietnamese calendar,FALSE
+tet,1976-01-31,1976,calendar,Vietnamese calendar,FALSE
+tet,1977-02-18,1977,calendar,Vietnamese calendar,FALSE
+tet,1978-02-07,1978,calendar,Vietnamese calendar,FALSE
+tet,1979-01-28,1979,calendar,Vietnamese calendar,FALSE
+tet,1980-02-16,1980,calendar,Vietnamese calendar,FALSE
+tet,1981-02-05,1981,calendar,Vietnamese calendar,FALSE
+tet,1982-01-25,1982,calendar,Vietnamese calendar,FALSE
+tet,1983-02-13,1983,calendar,Vietnamese calendar,FALSE
+tet,1984-02-02,1984,calendar,Vietnamese calendar,FALSE
+tet,1985-01-21,1985,calendar,Vietnamese calendar,FALSE
+tet,1986-02-09,1986,calendar,Vietnamese calendar,FALSE
+tet,1987-01-29,1987,calendar,Vietnamese calendar,FALSE
+tet,1988-02-17,1988,calendar,Vietnamese calendar,FALSE
+tet,1989-02-06,1989,calendar,Vietnamese calendar,FALSE
+tet,1990-01-27,1990,calendar,Vietnamese calendar,FALSE
+tet,1991-02-15,1991,calendar,Vietnamese calendar,FALSE
+tet,1992-02-04,1992,calendar,Vietnamese calendar,FALSE
+tet,1993-01-23,1993,calendar,Vietnamese calendar,FALSE
+tet,1994-02-10,1994,calendar,Vietnamese calendar,FALSE
+tet,1995-01-31,1995,calendar,Vietnamese calendar,FALSE
+tet,1996-02-19,1996,calendar,Vietnamese calendar,FALSE
+tet,1997-02-07,1997,calendar,Vietnamese calendar,FALSE
+tet,1998-01-28,1998,calendar,Vietnamese calendar,FALSE
+tet,1999-02-16,1999,calendar,Vietnamese calendar,FALSE
+tet,2000-02-05,2000,calendar,Vietnamese calendar,FALSE
+tet,2001-01-24,2001,calendar,Vietnamese calendar,FALSE
+tet,2002-02-12,2002,calendar,Vietnamese calendar,FALSE
+tet,2003-02-01,2003,calendar,Vietnamese calendar,FALSE
+tet,2004-01-22,2004,calendar,Vietnamese calendar,FALSE
+tet,2005-02-09,2005,calendar,Vietnamese calendar,FALSE
+tet,2006-01-29,2006,calendar,Vietnamese calendar,FALSE
+tet,2007-02-17,2007,calendar,Vietnamese calendar,FALSE
+tet,2008-02-07,2008,calendar,Vietnamese calendar,FALSE
+tet,2009-01-26,2009,calendar,Vietnamese calendar,FALSE
+tet,2010-02-14,2010,calendar,Vietnamese calendar,FALSE
+tet,2011-02-03,2011,calendar,Vietnamese calendar,FALSE
+tet,2012-01-23,2012,calendar,Vietnamese calendar,FALSE
+tet,2013-02-10,2013,calendar,Vietnamese calendar,FALSE
+tet,2014-01-31,2014,calendar,Vietnamese calendar,FALSE
+tet,2015-02-19,2015,calendar,Vietnamese calendar,FALSE
+tet,2016-02-08,2016,calendar,Vietnamese calendar,FALSE
+tet,2017-01-28,2017,calendar,Vietnamese calendar,FALSE
+tet,2018-02-16,2018,calendar,Vietnamese calendar,FALSE
+tet,2019-02-05,2019,calendar,Vietnamese calendar,FALSE
+tet,2020-01-25,2020,calendar,Vietnamese calendar,FALSE
+tet,2021-02-12,2021,calendar,Vietnamese calendar,FALSE
+tet,2022-02-01,2022,calendar,Vietnamese calendar,FALSE
+tet,2023-01-22,2023,calendar,Vietnamese calendar,FALSE
+tet,2024-02-10,2024,calendar,Vietnamese calendar,FALSE
+tet,2025-01-29,2025,calendar,Vietnamese calendar,FALSE
+tet,2026-02-17,2026,calendar,Vietnamese calendar,FALSE
+tet,2027-02-06,2027,calendar,Vietnamese calendar,FALSE
+tet,2028-01-26,2028,calendar,Vietnamese calendar,FALSE
+tet,2029-02-13,2029,calendar,Vietnamese calendar,FALSE
+tet,2030-02-02,2030,calendar,Vietnamese calendar,FALSE
+tet,2031-01-23,2031,calendar,Vietnamese calendar,FALSE
+tet,2032-02-11,2032,calendar,Vietnamese calendar,FALSE
+tet,2033-01-31,2033,calendar,Vietnamese calendar,FALSE
+tet,2034-02-19,2034,calendar,Vietnamese calendar,FALSE
+tet,2035-02-08,2035,calendar,Vietnamese calendar,FALSE
+tet,2036-01-28,2036,calendar,Vietnamese calendar,FALSE
+tet,2037-02-15,2037,calendar,Vietnamese calendar,FALSE
+tet,2038-02-04,2038,calendar,Vietnamese calendar,FALSE
+tet,2039-01-24,2039,calendar,Vietnamese calendar,FALSE
+tet,2040-02-12,2040,calendar,Vietnamese calendar,FALSE
+tet,2041-02-01,2041,calendar,Vietnamese calendar,FALSE
+tet,2042-01-22,2042,calendar,Vietnamese calendar,FALSE
+tet,2043-02-10,2043,calendar,Vietnamese calendar,FALSE
+tet,2044-01-30,2044,calendar,Vietnamese calendar,FALSE
+tet,2045-02-17,2045,calendar,Vietnamese calendar,FALSE
+tet,2046-02-06,2046,calendar,Vietnamese calendar,FALSE
+tet,2047-01-26,2047,calendar,Vietnamese calendar,FALSE
+tet,2048-02-14,2048,calendar,Vietnamese calendar,FALSE
+tet,2049-02-02,2049,calendar,Vietnamese calendar,FALSE
+tet,2050-01-23,2050,calendar,Vietnamese calendar,FALSE
+yom_kippur,1950-09-21,5711,calendar,Hebrew calendar,FALSE
+yom_kippur,1951-10-10,5712,calendar,Hebrew calendar,FALSE
+yom_kippur,1952-09-29,5713,calendar,Hebrew calendar,FALSE
+yom_kippur,1953-09-19,5714,calendar,Hebrew calendar,FALSE
+yom_kippur,1954-10-07,5715,calendar,Hebrew calendar,FALSE
+yom_kippur,1955-09-26,5716,calendar,Hebrew calendar,FALSE
+yom_kippur,1956-09-15,5717,calendar,Hebrew calendar,FALSE
+yom_kippur,1957-10-05,5718,calendar,Hebrew calendar,FALSE
+yom_kippur,1958-09-24,5719,calendar,Hebrew calendar,FALSE
+yom_kippur,1959-10-12,5720,calendar,Hebrew calendar,FALSE
+yom_kippur,1960-10-01,5721,calendar,Hebrew calendar,FALSE
+yom_kippur,1961-09-20,5722,calendar,Hebrew calendar,FALSE
+yom_kippur,1962-10-08,5723,calendar,Hebrew calendar,FALSE
+yom_kippur,1963-09-28,5724,calendar,Hebrew calendar,FALSE
+yom_kippur,1964-09-16,5725,calendar,Hebrew calendar,FALSE
+yom_kippur,1965-10-06,5726,calendar,Hebrew calendar,FALSE
+yom_kippur,1966-09-24,5727,calendar,Hebrew calendar,FALSE
+yom_kippur,1967-10-14,5728,calendar,Hebrew calendar,FALSE
+yom_kippur,1968-10-02,5729,calendar,Hebrew calendar,FALSE
+yom_kippur,1969-09-22,5730,calendar,Hebrew calendar,FALSE
+yom_kippur,1970-10-10,5731,calendar,Hebrew calendar,FALSE
+yom_kippur,1971-09-29,5732,calendar,Hebrew calendar,FALSE
+yom_kippur,1972-09-18,5733,calendar,Hebrew calendar,FALSE
+yom_kippur,1973-10-06,5734,calendar,Hebrew calendar,FALSE
+yom_kippur,1974-09-26,5735,calendar,Hebrew calendar,FALSE
+yom_kippur,1975-09-15,5736,calendar,Hebrew calendar,FALSE
+yom_kippur,1976-10-04,5737,calendar,Hebrew calendar,FALSE
+yom_kippur,1977-09-22,5738,calendar,Hebrew calendar,FALSE
+yom_kippur,1978-10-11,5739,calendar,Hebrew calendar,FALSE
+yom_kippur,1979-10-01,5740,calendar,Hebrew calendar,FALSE
+yom_kippur,1980-09-20,5741,calendar,Hebrew calendar,FALSE
+yom_kippur,1981-10-08,5742,calendar,Hebrew calendar,FALSE
+yom_kippur,1982-09-27,5743,calendar,Hebrew calendar,FALSE
+yom_kippur,1983-09-17,5744,calendar,Hebrew calendar,FALSE
+yom_kippur,1984-10-06,5745,calendar,Hebrew calendar,FALSE
+yom_kippur,1985-09-25,5746,calendar,Hebrew calendar,FALSE
+yom_kippur,1986-10-13,5747,calendar,Hebrew calendar,FALSE
+yom_kippur,1987-10-03,5748,calendar,Hebrew calendar,FALSE
+yom_kippur,1988-09-21,5749,calendar,Hebrew calendar,FALSE
+yom_kippur,1989-10-09,5750,calendar,Hebrew calendar,FALSE
+yom_kippur,1990-09-29,5751,calendar,Hebrew calendar,FALSE
+yom_kippur,1991-09-18,5752,calendar,Hebrew calendar,FALSE
+yom_kippur,1992-10-07,5753,calendar,Hebrew calendar,FALSE
+yom_kippur,1993-09-25,5754,calendar,Hebrew calendar,FALSE
+yom_kippur,1994-09-15,5755,calendar,Hebrew calendar,FALSE
+yom_kippur,1995-10-04,5756,calendar,Hebrew calendar,FALSE
+yom_kippur,1996-09-23,5757,calendar,Hebrew calendar,FALSE
+yom_kippur,1997-10-11,5758,calendar,Hebrew calendar,FALSE
+yom_kippur,1998-09-30,5759,calendar,Hebrew calendar,FALSE
+yom_kippur,1999-09-20,5760,calendar,Hebrew calendar,FALSE
+yom_kippur,2000-10-09,5761,calendar,Hebrew calendar,FALSE
+yom_kippur,2001-09-27,5762,calendar,Hebrew calendar,FALSE
+yom_kippur,2002-09-16,5763,calendar,Hebrew calendar,FALSE
+yom_kippur,2003-10-06,5764,calendar,Hebrew calendar,FALSE
+yom_kippur,2004-09-25,5765,calendar,Hebrew calendar,FALSE
+yom_kippur,2005-10-13,5766,calendar,Hebrew calendar,FALSE
+yom_kippur,2006-10-02,5767,calendar,Hebrew calendar,FALSE
+yom_kippur,2007-09-22,5768,calendar,Hebrew calendar,FALSE
+yom_kippur,2008-10-09,5769,calendar,Hebrew calendar,FALSE
+yom_kippur,2009-09-28,5770,calendar,Hebrew calendar,FALSE
+yom_kippur,2010-09-18,5771,calendar,Hebrew calendar,FALSE
+yom_kippur,2011-10-08,5772,calendar,Hebrew calendar,FALSE
+yom_kippur,2012-09-26,5773,calendar,Hebrew calendar,FALSE
+yom_kippur,2013-09-14,5774,calendar,Hebrew calendar,FALSE
+yom_kippur,2014-10-04,5775,calendar,Hebrew calendar,FALSE
+yom_kippur,2015-09-23,5776,calendar,Hebrew calendar,FALSE
+yom_kippur,2016-10-12,5777,calendar,Hebrew calendar,FALSE
+yom_kippur,2017-09-30,5778,calendar,Hebrew calendar,FALSE
+yom_kippur,2018-09-19,5779,calendar,Hebrew calendar,FALSE
+yom_kippur,2019-10-09,5780,calendar,Hebrew calendar,FALSE
+yom_kippur,2020-09-28,5781,calendar,Hebrew calendar,FALSE
+yom_kippur,2021-09-16,5782,calendar,Hebrew calendar,FALSE
+yom_kippur,2022-10-05,5783,calendar,Hebrew calendar,FALSE
+yom_kippur,2023-09-25,5784,calendar,Hebrew calendar,FALSE
+yom_kippur,2024-10-12,5785,calendar,Hebrew calendar,FALSE
+yom_kippur,2025-10-02,5786,calendar,Hebrew calendar,FALSE
+yom_kippur,2026-09-21,5787,calendar,Hebrew calendar,FALSE
+yom_kippur,2027-10-11,5788,calendar,Hebrew calendar,FALSE
+yom_kippur,2028-09-30,5789,calendar,Hebrew calendar,FALSE
+yom_kippur,2029-09-19,5790,calendar,Hebrew calendar,FALSE
+yom_kippur,2030-10-07,5791,calendar,Hebrew calendar,FALSE
+yom_kippur,2031-09-27,5792,calendar,Hebrew calendar,FALSE
+yom_kippur,2032-09-15,5793,calendar,Hebrew calendar,FALSE
+yom_kippur,2033-10-03,5794,calendar,Hebrew calendar,FALSE
+yom_kippur,2034-09-23,5795,calendar,Hebrew calendar,FALSE
+yom_kippur,2035-10-13,5796,calendar,Hebrew calendar,FALSE
+yom_kippur,2036-10-01,5797,calendar,Hebrew calendar,FALSE
+yom_kippur,2037-09-19,5798,calendar,Hebrew calendar,FALSE
+yom_kippur,2038-10-09,5799,calendar,Hebrew calendar,FALSE
+yom_kippur,2039-09-28,5800,calendar,Hebrew calendar,FALSE
+yom_kippur,2040-09-17,5801,calendar,Hebrew calendar,FALSE
+yom_kippur,2041-10-05,5802,calendar,Hebrew calendar,FALSE
+yom_kippur,2042-09-24,5803,calendar,Hebrew calendar,FALSE
+yom_kippur,2043-10-14,5804,calendar,Hebrew calendar,FALSE
+yom_kippur,2044-10-01,5805,calendar,Hebrew calendar,FALSE
+yom_kippur,2045-09-21,5806,calendar,Hebrew calendar,FALSE
+yom_kippur,2046-10-10,5807,calendar,Hebrew calendar,FALSE
+yom_kippur,2047-09-30,5808,calendar,Hebrew calendar,FALSE
+yom_kippur,2048-09-17,5809,calendar,Hebrew calendar,FALSE
+yom_kippur,2049-10-06,5810,calendar,Hebrew calendar,FALSE
+yom_kippur,2050-09-26,5811,calendar,Hebrew calendar,FALSE

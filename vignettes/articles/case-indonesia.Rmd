@@ -1,0 +1,134 @@
+---
+title: "Case study: Ramadan and Eid in Indonesia"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.6)
+options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+source("_holdout.R")
+```
+
+Indonesians search for different things in the weeks around Ramadan, Eid
+al-Fitr (Lebaran) and Eid al-Adha. The data set `trends_id` holds the monthly
+Google Trends index of seven such keywords from 2004 to 2026, the same series
+as in the [calendar variation web app](https://novrisuhermi.github.io/apps/calendar-variation/).
+This article fits lunarcast to each of them. It uses the period since January
+2015, when all seven keywords had enough searches to be positive, because the
+model works on the log scale.
+
+```{r data, fig.height = 7}
+library(lunarcast)
+library(ggplot2)
+kw <- c(kurma = "kurma (dates)", peci = "peci (cap)", ketupat = "ketupat (rice cake)",
+        sarung = "sarung (sarong)", sate = "sate (satay)",
+        opor_ayam = "opor ayam (chicken curry)", lebaran = "lebaran (Eid al-Fitr)")
+holiday_of <- c(kurma = "fitri", peci = "fitri", ketupat = "fitri", sarung = "fitri",
+                sate = "adha", opor_ayam = "fitri", lebaran = "fitri")
+hol <- list(fitri = holiday_dates("idul_fitri"), adha = holiday_dates("idul_adha"))
+y   <- window(trends_id, start = c(2015, 1))
+
+long <- data.frame(date = rep(ts_dates(y), ncol(y)), value = c(y),
+                   keyword = factor(rep(kw, each = nrow(y)), kw))
+marks <- do.call(rbind, lapply(names(kw), function(k) {
+  d <- hol[[holiday_of[[k]]]]
+  d <- d[d >= min(long$date) & d <= max(long$date)]
+  data.frame(keyword = factor(kw[[k]], kw), date = d)
+}))
+ggplot(long, aes(date, value)) +
+  geom_vline(data = marks, aes(xintercept = date), colour = "darkorange",
+             alpha = 0.5, linewidth = 0.3) +
+  geom_line(linewidth = 0.4) +
+  facet_wrap(vars(keyword), ncol = 2, scales = "free_y") +
+  labs(x = NULL, y = "Google Trends index",
+       caption = "Orange lines: Eid al-Fitr (for sate: Eid al-Adha)")
+```
+
+| Keyword | Why it peaks | Holiday in the model |
+|---|---|---|
+| kurma | dates are eaten to break the fast | Eid al-Fitr |
+| peci | the cap is bought for the Eid prayers | Eid al-Fitr |
+| ketupat | rice cakes are served on Lebaran | Eid al-Fitr |
+| sarung | sarongs are worn during Ramadan and on Lebaran | Eid al-Fitr |
+| sate | satay is grilled from the sacrificial meat | Eid al-Adha |
+| opor ayam | the classic Lebaran dish | Eid al-Fitr |
+| lebaran | searches for the holiday itself | Eid al-Fitr |
+
+## The automatic model for every keyword
+
+Each model gets the dates of one holiday and chooses everything else: the
+window around the holiday, whether its effect is the same every year or
+different for every occurrence, and the trend and seasonal structure.
+
+```{r fit}
+fits <- lapply(names(kw), function(k) lunarcast(y[, k], hol[holiday_of[[k]]]))
+names(fits) <- names(kw)
+
+win_text <- function(w) sprintf("[%+d, %+d]", w[1], w[2])
+summ <- do.call(rbind, lapply(names(fits), function(k) {
+  f <- fits[[k]]
+  h <- holiday_of[[k]]
+  data.frame(keyword = kw[[k]], window = win_text(f$window[[h]]),
+             effect = f$effect[[h]], structure = glance(f)$structure,
+             ratio = round(tail(holiday_effects(f)$ratio, 1), 2))
+}))
+knitr::kable(summ, col.names = c("Keyword", "Window (days)", "Effect",
+                                 "Trend + seasonality", "Latest effect (ratio)"))
+```
+
+The window is given in days relative to the holiday: `[-28, +0]` covers the
+last four weeks of Ramadan and Eid itself. The ratio is the factor by which
+the holiday multiplies the usual level of a month that contains the whole
+window. Searches for the holiday itself and for its dishes rise many times,
+those for clothing and dates about two to three times. For Eid al-Fitr, most
+keywords have windows that start well before the holiday: people search for
+what they need during Ramadan.
+
+Where the effect differs between occurrences, `autoplot()` shows how it has
+changed and what lunarcast expects for the next Eid:
+
+```{r effects}
+two_level <- names(fits)[vapply(fits, function(f) any(unlist(f$effect) == "two-level"),
+                                logical(1))]
+for (k in two_level) print(autoplot(fits[[k]]) + labs(title = kw[[k]]))
+```
+
+The forecasts follow the holiday into the right month. For searches for
+"lebaran":
+
+```{r forecast}
+autoplot(forecast(fits$lebaran, h = 18), include = 60) +
+  labs(y = "Google Trends index")
+```
+
+## Forecasts for 2025 and 2026
+
+The last 22 months, January 2025 to October 2026, contain two Eids of each
+kind. The models are fitted to the data up to December 2024 and forecast
+these months; the table gives the RMSE over all months and over the months
+that contain the holiday or the four weeks before it. The classical model is
+m6 (stochastic trend and seasonality with a holiday-month dummy), and the
+seasonal ARIMA model has no holiday regressors.
+
+```{r holdout}
+res <- do.call(rbind, lapply(names(kw), function(k) {
+  h <- holiday_of[[k]]
+  cbind(keyword = kw[[k]], holdout(y[, k], hol[h], 22, c(-28, 0)))
+}))
+wide <- reshape(res, idvar = "keyword", timevar = "model", direction = "wide")
+knitr::kable(wide, digits = 2, row.names = FALSE,
+             col.names = c("Keyword", paste(rep(c("All:", "Holiday:"), 3),
+                                            rep(unique(res$model), each = 2))))
+best_all <- tapply(seq_len(nrow(res)), res$keyword, function(i) res$model[i][which.min(res$all[i])])
+best_hol <- tapply(seq_len(nrow(res)), res$keyword, function(i) res$model[i][which.min(res$holiday[i])])
+```
+
+lunarcast has the smallest error over all months for
+`r sum(best_all == "lunarcast")` of the seven keywords and the smallest error
+in the holiday months for `r sum(best_hol == "lunarcast")`. It does best
+where the effect changes from year to year or is spread over two months,
+which the classical dummy cannot represent; where the peak is stable and the
+holiday stays in the same month, a classical or seasonal ARIMA model can be
+just as good. Two Eids are a small test, so these numbers vary from period
+to period; the [rolling-origin evaluation of sapi](classic-vs-lunarcast.html)
+over fourteen years is a more reliable comparison.

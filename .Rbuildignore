@@ -11,3 +11,4 @@
 ^cran-comments\.md$
 ^vignettes/articles$
 ^CRAN-SUBMISSION$
+^vignettes/articles/_holdout\.R$

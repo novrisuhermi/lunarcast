@@ -46,7 +46,8 @@
 #' `before` window) is chosen by AICc among \eqn{[D - w, D - 1]} for \eqn{w}
 #' in `window_grid`, with all other choices fixed.
 #'
-#' @param y Monthly or quarterly `ts` covering at least three years.
+#' @param y Monthly or quarterly `ts` (or a tsibble with one series) covering
+#'   at least three years.
 #' @param dates `Date` vector of holiday occurrences. The dates should cover
 #'   the series and the period to be forecast; a warning is given otherwise.
 #' @param trend `"deterministic"` or `"stochastic"`.
@@ -104,6 +105,7 @@ calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
   trend  <- match.arg(trend)
   season <- match.arg(season)
   design <- match.arg(design)
+  y <- .as_ts(y)
   .check_y(y, lambda, na_ok = TRUE)
   dates <- .check_dates(dates)
   .check_coverage(list(holiday = dates), y)
@@ -275,6 +277,7 @@ calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
                                window = list(before = "auto", holiday = c(0, 3)),
                                window_grid = c(7, 14, 21, 28), ...) {
   design <- match.arg(design, c("dummy", "leadlag", "window"), several.ok = TRUE)
+  y <- .as_ts(y)
   st <- data.frame(
     model  = paste0("m", 1:6),
     trend  = c("deterministic", "deterministic", "stochastic", "stochastic",
@@ -383,7 +386,10 @@ forecast.calvar_classic <- function(object, h = 2 * frequency(object$y),
   Xf <- .classic_X(object$y, object$dates, object$trend, object$season,
                    object$K, h, design = object$design %||% "dummy",
                    window = object$window)
-  forecast(object$fit, xreg = Xf, level = level, ...)
+  fc <- forecast(object$fit, xreg = Xf, level = level, ...)
+  fc$holidays <- list(holiday = object$dates)
+  class(fc) <- c("lunarcast_forecast", class(fc))
+  fc
 }
 
 #' @rdname forecast.calvar_classic

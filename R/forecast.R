@@ -27,7 +27,8 @@
 #'   directly, which gives the median of the forecast distribution when
 #'   `lambda = 0`; if `TRUE` they are adjusted to the mean.
 #' @param ... Not used.
-#' @return An object of class `"forecast"` (see [forecast::forecast()]) with
+#' @return An object of class `c("lunarcast_forecast", "forecast")` (see
+#'   [forecast::forecast()]; `autoplot()` draws it with ggplot2) with
 #'   the point forecasts (`mean`), the prediction intervals (`lower`,
 #'   `upper`), the fitted values and the residuals of the model. The effects
 #'   used for new occurrences, with their standard errors and the rule that
@@ -117,6 +118,7 @@ forecast.lunarcast <- function(object, h = 2 * frequency(object$y),
     method = paste("lunarcast +", as.character(o$fit)), model = o,
     level = level, x = o$y, series = o$series %||% "y",
     mean  = tsf(as.numeric(mu)), lower = band(-1), upper = band(1),
-    fitted = fitted(o), residuals = residuals(o$fit), future_effects = fut),
-    class = "forecast")
+    fitted = fitted(o), residuals = residuals(o$fit), future_effects = fut,
+    holidays = o$holidays),
+    class = c("lunarcast_forecast", "forecast"))
 }

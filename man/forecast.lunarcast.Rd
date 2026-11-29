@@ -35,7 +35,8 @@ directly, which gives the median of the forecast distribution when
 \item{...}{Not used.}
 }
 \value{
-An object of class \code{"forecast"} (see \code{\link[forecast:reexports]{forecast::forecast()}}) with
+An object of class \code{c("lunarcast_forecast", "forecast")} (see
+\code{\link[forecast:forecast]{forecast::forecast()}}; \code{autoplot()} draws it with ggplot2) with
 the point forecasts (\code{mean}), the prediction intervals (\code{lower},
 \code{upper}), the fitted values and the residuals of the model. The effects
 used for new occurrences, with their standard errors and the rule that

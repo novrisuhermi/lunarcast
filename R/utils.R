@@ -120,3 +120,31 @@
   }
   invisible(TRUE)
 }
+
+# A tsibble with one monthly or quarterly series is converted to a ts
+.as_ts <- function(y) {
+  if (!inherits(y, "tbl_ts")) return(y)
+  if (!requireNamespace("tsibble", quietly = TRUE))
+    stop("Package 'tsibble' is needed to use a tsibble.", call. = FALSE)
+  if (length(tsibble::key_vars(y)))
+    stop("`y` must hold a single series; filter the tsibble to one key first.",
+         call. = FALSE)
+  mv <- tsibble::measured_vars(y)
+  if (length(mv) != 1)
+    stop("`y` must have one measured variable; select it first, for example ",
+         "with dplyr::select().", call. = FALSE)
+  idx <- y[[tsibble::index_var(y)]]
+  f <- if (inherits(idx, "yearmonth")) 12 else if (inherits(idx, "yearquarter")) 4 else
+    stop("The index of `y` must be a yearmonth or a yearquarter.", call. = FALSE)
+  o <- order(idx)
+  d <- as.Date(idx[o])
+  k <- as.integer(format(d, "%Y")) * 12 + as.integer(format(d, "%m")) - 1
+  if (any(diff(k) != 12 / f))
+    stop("`y` must be regular without gaps (see tsibble::fill_gaps()).",
+         call. = FALSE)
+  stats::ts(as.numeric(y[[mv]][o]), start = c(k[1] %/% 12, (k[1] %% 12) %/% (12 / f) + 1),
+            frequency = f)
+}
+
+# First day of every period of a monthly or quarterly ts
+.ts_dates <- function(y) .period_start(y, seq_along(y))

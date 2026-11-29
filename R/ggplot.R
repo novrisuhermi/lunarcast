@@ -1,0 +1,128 @@
+#' Plot calendar variation models with ggplot2
+#'
+#' `autoplot()` methods that return ggplot2 plots, which can be modified with
+#' the usual ggplot2 functions. For a fitted [lunarcast()] model the plot
+#' shows the estimated effect of every occurrence of each holiday with a
+#' two-level effect, with its interval, and the forecast of the effect of the
+#' next occurrence. For a forecast from [forecast.lunarcast()] or
+#' [forecast.calvar_classic()] it shows the series, the point forecasts and
+#' the prediction intervals on a time axis in dates, with the dates of the
+#' holidays as dashed vertical lines.
+#'
+#' @param object A `lunarcast` object or a forecast from a calendar variation
+#'   model.
+#' @param holiday Names of the holidays to show (default: every holiday with
+#'   a two-level effect).
+#' @param level Confidence level (percent) of the intervals of the effects.
+#' @param include Number of past observations to show (default: all).
+#' @param show_holidays If `TRUE` (default), the dates of the holidays are
+#'   drawn as dashed vertical lines.
+#' @param ... Not used.
+#' @return A `ggplot` object.
+#' @examples
+#' y   <- window(sapi, start = c(2012, 1))
+#' fit <- lunarcast(y, list(adha = holiday_dates("idul_adha")),
+#'                  window = c(-3, 7), effect = "two-level",
+#'                  trend = "stochastic", season = "none")
+#' autoplot(fit)
+#' autoplot(forecast(fit, h = 12), include = 48)
+#' @name lunarcast-autoplot
+#' @importFrom ggplot2 autoplot .data
+NULL
+
+.lc_theme <- function() {
+  ggplot2::theme(legend.position = "bottom",
+                 panel.grid.minor = ggplot2::element_blank())
+}
+
+#' @rdname lunarcast-autoplot
+#' @export
+autoplot.lunarcast <- function(object, holiday = NULL, level = 95, ...) {
+  tl <- names(object$effect)[unlist(object$effect) == "two-level"]
+  if (!is.null(holiday)) {
+    bad <- setdiff(holiday, tl)
+    if (length(bad))
+      stop("No two-level effect for: ", paste(bad, collapse = ", "), call. = FALSE)
+    tl <- holiday
+  }
+  if (!length(tl)) stop("The model has no two-level holiday effect to plot.",
+                        call. = FALSE)
+  q  <- stats::qnorm(0.5 + level / 200)
+  lg <- .is_log(object$lambda)
+  g  <- if (lg) exp else identity
+  df <- do.call(rbind, lapply(tl, function(nm) {
+    e   <- object$effects[[nm]]
+    out <- data.frame(holiday = nm, event = e$event, value = g(e$alpha),
+                      lower = g(e$alpha - q * e$se), upper = g(e$alpha + q * e$se),
+                      type = "estimated effect")
+    nx <- object$holidays[[nm]][object$holidays[[nm]] > max(e$event)][1]
+    if (!is.na(nx)) {
+      af <- .l2_forecast(e$alpha, e$se, object$level2[[nm]], object$k, 1)
+      sf <- sqrt(.l2_var(e$alpha, e$se, object$level2[[nm]], object$k, 1))
+      out <- rbind(out, data.frame(holiday = nm, event = nx, value = g(af),
+                                   lower = g(af - q * sf), upper = g(af + q * sf),
+                                   type = "forecast of the next effect"))
+    }
+    out
+  }))
+  df$type <- factor(df$type, c("estimated effect", "forecast of the next effect"))
+  pal <- c("estimated effect" = "#2c5d8f", "forecast of the next effect" = "#d95f02")
+  p <- ggplot2::ggplot(df, ggplot2::aes(.data$event, .data$value)) +
+    ggplot2::geom_hline(yintercept = g(0), linetype = "dotted", colour = "grey45") +
+    ggplot2::geom_line(data = df[df$type == "estimated effect", ], colour = "grey70") +
+    ggplot2::geom_linerange(ggplot2::aes(ymin = .data$lower, ymax = .data$upper,
+                                         colour = .data$type)) +
+    ggplot2::geom_point(ggplot2::aes(colour = .data$type, shape = .data$type),
+                        size = 2.2, fill = "white", stroke = 1) +
+    ggplot2::scale_colour_manual(values = pal, drop = FALSE) +
+    ggplot2::scale_shape_manual(values = c(16, 21), drop = FALSE) +
+    ggplot2::labs(x = NULL, y = if (lg) "Effect (ratio to the usual level)" else "Effect",
+                  colour = NULL, shape = NULL,
+                  caption = sprintf("Vertical bars: %g%% intervals", level))
+  p <- if (length(tl) > 1) {
+    p + ggplot2::facet_wrap(ggplot2::vars(.data$holiday), ncol = 1, scales = "free_y")
+  } else {
+    p + ggplot2::labs(title = paste("Effect of every occurrence:", tl))
+  }
+  p + .lc_theme()
+}
+
+#' @rdname lunarcast-autoplot
+#' @export
+autoplot.lunarcast_forecast <- function(object, include = NULL,
+                                        show_holidays = TRUE, ...) {
+  x <- object$x
+  if (!is.null(include) && include < length(x))
+    x <- stats::window(x, start = stats::time(x)[length(x) - include + 1])
+  hist <- data.frame(date = .ts_dates(x), value = as.numeric(x))
+  fd   <- .ts_dates(object$mean)
+  lev  <- object$level
+  low  <- matrix(object$lower, ncol = length(lev))
+  upp  <- matrix(object$upper, ncol = length(lev))
+  band <- do.call(rbind, lapply(seq_along(lev), function(i)
+    data.frame(date = fd, lower = low[, i], upper = upp[, i],
+               level = paste0(lev[i], "%"))))
+  band$level <- factor(band$level, paste0(rev(lev), "%"))
+  fills <- stats::setNames(
+    grDevices::colorRampPalette(c("#c9dcef", "#7fa7cf"))(length(lev)),
+    paste0(rev(lev), "%"))
+  p <- ggplot2::ggplot()
+  if (show_holidays && length(object$holidays)) {
+    hd  <- sort(unique(do.call(c, unname(object$holidays))))
+    hd  <- hd[hd >= min(hist$date) & hd <= max(fd) + 31]
+    if (length(hd))
+      p <- p + ggplot2::geom_vline(xintercept = hd, colour = "grey75",
+                                   linetype = "dashed", linewidth = 0.4)
+  }
+  p + ggplot2::geom_ribbon(data = band, ggplot2::aes(.data$date, ymin = .data$lower,
+                                                     ymax = .data$upper, fill = .data$level)) +
+    ggplot2::geom_line(data = hist, ggplot2::aes(.data$date, .data$value),
+                       colour = "grey20") +
+    ggplot2::geom_line(data = data.frame(date = fd, value = as.numeric(object$mean)),
+                       ggplot2::aes(.data$date, .data$value), colour = "#1d4f80",
+                       linewidth = 0.8) +
+    ggplot2::scale_fill_manual(values = fills) +
+    ggplot2::labs(x = NULL, y = object$series %||% NULL, fill = "Prediction interval",
+                  title = paste("Forecasts from", object$method)) +
+    .lc_theme()
+}

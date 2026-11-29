@@ -27,8 +27,9 @@ lunarcast(
 )
 }
 \arguments{
-\item{y}{Monthly or quarterly \code{ts} without missing values, covering at
-least three years; positive when \code{lambda = 0}.}
+\item{y}{Monthly or quarterly \code{ts} (or a tsibble with one measured variable
+and a \code{yearmonth} or \code{yearquarter} index) without missing values,
+covering at least three years; positive when \code{lambda = 0}.}
 
 \item{holidays}{Named list of \code{Date} vectors, e.g.
 \code{list(adha = holiday_dates("idul_adha"))}. The dates should cover the

@@ -53,6 +53,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Novri Suhermi \email{novri.suhermi@its.ac.id} [copyright holder]
   \item Suhartono
   \item Andra Eka Wijayanti
   \item Dimas Wahyu Saputra

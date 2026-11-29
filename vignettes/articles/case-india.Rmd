@@ -1,0 +1,67 @@
+---
+title: "Case study: Diwali in India's industrial production"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.6)
+options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+source("_holdout.R")
+```
+
+Diwali, the festival of lights, follows the Hindu lunisolar calendar and
+falls in October or November. Many factories close for several days, so
+industrial production dips. The data set `india_iip` holds the monthly index
+of industrial production of India from April 2005 to November 2014 (from the
+R package seasonal).
+
+```{r data}
+library(lunarcast)
+library(ggplot2)
+diwali <- list(diwali = holiday_dates("diwali"))
+iip <- data.frame(date = ts_dates(india_iip), value = as.numeric(india_iip))
+ggplot(iip, aes(date, value)) +
+  geom_vline(xintercept = diwali$diwali[diwali$diwali >= min(iip$date) &
+                                          diwali$diwali <= max(iip$date)],
+             colour = "darkorange", linetype = "dashed") +
+  geom_line() +
+  labs(x = NULL, y = "Index", caption = "Dashed lines: Diwali")
+```
+
+## The automatic model
+
+```{r fit}
+fit <- lunarcast(india_iip, diwali)
+fit
+```
+
+The window chosen by lunarcast runs from three days before to a week after
+Diwali, and the effect is the same every year: a month that contains the
+whole window has production about
+`r round(100 * (1 - holiday_effects(fit)$ratio), 1)`% below its usual level.
+The effect is small next to the other movements of the series, but it is
+estimated precisely (standard error
+`r signif(holiday_effects(fit)$se, 2)` on the log scale).
+
+```{r forecast}
+autoplot(forecast(fit, h = 24), include = 72) + labs(y = "Index")
+```
+
+## Forecasts for the last two years
+
+The models are fitted to the data up to November 2012 and forecast the next
+24 months. The holiday months are the months that contain Diwali.
+
+```{r holdout}
+res <- holdout(india_iip, diwali, 24)
+knitr::kable(res, digits = 2, col.names = c("Model", "RMSE, all months",
+                                            "RMSE, holiday months"))
+```
+
+Here the seasonal ARIMA model without holiday regressors forecasts best. The
+series is short (less than eight years before the test period) and the
+Diwali effect is small, so the gain from modelling the holiday is smaller
+than the cost of choosing a richer model from few data. lunarcast is most
+useful when the holiday effect is large or changes over time, as in the
+[Indonesian case study](case-indonesia.html); for a small and stable effect,
+a simpler model can be enough.

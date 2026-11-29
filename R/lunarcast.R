@@ -46,8 +46,9 @@
 #' (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 #' occurrence effects.
 #'
-#' @param y Monthly or quarterly `ts` without missing values, covering at
-#'   least three years; positive when `lambda = 0`.
+#' @param y Monthly or quarterly `ts` (or a tsibble with one measured variable
+#'   and a `yearmonth` or `yearquarter` index) without missing values,
+#'   covering at least three years; positive when `lambda = 0`.
 #' @param holidays Named list of `Date` vectors, e.g.
 #'   `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
 #'   series and the period to be forecast; a warning is given otherwise.
@@ -154,6 +155,7 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   select <- match.arg(select)
   cv_rule <- match.arg(cv_rule)
   series <- deparse1(substitute(y))
+  y <- .as_ts(y)
   .check_y(y, lambda)
   if (inherits(holidays, "Date")) holidays <- list(holiday = holidays)
   if (!is.list(holidays) || is.null(names(holidays)) || any(names(holidays) == ""))

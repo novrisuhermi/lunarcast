@@ -30,6 +30,7 @@
 #' }
 #' @export
 rolling_origin <- function(y, dates, models, first = start(y)[1] + 8) {
+  y <- .as_ts(y)
   if (!stats::is.ts(y) || frequency(y) != 12) stop("`y` must be a monthly ts.")
   dates <- .check_dates(dates)
   if (!is.list(models) || is.null(names(models)) || any(names(models) == ""))

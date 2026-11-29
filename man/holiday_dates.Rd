@@ -2,68 +2,76 @@
 % Please edit documentation in R/holidays.R
 \name{holiday_dates}
 \alias{holiday_dates}
-\title{Dates of moving holidays in Indonesia}
+\title{Dates of moving holidays}
 \usage{
-holiday_dates(
-  holiday = c("idul_adha", "idul_fitri", "imlek"),
-  years = NULL,
-  details = FALSE
-)
+holiday_dates(holiday, years = NULL, details = FALSE)
 }
 \arguments{
-\item{holiday}{One of \code{"idul_adha"}, \code{"idul_fitri"} or \code{"imlek"}.}
+\item{holiday}{Name of a holiday from \code{\link[=holiday_catalog]{holiday_catalog()}}, for example
+\code{"idul_fitri"}, \code{"chinese_new_year"}, \code{"diwali"} or \code{"easter"}.
+\code{"imlek"} is accepted for the Chinese New Year.}
 
 \item{years}{Optional vector of Gregorian years to keep, for example
-\code{2004:2027}. By default all available years are returned.}
+\code{2004:2027}. By default all available years are returned (1950 to 2050
+for holidays computed with \code{\link[=easter_dates]{easter_dates()}}).}
 
-\item{details}{If \code{TRUE}, return a data frame with the status and the source
-of every date instead of the dates only.}
+\item{details}{If \code{TRUE}, return a data frame with the status and the
+source of every date instead of the dates only.}
 }
 \value{
 A sorted \code{Date} vector or, with \code{details = TRUE}, a data frame with
-the columns \code{date}, \code{calendar_year} (the Hijri year, or the year of the
-Chinese calendar for \code{"imlek"}), \code{status}, \code{source} (\code{"KMA"} for a
-decision of the Minister of Religious Affairs, \code{"SKB"} for the joint
-ministerial decree, \code{"MABIMS"} for the visibility criteria and
-\code{"Chinese calendar"}) and \code{close_call}.
+the columns \code{date}, \code{calendar_year} (the year in the holiday's own
+calendar), \code{status}, \code{source} and \code{close_call}.
 }
 \description{
-Dates of Eid al-Fitr (Idul Fitri, 1 Syawal), Eid al-Adha (Idul Adha,
-10 Zulhijah) and the Chinese New Year (Imlek) in Indonesia, with the status
-and the source of every date. Eid al-Fitr is available from 1962, Eid
-al-Adha from 2004 and the Chinese New Year from 1962, all of them up to
-2050. For other holidays or countries, pass your own vector of dates to
-\code{\link[=lunarcast]{lunarcast()}}.
+Dates of holidays whose Gregorian date moves from year to year: Islamic,
+Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian holidays, with the
+status and the source of every date. \code{\link[=holiday_catalog]{holiday_catalog()}} lists the
+holidays, the years covered and where they are observed. For a holiday that
+is not in the catalogue, or dates observed in another country, pass your
+own vector of dates to \code{\link[=lunarcast]{lunarcast()}}.
 }
 \details{
-The Islamic dates are those observed by the Government of Indonesia; other
-countries and some organisations may celebrate one day earlier or later.
 The column \code{status} of the detailed table says how a date was obtained:
 \itemize{
-\item \code{"official"}: decided by the Minister of Religious Affairs after the moon
-sighting session (\emph{sidang isbat}). The decisions for 1962 to 2019 are
-compiled in Kementerian Agama RI (2019); later dates are the decisions
-announced after each session. Both Eid al-Adha occurrences of 2006
-(10 January and 31 December) are included.
-\item \code{"scheduled"}: taken from the joint ministerial decree (SKB) on the
-national holidays of the coming year (currently 2027, SKB No. 1205/2026,
-3/2026 and 2/2026) and still to be confirmed by the moon sighting
-session.
-\item \code{"projected"}: computed from the lunar crescent visibility criteria that
-the Ministry has used since 2022 (Neo-MABIMS). The new month starts after
-the first evening on which, at sunset somewhere in Indonesia, the
-altitude of the Moon is at least 3 degrees and its elongation from the
-Sun at least 6.4 degrees. This rule reproduces all official dates from
-2022 to 2026 and the dates scheduled for 2027, but a projected date can
-still differ by one day from the date that will be decided. \code{close_call}
-marks the dates for which the criteria are met or missed by less than
-half a degree.
-\item \code{"calendar"}: the Chinese New Year, the first day of the year in the
-Chinese calendar, which follows fixed astronomical rules.
+\item \code{"official"}: Indonesian Eid al-Fitr and Eid al-Adha (\code{"idul_fitri"},
+\code{"idul_adha"}) as decided by the Minister of Religious Affairs after the
+moon sighting session (\emph{sidang isbat}). The decisions for 1962 to 2019
+are compiled in Kementerian Agama RI (2019); later dates are the
+decisions announced after each session. Both Eid al-Adha occurrences of
+2006 (10 January and 31 December) are included.
+\item \code{"scheduled"}: taken from the Indonesian joint ministerial decree (SKB)
+on the national holidays of the coming year (currently 2027, SKB
+No. 1205/2026, 3/2026 and 2/2026), still to be confirmed by the moon
+sighting session.
+\item \code{"projected"}: later Indonesian dates, computed from the crescent
+visibility criteria that the Ministry has used since 2022 (Neo-MABIMS:
+at sunset somewhere in Indonesia the altitude of the Moon is at least 3
+degrees and its elongation from the Sun at least 6.4 degrees). The rule
+reproduces all official dates from 2022 to 2026 and the dates scheduled
+for 2027, but a projected date can still differ by one day from the
+date that will be decided. \code{close_call} marks the dates for which the
+criteria are met or missed by less than half a degree.
+\item \code{"calendar"}: dates that follow from the rules of a calendar. The
+Islamic holidays without the prefix \code{idul_} follow the Umm al-Qura
+calendar of Saudi Arabia (where the dates of Eid are confirmed by moon
+sighting and can differ by a day). The Chinese holidays are computed
+from astronomical new moons and solar terms for the time zone of China
+(UTC+8) and agree with the published tables for 1950 to 2050; Seollal
+and Chuseok are the dates of the Korea Astronomy and Space Science
+Institute, and Tet is computed like the Chinese calendar for the time
+zone of Vietnam (UTC+7). Hebrew holidays follow the arithmetic rules of
+the Hebrew calendar (the first full day; observance starts the evening
+before), and Easter and the holidays that depend on it are computed with
+\code{\link[=easter_dates]{easter_dates()}} for any year (by default 1950 to 2050).
+\item \code{"table"}: Diwali, from the dates distributed with the R package
+'seasonal' (Sax and Eddelbuettel, 2018), compiled from the US Census
+Bureau and the Ministry of Statistics and Programme Implementation of
+India; regional observance can differ by a day.
 }
 
 The script that builds the table, with the complete list of sources, is
-\code{data-raw/holidays_id.py} in the package repository.
+\code{data-raw/holidays.py} in the package repository.
 }
 \examples{
 holiday_dates("idul_adha", years = 2020:2027)
@@ -71,13 +79,25 @@ holiday_dates("idul_adha", years = 2020:2027)
 diff(holiday_dates("idul_adha", years = 2020:2027))
 # status and source of recent and coming dates
 holiday_dates("idul_fitri", years = 2025:2029, details = TRUE)
+# other calendars
+holiday_dates("chinese_new_year", years = 2024:2028)
+holiday_dates("chuseok", years = 2024:2028)
+holiday_dates("diwali", years = 2024:2028)
 }
 \references{
-Kementerian Agama RI (2019). \emph{Keputusan Menteri Agama RI:
-1 Ramadan, Syawal dan Zulhijjah 1381 H - 1440 H / 1962 - 2019 M}.
-Direktorat Jenderal Bimbingan Masyarakat Islam, Jakarta.
+Kementerian Agama RI (2019). \emph{Keputusan Menteri Agama RI: 1 Ramadan,
+Syawal dan Zulhijjah 1381 H - 1440 H / 1962 - 2019 M}. Direktorat Jenderal
+Bimbingan Masyarakat Islam, Jakarta.
+
+Reingold, E. M. and Dershowitz, N. (2018). \emph{Calendrical Calculations: The
+Ultimate Edition} (4th ed.). Cambridge University Press.
+\doi{10.1017/9781107415058}
+
+Sax, C. and Eddelbuettel, D. (2018). Seasonal adjustment by
+X-13ARIMA-SEATS in R. \emph{Journal of Statistical Software}, 87(11), 1-17.
+\doi{10.18637/jss.v087.i11}
 }
 \seealso{
-\code{\link[=easter_dates]{easter_dates()}} for Easter-based holidays and \code{\link[=holiday_window]{holiday_window()}}
-to turn dates into regressors.
+\code{\link[=holiday_catalog]{holiday_catalog()}}; \code{\link[=easter_dates]{easter_dates()}} for Easter-based holidays;
+\code{\link[=holiday_window]{holiday_window()}} to turn dates into regressors.
 }

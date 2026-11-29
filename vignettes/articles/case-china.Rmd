@@ -1,0 +1,94 @@
+---
+title: "Case study: Chinese New Year in China's foreign trade"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.6)
+options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+source("_holdout.R")
+```
+
+The Chinese New Year (Spring Festival) is the main holiday of the Chinese
+calendar. Factories and ports close for a week or more, and many workers
+travel home for several weeks. The holiday falls between 21 January and 20
+February, so in monthly data it moves between January and February. The data
+set `china_trade` holds the monthly exports and imports of China from July
+1983 to December 2013, in 100 million US dollars (from the R package
+seasonal).
+
+```{r data}
+library(lunarcast)
+library(ggplot2)
+cny <- list(cny = holiday_dates("chinese_new_year"))
+trade <- data.frame(date = rep(ts_dates(china_trade), 2), value = c(china_trade),
+                    series = rep(c("imports", "exports"), each = nrow(china_trade)))
+ggplot(subset(trade, date >= as.Date("2004-01-01")), aes(date, value, colour = series)) +
+  geom_vline(xintercept = cny$cny[cny$cny >= as.Date("2004-01-01") &
+                                    cny$cny <= as.Date("2013-12-31")],
+             colour = "grey75", linetype = "dashed") +
+  geom_line() +
+  scale_colour_manual(values = c(exports = "#2c5d8f", imports = "#d95f02")) +
+  labs(x = NULL, y = "100 million US dollars", colour = NULL,
+       caption = "Dashed lines: Chinese New Year") +
+  theme(legend.position = "bottom")
+```
+
+Every year trade drops in the month of the New Year and recovers in March,
+but whether January or February drops depends on the date of the holiday.
+
+## The automatic model
+
+```{r fit}
+fit_x <- lunarcast(china_trade[, "exports"], cny)
+fit_m <- lunarcast(china_trade[, "imports"], cny)
+fit_x
+holiday_effects(fit_m)
+```
+
+For both series lunarcast chooses a constant effect: on the log scale the
+drop has been stable since the 1980s, even though trade grew more than a
+hundredfold. The window starts four weeks before the New Year, when the
+factories wind down and workers leave, and ends one or two weeks after it.
+A month that contains the whole window has exports
+`r round(100 * (1 - holiday_effects(fit_x)$ratio))`% and imports
+`r round(100 * (1 - holiday_effects(fit_m)$ratio))`% below their usual level.
+In years with an early New Year the window is split between January and
+February, so both months fall:
+
+```{r window}
+w <- holiday_window(cny$cny, fit_x$window$cny, china_trade)[, 1]
+round(window(ts(w, start = start(china_trade), frequency = 12),
+             start = c(2009, 1), end = c(2013, 3)), 2)
+```
+
+The forecasts put the drop in the right month: the New Year falls on 31
+January in 2014 and on 19 February in 2015.
+
+```{r forecast}
+autoplot(forecast(fit_x, h = 24), include = 72) +
+  labs(y = "Exports, 100 million US dollars")
+```
+
+## Forecasts for 2012 and 2013
+
+The models are fitted to the data up to December 2011 and forecast the next
+24 months. The holiday months are the months that contain the New Year.
+
+```{r holdout}
+res <- rbind(cbind(series = "exports", holdout(china_trade[, "exports"], cny, 24)),
+             cbind(series = "imports", holdout(china_trade[, "imports"], cny, 24)))
+knitr::kable(res, digits = 1, col.names = c("Series", "Model", "RMSE, all months",
+                                            "RMSE, holiday months"))
+```
+
+In this test the classical model on the original scale has the smallest
+overall error for exports. Both log-scale models, lunarcast and the seasonal
+ARIMA model, extrapolated the fast growth of 2010 and 2011 into 2012 and 2013,
+when trade slowed down; the holiday effect itself is the same in all models.
+For data with a strong trend it is worth comparing the scales, for example
+with `lambda = NULL` (additive effects on the original scale) in `lunarcast()`.
+
+For seasonal adjustment rather than forecasting, X-13ARIMA-SEATS offers
+Chinese New Year regressors through `genhol()` in the R package seasonal
+(Sax and Eddelbuettel, 2018), which also distributes these data.

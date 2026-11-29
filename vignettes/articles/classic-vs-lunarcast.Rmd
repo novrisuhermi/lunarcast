@@ -4,8 +4,9 @@ title: "From the classical model to lunarcast"
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
-                      fig.width = 7, fig.height = 3.6)
+                      fig.width = 7, fig.height = 3.8)
 options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
 ```
 
 This article reproduces the classical analysis of the `sapi` series (six
@@ -94,16 +95,25 @@ acc[, -1] <- round(acc[, -1], 2)
 acc[order(acc$RMSE), ]
 ```
 
-```{r test-plot}
-plot(test, ylim = c(0, max(test, fc_lc$mean) * 1.15), lwd = 2, col = "grey40",
-     xlab = "", ylab = "Index", main = "2025: observed and forecasts")
-lines(fc_classic$m6_dummy$mean, col = "darkorange", lwd = 1.5)
-lines(fc_classic$m6_window$mean, col = "darkorange", lwd = 1.5, lty = 2)
-lines(fc_lc$mean, col = "royalblue", lwd = 1.5)
-legend("topright", c("observed", "classical m6, month dummy",
-                     "classical m6, proportional windows", "lunarcast"),
-       bty = "n", col = c("grey40", "darkorange", "darkorange", "royalblue"),
-       lwd = c(2, 1.5, 1.5, 1.5), lty = c(1, 1, 2, 1))
+```{r test-plot, fig.height = 4}
+library(ggplot2)
+ts_dates <- function(x) as.Date(sprintf("%d-%02d-01", floor(time(x) + 1e-6), cycle(x)))
+lab <- c("observed", "classical m6, month dummy",
+         "classical m6, proportional windows", "lunarcast")
+d25 <- data.frame(
+  date   = rep(ts_dates(test), 4),
+  value  = c(test, fc_classic$m6_dummy$mean, fc_classic$m6_window$mean, fc_lc$mean),
+  series = factor(rep(lab, each = length(test)), lab))
+ggplot(d25, aes(date, value, colour = series, linetype = series)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 1.6) +
+  scale_colour_manual(values = c("grey15", "#d95f02", "#d95f02", "#2c5d8f")) +
+  scale_linetype_manual(values = c("solid", "solid", "dashed", "solid")) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%b") +
+  labs(x = "2025", y = "Google Trends index", colour = NULL, linetype = NULL,
+       title = "Observed values and forecasts for 2025") +
+  guides(colour = guide_legend(nrow = 2)) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
 ```
 
 A single test year is a fragile basis for comparison. In 2025 Eid al-Adha
@@ -142,20 +152,23 @@ classical window design, the 14 days before the holiday and the holiday with
 the tasyrik days, each with its own effect. The code that produced the file
 is shown at the end of this vignette.
 
-```{r rolling-plot}
-yearly <- tapply((r$pred - r$actual)^2, list(r$year, r$model),
-                 function(v) sqrt(mean(v)))
-years <- as.numeric(rownames(yearly))
-show  <- c("classic_m6", "classic_m6_window", "lunarcast")
-plot(years, yearly[, "classic_m6"], type = "b", pch = 19, col = "darkorange",
-     ylim = c(0, max(yearly[, show]) * 1.1),
-     xlab = "", ylab = "RMSE", main = "RMSE per test year")
-lines(years, yearly[, "classic_m6_window"], type = "b", pch = 1, lty = 2,
-      col = "darkorange")
-lines(years, yearly[, "lunarcast"], type = "b", pch = 19, col = "royalblue")
-legend("topleft", c("classical m6, month dummy", "classical m6, proportional windows",
-                    "lunarcast"), col = c("darkorange", "darkorange", "royalblue"),
-       pch = c(19, 1, 19), lty = c(1, 2, 1), bty = "n")
+```{r rolling-plot, fig.height = 4}
+yearly <- aggregate(cbind(se = (pred - actual)^2) ~ year + model, data = r, FUN = mean)
+yearly$rmse <- sqrt(yearly$se)
+show <- c(classic_m6 = "classical m6, month dummy",
+          classic_m6_window = "classical m6, proportional windows",
+          lunarcast = "lunarcast")
+yearly <- subset(yearly, model %in% names(show))
+yearly$model <- factor(show[as.character(yearly$model)], show)
+ggplot(yearly, aes(year, rmse, colour = model, linetype = model)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = c("#d95f02", "#d95f02", "#2c5d8f")) +
+  scale_linetype_manual(values = c("solid", "dashed", "solid")) +
+  scale_x_continuous(breaks = 2012:2025) +
+  labs(x = NULL, y = "RMSE", colour = NULL, linetype = NULL,
+       title = "RMSE of the forecasts per test year") +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
 ```
 
 What the table shows:

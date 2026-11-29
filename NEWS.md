@@ -31,6 +31,18 @@
 
 ## Holiday dates
 
+* New database of moving holidays: `holiday_dates()` now also gives the
+  Islamic holidays of the Umm al-Qura calendar (Eid al-Fitr, Eid al-Adha, the
+  first day of Ramadan, the Islamic New Year, Mawlid, Isra and Mi'raj), the
+  Chinese New Year, Lantern Festival, Qingming, Dragon Boat and Mid-Autumn
+  Festivals, the Korean Seollal and Chuseok, the Vietnamese Tet, Diwali, the
+  main Hebrew holidays and Easter, Good Friday, Ascension Day, Pentecost and
+  Orthodox Easter. `holiday_catalog()` lists them with the years covered and
+  the sources. The Chinese, Korean and Vietnamese dates are computed from
+  astronomical new moons and solar terms and agree with the published tables
+  for 1950 to 2050.
+* `easter_dates()` gains `type = "orthodox"`.
+
 * `holiday_dates()` now documents the source of every date and has the
   arguments `years` and `details`. Official dates are the decisions of the
   Minister of Religious Affairs after the isbat session (Eid al-Fitr since
@@ -40,6 +52,28 @@
   1962 to 2050. All dates of 0.2.0 were confirmed.
 * A warning is given when the holiday dates do not span the series or the
   forecast period; such occurrences were silently left out before.
+
+## Graphics, tidy data and other packages
+
+* `autoplot()` methods (ggplot2): the effect of every occurrence of a holiday
+  for a fitted model, and forecasts with prediction intervals on a date axis
+  with the holidays marked. Forecasts now have the class
+  `c("lunarcast_forecast", "forecast")`.
+* `tidy()`, `glance()` and `augment()` methods (generics, as used by broom)
+  for `lunarcast` and `calvar_classic` models.
+* `lunarcast()`, `calvar_classic()`, `calvar_classic_all()`,
+  `holiday_window()` and `rolling_origin()` accept a tsibble with one monthly
+  or quarterly series.
+
+## Data and case studies
+
+* New data sets `trends_id` (Google Trends index of seven Indonesian
+  keywords), `china_trade` (exports and imports of China) and `india_iip`
+  (industrial production of India).
+* New articles on the package website: case studies for Indonesia, China and
+  India, and an overview of the holiday calendars. All figures of the
+  vignettes, articles and README are drawn with ggplot2.
+* The guide in Bahasa Indonesia was removed.
 
 ## Other changes
 

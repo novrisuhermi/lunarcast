@@ -1,0 +1,126 @@
+---
+title: "Holiday calendars"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.6)
+options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+```
+
+Many holidays follow a lunar or lunisolar calendar, so their Gregorian date
+changes from year to year. In monthly data such a holiday matters whenever it
+moves to another month. `holiday_dates()` gives the dates of the most
+important moving holidays of Asia, the Middle East and the Christian world,
+and `holiday_catalog()` lists them.
+
+```{r catalog}
+library(lunarcast)
+library(ggplot2)
+cat <- holiday_catalog()
+knitr::kable(cat[, c("holiday", "name", "calendar", "observed_in", "first", "last")])
+```
+
+## How the holidays move
+
+```{r move, fig.height = 6}
+sel <- c(idul_fitri = "Eid al-Fitr (Indonesia)", chinese_new_year = "Chinese New Year",
+         chuseok = "Chuseok (Korea)", diwali = "Diwali (India)",
+         passover = "Passover", easter = "Easter")
+moves <- do.call(rbind, lapply(names(sel), function(h) {
+  d <- holiday_dates(h, years = 2000:2030)
+  data.frame(holiday = factor(sel[[h]], sel), date = d,
+             day = as.numeric(format(d, "%j")))
+}))
+first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
+ggplot(moves, aes(date, day)) +
+  geom_hline(yintercept = first, colour = "grey88") +
+  geom_point(aes(colour = holiday), size = 1.4, show.legend = FALSE) +
+  facet_wrap(vars(holiday), ncol = 2) +
+  scale_y_continuous(breaks = first[c(1, 4, 7, 10)] + 14,
+                     labels = month.abb[c(1, 4, 7, 10)], limits = c(1, 366)) +
+  labs(x = NULL, y = NULL, title = "Dates of six moving holidays, 2000 to 2030") +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
+
+The Islamic calendar is purely lunar: its year has 354 or 355 days, so Eid
+al-Fitr comes about 11 days earlier every year and passes through all seasons
+in 33 years. The other calendars are lunisolar: a leap month is added about
+every third year to keep the holidays in the same season, so they stay within
+a band of about a month. They still switch between two months, which is what
+matters for monthly data: the Chinese New Year falls in January or February,
+Chuseok in September or October, Diwali in October or November, and Passover
+and Easter in March or April.
+
+## Where the dates come from
+
+`holiday_dates(details = TRUE)` shows the status and the source of every date.
+For Indonesia the past dates of Eid al-Fitr and Eid al-Adha are the decisions
+of the Minister of Religious Affairs, the coming year follows the official
+holiday calendar, and later years are projected with the crescent visibility
+criteria that the Ministry uses:
+
+```{r status}
+holiday_dates("idul_fitri", years = 2025:2030, details = TRUE)
+```
+
+The other Islamic holidays follow the Umm al-Qura calendar of Saudi Arabia.
+The day of Eid is decided by moon sighting in every country, so the dates of
+two countries can differ by one day. Indonesia and Saudi Arabia, for example,
+agreed in about half of the years since 2004:
+
+```{r eid-compare}
+fitri_id <- holiday_dates("idul_fitri", years = 2004:2026)
+fitri_uq <- holiday_dates("eid_al_fitr", years = 2004:2026)
+table(`Indonesia minus Umm al-Qura (days)` = as.numeric(fitri_id - fitri_uq))
+```
+
+The Chinese, Korean and Vietnamese calendars use the same rules but the time
+zones of Beijing, Seoul and Hanoi. A new moon shortly before midnight in one
+time zone falls on the next day in another, so the New Year occasionally
+differs, and sometimes by a whole month when a leap month is placed
+differently:
+
+```{r new-year}
+yrs <- 1968:2050
+ny <- data.frame(year = yrs,
+                 chinese = holiday_dates("chinese_new_year", years = yrs),
+                 korean = holiday_dates("seollal", years = yrs),
+                 vietnamese = holiday_dates("tet", years = yrs))
+subset(ny, chinese != korean | chinese != vietnamese)
+```
+
+Christian holidays are computed for any year: `easter_dates()` gives Western
+and Orthodox Easter, and Good Friday, Ascension Day and Pentecost follow from
+an offset in days.
+
+```{r easter}
+data.frame(western = easter_dates(2025:2030),
+           orthodox = easter_dates(2025:2030, type = "orthodox"))
+```
+
+## Using other dates
+
+A holiday that is not in the catalogue, or the dates observed in a particular
+country or region, is simply a vector of dates. For example, the first days
+of Hari Raya Aidilfitri in Malaysia could be passed to `lunarcast()` like any
+other holiday:
+
+```r
+raya <- as.Date(c("2019-06-05", "2020-05-24", "2021-05-13", "2022-05-02",
+                  "2023-04-22", "2024-04-10", "2025-03-31"))
+fit <- lunarcast(y, list(raya = raya))
+```
+
+## From dates to regressors
+
+`holiday_window()` turns dates into window regressors: the share of a window
+around each occurrence that falls in every month. For the Chinese New Year
+and a window from 14 days before to 7 days after it, the share is split
+between January and February in years with an early New Year:
+
+```{r window}
+w <- holiday_window(holiday_dates("chinese_new_year"), c(-14, 7), china_trade[, "exports"])
+round(window(ts(w[, 1], start = start(china_trade), frequency = 12),
+             start = c(2008, 1), end = c(2013, 3)), 2)
+```

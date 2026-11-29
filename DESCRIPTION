@@ -25,8 +25,10 @@ Description: Models and forecasts monthly and quarterly time series affected
     <doi:10.18637/jss.v027.i03>, whose trend and seasonal structure is chosen
     by unit root tests and calendar-aware cross-validation. The classical
     calendar variation model with a constant effect is included for
-    comparison, together with the dates of Indonesian moving holidays and
-    tools for rolling-origin evaluation.
+    comparison, together with a database of the dates of moving holidays in
+    the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian
+    calendars, tools for rolling-origin evaluation, 'ggplot2' graphics and
+    tidy summaries.
 License: GPL (>= 3)
 URL: https://novrisuhermi.github.io/lunarcast/,
     https://github.com/novrisuhermi/lunarcast
@@ -35,10 +37,11 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Depends: R (>= 4.1.0)
-Imports: forecast, graphics, stats, utils
-Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+Imports: forecast, generics, ggplot2 (>= 3.4.0), graphics, grDevices, stats,
+    utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), tsibble
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/Needs/website: pkgdown
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
+Config/roxygen2/version: 8.1.0

@@ -21,7 +21,7 @@
 
 \item{level}{Confidence levels (percent).}
 
-\item{...}{Passed to \code{\link[forecast:reexports]{forecast::forecast()}}.}
+\item{...}{Passed to \code{\link[forecast:forecast]{forecast::forecast()}}.}
 }
 \value{
 A \code{forecast} object, or a named list of \code{forecast} objects for a

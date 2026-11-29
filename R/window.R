@@ -23,6 +23,7 @@
 #' window(w, start = c(2020, 6), end = c(2020, 9))
 #' @export
 holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE) {
+  y <- .as_ts(y)
   if (!stats::is.ts(y)) stop("`y` must be a ts object.", call. = FALSE)
   f <- frequency(y)
   if (!f %in% c(4, 12)) stop("Only monthly or quarterly series are supported.")
