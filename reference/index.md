@@ -31,11 +31,26 @@ Constant holiday effect (structures m1 to m6, three calendar designs).
 ## Holiday dates and regressors
 
 - [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
-  : Dates of moving holidays in Indonesia
+  : Dates of moving holidays
+- [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
+  : Catalogue of the available moving holidays
 - [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
   : Dates of Easter and related moveable feasts
 - [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)
   : Moving-holiday window regressors
+
+## Graphics and tidy summaries
+
+- [`autoplot(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-autoplot.md)
+  [`autoplot(`*`<lunarcast_forecast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-autoplot.md)
+  : Plot calendar variation models with ggplot2
+- [`tidy(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  [`glance(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  [`augment(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  [`tidy(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  [`glance(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  [`augment(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-tidiers.md)
+  : Tidy summaries of calendar variation models
 
 ## Evaluation
 
@@ -50,9 +65,19 @@ Constant holiday effect (structures m1 to m6, three calendar designs).
 
 - [`sapi`](https://novrisuhermi.github.io/lunarcast/reference/sapi.md) :
   Google Trends search interest for "sapi"
+- [`trends_id`](https://novrisuhermi.github.io/lunarcast/reference/trends_id.md)
+  : Google Trends index of seven Indonesian keywords
+- [`china_trade`](https://novrisuhermi.github.io/lunarcast/reference/china_trade.md)
+  : Exports and imports of China
+- [`india_iip`](https://novrisuhermi.github.io/lunarcast/reference/india_iip.md)
+  : Index of industrial production of India
 
 ## Re-exported
 
 - [`reexports`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
   [`forecast`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  [`autoplot`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  [`tidy`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  [`glance`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  [`augment`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
   : Objects exported from other packages

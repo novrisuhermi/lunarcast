@@ -35,7 +35,7 @@ forecast(
 - ...:
 
   Passed to
-  [`forecast::forecast()`](https://rdrr.io/pkg/forecast/man/reexports.html).
+  [`forecast::forecast()`](https://rdrr.io/pkg/generics/man/forecast.html).
 
 ## Value
 

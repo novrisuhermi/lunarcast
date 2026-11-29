@@ -56,12 +56,13 @@ forecast(
 
 ## Value
 
-An object of class `"forecast"` (see
-[`forecast::forecast()`](https://rdrr.io/pkg/forecast/man/reexports.html))
-with the point forecasts (`mean`), the prediction intervals (`lower`,
-`upper`), the fitted values and the residuals of the model. The effects
-used for new occurrences, with their standard errors and the rule that
-produced them, are in `future_effects`.
+An object of class `c("lunarcast_forecast", "forecast")` (see
+[`forecast::forecast()`](https://rdrr.io/pkg/generics/man/forecast.html);
+[`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) draws it
+with ggplot2) with the point forecasts (`mean`), the prediction
+intervals (`lower`, `upper`), the fitted values and the residuals of the
+model. The effects used for new occurrences, with their standard errors
+and the rule that produced them, are in `future_effects`.
 
 ## Details
 

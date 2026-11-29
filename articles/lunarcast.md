@@ -27,8 +27,9 @@ are bought for the sacrifice.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`lunarcast`](https://novrisuhermi.github.io/lunarcast/)`)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``sapi``, xlab ``=`` ``""``, ylab ``=`` ``"Google Trends index"``,`\
-`     main ``=`` ``"Search interest in \"sapi\""``)`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``sapi``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``"Google Trends index"``, title ``=`` ``"Search interest in \"sapi\""``)`
 
 ![](lunarcast_files/figure-html/data-1.png)
 
@@ -49,16 +50,18 @@ more than three times the usual level in the late 2010s.
 `#> 5 2028-05-05          1449 projected MABIMS      FALSE`
 
 [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
-gives the Indonesian dates of Eid al-Adha (from 2004), Eid al-Fitr and
-the Chinese New Year (both from 1962) up to 2050. Past dates are the
-decisions of the government; the next year follows the official holiday
-calendar and later years are projections that can still move by one day
-(see
+gives the Indonesian dates of Eid al-Adha (from 2004) and Eid al-Fitr
+(from 1962) up to 2050. Past dates are the decisions of the government;
+the next year follows the official holiday calendar and later years are
+projections that can still move by one day (see
 [`?holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
-for the sources).
-[`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
-computes Easter and the holidays that follow from it. Any other holiday
-is simply a vector of dates.
+for the sources). The same function gives the dates of many other moving
+holidays, in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and
+Christian calendars;
+[`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
+lists them, and the article [Holiday
+calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html)
+shows how they move. Any other holiday is simply a vector of dates.
 
 \
 [`easter_dates`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)`(``2025``:``2026``, offset ``=`` ``-``2``)``   ``# Good Friday`\
@@ -169,7 +172,7 @@ How to read the output:
 `#> 2    adha two-level 2005-01-21  0.1387159 0.1117846 1.1487977`\
 `#> 3    adha two-level 2006-01-10 -0.1880671 0.1044641 0.8285591`\
 `#> 4    adha two-level 2006-12-31 -0.4217229 0.2083846 0.6559158`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``fit``)`
+[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fit``)`
 
 ![](lunarcast_files/figure-html/effects-1.png)
 
@@ -182,7 +185,7 @@ constant effect cannot represent.
 
 \
 `fc`` ``<-`` `[`forecast`](https://rdrr.io/pkg/generics/man/forecast.html)`(``fit``, h ``=`` ``13``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``fc``, include ``=`` ``60``)`
+[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fc``, include ``=`` ``60``)`
 
 ![](lunarcast_files/figure-html/forecast-1.png)
 
@@ -283,7 +286,83 @@ fits all six structures at once, for one or several designs, and
 [`forecast()`](https://rdrr.io/pkg/generics/man/forecast.html) works for
 both kinds of models. The approaches are compared in the article [From
 the classical model to
-lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html).
+lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html),
+and the case studies on the package website apply lunarcast to
+Indonesian, Chinese and Indian data.
+
+## ggplot2, tidy data and tsibbles
+
+The plots above are ggplot2 objects, so they can be changed with the
+usual ggplot2 functions.
+[`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html),
+[`glance()`](https://rdrr.io/pkg/generics/man/glance.html) and
+[`augment()`](https://rdrr.io/pkg/generics/man/augment.html) turn a
+fitted model into data frames, as the broom package does for other
+models:
+
+\
+[`head`](https://rdrr.io/r/utils/head.html)`(`[`tidy`](https://rdrr.io/pkg/generics/man/tidy.html)`(``fit``)``)`\
+`#>   term component holiday event    estimate  std.error   statistic`\
+`#> 1  ar1     arima    <NA>  <NA>  0.36926977 0.09320713   3.9618189`\
+`#> 2  ar2     arima    <NA>  <NA>  0.05311742 0.07826525   0.6786846`\
+`#> 3  ar3     arima    <NA>  <NA> -0.28484288 0.07234104  -3.9375003`\
+`#> 4  ar4     arima    <NA>  <NA>  0.15139589 0.07826335   1.9344418`\
+`#> 5  ar5     arima    <NA>  <NA> -0.17917941 0.07406541  -2.4192050`\
+`#> 6  ma1     arima    <NA>  <NA> -0.75513411 0.06800839 -11.1035435`\
+[`glance`](https://rdrr.io/pkg/generics/man/glance.html)`(``fit``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"nobs"``, ``"AICc"``, ``"model"``, ``"structure"``)``]`\
+`#>   nobs      AICc                               model         structure`\
+`#> 1  263 -281.2127 Regression with ARIMA(5,1,1) errors stochastic + none`\
+`aug`` ``<-`` `[`augment`](https://rdrr.io/pkg/generics/man/augment.html)`(``fit``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``aug``)`\
+`#>         date .observed  .fitted      .resid       .innov`\
+`#> 1 2004-01-01        20 19.93903  0.06096616  0.003052964`\
+`#> 2 2004-02-01        16 17.73432 -1.73431543 -0.102912765`\
+`#> 3 2004-03-01        23 19.81772  3.18228222  0.148917841`\
+`#> 4 2004-04-01        12 20.40875 -8.40875063 -0.531057111`\
+`#> 5 2004-05-01        16 15.04851  0.95149232  0.061309893`\
+`#> 6 2004-06-01        15 14.63941  0.36059233  0.024333153`
+
+[`augment()`](https://rdrr.io/pkg/generics/man/augment.html) makes it
+easy to build your own plots, for example the observed and fitted values
+of the last five years:
+
+\
+[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(`[`subset`](https://rdrr.io/r/base/subset.html)`(``aug``, ``date`` ``>=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2021-01-01"``)``)``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``date``)``)`` ``+`\
+`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(`[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``y ``=`` ``.observed``, colour ``=`` ``"observed"``)``)`` ``+`\
+`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(`[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``y ``=`` ``.fitted``, colour ``=`` ``"fitted"``)``, linetype ``=`` ``"dashed"``)`` ``+`\
+`  `[`scale_colour_manual`](https://rdrr.io/pkg/ggplot2/man/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``observed ``=`` ``"grey20"``, fitted ``=`` ``"#2c5d8f"``)``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``"Google Trends index"``, colour ``=`` ``NULL``)`
+
+![](lunarcast_files/figure-html/augment-plot-1.png)
+
+[`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md),
+[`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
+and the other functions also accept a tsibble with one monthly
+(`yearmonth`) or quarterly (`yearquarter`) series:
+
+\
+`sapi_tbl`` ``<-`` ``tsibble``::`[`as_tsibble`](https://rdrr.io/pkg/tsibble/man/as-tsibble.html)`(``sapi``)`\
+`sapi_tbl`\
+`#> ``# A tsibble: 263 x 2 [1M]`\
+`#>       index value`\
+`#>       ``<mth>`` ``<dbl>`\
+`#> `` 1`` 2004 Jan    20`\
+`#> `` 2`` 2004 Feb    16`\
+`#> `` 3`` 2004 Mar    23`\
+`#> `` 4`` 2004 Apr    12`\
+`#> `` 5`` 2004 May    16`\
+`#> `` 6`` 2004 Jun    15`\
+`#> `` 7`` 2004 Jul    14`\
+`#> `` 8`` 2004 Aug    16`\
+`#> `` 9`` 2004 Sep    12`\
+`#> ``10`` 2004 Oct    17`\
+`#> ``# ℹ 253 more rows`\
+`fit_tbl`` ``<-`` `[`lunarcast`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)`(``sapi_tbl``, ``hol``,`\
+`                     window ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``adha ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``3``, ``7``)``, fitri ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``28``, ``3``)``)``,`\
+`                     effect ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``adha ``=`` ``"two-level"``, fitri ``=`` ``"constant"``)``,`\
+`                     trend ``=`` ``"stochastic"``, season ``=`` ``"none"``)`\
+[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`[`holiday_effects`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)`(``fit_tbl``)``, `[`holiday_effects`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)`(``fit``)``)`\
+`#> [1] TRUE`
 
 ## Evaluating forecasts
 

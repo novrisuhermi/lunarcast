@@ -36,6 +36,22 @@
 
 ### Holiday dates
 
+- New database of moving holidays:
+  [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
+  now also gives the Islamic holidays of the Umm al-Qura calendar (Eid
+  al-Fitr, Eid al-Adha, the first day of Ramadan, the Islamic New Year,
+  Mawlid, Isra and Mi’raj), the Chinese New Year, Lantern Festival,
+  Qingming, Dragon Boat and Mid-Autumn Festivals, the Korean Seollal and
+  Chuseok, the Vietnamese Tet, Diwali, the main Hebrew holidays and
+  Easter, Good Friday, Ascension Day, Pentecost and Orthodox Easter.
+  [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
+  lists them with the years covered and the sources. The Chinese, Korean
+  and Vietnamese dates are computed from astronomical new moons and
+  solar terms and agree with the published tables for 1950 to 2050.
+
+- [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
+  gains `type = "orthodox"`.
+
 - [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
   now documents the source of every date and has the arguments `years`
   and `details`. Official dates are the decisions of the Minister of
@@ -44,8 +60,39 @@
   to 2050 are projected with the Neo-MABIMS visibility criteria, which
   reproduce all official dates since 2022. Chinese New Year dates run
   from 1962 to 2050. All dates of 0.2.0 were confirmed.
+
 - A warning is given when the holiday dates do not span the series or
   the forecast period; such occurrences were silently left out before.
+
+### Graphics, tidy data and other packages
+
+- [`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) methods
+  (ggplot2): the effect of every occurrence of a holiday for a fitted
+  model, and forecasts with prediction intervals on a date axis with the
+  holidays marked. Forecasts now have the class
+  `c("lunarcast_forecast", "forecast")`.
+- [`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html),
+  [`glance()`](https://rdrr.io/pkg/generics/man/glance.html) and
+  [`augment()`](https://rdrr.io/pkg/generics/man/augment.html) methods
+  (generics, as used by broom) for `lunarcast` and `calvar_classic`
+  models.
+- [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md),
+  [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md),
+  [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md),
+  [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)
+  and
+  [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md)
+  accept a tsibble with one monthly or quarterly series.
+
+### Data and case studies
+
+- New data sets `trends_id` (Google Trends index of seven Indonesian
+  keywords), `china_trade` (exports and imports of China) and
+  `india_iip` (industrial production of India).
+- New articles on the package website: case studies for Indonesia, China
+  and India, and an overview of the holiday calendars. All figures of
+  the vignettes, articles and README are drawn with ggplot2.
+- The guide in Bahasa Indonesia was removed.
 
 ### Other changes
 

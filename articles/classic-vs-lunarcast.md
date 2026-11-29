@@ -171,15 +171,24 @@ estimated effects are smaller than in m1 to m4.
 `#> 7  m1_leadlag 7.05 5.29 25.92 21.34`
 
 \
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``test``, ylim ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, `[`max`](https://rdrr.io/r/base/Extremes.html)`(``test``, ``fc_lc``$``mean``)`` ``*`` ``1.15``)``, lwd ``=`` ``2``, col ``=`` ``"grey40"``,`\
-`     xlab ``=`` ``""``, ylab ``=`` ``"Index"``, main ``=`` ``"2025: observed and forecasts"``)`\
-[`lines`](https://rdrr.io/r/graphics/lines.html)`(``fc_classic``$``m6_dummy``$``mean``, col ``=`` ``"darkorange"``, lwd ``=`` ``1.5``)`\
-[`lines`](https://rdrr.io/r/graphics/lines.html)`(``fc_classic``$``m6_window``$``mean``, col ``=`` ``"darkorange"``, lwd ``=`` ``1.5``, lty ``=`` ``2``)`\
-[`lines`](https://rdrr.io/r/graphics/lines.html)`(``fc_lc``$``mean``, col ``=`` ``"royalblue"``, lwd ``=`` ``1.5``)`\
-[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topright"``, `[`c`](https://rdrr.io/r/base/c.html)`(``"observed"``, ``"classical m6, month dummy"``,`\
-`                     ``"classical m6, proportional windows"``, ``"lunarcast"``)``,`\
-`       bty ``=`` ``"n"``, col ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"grey40"``, ``"darkorange"``, ``"darkorange"``, ``"royalblue"``)``,`\
-`       lwd ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``1.5``, ``1.5``, ``1.5``)``, lty ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``2``, ``1``)``)`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+`ts_dates`` ``<-`` ``function``(``x``)`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"%d-%02d-01"``, `[`floor`](https://rdrr.io/r/base/Round.html)`(`[`time`](https://rdrr.io/r/stats/time.html)`(``x``)`` ``+`` ``1e-6``)``, `[`cycle`](https://rdrr.io/r/stats/time.html)`(``x``)``)``)`\
+`lab`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"observed"``, ``"classical m6, month dummy"``,`\
+`         ``"classical m6, proportional windows"``, ``"lunarcast"``)`\
+`d25`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  date   ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``ts_dates``(``test``)``, ``4``)``,`\
+`  value  ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``test``, ``fc_classic``$``m6_dummy``$``mean``, ``fc_classic``$``m6_window``$``mean``, ``fc_lc``$``mean``)``,`\
+`  series ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``lab``, each ``=`` `[`length`](https://rdrr.io/r/base/length.html)`(``test``)``)``, ``lab``)``)`\
+[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``d25``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``date``, ``value``, colour ``=`` ``series``, linetype ``=`` ``series``)``)`` ``+`\
+`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(``linewidth ``=`` ``0.8``)`` ``+`\
+`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``size ``=`` ``1.6``)`` ``+`\
+`  `[`scale_colour_manual`](https://rdrr.io/pkg/ggplot2/man/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"grey15"``, ``"#d95f02"``, ``"#d95f02"``, ``"#2c5d8f"``)``)`` ``+`\
+`  `[`scale_linetype_manual`](https://rdrr.io/pkg/ggplot2/man/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"solid"``, ``"solid"``, ``"dashed"``, ``"solid"``)``)`` ``+`\
+`  `[`scale_x_date`](https://rdrr.io/pkg/ggplot2/man/scale_date.html)`(``date_breaks ``=`` ``"1 month"``, date_labels ``=`` ``"%b"``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``"2025"``, y ``=`` ``"Google Trends index"``, colour ``=`` ``NULL``, linetype ``=`` ``NULL``,`\
+`       title ``=`` ``"Observed values and forecasts for 2025"``)`` ``+`\
+`  `[`guides`](https://rdrr.io/pkg/ggplot2/man/guides.html)`(``colour ``=`` `[`guide_legend`](https://rdrr.io/pkg/ggplot2/man/guide_legend.html)`(``nrow ``=`` ``2``)``)`` ``+`\
+`  `[`theme`](https://rdrr.io/pkg/ggplot2/man/theme.html)`(``legend.position ``=`` ``"bottom"``, panel.grid.minor ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``)`
 
 ![](classic-vs-lunarcast_files/figure-html/test-plot-1.png)
 
@@ -239,19 +248,22 @@ with the tasyrik days, each with its own effect. The code that produced
 the file is shown at the end of this vignette.
 
 \
-`yearly`` ``<-`` `[`tapply`](https://rdrr.io/r/base/tapply.html)`(``(``r``$``pred`` ``-`` ``r``$``actual``)``^``2``, `[`list`](https://rdrr.io/r/base/list.html)`(``r``$``year``, ``r``$``model``)``,`\
-`                 ``function``(``v``)`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``v``)``)``)`\
-`years`` ``<-`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`rownames`](https://rdrr.io/r/base/colnames.html)`(``yearly``)``)`\
-`show``  ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"classic_m6"``, ``"classic_m6_window"``, ``"lunarcast"``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``years``, ``yearly``[``, ``"classic_m6"``]``, type ``=`` ``"b"``, pch ``=`` ``19``, col ``=`` ``"darkorange"``,`\
-`     ylim ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, `[`max`](https://rdrr.io/r/base/Extremes.html)`(``yearly``[``, ``show``]``)`` ``*`` ``1.1``)``,`\
-`     xlab ``=`` ``""``, ylab ``=`` ``"RMSE"``, main ``=`` ``"RMSE per test year"``)`\
-[`lines`](https://rdrr.io/r/graphics/lines.html)`(``years``, ``yearly``[``, ``"classic_m6_window"``]``, type ``=`` ``"b"``, pch ``=`` ``1``, lty ``=`` ``2``,`\
-`      col ``=`` ``"darkorange"``)`\
-[`lines`](https://rdrr.io/r/graphics/lines.html)`(``years``, ``yearly``[``, ``"lunarcast"``]``, type ``=`` ``"b"``, pch ``=`` ``19``, col ``=`` ``"royalblue"``)`\
-[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topleft"``, `[`c`](https://rdrr.io/r/base/c.html)`(``"classical m6, month dummy"``, ``"classical m6, proportional windows"``,`\
-`                    ``"lunarcast"``)``, col ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"darkorange"``, ``"darkorange"``, ``"royalblue"``)``,`\
-`       pch ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``19``, ``1``, ``19``)``, lty ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``, ``1``)``, bty ``=`` ``"n"``)`
+`yearly`` ``<-`` `[`aggregate`](https://rdrr.io/r/stats/aggregate.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``se ``=`` ``(``pred`` ``-`` ``actual``)``^``2``)`` ``~`` ``year`` ``+`` ``model``, data ``=`` ``r``, FUN ``=`` ``mean``)`\
+`yearly``$``rmse`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``yearly``$``se``)`\
+`show`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``classic_m6 ``=`` ``"classical m6, month dummy"``,`\
+`          classic_m6_window ``=`` ``"classical m6, proportional windows"``,`\
+`          lunarcast ``=`` ``"lunarcast"``)`\
+`yearly`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``yearly``, ``model`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`names`](https://rdrr.io/r/base/names.html)`(``show``)``)`\
+`yearly``$``model`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``show``[`[`as.character`](https://rdrr.io/r/base/character.html)`(``yearly``$``model``)``]``, ``show``)`\
+[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``yearly``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``year``, ``rmse``, colour ``=`` ``model``, linetype ``=`` ``model``)``)`` ``+`\
+`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(``linewidth ``=`` ``0.7``)`` ``+`\
+`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``size ``=`` ``2``)`` ``+`\
+`  `[`scale_colour_manual`](https://rdrr.io/pkg/ggplot2/man/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"#d95f02"``, ``"#d95f02"``, ``"#2c5d8f"``)``)`` ``+`\
+`  `[`scale_linetype_manual`](https://rdrr.io/pkg/ggplot2/man/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"solid"``, ``"dashed"``, ``"solid"``)``)`` ``+`\
+`  `[`scale_x_continuous`](https://rdrr.io/pkg/ggplot2/man/scale_continuous.html)`(``breaks ``=`` ``2012``:``2025``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``"RMSE"``, colour ``=`` ``NULL``, linetype ``=`` ``NULL``,`\
+`       title ``=`` ``"RMSE of the forecasts per test year"``)`` ``+`\
+`  `[`theme`](https://rdrr.io/pkg/ggplot2/man/theme.html)`(``legend.position ``=`` ``"bottom"``, panel.grid.minor ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``)`
 
 ![](classic-vs-lunarcast_files/figure-html/rolling-plot-1.png)
 

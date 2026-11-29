@@ -9,10 +9,16 @@
 
 - [How lunarcast
   works](https://novrisuhermi.github.io/lunarcast/articles/theory.md):
+- [Holiday
+  calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.md):
 - [From the classical model to
   lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.md):
 
-### Bahasa Indonesia
+### Case studies
 
-- [Panduan lunarcast (Bahasa
-  Indonesia)](https://novrisuhermi.github.io/lunarcast/articles/panduan-indonesia.md):
+- [Case study: Ramadan and Eid in
+  Indonesia](https://novrisuhermi.github.io/lunarcast/articles/case-indonesia.md):
+- [Case study: Chinese New Year in China's foreign
+  trade](https://novrisuhermi.github.io/lunarcast/articles/case-china.md):
+- [Case study: Diwali in India's industrial
+  production](https://novrisuhermi.github.io/lunarcast/articles/case-india.md):

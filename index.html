@@ -16,8 +16,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="lunarcast: Calendar Variation Models for Moving Holidays">
-<meta name="description" content="Models and forecasts monthly and quarterly time series affected by moving holidays, whose Gregorian dates change from year to year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday effects enter through window regressors that spread an effect over the periods in proportion to the days of a window around the holiday, as in Bell and Hillmer (1983) &lt;doi:10.1080/01621459.1983.10478005&gt;. The effects may differ between occurrences: in a two-level model, related to the two-level calendar variation models of Suhartono, Lee and Prastyo (2015) &lt;doi:10.1063/1.4937108&gt;, the effect of the next occurrence is forecast from the past effects. The holiday effects are combined with a regression with autoregressive integrated moving average (ARIMA) errors, fitted with the forecast package of Hyndman and Khandakar (2008) &lt;doi:10.18637/jss.v027.i03&gt;, whose trend and seasonal structure is chosen by unit root tests and calendar-aware cross-validation. The classical calendar variation model with a constant effect is included for comparison, together with the dates of Indonesian moving holidays and tools for rolling-origin evaluation.">
-<meta property="og:description" content="Models and forecasts monthly and quarterly time series affected by moving holidays, whose Gregorian dates change from year to year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday effects enter through window regressors that spread an effect over the periods in proportion to the days of a window around the holiday, as in Bell and Hillmer (1983) &lt;doi:10.1080/01621459.1983.10478005&gt;. The effects may differ between occurrences: in a two-level model, related to the two-level calendar variation models of Suhartono, Lee and Prastyo (2015) &lt;doi:10.1063/1.4937108&gt;, the effect of the next occurrence is forecast from the past effects. The holiday effects are combined with a regression with autoregressive integrated moving average (ARIMA) errors, fitted with the forecast package of Hyndman and Khandakar (2008) &lt;doi:10.18637/jss.v027.i03&gt;, whose trend and seasonal structure is chosen by unit root tests and calendar-aware cross-validation. The classical calendar variation model with a constant effect is included for comparison, together with the dates of Indonesian moving holidays and tools for rolling-origin evaluation.">
+<meta name="description" content="Models and forecasts monthly and quarterly time series affected by moving holidays, whose Gregorian dates change from year to year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday effects enter through window regressors that spread an effect over the periods in proportion to the days of a window around the holiday, as in Bell and Hillmer (1983) &lt;doi:10.1080/01621459.1983.10478005&gt;. The effects may differ between occurrences: in a two-level model, related to the two-level calendar variation models of Suhartono, Lee and Prastyo (2015) &lt;doi:10.1063/1.4937108&gt;, the effect of the next occurrence is forecast from the past effects. The holiday effects are combined with a regression with autoregressive integrated moving average (ARIMA) errors, fitted with the forecast package of Hyndman and Khandakar (2008) &lt;doi:10.18637/jss.v027.i03&gt;, whose trend and seasonal structure is chosen by unit root tests and calendar-aware cross-validation. The classical calendar variation model with a constant effect is included for comparison, together with a database of the dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, tools for rolling-origin evaluation, ggplot2 graphics and tidy summaries.">
+<meta property="og:description" content="Models and forecasts monthly and quarterly time series affected by moving holidays, whose Gregorian dates change from year to year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday effects enter through window regressors that spread an effect over the periods in proportion to the days of a window around the holiday, as in Bell and Hillmer (1983) &lt;doi:10.1080/01621459.1983.10478005&gt;. The effects may differ between occurrences: in a two-level model, related to the two-level calendar variation models of Suhartono, Lee and Prastyo (2015) &lt;doi:10.1063/1.4937108&gt;, the effect of the next occurrence is forecast from the past effects. The holiday effects are combined with a regression with autoregressive integrated moving average (ARIMA) errors, fitted with the forecast package of Hyndman and Khandakar (2008) &lt;doi:10.18637/jss.v027.i03&gt;, whose trend and seasonal structure is chosen by unit root tests and calendar-aware cross-validation. The classical calendar variation model with a constant effect is included for comparison, together with a database of the dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, tools for rolling-origin evaluation, ggplot2 graphics and tidy summaries.">
 <meta property="og:image" content="https://novrisuhermi.github.io/lunarcast/logo.png">
 </head>
 <body>
@@ -45,10 +45,13 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="articles/theory.html">How lunarcast works</a></li>
+    <li><a class="dropdown-item" href="articles/holiday-calendars.html">Holiday calendars</a></li>
     <li><a class="dropdown-item" href="articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Bahasa Indonesia</h6></li>
-    <li><a class="dropdown-item" href="articles/panduan-indonesia.html">Panduan lunarcast (Bahasa Indonesia)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
+    <li><a class="dropdown-item" href="articles/case-indonesia.html">Case study: Ramadan and Eid in Indonesia</a></li>
+    <li><a class="dropdown-item" href="articles/case-china.html">Case study: Chinese New Year in China's foreign trade</a></li>
+    <li><a class="dropdown-item" href="articles/case-india.html">Case study: Diwali in India's industrial production</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -95,7 +98,7 @@
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/browseVignettes.html" class="external-link">browseVignettes</a></span><span class="op">(</span><span class="st">"lunarcast"</span><span class="op">)</span></span></code></pre></div>
-<p>lunarcast needs R 4.1 or later and depends only on the <a href="https://pkg.robjhyndman.com/forecast/" class="external-link">forecast</a> package.</p>
+<p>lunarcast needs R 4.1 or later and builds on the <a href="https://pkg.robjhyndman.com/forecast/" class="external-link">forecast</a> and <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> packages.</p>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
@@ -149,12 +152,12 @@
 <span><span class="co">#&gt;   0.16 0.0298  1.17</span></span></code></pre></div>
 <p>The selected model spreads Eid al-Adha over a window from 3 days before to 7 days after the holiday, lets its effect differ every year, and adds a constant Eid al-Fitr effect over the last four weeks of Ramadan.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%"></p>
 <p>The effect of Eid al-Adha grew from almost nothing in 2004 to more than three times the usual level and has declined since; the open circle is the forecast for the next occurrence.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%"></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span><span class="op">$</span><span class="va">future_effects</span></span>
@@ -182,9 +185,8 @@
 <div class="section level2">
 <h2 id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
 </h2>
-<figure><img src="reference/figures/pipeline.png" alt="The lunarcast modelling pipeline"><figcaption aria-hidden="true">
-The lunarcast modelling pipeline
-</figcaption></figure><p>On the log scale, with <span class="math inline">z_t = \log y_t</span>,</p>
+<p><img src="reference/figures/README-pipeline-1.png" alt="The lunarcast modelling pipeline: series and holiday dates, window regressors, holiday effects, trend and seasonality, regression with ARIMA errors and forecasts of the next effects" width="100%"></p>
+<p>On the log scale, with <span class="math inline">z_t = \log y_t</span>,</p>
 <p><span class="math display">z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} + \mathbf{x}_t^\top\boldsymbol\beta + N_t,
 \qquad
 w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span></p>
@@ -260,6 +262,12 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <td align="left">forecasts with prediction intervals, scenarios, fitted values and residuals</td>
 </tr>
 <tr>
+<td align="left">
+<code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code>
+</td>
+<td align="left">ggplot2 graphics and tidy data frames</td>
+</tr>
+<tr>
 <td align="left"><code><a href="reference/holiday_effects.html">holiday_effects()</a></code></td>
 <td align="left">effect of every holiday occurrence</td>
 </tr>
@@ -271,9 +279,9 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 </tr>
 <tr>
 <td align="left">
-<code><a href="reference/holiday_dates.html">holiday_dates()</a></code>, <code><a href="reference/easter_dates.html">easter_dates()</a></code>
+<code><a href="reference/holiday_dates.html">holiday_dates()</a></code>, <code><a href="reference/holiday_catalog.html">holiday_catalog()</a></code>, <code><a href="reference/easter_dates.html">easter_dates()</a></code>
 </td>
-<td align="left">Indonesian holiday dates (official, scheduled and projected, with their sources), Easter-based holidays</td>
+<td align="left">dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources</td>
 </tr>
 <tr>
 <td align="left"><code><a href="reference/holiday_window.html">holiday_window()</a></code></td>
@@ -298,26 +306,16 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <p>The articles of the package website, <a href="https://novrisuhermi.github.io/lunarcast/" class="uri">https://novrisuhermi.github.io/lunarcast/</a>:</p>
 <ul>
 <li>
-<a href="https://novrisuhermi.github.io/lunarcast/articles/lunarcast.html">Get started with lunarcast</a>: a complete analysis step by step.</li>
+<a href="https://novrisuhermi.github.io/lunarcast/articles/lunarcast.html">Get started with lunarcast</a>: a complete analysis step by step, with ggplot2 graphics, tidy summaries and tsibbles.</li>
 <li>
 <a href="https://novrisuhermi.github.io/lunarcast/articles/theory.html">How lunarcast works</a>: the theory, with equations.</li>
 <li>
-<a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a>: the classical models m1 to m6 and the rolling-origin evaluation.</li>
+<a href="https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html">Holiday calendars</a>: the moving holidays in the package and how they move through the Gregorian year.</li>
 <li>
-<a href="https://novrisuhermi.github.io/lunarcast/articles/panduan-indonesia.html">Panduan lunarcast (Bahasa Indonesia)</a>: panduan dalam Bahasa Indonesia.</li>
+<a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a>: the classical models m1 to m6 and the rolling-origin evaluation.</li>
+<li>Case studies: <a href="https://novrisuhermi.github.io/lunarcast/articles/case-indonesia.html">Ramadan and Eid in Indonesia</a>, <a href="https://novrisuhermi.github.io/lunarcast/articles/case-china.html">Chinese New Year in China’s foreign trade</a> and <a href="https://novrisuhermi.github.io/lunarcast/articles/case-india.html">Diwali in India’s industrial production</a>.</li>
 </ul>
-<p>The first, second and fourth are also vignettes of the package (<code>browseVignettes("lunarcast")</code>); the website has the reference of every function as well.</p>
-</div>
-<div class="section level2">
-<h2 id="ringkasan-bahasa-indonesia">Ringkasan (Bahasa Indonesia)<a class="anchor" aria-label="anchor" href="#ringkasan-bahasa-indonesia"></a>
-</h2>
-<p><strong>lunarcast</strong> adalah package R untuk memodelkan dan meramal deret waktu bulanan atau kuartalan yang dipengaruhi hari raya bergerak, seperti Idul Fitri, Idul Adha, Imlek, dan Paskah. Dibanding model variasi kalender klasik (dummy bulan hari raya dengan efek tetap), lunarcast:</p>
-<ol style="list-style-type: decimal">
-<li>menyebar efek hari raya ke beberapa bulan sesuai porsi hari dalam jendela di sekitar hari raya, dengan jendela yang dipilih otomatis;</li>
-<li>memberi setiap kejadian hari raya efeknya sendiri dan meramal efek kejadian berikutnya dari deret efek sebelumnya (model dua level);</li>
-<li>memilih struktur tren dan musiman lewat validasi silang yang sadar kalender.</li>
-</ol>
-<p>Instalasi: <code>pak::pak("novrisuhermi/lunarcast")</code>. Panduan lengkap berbahasa Indonesia: <code><a href="articles/panduan-indonesia.html">vignette("panduan-indonesia")</a></code>.</p>
+<p>The first two are also vignettes of the package (<code>browseVignettes("lunarcast")</code>); the website has the reference of every function as well.</p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>

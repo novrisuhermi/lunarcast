@@ -48,8 +48,9 @@ vignettes; read them online at
 `remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"novrisuhermi/lunarcast"``, build_vignettes ``=`` ``TRUE``)`\
 [`browseVignettes`](https://rdrr.io/r/utils/browseVignettes.html)`(``"lunarcast"``)`
 
-lunarcast needs R 4.1 or later and depends only on the
-[forecast](https://pkg.robjhyndman.com/forecast/) package.
+lunarcast needs R 4.1 or later and builds on the
+[forecast](https://pkg.robjhyndman.com/forecast/) and
+[ggplot2](https://ggplot2.tidyverse.org) packages.
 
 ## Example
 
@@ -109,7 +110,7 @@ to 7 days after the holiday, lets its effect differ every year, and adds
 a constant Eid al-Fitr effect over the last four weeks of Ramadan.
 
 \
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``fit``)`
+[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fit``)`
 
 ![Estimated Eid al-Adha effect for every occurrence with 95% intervals
 and the forecast for 2026](reference/figures/README-effects-1.png)
@@ -120,7 +121,7 @@ the forecast for the next occurrence.
 
 \
 `fc`` ``<-`` `[`forecast`](https://rdrr.io/pkg/generics/man/forecast.html)`(``fit``, h ``=`` ``13``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``fc``, include ``=`` ``60``)`
+[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fc``, include ``=`` ``60``)`
 
 ![Forecast of the sapi series with a 95%
 interval](reference/figures/README-forecast-1.png)
@@ -155,9 +156,10 @@ seasonality):
 
 ## How it works
 
-![The lunarcast modelling pipeline](reference/figures/pipeline.png)
-
-The lunarcast modelling pipeline
+![The lunarcast modelling pipeline: series and holiday dates, window
+regressors, holiday effects, trend and seasonality, regression with
+ARIMA errors and forecasts of the next
+effects](reference/figures/README-pipeline-1.png)
 
 On the log scale, with z_t = \log y_t,
 
@@ -202,9 +204,10 @@ do, not a general ranking.
 |:---|:---|
 | [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md) | automatic two-level calendar variation model |
 | [`forecast()`](https://rdrr.io/pkg/generics/man/forecast.html), [`fitted()`](https://rdrr.io/r/stats/fitted.values.html), [`residuals()`](https://rdrr.io/r/stats/residuals.html) | forecasts with prediction intervals, scenarios, fitted values and residuals |
+| [`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html), [`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html), [`glance()`](https://rdrr.io/pkg/generics/man/glance.html), [`augment()`](https://rdrr.io/pkg/generics/man/augment.html) | ggplot2 graphics and tidy data frames |
 | [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md) | effect of every holiday occurrence |
 | [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md), [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md) | classical model: structures m1 to m6, month dummy, lead–lag dummies or proportional windows |
-| [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md), [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md) | Indonesian holiday dates (official, scheduled and projected, with their sources), Easter-based holidays |
+| [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md), [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md), [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md) | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |
 | [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md) | window regressors from any vector of dates |
 | [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md), [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md) | calendar-aware rolling-origin evaluation |
 | [`forecast_accuracy()`](https://novrisuhermi.github.io/lunarcast/reference/forecast_accuracy.md) | RMSE, MAE, MAPE and sMAPE |
@@ -216,38 +219,28 @@ The articles of the package website,
 
 - [Get started with
   lunarcast](https://novrisuhermi.github.io/lunarcast/articles/lunarcast.html):
-  a complete analysis step by step.
+  a complete analysis step by step, with ggplot2 graphics, tidy
+  summaries and tsibbles.
 - [How lunarcast
   works](https://novrisuhermi.github.io/lunarcast/articles/theory.html):
   the theory, with equations.
+- [Holiday
+  calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html):
+  the moving holidays in the package and how they move through the
+  Gregorian year.
 - [From the classical model to
   lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html):
   the classical models m1 to m6 and the rolling-origin evaluation.
-- [Panduan lunarcast (Bahasa
-  Indonesia)](https://novrisuhermi.github.io/lunarcast/articles/panduan-indonesia.html):
-  panduan dalam Bahasa Indonesia.
+- Case studies: [Ramadan and Eid in
+  Indonesia](https://novrisuhermi.github.io/lunarcast/articles/case-indonesia.html),
+  [Chinese New Year in China’s foreign
+  trade](https://novrisuhermi.github.io/lunarcast/articles/case-china.html)
+  and [Diwali in India’s industrial
+  production](https://novrisuhermi.github.io/lunarcast/articles/case-india.html).
 
-The first, second and fourth are also vignettes of the package
+The first two are also vignettes of the package
 (`browseVignettes("lunarcast")`); the website has the reference of every
 function as well.
-
-## Ringkasan (Bahasa Indonesia)
-
-**lunarcast** adalah package R untuk memodelkan dan meramal deret waktu
-bulanan atau kuartalan yang dipengaruhi hari raya bergerak, seperti Idul
-Fitri, Idul Adha, Imlek, dan Paskah. Dibanding model variasi kalender
-klasik (dummy bulan hari raya dengan efek tetap), lunarcast:
-
-1.  menyebar efek hari raya ke beberapa bulan sesuai porsi hari dalam
-    jendela di sekitar hari raya, dengan jendela yang dipilih otomatis;
-2.  memberi setiap kejadian hari raya efeknya sendiri dan meramal efek
-    kejadian berikutnya dari deret efek sebelumnya (model dua level);
-3.  memilih struktur tren dan musiman lewat validasi silang yang sadar
-    kalender.
-
-Instalasi: `pak::pak("novrisuhermi/lunarcast")`. Panduan lengkap
-berbahasa Indonesia:
-[`vignette("panduan-indonesia")`](https://novrisuhermi.github.io/lunarcast/articles/panduan-indonesia.md).
 
 ## Citation
 

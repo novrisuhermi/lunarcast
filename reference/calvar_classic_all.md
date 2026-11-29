@@ -24,7 +24,8 @@ calvar_classic_all(
 
 - y:
 
-  Monthly or quarterly `ts` covering at least three years.
+  Monthly or quarterly `ts` (or a tsibble with one series) covering at
+  least three years.
 
 - dates:
 

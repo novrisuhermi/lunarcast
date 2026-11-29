@@ -22,10 +22,13 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
+    <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Bahasa Indonesia</h6></li>
-    <li><a class="dropdown-item" href="../articles/panduan-indonesia.html">Panduan lunarcast (Bahasa Indonesia)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
+    <li><a class="dropdown-item" href="../articles/case-indonesia.html">Case study: Ramadan and Eid in Indonesia</a></li>
+    <li><a class="dropdown-item" href="../articles/case-china.html">Case study: Chinese New Year in China's foreign trade</a></li>
+    <li><a class="dropdown-item" href="../articles/case-india.html">Case study: Diwali in India's industrial production</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -123,7 +126,14 @@
           <code><a href="holiday_dates.html">holiday_dates()</a></code>
 
         </dt>
-        <dd>Dates of moving holidays in Indonesia</dd>
+        <dd>Dates of moving holidays</dd>
+
+        <dt>
+
+          <code><a href="holiday_catalog.html">holiday_catalog()</a></code>
+
+        </dt>
+        <dd>Catalogue of the available moving holidays</dd>
 
         <dt>
 
@@ -138,6 +148,29 @@
 
         </dt>
         <dd>Moving-holiday window regressors</dd>
+      </dl></div><div class="section level2">
+      <h2 id="graphics-and-tidy-summaries">Graphics and tidy summaries<a class="anchor" aria-label="anchor" href="#graphics-and-tidy-summaries"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="lunarcast-autoplot.html">autoplot(<i>&lt;lunarcast&gt;</i>)</a></code> <code><a href="lunarcast-autoplot.html">autoplot(<i>&lt;lunarcast_forecast&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot calendar variation models with ggplot2</dd>
+
+        <dt>
+
+          <code><a href="lunarcast-tidiers.html">tidy(<i>&lt;lunarcast&gt;</i>)</a></code> <code><a href="lunarcast-tidiers.html">glance(<i>&lt;lunarcast&gt;</i>)</a></code> <code><a href="lunarcast-tidiers.html">augment(<i>&lt;lunarcast&gt;</i>)</a></code> <code><a href="lunarcast-tidiers.html">tidy(<i>&lt;calvar_classic&gt;</i>)</a></code> <code><a href="lunarcast-tidiers.html">glance(<i>&lt;calvar_classic&gt;</i>)</a></code> <code><a href="lunarcast-tidiers.html">augment(<i>&lt;calvar_classic&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Tidy summaries of calendar variation models</dd>
       </dl></div><div class="section level2">
       <h2 id="evaluation">Evaluation<a class="anchor" aria-label="anchor" href="#evaluation"></a></h2>
 
@@ -184,6 +217,27 @@
 
         </dt>
         <dd>Google Trends search interest for "sapi"</dd>
+
+        <dt>
+
+          <code><a href="trends_id.html">trends_id</a></code>
+
+        </dt>
+        <dd>Google Trends index of seven Indonesian keywords</dd>
+
+        <dt>
+
+          <code><a href="china_trade.html">china_trade</a></code>
+
+        </dt>
+        <dd>Exports and imports of China</dd>
+
+        <dt>
+
+          <code><a href="india_iip.html">india_iip</a></code>
+
+        </dt>
+        <dd>Index of industrial production of India</dd>
       </dl></div><div class="section level2">
       <h2 id="re-exported">Re-exported<a class="anchor" aria-label="anchor" href="#re-exported"></a></h2>
 
@@ -196,7 +250,7 @@
 
       <dl><dt>
 
-          <code><a href="reexports.html">reexports</a></code> <code><a href="reexports.html">forecast</a></code>
+          <code><a href="reexports.html">reexports</a></code> <code><a href="reexports.html">forecast</a></code> <code><a href="reexports.html">autoplot</a></code> <code><a href="reexports.html">tidy</a></code> <code><a href="reexports.html">glance</a></code> <code><a href="reexports.html">augment</a></code>
 
         </dt>
         <dd>Objects exported from other packages</dd>

@@ -2,11 +2,14 @@ pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/case-china: case-china.html
+  articles/case-india: case-india.html
+  articles/case-indonesia: case-indonesia.html
   articles/classic-vs-lunarcast: classic-vs-lunarcast.html
+  articles/holiday-calendars: holiday-calendars.html
   lunarcast: lunarcast.html
-  panduan-indonesia: panduan-indonesia.html
   theory: theory.html
-last_built: 2026-11-29T10:51Z
+last_built: 2026-11-29T12:02Z
 urls:
   reference: https://novrisuhermi.github.io/lunarcast/reference
   article: https://novrisuhermi.github.io/lunarcast/articles

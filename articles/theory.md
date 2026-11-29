@@ -19,13 +19,18 @@ the Chinese New Year and Easter also move, but within a band of about a
 month.
 
 \
-`adha`` ``<-`` `[`holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)`(``"idul_adha"``, years ``=`` ``2004``:``2027``)`\
-`day``  ``<-`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`format`](https://rdrr.io/r/base/format.html)`(``adha``, ``"%j"``)``)`\
-`year`` ``<-`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`format`](https://rdrr.io/r/base/format.html)`(``adha``, ``"%Y"``)``)`` ``+`` ``day`` ``/`` ``366`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``year``, ``day``, pch ``=`` ``19``, col ``=`` ``"darkorange"``, xlab ``=`` ``""``, ylab ``=`` ``"Day of the year"``,`\
-`     main ``=`` ``"Eid al-Adha drifts through the Gregorian year"``)`\
-[`abline`](https://rdrr.io/r/graphics/abline.html)`(``h ``=`` `[`cumsum`](https://rdrr.io/r/base/cumsum.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``31``, ``28``, ``31``, ``30``, ``31``, ``30``, ``31``, ``31``, ``30``, ``31``, ``30``)``)``,`\
-`       col ``=`` ``"grey85"``)`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`lunarcast`](https://novrisuhermi.github.io/lunarcast/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+`adha``  ``<-`` `[`holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)`(``"idul_adha"``, years ``=`` ``2004``:``2027``)`\
+`drift`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``date ``=`` ``adha``, day ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`format`](https://rdrr.io/r/base/format.html)`(``adha``, ``"%j"``)``)``)`\
+`first`` ``<-`` `[`cumsum`](https://rdrr.io/r/base/cumsum.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``31``, ``28``, ``31``, ``30``, ``31``, ``30``, ``31``, ``31``, ``30``, ``31``, ``30``)``)`\
+[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``drift``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``date``, ``day``)``)`` ``+`\
+`  `[`geom_hline`](https://rdrr.io/pkg/ggplot2/man/geom_abline.html)`(``yintercept ``=`` ``first``, colour ``=`` ``"grey85"``)`` ``+`\
+`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``colour ``=`` ``"darkorange"``, size ``=`` ``2``)`` ``+`\
+`  `[`scale_y_continuous`](https://rdrr.io/pkg/ggplot2/man/scale_continuous.html)`(``breaks ``=`` ``first`` ``+`` ``14``, labels ``=`` ``month.abb``, limits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``366``)``,`\
+`                     expand ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``NULL``, title ``=`` ``"Eid al-Adha drifts through the Gregorian year"``)`` ``+`\
+`  `[`theme`](https://rdrr.io/pkg/ggplot2/man/theme.html)`(``panel.grid.major.y ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``, panel.grid.minor ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``)`
 
 ![](theory_files/figure-html/drift-1.png)
 
@@ -112,9 +117,13 @@ the other months of the same year:
 `yr``    ``<-`` `[`floor`](https://rdrr.io/r/base/Round.html)`(`[`time`](https://rdrr.io/r/stats/time.html)`(``sapi``)`` ``+`` ``1e-6``)`\
 `hmon``  ``<-`` `[`holiday_window`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)`(``adha``, `[`c`](https://rdrr.io/r/base/c.html)`(``-``3``, ``7``)``, ``sapi``)``[``, ``1``]`` ``>`` ``0``   ``# months touched by the holiday`\
 `ratio`` ``<-`` `[`tapply`](https://rdrr.io/r/base/tapply.html)`(`[`seq_along`](https://rdrr.io/r/base/seq.html)`(``y``)``, ``yr``, ``function``(``i``)`` `[`max`](https://rdrr.io/r/base/Extremes.html)`(``y``[``i``]``[``hmon``[``i``]``]``)`` ``/`` `[`median`](https://rdrr.io/r/stats/median.html)`(``y``[``i``]``[``!``hmon``[``i``]``]``)``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`names`](https://rdrr.io/r/base/names.html)`(``ratio``)``)``, ``ratio``, type ``=`` ``"b"``, pch ``=`` ``19``, xlab ``=`` ``""``,`\
-`     ylab ``=`` ``"Holiday month / median month"``, main ``=`` ``"The holiday effect changes over time"``)`\
-[`abline`](https://rdrr.io/r/graphics/abline.html)`(``h ``=`` ``1``, lty ``=`` ``3``)`
+`rt``    ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``year ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`names`](https://rdrr.io/r/base/names.html)`(``ratio``)``)``, ratio ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``ratio``)``)`\
+[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``rt``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``year``, ``ratio``)``)`` ``+`\
+`  `[`geom_hline`](https://rdrr.io/pkg/ggplot2/man/geom_abline.html)`(``yintercept ``=`` ``1``, linetype ``=`` ``"dotted"``, colour ``=`` ``"grey40"``)`` ``+`\
+`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(``colour ``=`` ``"grey65"``)`` ``+`\
+`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``colour ``=`` ``"#2c5d8f"``, size ``=`` ``2``)`` ``+`\
+`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``"Holiday month / median month"``,`\
+`       title ``=`` ``"The holiday effect changes over time"``)`
 
 ![](theory_files/figure-html/ratio-1.png)
 
@@ -247,8 +256,8 @@ the rule with the smallest mean squared one-step error is used:
 \hat\alpha\_{h,j-1})\big\\}^2 .
 
 This error also tells how uncertain the next effect is (Section 9).
-[`plot()`](https://rdrr.io/r/graphics/plot.default.html) on a fitted
-model shows the estimated effects and the forecast for the next
+[`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) on a
+fitted model shows the estimated effects and the forecast for the next
 occurrence.
 
 A sixth rule, `level2 = "local"`, is not part of the automatic

@@ -22,10 +22,13 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/theory.html">How lunarcast works</a></li>
+    <li><a class="dropdown-item" href="../articles/holiday-calendars.html">Holiday calendars</a></li>
     <li><a class="dropdown-item" href="../articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Bahasa Indonesia</h6></li>
-    <li><a class="dropdown-item" href="../articles/panduan-indonesia.html">Panduan lunarcast (Bahasa Indonesia)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
+    <li><a class="dropdown-item" href="../articles/case-indonesia.html">Case study: Ramadan and Eid in Indonesia</a></li>
+    <li><a class="dropdown-item" href="../articles/case-china.html">Case study: Chinese New Year in China's foreign trade</a></li>
+    <li><a class="dropdown-item" href="../articles/case-india.html">Case study: Diwali in India's industrial production</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -59,9 +62,25 @@
 </ul></div>
 <div class="section level3">
 <h3 id="holiday-dates-0-3-0">Holiday dates<a class="anchor" aria-label="anchor" href="#holiday-dates-0-3-0"></a></h3>
+<ul><li><p>New database of moving holidays: <code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> now also gives the Islamic holidays of the Umm al-Qura calendar (Eid al-Fitr, Eid al-Adha, the first day of Ramadan, the Islamic New Year, Mawlid, Isra and Mi’raj), the Chinese New Year, Lantern Festival, Qingming, Dragon Boat and Mid-Autumn Festivals, the Korean Seollal and Chuseok, the Vietnamese Tet, Diwali, the main Hebrew holidays and Easter, Good Friday, Ascension Day, Pentecost and Orthodox Easter. <code><a href="../reference/holiday_catalog.html">holiday_catalog()</a></code> lists them with the years covered and the sources. The Chinese, Korean and Vietnamese dates are computed from astronomical new moons and solar terms and agree with the published tables for 1950 to 2050.</p></li>
+<li><p><code><a href="../reference/easter_dates.html">easter_dates()</a></code> gains <code>type = "orthodox"</code>.</p></li>
+<li><p><code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> now documents the source of every date and has the arguments <code>years</code> and <code>details</code>. Official dates are the decisions of the Minister of Religious Affairs after the isbat session (Eid al-Fitr since 1962, Eid al-Adha since 2004); 2027 follows the joint ministerial decree; 2028 to 2050 are projected with the Neo-MABIMS visibility criteria, which reproduce all official dates since 2022. Chinese New Year dates run from 1962 to 2050. All dates of 0.2.0 were confirmed.</p></li>
+<li><p>A warning is given when the holiday dates do not span the series or the forecast period; such occurrences were silently left out before.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="graphics-tidy-data-and-other-packages-0-3-0">Graphics, tidy data and other packages<a class="anchor" aria-label="anchor" href="#graphics-tidy-data-and-other-packages-0-3-0"></a></h3>
 <ul><li>
-<code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> now documents the source of every date and has the arguments <code>years</code> and <code>details</code>. Official dates are the decisions of the Minister of Religious Affairs after the isbat session (Eid al-Fitr since 1962, Eid al-Adha since 2004); 2027 follows the joint ministerial decree; 2028 to 2050 are projected with the Neo-MABIMS visibility criteria, which reproduce all official dates since 2022. Chinese New Year dates run from 1962 to 2050. All dates of 0.2.0 were confirmed.</li>
-<li>A warning is given when the holiday dates do not span the series or the forecast period; such occurrences were silently left out before.</li>
+<code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code> methods (ggplot2): the effect of every occurrence of a holiday for a fitted model, and forecasts with prediction intervals on a date axis with the holidays marked. Forecasts now have the class <code>c("lunarcast_forecast", "forecast")</code>.</li>
+<li>
+<code><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance()</a></code> and <code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code> methods (generics, as used by broom) for <code>lunarcast</code> and <code>calvar_classic</code> models.</li>
+<li>
+<code><a href="../reference/lunarcast.html">lunarcast()</a></code>, <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code>, <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code>, <code><a href="../reference/holiday_window.html">holiday_window()</a></code> and <code><a href="../reference/rolling_origin.html">rolling_origin()</a></code> accept a tsibble with one monthly or quarterly series.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="data-and-case-studies-0-3-0">Data and case studies<a class="anchor" aria-label="anchor" href="#data-and-case-studies-0-3-0"></a></h3>
+<ul><li>New data sets <code>trends_id</code> (Google Trends index of seven Indonesian keywords), <code>china_trade</code> (exports and imports of China) and <code>india_iip</code> (industrial production of India).</li>
+<li>New articles on the package website: case studies for Indonesia, China and India, and an overview of the holiday calendars. All figures of the vignettes, articles and README are drawn with ggplot2.</li>
+<li>The guide in Bahasa Indonesia was removed.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="other-changes-0-3-0">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-0-3-0"></a></h3>

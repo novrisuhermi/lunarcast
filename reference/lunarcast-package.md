@@ -69,6 +69,8 @@ holder\]
 
 Authors:
 
+- Novri Suhermi <novri.suhermi@its.ac.id> \[copyright holder\]
+
 - Suhartono
 
 - Andra Eka Wijayanti

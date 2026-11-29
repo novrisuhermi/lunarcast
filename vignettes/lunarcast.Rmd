@@ -10,6 +10,7 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
                       fig.width = 7, fig.height = 3.6)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
 ```
 
 lunarcast forecasts monthly and quarterly series that react to **moving
@@ -38,8 +39,9 @@ bought for the sacrifice.
 
 ```{r data, message = FALSE}
 library(lunarcast)
-plot(sapi, xlab = "", ylab = "Google Trends index",
-     main = "Search interest in \"sapi\"")
+library(ggplot2)
+autoplot(sapi) +
+  labs(x = NULL, y = "Google Trends index", title = "Search interest in \"sapi\"")
 ```
 
 Two features make this series hard: the peaks move to an earlier month every
@@ -53,12 +55,15 @@ adha <- holiday_dates("idul_adha")
 holiday_dates("idul_adha", years = 2024:2028, details = TRUE)
 ```
 
-`holiday_dates()` gives the Indonesian dates of Eid al-Adha (from 2004), Eid
-al-Fitr and the Chinese New Year (both from 1962) up to 2050. Past dates are
-the decisions of the government; the next year follows the official holiday
-calendar and later years are projections that can still move by one day (see
-`?holiday_dates` for the sources). `easter_dates()` computes Easter and the
-holidays that follow from it. Any other holiday is simply a vector of dates.
+`holiday_dates()` gives the Indonesian dates of Eid al-Adha (from 2004) and
+Eid al-Fitr (from 1962) up to 2050. Past dates are the decisions of the
+government; the next year follows the official holiday calendar and later
+years are projections that can still move by one day (see `?holiday_dates`
+for the sources). The same function gives the dates of many other moving
+holidays, in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and
+Christian calendars; `holiday_catalog()` lists them, and the article
+[Holiday calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html) shows how they move. Any other
+holiday is simply a vector of dates.
 
 ```{r other-dates}
 easter_dates(2025:2026, offset = -2)   # Good Friday
@@ -129,7 +134,7 @@ How to read the output:
 ```{r effects}
 eff <- holiday_effects(fit)
 head(eff, 4)
-plot(fit)
+autoplot(fit)
 ```
 
 Each point is the effect of one Eid al-Adha with its 95% confidence interval;
@@ -141,7 +146,7 @@ represent.
 
 ```{r forecast}
 fc <- forecast(fit, h = 13)
-plot(fc, include = 60)
+autoplot(fc, include = 60)
 fc$future_effects
 round(cbind(forecast = fc$mean, lower = fc$lower[, "95%"],
             upper = fc$upper[, "95%"]), 1)
@@ -205,7 +210,47 @@ calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
 `calvar_classic_all()` fits all six structures at once, for one or several
 designs, and `forecast()` works for both kinds of models. The approaches are
 compared in the article
-[From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html).
+[From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html), and the
+case studies on the package website apply lunarcast to Indonesian, Chinese
+and Indian data.
+
+
+## ggplot2, tidy data and tsibbles
+
+The plots above are ggplot2 objects, so they can be changed with the usual
+ggplot2 functions. `tidy()`, `glance()` and `augment()` turn a fitted model
+into data frames, as the broom package does for other models:
+
+```{r tidy}
+head(tidy(fit))
+glance(fit)[, c("nobs", "AICc", "model", "structure")]
+aug <- augment(fit)
+head(aug)
+```
+
+`augment()` makes it easy to build your own plots, for example the observed
+and fitted values of the last five years:
+
+```{r augment-plot}
+ggplot(subset(aug, date >= as.Date("2021-01-01")), aes(date)) +
+  geom_line(aes(y = .observed, colour = "observed")) +
+  geom_line(aes(y = .fitted, colour = "fitted"), linetype = "dashed") +
+  scale_colour_manual(values = c(observed = "grey20", fitted = "#2c5d8f")) +
+  labs(x = NULL, y = "Google Trends index", colour = NULL)
+```
+
+`lunarcast()`, `calvar_classic()` and the other functions also accept a
+tsibble with one monthly (`yearmonth`) or quarterly (`yearquarter`) series:
+
+```{r tsibble, eval = requireNamespace("tsibble", quietly = TRUE)}
+sapi_tbl <- tsibble::as_tsibble(sapi)
+sapi_tbl
+fit_tbl <- lunarcast(sapi_tbl, hol,
+                     window = list(adha = c(-3, 7), fitri = c(-28, 3)),
+                     effect = list(adha = "two-level", fitri = "constant"),
+                     trend = "stochastic", season = "none")
+all.equal(holiday_effects(fit_tbl), holiday_effects(fit))
+```
 
 ## Evaluating forecasts
 

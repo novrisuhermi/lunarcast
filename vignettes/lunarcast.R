@@ -1,11 +1,13 @@
 ## ----include = FALSE----------------------------------------------------------
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
                       fig.width = 7, fig.height = 3.6)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
 
 ## ----data, message = FALSE----------------------------------------------------
 library(lunarcast)
-plot(sapi, xlab = "", ylab = "Google Trends index",
-     main = "Search interest in \"sapi\"")
+library(ggplot2)
+autoplot(sapi) +
+  labs(x = NULL, y = "Google Trends index", title = "Search interest in \"sapi\"")
 
 ## ----dates--------------------------------------------------------------------
 adha <- holiday_dates("idul_adha")
@@ -36,11 +38,11 @@ fit
 ## ----effects------------------------------------------------------------------
 eff <- holiday_effects(fit)
 head(eff, 4)
-plot(fit)
+autoplot(fit)
 
 ## ----forecast-----------------------------------------------------------------
 fc <- forecast(fit, h = 13)
-plot(fc, include = 60)
+autoplot(fc, include = 60)
 fc$future_effects
 round(cbind(forecast = fc$mean, lower = fc$lower[, "95%"],
             upper = fc$upper[, "95%"]), 1)
@@ -57,6 +59,28 @@ m6
 calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
                design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
+
+## ----tidy---------------------------------------------------------------------
+head(tidy(fit))
+glance(fit)[, c("nobs", "AICc", "model", "structure")]
+aug <- augment(fit)
+head(aug)
+
+## ----augment-plot-------------------------------------------------------------
+ggplot(subset(aug, date >= as.Date("2021-01-01")), aes(date)) +
+  geom_line(aes(y = .observed, colour = "observed")) +
+  geom_line(aes(y = .fitted, colour = "fitted"), linetype = "dashed") +
+  scale_colour_manual(values = c(observed = "grey20", fitted = "#2c5d8f")) +
+  labs(x = NULL, y = "Google Trends index", colour = NULL)
+
+## ----tsibble, eval = requireNamespace("tsibble", quietly = TRUE)--------------
+sapi_tbl <- tsibble::as_tsibble(sapi)
+sapi_tbl
+fit_tbl <- lunarcast(sapi_tbl, hol,
+                     window = list(adha = c(-3, 7), fitri = c(-28, 3)),
+                     effect = list(adha = "two-level", fitri = "constant"),
+                     trend = "stochastic", season = "none")
+all.equal(holiday_effects(fit_tbl), holiday_effects(fit))
 
 ## ----rolling, eval = FALSE----------------------------------------------------
 # models <- list(

@@ -34,8 +34,9 @@ lunarcast(
 
 - y:
 
-  Monthly or quarterly `ts` without missing values, covering at least
-  three years; positive when `lambda = 0`.
+  Monthly or quarterly `ts` (or a tsibble with one measured variable and
+  a `yearmonth` or `yearquarter` index) without missing values, covering
+  at least three years; positive when `lambda = 0`.
 
 - holidays:
 
