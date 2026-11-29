@@ -28,8 +28,3 @@ This is a new submission.
 * The fully automatic model selection of `lunarcast()` takes about a minute,
   so it is shown inside `\donttest{}`; every help page also has a fast example
   that is run.
-* Two internal helpers (a check of the roots of a fitted ARIMA model and an
-  approximate information criterion from a conditional-sum-of-squares fit)
-  follow code of the 'forecast' package. Its author is therefore listed as a
-  contributor and copyright holder in `Authors@R`, and the source files say
-  where the code comes from.

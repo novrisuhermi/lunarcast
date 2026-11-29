@@ -50,16 +50,24 @@
 # Occurrence date from a column name "holiday_YYYYMMDD"
 .col_date <- function(cols) as.Date(sub(".*_", "", cols), format = "%Y%m%d")
 
-# TRUE if the ARMA part is stationary and invertible (roots outside the unit
-# circle, with a small margin). The check of the last non-zero coefficient and
-# of the roots follows myarima() in R/newarima2.R of the 'forecast' package
-# (Hyndman and Khandakar, 2008; GPL-3).
+# Largest modulus of the inverse roots of the polynomial 1 + c[1] z + ... +
+# c[p] z^p, i.e. of the eigenvalues of its companion matrix (0 for a constant
+# polynomial; trailing zero coefficients are dropped).
+.inv_root_max <- function(cf) {
+  p <- length(cf)
+  while (p > 0 && abs(cf[p]) < 1e-10) p <- p - 1
+  if (p == 0) return(0)
+  if (p == 1) return(abs(cf[1]))
+  comp <- rbind(-cf[seq_len(p)], cbind(diag(p - 1), 0))
+  max(Mod(eigen(comp, only.values = TRUE)$values))
+}
+
+# TRUE if the ARMA part of a fitted model is stationary and invertible: the
+# inverse roots of the AR polynomial 1 - phi_1 z - ... and of the MA
+# polynomial 1 + theta_1 z + ... lie inside the unit circle, with a small
+# margin (the roots lie outside a circle of radius `tol`).
 .arma_ok <- function(fit, tol = 1.001) {
-  outside <- function(p) {
-    p <- p[seq_len(max(c(0, which(abs(p) > 1e-10))))]
-    !length(p) || all(Mod(polyroot(c(1, p))) > tol)
-  }
-  outside(-fit$model$phi) && outside(fit$model$theta)
+  max(.inv_root_max(-fit$model$phi), .inv_root_max(fit$model$theta)) < 1 / tol
 }
 
 # ---- input checks ----------------------------------------------------------

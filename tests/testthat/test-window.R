@@ -48,3 +48,13 @@ test_that("an occurrence at the edge of the sample shares the nearest effect", {
   expect_equal(unname(cb$X[36, 3]), 4 / 11)      # December 2022, tied to July 2022
   expect_equal(unname(colSums(cb$X)), c(1, 1, 1 + 4 / 11))
 })
+
+test_that("the root check accepts stationary and rejects explosive ARMA parts", {
+  ok <- function(phi, theta) lunarcast:::.arma_ok(list(model = list(phi = phi, theta = theta)))
+  expect_true(ok(numeric(0), numeric(0)))
+  expect_true(ok(c(0.5, 0.3), c(0.4, 0)))
+  expect_false(ok(1.01, numeric(0)))
+  expect_false(ok(c(0.5, 0.6), numeric(0)))      # AR(2) with a root inside the unit circle
+  expect_false(ok(numeric(0), -1))               # unit MA root
+  expect_true(ok(c(rep(0, 11), 0.9), c(0.3, rep(0, 10), -0.5)))
+})

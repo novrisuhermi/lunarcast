@@ -59,10 +59,5 @@ Authors:
   \item Dimas Wahyu Saputra
 }
 
-Other contributors:
-\itemize{
-  \item Rob Hyndman (Author of the 'forecast' package, from which the check of the ARIMA roots and the approximate information criterion were adapted) [contributor, copyright holder]
-}
-
 }
 \keyword{internal}

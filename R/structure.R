@@ -71,18 +71,20 @@
   st
 }
 
-# Approximate AICc from a CSS fit, used to rank seasonal ARMA orders quickly.
-# The approximation (effective sample size, number of parameters and the
-# formula) is the one of myarima() in R/newarima2.R of the 'forecast' package
-# (Hyndman and Khandakar, 2008; GPL-3).
+# AICc of a model fitted by conditional sum of squares (CSS), used only to
+# rank seasonal ARMA orders with the same orders of differencing quickly. With
+# m residuals after differencing and residual variance s2, the Gaussian
+# log-likelihood is -m/2 * (log(2 * pi * s2) + 1); k counts the coefficients
+# and the variance, and the small-sample correction is that of Hurvich and
+# Tsai (1989), Biometrika 76(2), 297-307.
 .aicc_css <- function(z, ord, sord, X, const) {
   fit <- tryCatch(suppressWarnings(
     Arima(z, order = ord, seasonal = sord, xreg = X, include.constant = const,
           method = "CSS")), error = function(e) NULL)
   if (is.null(fit) || !is.finite(fit$sigma2) || fit$sigma2 <= 0) return(NA_real_)
-  nstar <- length(z) - ord[2] - sord[2] * frequency(z)
-  npar  <- length(coef(fit)) + 1
-  nstar * log(fit$sigma2) + 2 * npar + 2 * npar * (npar + 1) / (nstar - npar - 1)
+  m <- length(z) - ord[2] - sord[2] * frequency(z)
+  k <- length(coef(fit)) + 1
+  m * (log(2 * pi * fit$sigma2) + 1) + 2 * k + 2 * k * (k + 1) / (m - k - 1)
 }
 
 .st_label <- function(st) {

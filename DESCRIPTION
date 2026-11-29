@@ -7,9 +7,7 @@ Authors@R: c(
            role = c("aut", "cre", "cph")),
     person("Suhartono", role = "aut"),
     person("Andra Eka", "Wijayanti", role = "aut"),
-    person("Dimas Wahyu", "Saputra", role = "aut"),
-    person("Rob", "Hyndman", role = c("ctb", "cph"),
-           comment = "Author of the 'forecast' package, from which the check of the ARIMA roots and the approximate information criterion were adapted"))
+    person("Dimas Wahyu", "Saputra", role = "aut"))
 Description: Models and forecasts monthly and quarterly time series affected
     by moving holidays, whose Gregorian dates change from year to year, such
     as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday

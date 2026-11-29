@@ -3,8 +3,6 @@
 ## Authors
 
 * Suhartono, Andra Eka Wijayanti and Dimas Wahyu Saputra join as authors.
-  Rob Hyndman is listed as contributor for two internal helpers adapted from
-  the 'forecast' package.
 
 ## Method
 
