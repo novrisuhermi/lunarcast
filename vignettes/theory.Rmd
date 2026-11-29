@@ -31,7 +31,7 @@ roughly every **2.8 years**. Lunisolar holidays such as the Chinese New Year
 and Easter also move, but within a band of about a month.
 
 ```{r drift}
-adha <- holiday_dates("idul_adha")
+adha <- holiday_dates("idul_adha", years = 2004:2027)
 day  <- as.numeric(format(adha, "%j"))
 year <- as.numeric(format(adha, "%Y")) + day / 366
 plot(year, day, pch = 19, col = "darkorange", xlab = "", ylab = "Day of the year",
@@ -44,6 +44,13 @@ Each grey line is the start of a month. A point that crosses a line means the
 holiday has moved to another month, which is exactly what a monthly model has
 to cope with. In 2006 the holiday occurred twice (10 January and
 31 December).
+
+The dates come from `holiday_dates()`. For Indonesia the past dates are the
+decisions of the Minister of Religious Affairs after the moon sighting
+session, the coming year follows the official holiday calendar, and later
+years (up to 2050) are projected with the crescent visibility criteria that
+the Ministry uses, so they can still move by one day; `?holiday_dates` gives
+the sources.
 
 ## 2. The classical calendar variation model
 
@@ -193,10 +200,21 @@ $$
 For example, if the full effect triples the level ($e^{\alpha} = 3$) and 64%
 of the window is in August, August rises by $1 + 2 \times 0.64 = 2.28$ times,
 not by $3^{0.64} = 2.02$ times, which is what plugging $w$ itself into a log
-model would give. Because $\tilde w$ depends on $\alpha$, lunarcast estimates
-the model, updates $\tilde w$ and re-estimates (two iterations are enough).
-With `lambda = NULL` the model stays on the original scale and the shares are
-used directly.
+model would give. With `lambda = NULL` the model stays on the original scale
+and the shares are used directly.
+
+Because $\tilde w$ depends on $\alpha$, the model is nonlinear in the effects.
+lunarcast estimates it by **Gauss--Newton iterations**. Write
+$g(\alpha, w) = \log\{1 + (e^{\alpha} - 1)\,w\}$ for the calendar component and
+$d(\alpha, w) = \partial g / \partial\alpha = e^{\alpha} w / \{1 + (e^{\alpha} - 1)\,w\}$
+for its derivative. Around the current value $a$ of an effect,
+$g(\alpha, w) \approx g(a, w) + d(a, w)(\alpha - a)$, so the next value is the
+coefficient of the regressor $d(a, w)$ in a regression with ARIMA errors of
+$z_t - \{g(a, w_t) - a\,d(a, w_t)\}$. Starting from $a = 0$ the first step is
+the model with the plain shares, and a few steps are enough for the effects
+to stop changing. The result is the maximum likelihood estimate of the model,
+and the standard errors of the last step are the right ones: they use
+$d(\alpha, w)$, the actual sensitivity of each month to the effect.
 
 ## 6. Two-level holiday effects
 
@@ -238,9 +256,29 @@ $$
 \big\{\hat\alpha_{hj} - g(\hat\alpha_{h1}, \ldots, \hat\alpha_{h,j-1})\big\}^2 .
 $$
 
-The same error measures how uncertain the next effect is, and it is added to
-the forecast variance (Section 9). `plot()` on a fitted model shows the
-estimated effects and the forecast for the next occurrence.
+This error also tells how uncertain the next effect is (Section 9). `plot()` on
+a fitted model shows the estimated effects and the forecast for the next
+occurrence.
+
+A sixth rule, `level2 = "local"`, is not part of the automatic comparison. It
+treats the two levels as one model: the estimated effect is the true effect
+plus an estimation error with the standard error from level 1, and the true
+effect follows a random walk,
+
+$$
+\hat\alpha_{hj} = \alpha_{hj} + e_{hj}, \quad e_{hj} \sim N(0, \mathrm{se}_{hj}^2),
+\qquad
+\alpha_{hj} = \alpha_{h,j-1} + \eta_{hj}, \quad \eta_{hj} \sim N(0, q_h).
+$$
+
+The Kalman filter gives the forecast of the next effect, in which precisely
+estimated occurrences count more, and its variance; $q_h$ is estimated by
+maximum likelihood (Harvey, 1989).
+
+The idea of two levels goes back to Suhartono, Lee and Prastyo (2015), who
+estimate the effect of every Eid al-Fitr at a first level and model these
+effects at a second level. lunarcast combines the two levels with window
+regressors and lets a forecasting rule extrapolate the sequence of effects.
 
 ## 7. Trend and seasonal structure
 
@@ -306,11 +344,22 @@ the log scale is
 
 $$
 \mathrm{Var}(\hat z_{T+\ell}) = \sigma^2_{\ell}
-  + \sum_{m} m\,\widehat{\mathrm{MSE}}_g\,\tilde w_{h,J+m,T+\ell}^2,
+  + \sum_{m} m\,v_g\; d(\hat\alpha_{h,J+m}, w_{h,J+m,T+\ell})^2,
+\qquad v_g = \widehat{\mathrm{MSE}}_g - \overline{\mathrm{se}^2},
 $$
 
 the ARIMA variance plus the uncertainty of the effect of each new occurrence
-$m$ in that month. Scenarios fix the next effect instead of forecasting it,
+$m$ in that month, carried to the month by the derivative $d$ of Section 5
+(the delta method). The cross-validated error of the rule,
+$\widehat{\mathrm{MSE}}_g$, measures how well the rule predicts the
+*estimated* effects; subtracting their average squared standard error leaves
+the uncertainty about the effect itself ($v_g$ is not allowed to fall below
+the variance of a mean of $k$ estimated effects). With `level2 = "local"` the
+variance comes from the local level model. When the forecast starts inside a
+holiday window, the estimation variance of that occurrence is added in the
+same way. Several interval levels can be requested (`level = c(80, 95)` by
+default), and `biasadj = TRUE` returns the mean instead of the median.
+Scenarios fix the next effect instead of forecasting it,
 for example `forecast(fit, level2 = list(adha = log(2)))` for an Eid al-Adha
 that doubles the level.
 
@@ -343,7 +392,8 @@ constant effects and `lambda = NULL` has the calendar regressors of
 5. Choose the trend type with KPSS tests and the seasonal structure by
    calendar-aware cross-validation with the one-standard-error rule.
 6. Fit the final model by maximum likelihood, with the ARIMA order chosen by
-   `auto.arima()` and the window shares mapped to the log scale.
+   `auto.arima()` and Gauss--Newton iterations for the log-scale mapping of
+   the window shares.
 7. Choose the level-2 rule for every two-level holiday.
 
 ## References
@@ -360,6 +410,9 @@ Chen, C. and Liu, L.-M. (1993). Joint estimation of model parameters and
 outlier effects in time series. *Journal of the American Statistical
 Association*, 88(421), 284--297.
 
+Harvey, A. C. (1989). *Forecasting, Structural Time Series Models and the
+Kalman Filter*. Cambridge University Press.
+
 Hastie, T., Tibshirani, R. and Friedman, J. (2009). *The Elements of
 Statistical Learning* (2nd ed.). Springer.
 
@@ -369,3 +422,7 @@ the forecast package for R. *Journal of Statistical Software*, 27(3).
 Lin, J.-L. and Liu, T.-S. (2003). Modeling lunar calendar holiday effects in
 Taiwan. *Taiwan Economic Forecast and Policy*, 33(2). Earlier version: U.S.
 Census Bureau working paper, 2002.
+
+Suhartono, Lee, M. H. and Prastyo, D. D. (2015). Two levels ARIMAX and
+regression models for forecasting time series data with calendar variation
+effects. *AIP Conference Proceedings*, 1691, 050026.

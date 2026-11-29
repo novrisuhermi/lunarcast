@@ -1,0 +1,346 @@
+# Automatic two-level calendar variation model
+
+Fits a regression with ARIMA errors in which moving holidays enter
+through window regressors and may have a different effect at every
+occurrence, and selects the whole specification automatically.
+
+## Usage
+
+``` r
+lunarcast(
+  y,
+  holidays,
+  effect = "auto",
+  window = "auto",
+  grid = list(pre = c(0, 3, 7, 14, 28), post = c(0, 3, 7, 14)),
+  level2 = "auto",
+  k = 3,
+  lambda = 0,
+  share = c("level", "linear"),
+  trend = c("auto", "cv", "none", "deterministic", "stochastic"),
+  season = c("auto", "none", "dummy", "fourier", "stochastic"),
+  select = c("cv", "aicc"),
+  cv_years = 5,
+  cv_rule = c("1se", "min"),
+  outliers = FALSE,
+  cval = 3.5,
+  xreg = NULL,
+  min_events = 6,
+  ...
+)
+```
+
+## Arguments
+
+- y:
+
+  Monthly or quarterly `ts` without missing values, covering at least
+  three years; positive when `lambda = 0`.
+
+- holidays:
+
+  Named list of `Date` vectors, e.g.
+  `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
+  series and the period to be forecast; a warning is given otherwise.
+
+- effect:
+
+  `"auto"`, `"constant"` or `"two-level"`, or a named list.
+
+- window:
+
+  `"auto"` or `c(pre, post)` in days, or a named list with one entry per
+  holiday. An entry may itself be a named list of several windows, e.g.
+  `list(adha = list(before = c(-14, -1), holiday = c(0, 3)))` for the
+  days before the holiday and the holiday itself; the holiday is then
+  split into parts (`adha_before`, `adha_holiday`) with one proportional
+  window regressor and one effect each. Settings in `effect` and
+  `level2` given for `adha` apply to every part.
+
+- grid:
+
+  List with candidate `pre` and `post` offsets (days, \>= 0).
+
+- level2:
+
+  Rule that forecasts the effect of the next occurrence: `"auto"`
+  (default, the best of the next five by cross-validation), `"mean"`,
+  `"wmean"` (precision-weighted mean), `"rw"`, `"ses"`, `"holt"`
+  (damped), `"local"` (local level model for the effects that accounts
+  for their standard errors) or a fixed log effect, or a named list.
+
+- k:
+
+  Number of recent occurrences used by `"mean"` and `"wmean"`.
+
+- lambda:
+
+  Box-Cox parameter; `0` (default) gives multiplicative effects, `NULL`
+  none.
+
+- share:
+
+  `"level"` maps window shares to the log scale (only for `lambda = 0`);
+  `"linear"` uses them as they are.
+
+- trend:
+
+  `"auto"` (default): KPSS tests decide whether the series is
+  trend-stationary; a deterministic trend is a candidate only if they
+  do, a stochastic trend (differencing) always. `"cv"` compares
+  deterministic and stochastic trends by cross-validation. `"none"`,
+  `"deterministic"` or `"stochastic"` fix the trend.
+
+- season:
+
+  `"auto"`, `"none"`, `"dummy"`, `"fourier"` or `"stochastic"`.
+
+- select:
+
+  `"cv"` compares the candidate structures (the trends allowed by
+  `trend`, each with no, Fourier, dummy or stochastic seasonality) by
+  one-year-ahead forecasts from `cv_years` origins one year apart at the
+  end of the sample; `"aicc"` chooses the trend by KPSS tests and the
+  seasonality by AICc.
+
+- cv_years:
+
+  Number of forecast origins for `select = "cv"`.
+
+- cv_rule:
+
+  `"1se"` (default) takes the simplest structure whose CV-RMSE is within
+  one standard error (across forecast origins) of the smallest; `"min"`
+  takes the structure with the smallest CV-RMSE.
+
+- outliers:
+
+  If `TRUE`, additive outliers, level shifts and temporary changes are
+  detected outside the periods of two-level holidays.
+
+- cval:
+
+  Critical \|t\| value for outliers.
+
+- xreg:
+
+  Optional extra regressors with at least `length(y) + h` rows (rows
+  beyond `length(y)` are used for forecasting).
+
+- min_events:
+
+  Minimum number of occurrences for a two-level effect.
+
+- ...:
+
+  Passed to
+  [`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html).
+
+## Value
+
+An object of class `"lunarcast"`: a list with, among others, the fitted
+regression with ARIMA errors of the last Gauss-Newton step (`fit`), the
+selected windows (`window`), effect types (`effect`) and structure
+(`structure`), the occurrence effects (`effects`, see
+[`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)),
+the level-2 rules (`level2`) and the cross-validation table (`cv`).
+Methods: [`print()`](https://rdrr.io/r/base/print.html),
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html),
+[fitted()](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md),
+[residuals()](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+and
+[forecast()](https://novrisuhermi.github.io/lunarcast/reference/forecast.lunarcast.md).
+
+## Model
+
+On the log scale (`lambda = 0`), with \\(z_t = \log y_t\\), \$\$z_t =
+\sum_h \sum_j \alpha\_{hj}\\,\tilde w\_{hj,t} + \mathbf{x}\_t^\top
+\boldsymbol\beta + N_t,\$\$ where \\(w\_{hj,t}\\) is the share of the
+window \\(\[D\_{hj} + a_h, D\_{hj} + b_h\]\\) around occurrence \\(j\\)
+of holiday \\(h\\) that falls in period \\(t\\), mapped to the log scale
+by \\(\tilde w = \log\\{1 + (e^{\alpha} - 1) w\\} / \alpha\\);
+\\(\mathbf{x}\_t\\) holds the trend, seasonal and outlier regressors and
+\\(N_t\\) is an ARIMA process. With a *constant* effect \\(\alpha\_{hj}
+= \alpha_h\\); with a *two-level* effect every occurrence has its own
+\\(\alpha\_{hj}\\) (level 1) and the effect of the next occurrence is
+forecast from the sequence of past effects (level 2), in the spirit of
+the two-level calendar variation models of Suhartono, Lee and Prastyo
+(2015). See
+[`vignette("theory", package = "lunarcast")`](https://novrisuhermi.github.io/lunarcast/articles/theory.md).
+
+## Estimation
+
+With `share = "level"` the model is nonlinear in the effects, because
+the mapped shares \\(\tilde w\\) depend on \\(\alpha\\). It is estimated
+by Gauss-Newton iterations: the calendar component \\(g(\alpha, w) =
+\log\\{1 + (e^{\alpha} - 1) w\\}\\) is linearised around the current
+effects, the linearised model is fitted as a regression with ARIMA
+errors, and the steps are repeated until the effects no longer change.
+The estimates are therefore maximum likelihood estimates of the model
+above, and their standard errors take the mapping into account. An
+occurrence at the edge of the sample of which at most half of the window
+is observed shares the effect of the nearest estimated occurrence.
+
+## Automatic specification
+
+\(1\) a preliminary trend type by KPSS tests; (2) constant versus
+two-level effect and (3) the window of every holiday by AICc on a grid
+(coordinate-wise, linear window shares, non-seasonal ARIMA errors); (4)
+optionally outliers outside two-level holiday periods; (5) the trend and
+seasonal structure: the trend type follows KPSS tests (a deterministic
+trend is considered only if they indicate trend stationarity) and the
+seasonality is chosen by calendar-aware cross-validation with a
+one-standard-error rule (`select = "cv"`), or by AICc
+(`select = "aicc"`); (6) the final ARIMA order by
+[`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html)
+(for stochastic seasonality the seasonal order comes from a small grid);
+(7) the level-2 rule by one-step-ahead cross-validation on the sequence
+of occurrence effects.
+
+## References
+
+Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with
+calendar variation. *Journal of the American Statistical Association*,
+78(383), 526-534.
+[doi:10.1080/01621459.1983.10478005](https://doi.org/10.1080/01621459.1983.10478005)
+
+Hyndman, R. J. and Khandakar, Y. (2008). Automatic time series
+forecasting: the forecast package for R. *Journal of Statistical
+Software*, 27(3), 1-22.
+[doi:10.18637/jss.v027.i03](https://doi.org/10.18637/jss.v027.i03)
+
+Suhartono, Lee, M. H. and Prastyo, D. D. (2015). Two levels ARIMAX and
+regression models for forecasting time series data with calendar
+variation effects. *AIP Conference Proceedings*, 1691, 050026.
+[doi:10.1063/1.4937108](https://doi.org/10.1063/1.4937108)
+
+## See also
+
+[`forecast.lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/forecast.lunarcast.md),
+[`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md),
+[`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
+for the classical model and
+[`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md)
+for evaluation.
+
+## Examples
+
+``` r
+y   <- window(sapi, start = c(2012, 1))
+hol <- list(adha = holiday_dates("idul_adha"))
+# a fixed window and structure keep the example fast
+fit <- lunarcast(y, hol, window = c(-3, 7), effect = "two-level",
+                 trend = "stochastic", season = "none")
+fit
+#> lunarcast: Regression with ARIMA(1,1,1) errors | AICc = -227.3 
+#> Structure (fixed): stochastic + none, d = 1
+#> 
+#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.11)
+#>       event alpha     se ratio
+#>  2012-10-26 0.869 0.1084  2.38
+#>  2013-10-15 0.923 0.0894  2.52
+#>  2014-10-05 0.837 0.0897  2.31
+#>  2015-09-24 1.102 0.1008  3.01
+#>  2016-09-12 1.149 0.0891  3.15
+#>  2017-09-01 1.304 0.1066  3.68
+#>  2018-08-22 1.079 0.0892  2.94
+#>  2019-08-11 1.134 0.0891  3.11
+#>  2020-07-31 0.998 0.1143  2.71
+#>  2021-07-20 1.031 0.0890  2.80
+#>  2022-07-10 0.973 0.0891  2.65
+#>  2023-06-29 1.130 0.1112  3.10
+#>  2024-06-17 0.867 0.0893  2.38
+#>  2025-06-06 0.870 0.0892  2.39
+plot(fit)
+
+forecast(fit, h = 12)
+#>          Point Forecast    Lo 80    Hi 80    Lo 95    Hi 95
+#> Dec 2025       20.48986 17.69765 23.72259 16.37705 25.63553
+#> Jan 2026       20.75696 17.36555 24.81068 15.80068 27.26789
+#> Feb 2026       20.90135 17.20442 25.39269 15.51995 28.14870
+#> Mar 2026       20.97904 17.08653 25.75832 15.32746 28.71449
+#> Apr 2026       21.02075 16.98246 26.01930 15.16897 29.12998
+#> May 2026       44.61059 35.44583 56.14496 31.38308 63.41329
+#> Jun 2026       29.89791 23.76900 37.60718 21.05087 42.46310
+#> Jul 2026       21.06149 16.69779 26.56557 14.76668 30.03969
+#> Aug 2026       21.06492 16.60845 26.71718 14.64476 30.29965
+#> Sep 2026       21.06676 16.52146 26.86254 14.52694 30.55073
+#> Oct 2026       21.06774 16.43668 27.00362 14.41273 30.79568
+#> Nov 2026       21.06827 16.35401 27.14149 14.30181 31.03607
+# \donttest{
+# fully automatic specification with two holidays (about a minute)
+hol2 <- list(adha  = holiday_dates("idul_adha"),
+             fitri = holiday_dates("idul_fitri"))
+auto <- lunarcast(sapi, hol2)
+auto
+#> lunarcast: Regression with ARIMA(5,1,1) errors | AICc = -281.2 
+#> Structure (cv, 1se): stochastic + none, d = 1
+#> Cross-validated RMSE of the candidate structures:
+#>                  structure RMSE    SE
+#>  stochastic + SARMA(2,0,0) 4.53 1.029
+#>  stochastic + fourier(K=4) 5.02 0.801
+#>         stochastic + dummy 5.04 0.778
+#>          stochastic + none 5.56 0.811
+#> 
+#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.12)
+#>       event  alpha     se ratio
+#>  2004-02-01 -0.228 0.1923 0.796
+#>  2005-01-21  0.139 0.1118 1.149
+#>  2006-01-10 -0.188 0.1045 0.829
+#>  2006-12-31 -0.422 0.2084 0.656
+#>  2007-12-20  0.220 0.0995 1.246
+#>  2008-12-08  0.269 0.0995 1.309
+#>  2009-11-27  0.536 0.1411 1.709
+#>  2010-11-17  0.524 0.1005 1.689
+#>  2011-11-06  0.606 0.1005 1.832
+#>  2012-10-26  0.861 0.1206 2.366
+#>  2013-10-15  0.973 0.0999 2.645
+#>  2014-10-05  0.886 0.1002 2.424
+#>  2015-09-24  1.089 0.1124 2.970
+#>  2016-09-12  1.141 0.0995 3.129
+#>  2017-09-01  1.317 0.1177 3.733
+#>  2018-08-22  1.123 0.0994 3.073
+#>  2019-08-11  1.152 0.1003 3.164
+#>  2020-07-31  1.025 0.1278 2.787
+#>  2021-07-20  1.000 0.0994 2.718
+#>  2022-07-10  0.957 0.0998 2.604
+#>  2023-06-29  1.149 0.1215 3.155
+#>  2024-06-17  0.891 0.0995 2.438
+#>  2025-06-06  0.855 0.1012 2.350
+#> 
+#> fitri: constant effect, window [-28, +3] days
+#>  alpha     se ratio
+#>   0.16 0.0298  1.17
+# proportional windows before the holiday and for the holiday itself
+split <- lunarcast(sapi, hol,
+                   window = list(adha = list(before = c(-14, -1),
+                                             holiday = c(0, 3))),
+                   trend = "stochastic", season = "none")
+holiday_effects(split)
+#>         holiday      type      event       alpha        se     ratio
+#> 1   adha_before two-level 2004-02-01  0.50174514 0.1759903 1.6516010
+#> 2   adha_before two-level 2005-01-21 -0.61122944 0.1671444 0.5426833
+#> 3   adha_before two-level 2006-01-10 -1.02220232 0.4190066 0.3598017
+#> 4   adha_before two-level 2006-12-31 -0.07236935 0.1500588 0.9301873
+#> 5   adha_before two-level 2007-12-20 -0.41561433 0.1548724 0.6599347
+#> 6   adha_before two-level 2008-12-08 -0.31013927 0.2986415 0.7333448
+#> 7   adha_before two-level 2009-11-27 -0.25174000 0.1550066 0.7774469
+#> 8   adha_before two-level 2010-11-17 -0.07425468 0.1550648 0.9284352
+#> 9   adha_before two-level 2011-11-06  0.20783401 0.2155446 1.2310088
+#> 10  adha_before two-level 2012-10-26  0.07700505 0.1561723 1.0800475
+#> 11  adha_before two-level 2013-10-15  0.34061817 0.1547941 1.4058163
+#> 12  adha_before two-level 2014-10-05  0.41880412 0.1917040 1.5201426
+#> 13  adha_before two-level 2015-09-24  0.38758514 0.1574629 1.4734184
+#> 14  adha_before two-level 2016-09-12  0.62058205 0.1856806 1.8600104
+#> 15  adha_before two-level 2017-09-01  0.21560550 0.1480253 1.2406129
+#> 16  adha_before two-level 2018-08-22  0.47648030 0.1550098 1.6103963
+#> 17  adha_before two-level 2019-08-11  0.56969527 0.1962883 1.7677283
+#> 18  adha_before two-level 2020-07-31  0.18399561 0.1485967 1.2020105
+#> 19  adha_before two-level 2021-07-20  0.41499694 0.1572056 1.5143661
+#> 20  adha_before two-level 2022-07-10  0.54386002 0.1985525 1.7226435
+#> 21  adha_before two-level 2023-06-29  0.33252239 0.1486605 1.3944811
+#> 22  adha_before two-level 2024-06-17  0.27437259 0.1547448 1.3157049
+#> 23  adha_before two-level 2025-06-06  0.39399147 0.2015906 1.4828879
+#> 24 adha_holiday  constant       <NA>  0.62444427 0.0555473 1.8672080
+# }
+```

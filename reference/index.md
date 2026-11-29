@@ -1,0 +1,58 @@
+# Package index
+
+## Automatic calendar variation model
+
+The proposed two-level model with automatic specification.
+
+- [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
+  : Automatic two-level calendar variation model
+- [`forecast(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/forecast.lunarcast.md)
+  : Forecasts from a calendar variation model
+- [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)
+  : Holiday effects of a fitted model
+- [`fitted(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`residuals(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`fitted(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`residuals(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  : Fitted values and residuals of calendar variation models
+
+## Classical calendar variation model
+
+Constant holiday effect (structures m1 to m6, three calendar designs).
+
+- [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
+  : Classical calendar variation model
+- [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md)
+  : The six classical calendar variation models
+- [`forecast(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/forecast.calvar_classic.md)
+  [`forecast(`*`<calvar_classic_set>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/forecast.calvar_classic.md)
+  : Forecasts from the classical calendar variation model
+
+## Holiday dates and regressors
+
+- [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)
+  : Dates of moving holidays in Indonesia
+- [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
+  : Dates of Easter and related moveable feasts
+- [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)
+  : Moving-holiday window regressors
+
+## Evaluation
+
+- [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md)
+  : Calendar-aware rolling-origin evaluation
+- [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md)
+  : Summarise a rolling-origin evaluation
+- [`forecast_accuracy()`](https://novrisuhermi.github.io/lunarcast/reference/forecast_accuracy.md)
+  : Forecast accuracy measures
+
+## Data
+
+- [`sapi`](https://novrisuhermi.github.io/lunarcast/reference/sapi.md) :
+  Google Trends search interest for "sapi"
+
+## Re-exported
+
+- [`reexports`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  [`forecast`](https://novrisuhermi.github.io/lunarcast/reference/reexports.md)
+  : Objects exported from other packages
