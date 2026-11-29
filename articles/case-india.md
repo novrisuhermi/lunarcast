@@ -32,24 +32,24 @@ fit
 #> Monthly data, 116 observations from 2005-04 to 2014-11
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
-#>   diwali            constant  window [0, +7] days; effect x0.96 (-4%); AICc gain 24.3
+#>   diwali            constant  window [0, +7] days; effect x0.97 (-3%); AICc gain 24.3
 #> 
-#> Trend and seasonality: stochastic trend + seasonal ARIMA(2,1,1) (chosen by cross-validation, one-standard-error rule)
-#> Errors: ARIMA(2,1,3)(2,1,1)[12] (regression with ARIMA errors), AICc = -470.3
+#> Trend and seasonality: stochastic trend + Fourier terms (5 harmonics) (chosen by cross-validation, one-standard-error rule)
+#> Errors: ARIMA(2,1,0) (regression with ARIMA errors), AICc = -520.8
 #> 
 #> Cross-validated RMSE of the candidate structures:
 #>                                       structure  RMSE    SE
-#>  stochastic trend + Fourier terms (5 harmonics)  7.16 1.069
-#>             stochastic trend + seasonal dummies  7.43 1.099
+#>  stochastic trend + Fourier terms (5 harmonics)  6.37 0.639
+#>             stochastic trend + seasonal dummies  7.32 0.993
 #>        stochastic trend + seasonal ARIMA(2,1,1)  7.49 0.980
-#>               stochastic trend + no seasonality 10.84 0.849
+#>               stochastic trend + no seasonality 10.68 0.990
 ```
 
 The window chosen by lunarcast runs from three days before to a week
 after Diwali, and the effect is the same every year: a month that
-contains the whole window has production about 3.8% below its usual
+contains the whole window has production about 3.4% below its usual
 level. The effect is small next to the other movements of the series,
-but it is estimated precisely (standard error 0.0061 on the log scale).
+but it is estimated precisely (standard error 0.0076 on the log scale).
 
 ``` r
 

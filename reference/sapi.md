@@ -18,10 +18,10 @@ A monthly `ts` of length 263.
 
 ## Source
 
-Google Trends (<https://trends.google.com>), retrieved by the package
-author. Google Trends computes its index from a sample of the searches
-and scales it so that the largest value of the requested period is 100,
-so a later download of the same query can differ slightly.
+Google Trends, retrieved by the package author. Google Trends computes
+its index from a sample of the searches and scales it so that the
+largest value of the requested period is 100, so a later download of the
+same query can differ slightly.
 
 ## Examples
 

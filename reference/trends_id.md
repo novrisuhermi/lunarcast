@@ -23,10 +23,10 @@ search volume was too low.
 
 ## Source
 
-Google Trends (<https://trends.google.com>), retrieved by the package
-author in November 2026; the partial month of November 2026 is left out.
-Google Trends computes its index from a sample of the searches, so a
-later download of the same keyword can differ slightly.
+Google Trends, retrieved by the package author in November 2026; the
+partial month of November 2026 is left out. Google Trends computes its
+index from a sample of the searches, so a later download of the same
+keyword can differ slightly.
 
 ## See also
 

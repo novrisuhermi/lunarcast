@@ -100,7 +100,7 @@ fit
 #> 
 #> Cross-validated RMSE of the candidate structures:
 #>                                       structure RMSE    SE
-#>        stochastic trend + seasonal ARIMA(2,0,0) 4.51 1.007
+#>        stochastic trend + seasonal ARIMA(2,0,0) 4.52 1.003
 #>  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717
 #>               stochastic trend + no seasonality 4.83 0.686
 #>             stochastic trend + seasonal dummies 5.06 0.785
@@ -217,6 +217,6 @@ benchmark_models(y0)
 #> 1    ets 2.947667 2.539442 2.564500
 #> 2  theta 3.142421 2.804061 2.857538
 #> 3    stl 3.216878 2.876291 2.916980
-#> 4  arima 3.264570 2.793265 2.816850
+#> 4  arima 3.264567 2.793263 2.816849
 #> 5 snaive 4.397211 3.639124 3.702925
 ```
