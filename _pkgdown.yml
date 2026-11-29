@@ -29,8 +29,13 @@ reference:
 - title: Holiday dates and regressors
   contents:
   - holiday_dates
+  - holiday_catalog
   - easter_dates
   - holiday_window
+- title: Graphics and tidy summaries
+  contents:
+  - lunarcast-autoplot
+  - lunarcast-tidiers
 - title: Evaluation
   contents:
   - rolling_origin
@@ -39,6 +44,9 @@ reference:
 - title: Data
   contents:
   - sapi
+  - trends_id
+  - china_trade
+  - india_iip
 - title: Re-exported
   contents:
   - reexports
@@ -52,8 +60,11 @@ articles:
   navbar: Background
   contents:
   - theory
+  - articles/holiday-calendars
   - articles/classic-vs-lunarcast
-- title: Bahasa Indonesia
-  navbar: Bahasa Indonesia
+- title: Case studies
+  navbar: Case studies
   contents:
-  - panduan-indonesia
+  - articles/case-indonesia
+  - articles/case-china
+  - articles/case-india
