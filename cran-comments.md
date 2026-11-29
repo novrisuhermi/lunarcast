@@ -4,9 +4,10 @@ This is a new submission.
 
 ## Test environments
 
-* local: Ubuntu 24.04, R 4.5.3 and R 4.3.3
-* win-builder: R-devel, R-release and R-oldrelease
-* macOS builder: R-release
+* local: Ubuntu 24.04, R 4.5.3 with forecast 9.0.2 (`R CMD check --as-cran`)
+* local: Ubuntu 24.04, R 4.3.3 with forecast 8.21.1 (test suite)
+* TODO before submission: add the results of win-builder (R-devel, R-release,
+  R-oldrelease) and of the macOS builder, then delete this line
 
 ## R CMD check results
 
