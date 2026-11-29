@@ -100,18 +100,23 @@ does it and chooses the window.
 
 ## Step 3: fit the model
 
-The automatic model needs only the series and the country:
+The automatic model needs only the series; lunarcast also finds the
+holidays:
 
 ``` r
 
-fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minute
+fit <- lunarcast(sapi)                          # tries one holiday of every calendar
+fit <- lunarcast(sapi, country = "Indonesia")   # the moving holidays of Indonesia
 ```
 
-lunarcast tries the moving holidays of the country, given by
-`country_holidays("Indonesia")`, and keeps a holiday only if it lowers
-the AICc by at least 10 compared with the same model without it; the
-printed summary lists the holidays that were found and those that were
-not. With the trend and seasonality fixed this step takes seconds:
+Giving the country is better when you know it: lunarcast then tries the
+moving holidays of that country, given by
+`country_holidays("Indonesia")`, with their official dates where the
+package has them (the Indonesian dates of Eid, for example, differ from
+the Umm al-Qura dates in some years). It keeps a holiday only if it
+lowers the AICc by at least 10 compared with the same model without it;
+the printed summary lists the holidays that were found and those that
+were not. With the trend and seasonality fixed this step takes seconds:
 
 ``` r
 
@@ -121,6 +126,7 @@ found <- lunarcast(sapi, country = "Indonesia", trend = "stochastic", season = "
 found
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 263 observations from 2004-01 to 2025-11
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8
@@ -385,12 +391,12 @@ models:
 
 head(tidy(fit))
 #>   term component holiday event    estimate  std.error   statistic
-#> 1  ar1     arima    <NA>  <NA>  0.36926977 0.09320713   3.9618187
-#> 2  ar2     arima    <NA>  <NA>  0.05311742 0.07826524   0.6786847
-#> 3  ar3     arima    <NA>  <NA> -0.28484288 0.07234104  -3.9375004
+#> 1  ar1     arima    <NA>  <NA>  0.36926977 0.09320713   3.9618189
+#> 2  ar2     arima    <NA>  <NA>  0.05311742 0.07826525   0.6786846
+#> 3  ar3     arima    <NA>  <NA> -0.28484288 0.07234104  -3.9375003
 #> 4  ar4     arima    <NA>  <NA>  0.15139589 0.07826335   1.9344418
 #> 5  ar5     arima    <NA>  <NA> -0.17917941 0.07406541  -2.4192050
-#> 6  ma1     arima    <NA>  <NA> -0.75513411 0.06800839 -11.1035434
+#> 6  ma1     arima    <NA>  <NA> -0.75513411 0.06800839 -11.1035435
 glance(fit)[, c("nobs", "AICc", "model", "structure")]
 #>   nobs      AICc                               model
 #> 1  263 -281.2127 Regression with ARIMA(5,1,1) errors

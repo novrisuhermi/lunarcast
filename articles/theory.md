@@ -60,7 +60,8 @@ the month that contains the holiday:
 
 Y_t = \underbrace{\beta_0 + \beta_1 t}\_{\text{trend}} +
 \underbrace{S_t}\_{\text{seasonality}} + \underbrace{\alpha
-V_t}\_{\text{holiday}} + \underbrace{N_t}\_{\text{ARIMA error}}, \qquad
+V_t}\_{\text{holiday}} + \underbrace{N_t}\_{\text{ARIMA error}},
+
 V_t = \begin{cases} 1 & \text{if month } t \text{ contains the
 holiday,}\\ 0 & \text{otherwise.} \end{cases}
 
@@ -86,10 +87,13 @@ through the argument `design`:
   for the holiday and the three tasyrik days:
 
 \alpha\_{\text{before}}\\\mathrm{PRE}\_t(w) +
-\alpha\_{\text{holiday}}\\\mathrm{HOL}\_t, \qquad \mathrm{PRE}\_t(w) =
-\frac{\\\\\text{days of } \[D - w,\\ D - 1\] \text{ in month } t\\}{w},
-\qquad \mathrm{HOL}\_t = \frac{\\\\\text{days of } \[D,\\ D + 3\] \text{
-in month } t\\}{4}.
+\alpha\_{\text{holiday}}\\\mathrm{HOL}\_t,
+
+\mathrm{PRE}\_t(w) = \frac{\\\\\text{days of } \[D - w,\\ D - 1\] \text{
+in month } t\\}{w},
+
+\mathrm{HOL}\_t = \frac{\\\\\text{days of } \[D,\\ D + 3\] \text{ in
+month } t\\}{4}.
 
 The length w is chosen by AICc from 7, 14, 21 and 28 days. The three
 designs crossed with the six structures give 18 models:
@@ -203,7 +207,8 @@ assumption is that a share w of the extra activity falls there, so the
 level of the month is multiplied by 1 + (e^{\alpha} - 1)\\w. On the log
 scale this is achieved with the regressor
 
-\tilde w = \frac{\log\\1 + (e^{\alpha} - 1)\\w\\}{\alpha}, \qquad
+\tilde w = \frac{\log\\1 + (e^{\alpha} - 1)\\w\\}{\alpha},
+
 \alpha\\\tilde w = \log\\1 + (e^{\alpha} - 1)\\w\\.
 
 For example, if the full effect triples the level (e^{\alpha} = 3) and
@@ -276,8 +281,10 @@ is the true effect plus an estimation error with the standard error from
 level 1, and the true effect follows a random walk,
 
 \hat\alpha\_{hj} = \alpha\_{hj} + e\_{hj}, \quad e\_{hj} \sim N(0,
-\mathrm{se}\_{hj}^2), \qquad \alpha\_{hj} = \alpha\_{h,j-1} +
-\eta\_{hj}, \quad \eta\_{hj} \sim N(0, q_h).
+\mathrm{se}\_{hj}^2),
+
+\alpha\_{hj} = \alpha\_{h,j-1} + \eta\_{hj}, \quad \eta\_{hj} \sim N(0,
+q_h).
 
 The Kalman filter gives the forecast of the next effect, in which
 precisely estimated occurrences count more, and its variance; q_h is
@@ -353,8 +360,9 @@ y\_{T+\ell} = \exp(\hat z\_{T+\ell}), which is the median of the
 forecast distribution, and the forecast variance on the log scale is
 
 \mathrm{Var}(\hat z\_{T+\ell}) = \sigma^2\_{\ell} + \sum\_{m} m\\v_g\\
-d(\hat\alpha\_{h,J+m}, w\_{h,J+m,T+\ell})^2, \qquad v_g =
-\widehat{\mathrm{MSE}}\_g - \overline{\mathrm{se}^2},
+d(\hat\alpha\_{h,J+m}, w\_{h,J+m,T+\ell})^2,
+
+v_g = \widehat{\mathrm{MSE}}\_g - \overline{\mathrm{se}^2},
 
 the ARIMA variance plus the uncertainty of the effect of each new
 occurrence m in that month, carried to the month by the derivative d of
@@ -394,13 +402,19 @@ constant effects and `lambda = NULL` has the calendar regressors of
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
 runs these steps:
 
+0.  Take the candidate holidays: those given, the moving holidays of
+    `country`, or one holiday of every calendar.
 1.  Choose a preliminary trend type with KPSS tests on the series
     adjusted for a simple calendar.
 2.  For every holiday, choose a constant or two-level effect by AICc.
-3.  For every holiday, choose the window (a_h, b_h) on a grid by AICc.
+3.  For every holiday, choose the window (a_h, b_h) on a grid by AICc,
+    and keep the holiday only if it lowers the AICc by at least
+    `detect` (10) compared with the model without it, with a fixed
+    seasonal pattern in both.
 4.  Optionally, detect outliers outside the two-level holiday periods.
 5.  Choose the trend type with KPSS tests and the seasonal structure by
-    calendar-aware cross-validation with the one-standard-error rule.
+    calendar-aware cross-validation with the one-standard-error rule (by
+    AICc for weekly and finer data; see the article on frequencies).
 6.  Fit the final model by maximum likelihood, with the ARIMA order
     chosen by `auto.arima()` and Gauss–Newton iterations for the
     log-scale mapping of the window shares.

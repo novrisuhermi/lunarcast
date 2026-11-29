@@ -15,7 +15,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Frequencies, automatic detection and fallbacks">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Frequencies, automatic detection and fallbacks">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -187,8 +188,12 @@ faster.</li>
 <div class="section level2">
 <h2 id="automatic-detection">Automatic detection<a class="anchor" aria-label="anchor" href="#automatic-detection"></a>
 </h2>
-<p>With <code>holidays = "auto"</code> and a <code>country</code>,
-lunarcast tries the moving holidays of that country:</p>
+<p>By default (<code>holidays = "auto"</code>) lunarcast finds the
+holidays itself. With a <code>country</code> it tries the moving
+holidays of that country; without one it tries one holiday of every
+calendar (Eid al-Fitr and Eid al-Adha of the Umm al-Qura calendar, the
+Chinese New Year, the Mid-Autumn Festival, Diwali, Easter, Orthodox
+Easter, Passover and Rosh Hashanah):</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://novrisuhermi.github.io/lunarcast/">lunarcast</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -219,6 +224,7 @@ and AICc gains, and those that were not:</p>
 <span><span class="va">fit</span></span>
 <span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
 <span><span class="co">#&gt; Monthly data, 263 observations from 2004-01 to 2025-11</span></span>
+<span><span class="co">#&gt; Candidates: the moving holidays of Indonesia</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
 <span><span class="co">#&gt;   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8</span></span>
@@ -230,7 +236,7 @@ and AICc gains, and those that were not:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
 <span><span class="co">#&gt;                                structure RMSE    SE</span></span>
-<span><span class="co">#&gt;  stochastic trend + seasonal ARMA(2,0,0) 4.51 1.007</span></span>
+<span><span class="co">#&gt;  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003</span></span>
 <span><span class="co">#&gt;         stochastic trend + Fourier (K=2) 4.75 0.717</span></span>
 <span><span class="co">#&gt;        stochastic trend + no seasonality 4.83 0.686</span></span>
 <span><span class="co">#&gt;      stochastic trend + seasonal dummies 5.06 0.785</span></span>
@@ -283,6 +289,7 @@ by 65% from a week before Eid al-Fitr to two days after it:</p>
 <span><span class="va">fit_d</span></span>
 <span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
 <span><span class="co">#&gt; Daily data, 1827 observations from 2020-01-01 to 2024-12-31; seasonal periods 7, 365.25</span></span>
+<span><span class="co">#&gt; Candidates: the moving holidays of Indonesia</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
 <span><span class="co">#&gt;   idul_fitri        constant  window [-7, +3] days; effect x1.47 (+47%); AICc gain 376.1</span></span>
@@ -307,6 +314,7 @@ and the forecasts carry the effect to the Eid of 2025.</p>
 <span><span class="va">fit0</span></span>
 <span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
 <span><span class="co">#&gt; Monthly data, 180 observations from 2010-01 to 2024-12</span></span>
+<span><span class="co">#&gt; Candidates: the moving holidays of Indonesia</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
 <span><span class="co">#&gt;   none. No candidate holiday improves the model, so it has no holiday</span></span>
@@ -329,7 +337,7 @@ and the Theta method:</p>
 <span><span class="co">#&gt; 1    ets 2.947667 2.539442 2.564500</span></span>
 <span><span class="co">#&gt; 2  theta 3.142421 2.804061 2.857538</span></span>
 <span><span class="co">#&gt; 3    stl 3.216878 2.876291 2.916980</span></span>
-<span><span class="co">#&gt; 4  arima 3.264570 2.793265 2.816850</span></span>
+<span><span class="co">#&gt; 4  arima 3.264567 2.793263 2.816849</span></span>
 <span><span class="co">#&gt; 5 snaive 4.397211 3.639124 3.702925</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

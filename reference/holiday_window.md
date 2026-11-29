@@ -1,10 +1,13 @@
 # Moving-holiday window regressors
 
-Computes, for every period of a monthly or quarterly series, the share
-of each holiday window `[date + window[1], date + window[2]]` (in days)
-that falls in that period: \$\$w\_{j,t} = \|W_j \cap P_t\| /
-\|W_j\|,\$\$ where \\W_j\\ is the window around occurrence \\j\\ and
-\\P_t\\ the set of days of period \\t\\.
+Computes, for every period of a series, the share of each holiday window
+`[date + window[1], date + window[2]]` (in days) that falls in that
+period: \$\$w\_{j,t} = \|W_j \cap P_t\| / \|W_j\|,\$\$ where \\W_j\\ is
+the window around occurrence \\j\\ and \\P_t\\ the set of days of period
+\\t\\. For monthly and quarterly data the share is relative to the
+length of the window (Bell and Hillmer, 1983); for weekly and finer data
+it is relative to the shorter of the window and the period, so that a
+day or an hour inside the window gets the value 1.
 
 ## Usage
 

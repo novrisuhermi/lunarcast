@@ -36,10 +36,11 @@
 ### Automatic detection, other frequencies and fallbacks
 
 - [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
-  finds out which holidays affect a series. With `holidays = "auto"` and
-  `country` it tries the moving holidays of the country
+  finds out which holidays affect a series. By default
+  (`holidays = "auto"`) it tries the moving holidays of `country`
   ([`country_holidays()`](https://novrisuhermi.github.io/lunarcast/reference/country_holidays.md),
-  about 45 countries); holiday names from
+  about 45 countries) or, without a country, one holiday of every
+  calendar; holiday names from
   [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
   or a list of dates work as before. A holiday whose effect is chosen
   automatically is kept only if it lowers the AICc by at least `detect`
@@ -104,6 +105,11 @@
 
 ### Graphics, tidy data and other packages
 
+- Forecasts are named after the model, e.g. “lunarcast: idul_adha
+  (two-level), idul_fitri (constant); stochastic trend + no seasonality;
+  ARIMA(5,1,1) errors”, and
+  [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+  shows this description below the title.
 - [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
   methods (ggplot2): the effect of every occurrence of a holiday for a
   fitted model, and forecasts with prediction intervals on a date axis

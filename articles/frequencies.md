@@ -47,8 +47,11 @@ The rules behind the table:
 
 ## Automatic detection
 
-With `holidays = "auto"` and a `country`, lunarcast tries the moving
-holidays of that country:
+By default (`holidays = "auto"`) lunarcast finds the holidays itself.
+With a `country` it tries the moving holidays of that country; without
+one it tries one holiday of every calendar (Eid al-Fitr and Eid al-Adha
+of the Umm al-Qura calendar, the Chinese New Year, the Mid-Autumn
+Festival, Diwali, Easter, Orthodox Easter, Passover and Rosh Hashanah):
 
 ``` r
 
@@ -85,6 +88,7 @@ fit <- lunarcast(sapi, country = "Indonesia")
 fit
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 263 observations from 2004-01 to 2025-11
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8
@@ -96,7 +100,7 @@ fit
 #> 
 #> Cross-validated RMSE of the candidate structures:
 #>                                structure RMSE    SE
-#>  stochastic trend + seasonal ARMA(2,0,0) 4.51 1.007
+#>  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003
 #>         stochastic trend + Fourier (K=2) 4.75 0.717
 #>        stochastic trend + no seasonality 4.83 0.686
 #>      stochastic trend + seasonal dummies 5.06 0.785
@@ -155,6 +159,7 @@ fit_d <- lunarcast(daily, country = "Indonesia")
 fit_d
 #> lunarcast: automatic calendar variation model
 #> Daily data, 1827 observations from 2020-01-01 to 2024-12-31; seasonal periods 7, 365.25
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   idul_fitri        constant  window [-7, +3] days; effect x1.47 (+47%); AICc gain 376.1
@@ -183,6 +188,7 @@ fit0 <- lunarcast(y0, country = "Indonesia", select = "aicc")
 fit0
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 180 observations from 2010-01 to 2024-12
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   none. No candidate holiday improves the model, so it has no holiday
@@ -211,6 +217,6 @@ benchmark_models(y0)
 #> 1    ets 2.947667 2.539442 2.564500
 #> 2  theta 3.142421 2.804061 2.857538
 #> 3    stl 3.216878 2.876291 2.916980
-#> 4  arima 3.264570 2.793265 2.816850
+#> 4  arima 3.264567 2.793263 2.816849
 #> 5 snaive 4.397211 3.639124 3.702925
 ```

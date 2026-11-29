@@ -62,8 +62,10 @@ lunarcast needs R 4.1 or later and builds on the
 Indonesia. Searches peak before Eid al-Adha, when cattle are bought for
 the sacrifice.
 
-The fully automatic model needs only the series and the country.
-lunarcast tries the moving holidays of the country, keeps those that
+The fully automatic model needs only the series: lunarcast also finds
+the holidays. Without a country it tries one holiday of every calendar;
+with `country` it tries the moving holidays of that country, with their
+official dates where the package has them. It keeps the holidays that
 have an effect, chooses their windows and types of effect, and then the
 trend and the seasonality:
 
@@ -74,6 +76,7 @@ fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minut
 fit
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 263 observations from 2004-01 to 2025-11
+#> Candidates: the moving holidays of Indonesia
 #> 
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8
@@ -236,6 +239,8 @@ do, not a general ranking.
 | [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md) | effect of every holiday occurrence |
 | [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md), [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md) | classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows |
 | [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md), [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md), [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md) | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |
+| [`country_holidays()`](https://novrisuhermi.github.io/lunarcast/reference/country_holidays.md) | the candidate holidays of a country for the automatic detection |
+| [`benchmark_models()`](https://novrisuhermi.github.io/lunarcast/reference/benchmark_models.md) | standard models (seasonal naive, ARIMA, ETS, STL, Theta) for comparison or when there is no calendar variation |
 | [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md) | window regressors from any vector of dates |
 | [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md), [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md) | calendar-aware rolling-origin evaluation |
 | [`forecast_accuracy()`](https://novrisuhermi.github.io/lunarcast/reference/forecast_accuracy.md) | RMSE, MAE, MAPE and sMAPE |

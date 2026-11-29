@@ -2,38 +2,50 @@
 
 Moving holidays such as Eid al-Fitr, Eid al-Adha, the Chinese New Year
 and Easter fall on a different Gregorian date every year, so their
-effect on monthly or quarterly data moves between periods. lunarcast
-models these effects with window regressors, allows them to differ
-between occurrences (a two-level model) and selects the trend and
-seasonal structure of a regression with ARIMA errors by calendar-aware
-cross-validation.
+effect on monthly, weekly or daily data moves between periods. lunarcast
+finds which holidays affect a series, models their effects with window
+regressors, allows them to differ between occurrences (a two-level
+model) and selects the trend and seasonal structure of a regression with
+ARIMA errors.
 
 ## Details
 
 Main functions:
 
 - [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md):
-  automatic two-level calendar variation model;
+  automatic calendar variation model, which also finds the holidays;
   [`forecast.lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/forecast.lunarcast.md)
-  for forecasts and scenarios.
+  for forecasts and scenarios;
+  [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)
+  for the effect of every occurrence.
+
+- [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md),
+  [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md),
+  [`country_holidays()`](https://novrisuhermi.github.io/lunarcast/reference/country_holidays.md),
+  [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
+  and
+  [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md):
+  dates of moving holidays in seven calendars, the candidates of a
+  country, and window regressors.
 
 - [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
   and
   [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md):
   the classical model with a constant effect (six trend and seasonal
-  structures, three calendar designs).
+  structures, three holiday designs).
 
-- [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md),
-  [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md)
-  and
-  [`holiday_window()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md):
-  holiday dates and regressors.
-
-- [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md),
+- [`benchmark_models()`](https://novrisuhermi.github.io/lunarcast/reference/benchmark_models.md),
+  [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md),
   [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md)
   and
   [`forecast_accuracy()`](https://novrisuhermi.github.io/lunarcast/reference/forecast_accuracy.md):
-  evaluation.
+  comparison with standard models and evaluation.
+
+- [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html),
+  [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
+  [`glance()`](https://generics.r-lib.org/reference/glance.html) and
+  [`augment()`](https://generics.r-lib.org/reference/augment.html):
+  ggplot2 graphics and tidy data frames.
 
 Start with
 [`vignette("lunarcast")`](https://novrisuhermi.github.io/lunarcast/articles/lunarcast.md);

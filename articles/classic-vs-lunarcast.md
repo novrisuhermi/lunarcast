@@ -65,10 +65,10 @@ classic
 #>  stochastic_fourier_leadlag stochastic Fourier        (5,1,2)            1732.6 2.39 (1.68)
 #>  linear_sarima_leadlag      linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1649.4 5.39 (1.88)
 #>  stochastic_sarima_leadlag  stochastic seasonal ARIMA (2,1,2)(0,0,2)[12] 1640.9 7.10 (1.95)
-#>  linear_dummies_window      linear     dummies        (4,0,3)            1711.8 5.61 (2.41)
+#>  linear_dummies_window      linear     dummies        (5,0,4)            1738.4 7.81 (2.38)
 #>  linear_fourier_window      linear     Fourier        (4,0,3)            1709.4 5.60 (2.41)
 #>  stochastic_dummies_window  stochastic dummies        (3,1,3)            1701.6 5.62 (2.41)
-#>  stochastic_fourier_window  stochastic Fourier        (3,1,3)            1699.3 5.61 (2.41)
+#>  stochastic_fourier_window  stochastic Fourier        (3,1,3)            1699.3 5.62 (2.41)
 #>  linear_sarima_window       linear     seasonal ARIMA (1,0,1)(2,0,0)[12] 1598.6 7.32 (2.33)
 #>  stochastic_sarima_window   stochastic seasonal ARIMA (2,1,2)(2,0,0)[12] 1593.2 6.46 (2.31)
 #>  holiday      after      
@@ -80,14 +80,14 @@ classic
 #>  18.90 (2.06)            
 #>  29.39 (1.75) 6.44 (1.83)
 #>  30.51 (1.64) 7.67 (1.67)
-#>  28.16 (1.68) 3.98 (1.78)
+#>  28.15 (1.68) 3.98 (1.78)
 #>  28.15 (1.68) 3.98 (1.78)
 #>  20.52 (2.01) 4.67 (1.85)
 #>  21.51 (1.97) 3.91 (1.80)
-#>  25.59 (2.27)            
+#>  26.07 (2.21)            
 #>  25.60 (2.27)            
 #>  25.58 (2.27)            
-#>  25.59 (2.27)            
+#>  25.57 (2.27)            
 #>  21.10 (1.64)            
 #>  21.83 (1.68)            
 #> Windows: before [-14, -1] days, holiday [0, +3] days 
@@ -104,10 +104,10 @@ aicc_w <- reshape(classic$window_aicc[, c("model", "w", "AICc")],
 names(aicc_w) <- c("model", paste("w =", c(7, 14, 21, 28)))
 aicc_w
 #>                 model    w = 7   w = 14   w = 21   w = 28
-#> 1      linear_dummies 1711.970 1711.780 1713.540 1740.679
+#> 1      linear_dummies 1711.955 1738.359 1713.539 1740.679
 #> 5      linear_fourier 1746.501 1709.425 1711.181 1712.199
-#> 9  stochastic_dummies 1701.816 1701.624 1705.233 1704.420
-#> 13 stochastic_fourier 1699.495 1699.327 1701.089 1702.116
+#> 9  stochastic_dummies 1701.799 1701.624 1703.392 1704.419
+#> 13 stochastic_fourier 1699.512 1699.326 1701.089 1702.117
 #> 17      linear_sarima 1602.238 1598.647 1598.365 1599.603
 #> 21  stochastic_sarima 1598.094 1593.170 1594.908 1596.227
 ```
@@ -143,7 +143,7 @@ lc
 #>        stochastic trend + no seasonality 6.50 1.05
 #>      stochastic trend + seasonal dummies 6.59 1.17
 #>         stochastic trend + Fourier (K=2) 6.67 1.27
-#>  stochastic trend + seasonal ARMA(2,0,0) 7.63 2.00
+#>  stochastic trend + seasonal ARMA(2,0,0) 7.58 1.98
 #> 
 #> Effect of every occurrence of adha (level 2 rule: ses):
 #>       event  alpha     se ratio
@@ -188,15 +188,15 @@ acc[order(acc$RMSE), ]
 #> 18   stochastic_sarima_window 3.14 2.64 10.46 10.59
 #> 5         linear_sarima_month 3.55 2.68 12.70 11.49
 #> 11      linear_sarima_leadlag 3.85 3.07 14.40 12.98
-#> 16  stochastic_fourier_window 3.90 3.27 14.88 13.66
+#> 16  stochastic_fourier_window 3.90 3.28 14.89 13.67
 #> 15  stochastic_dummies_window 3.91 3.29 14.92 13.69
 #> 10 stochastic_fourier_leadlag 4.36 3.48 15.94 14.27
 #> 17       linear_sarima_window 4.39 3.69 16.64 14.94
-#> 9  stochastic_dummies_leadlag 4.40 3.48 15.91 14.20
+#> 9  stochastic_dummies_leadlag 4.40 3.48 15.92 14.21
 #> 3    stochastic_dummies_month 4.67 3.57 17.25 15.19
 #> 4    stochastic_fourier_month 4.67 3.58 17.34 15.29
 #> 14      linear_fourier_window 4.99 4.02 19.14 16.60
-#> 13      linear_dummies_window 5.01 4.04 19.19 16.63
+#> 13      linear_dummies_window 5.79 4.77 22.74 19.53
 #> 1        linear_dummies_month 6.13 4.54 22.07 18.25
 #> 2        linear_fourier_month 6.64 4.95 23.91 19.48
 #> 8      linear_fourier_leadlag 6.91 5.34 25.34 20.95
@@ -424,20 +424,20 @@ ord <- forecast::arimaorder(m$fit)
 refit <- stats::arima(sapi, order = ord[1:3], xreg = X, method = "ML")
 round(cbind(lunarcast = coef(m$fit), stats = coef(refit)[names(coef(m$fit))]), 4)
 #>         lunarcast   stats
-#> ar1       -0.2221 -0.2202
-#> ar2       -0.0459 -0.0456
-#> ma1       -0.7548 -0.7567
-#> ma2       -0.0816 -0.0800
-#> Jan        0.6545  0.6559
-#> Feb        2.0660  2.0675
-#> Mar        4.7484  4.7487
-#> Apr        4.9848  4.9857
-#> May        6.5876  6.5890
-#> Jun        5.6278  5.6288
-#> Jul        7.3652  7.3670
-#> Aug        9.2301  9.2305
-#> Sep        7.9313  7.9329
-#> Oct        4.8109  4.8117
-#> Nov        2.0717  2.0731
-#> holiday   29.7787 29.7795
+#> ar1       -0.2220 -0.2218
+#> ar2       -0.0459 -0.0458
+#> ma1       -0.7549 -0.7550
+#> ma2       -0.0815 -0.0814
+#> Jan        0.6559  0.6554
+#> Feb        2.0672  2.0670
+#> Mar        4.7493  4.7487
+#> Apr        4.9862  4.9863
+#> May        6.5886  6.5878
+#> Jun        5.6288  5.6284
+#> Jul        7.3663  7.3662
+#> Aug        9.2306  9.2300
+#> Sep        7.9330  7.9322
+#> Oct        4.8123  4.8120
+#> Nov        2.0722  2.0719
+#> holiday   29.7789 29.7783
 ```
