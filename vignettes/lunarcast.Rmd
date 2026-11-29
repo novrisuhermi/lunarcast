@@ -241,7 +241,7 @@ into data frames, as the broom package does for other models:
 
 ```{r tidy}
 head(tidy(fit))
-glance(fit)[, c("nobs", "AICc", "model", "structure")]
+glance(fit)[, c("nobs", "AICc", "errors", "structure")]
 aug <- augment(fit)
 head(aug)
 ```

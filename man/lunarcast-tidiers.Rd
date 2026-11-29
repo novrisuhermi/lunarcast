@@ -41,8 +41,8 @@ the occurrence), \code{estimate}, \code{std.error} and \code{statistic}. Holiday
 effects are on the transformed scale (log effects when \code{lambda = 0}).
 
 \code{glance()}: one row with the number of observations, the innovation
-variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model, the
-trend and seasonal structure and the holidays.
+variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model of the
+errors (\code{errors}), the trend and seasonal structure and the holidays.
 
 \code{augment()}: one row per period with the first day of the period
 (\code{date}), the observed values (\code{.observed}), the fitted values

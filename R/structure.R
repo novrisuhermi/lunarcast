@@ -93,13 +93,14 @@
                stochastic = "stochastic trend", st$trend)
   se <- if (!is.null(st$periods) && st$season == "fourier") {
     k <- st$K > 0
-    paste0("Fourier (", paste0("period ", .fmt_period(st$periods[k]), ": K=",
-                               st$K[k], collapse = "; "), ")")
+    paste0("Fourier terms (", paste0("period ", .fmt_period(st$periods[k]), ": ",
+                                     st$K[k], ifelse(st$K[k] == 1, " harmonic", " harmonics"),
+                                     collapse = "; "), ")")
   } else switch(st$season,
     none       = "no seasonality",
     dummy      = "seasonal dummies",
-    fourier    = paste0("Fourier (K=", st$K, ")"),
-    stochastic = paste0("seasonal ARMA(", paste(st$sord, collapse = ","), ")"),
+    fourier    = paste0("Fourier terms (", st$K, if (st$K == 1) " harmonic)" else " harmonics)"),
+    stochastic = paste0("seasonal ARIMA(", paste(st$sord, collapse = ","), ")"),
     st$season)
   paste(tr, "+", se)
 }
@@ -203,3 +204,6 @@
   ok <- which(tab$RMSE <= tab$RMSE[b] + tab$SE[b])
   ok[order(tab$complexity[ok], tab$RMSE[ok])][1]
 }
+
+# "ARIMA(5,1,1)" from "Regression with ARIMA(5,1,1) errors"
+.arima_text <- function(fit) sub(" errors$", "", sub("^Regression with ", "", as.character(fit)))

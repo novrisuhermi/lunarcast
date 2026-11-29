@@ -33,9 +33,9 @@ combine a trend and a seasonal component:
 | Name | Trend | Seasonality |
 |:--|:--|:--|
 | `linear_dummies` | linear ($\beta_0 + \beta_1 t$) | 11 monthly dummies |
-| `linear_fourier` | linear | Fourier terms, $K = 5$ |
+| `linear_fourier` | linear | Fourier terms (number of harmonics chosen by AICc) |
 | `stochastic_dummies` | stochastic (differencing) | 11 monthly dummies |
-| `stochastic_fourier` | stochastic | Fourier terms, $K = 5$ |
+| `stochastic_fourier` | stochastic | Fourier terms (number of harmonics chosen by AICc) |
 | `linear_sarima` | linear | seasonal ARIMA |
 | `stochastic_sarima` | stochastic | seasonal ARIMA |
 
@@ -67,15 +67,27 @@ names(aicc_w) <- c("model", paste("w =", c(7, 14, 21, 28)))
 aicc_w
 ```
 
-Most structures prefer $w = 14$ days, and within every structure the
-proportional windows give the smallest AICc of the three designs. The effect
+```{r, include = FALSE}
+wa     <- classic$window_aicc
+best_w <- tapply(seq_len(nrow(wa)), wa$model, function(i) wa$w[i][which.min(wa$AICc[i])])
+w_mode <- as.numeric(names(which.max(table(best_w))))
+ac     <- data.frame(classic$spec[, c("model", "design")],
+                     aicc = vapply(classic$models, function(m) m$fit$aicc, numeric(1)))
+ac$structure <- sub("_(month|leadlag|window)$", "", ac$model)
+win_best <- vapply(split(ac, ac$structure), function(d) d$design[which.min(d$aicc)] == "window",
+                   logical(1))
+```
+
+Most structures prefer $w = `r w_mode`$ days, and in
+`r sum(win_best)` of the `r length(win_best)` structures the proportional
+windows give the smallest AICc of the three designs. The effect
 of the days before the holiday is small compared with that of the holiday
 window, which is spread correctly over two months when Eid al-Adha falls at
-the end of a month. The lead--lag dummies show the same thing more crudely:
+the end of a month. The lead and lag dummies show the same thing more crudely:
 the months before and after the holiday month have small positive effects.
 With seasonal ARIMA errors part of the holiday effect is carried by the
-seasonal autoregression, so the estimated effects are smaller than with
-seasonal dummies or Fourier terms.
+seasonal autoregression, so the estimated effects tend to be smaller than
+with seasonal dummies or Fourier terms.
 
 ## lunarcast on the same data
 

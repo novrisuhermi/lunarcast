@@ -60,8 +60,9 @@
 #'   (differencing).
 #' @param season `"dummies"` (seasonal dummies), `"fourier"` (Fourier terms) or
 #'   `"sarima"` (seasonal ARIMA errors).
-#' @param K Number of Fourier pairs for `season = "fourier"` (default 5 for
-#'   monthly data).
+#' @param K Number of Fourier harmonics (pairs of sine and cosine terms) for
+#'   `season = "fourier"`, from 1 to \eqn{s/2 - 1} for a series with \eqn{s}
+#'   periods per year; `"auto"` (default) chooses it by AICc.
 #' @param lambda Box-Cox parameter; `NULL` (default) keeps the original scale,
 #'   so the holiday effect is additive.
 #' @param design Holiday design: `"month"` (holiday-month dummy, default),
@@ -113,7 +114,7 @@
 #' m
 #' forecast(m, h = 12)
 #' \donttest{
-#' # lead-lag dummies and proportional windows (14 days before, holiday + 3)
+#' # lead and lag dummies and proportional windows (14 days before, holiday + 3)
 #' calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 #' calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
 #'                window = list(before = c(-14, -1), holiday = c(0, 3)))
@@ -121,7 +122,7 @@
 #' @export
 calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
                            season = c("dummies", "fourier", "sarima"),
-                           K = frequency(y) / 2 - 1, lambda = NULL,
+                           K = "auto", lambda = NULL,
                            design = c("month", "leadlag", "window"),
                            window = list(before = "auto", holiday = c(0, 3)),
                            window_grid = c(7, 14, 21, 28), ...) {
@@ -137,9 +138,22 @@ calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
   dates <- .check_dates(dates)
   .check_coverage(list(holiday = dates), y)
   window <- .classic_windows(design, window)
-  fit_w <- function(win) {
+  kmax <- max(1, frequency(y) / 2 - 1)
+  if (!identical(K, "auto") && !(is.numeric(K) && length(K) == 1 && K >= 1 && K <= kmax))
+    stop(sprintf("`K` must be \"auto\" or a whole number from 1 to %d.", kmax), call. = FALSE)
+  fit_w <- function(win, K) {
     X <- .classic_X(y, dates, trend, season, K, design = design, window = win)
     auto.arima(y, xreg = X, seasonal = season == "stochastic", lambda = lambda, ...)
+  }
+  # number of Fourier harmonics by AICc (with the starting windows)
+  if (identical(K, "auto")) {
+    K <- kmax
+    if (season == "fourier" && kmax > 1) {
+      w0 <- lapply(window, function(w) if (identical(w, "auto")) c(-window_grid[1], -1) else w)
+      a  <- vapply(seq_len(kmax), function(k)
+        tryCatch(fit_w(w0, k)$aicc, error = function(e) NA_real_), numeric(1))
+      if (any(is.finite(a))) K <- which.min(a)
+    }
   }
   auto <- names(window)[vapply(window, identical, logical(1), "auto")]
   wtab <- NULL
@@ -150,13 +164,13 @@ calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
       aicc <- vapply(window_grid, function(w) {
         win <- window
         win[[nm]] <- c(-w, -1)
-        tryCatch(fit_w(win)$aicc, error = function(e) NA_real_)
+        tryCatch(fit_w(win, K)$aicc, error = function(e) NA_real_)
       }, numeric(1))
       window[[nm]] <- c(-window_grid[which.min(aicc)], -1)
       wtab <- rbind(wtab, data.frame(window = nm, w = window_grid, AICc = aicc))
     }
   }
-  fit <- fit_w(window)
+  fit <- fit_w(window, K)
   structure(list(fit = fit, y = y, dates = dates, trend = trend,
                  season = season, K = K, lambda = lambda, design = design,
                  window = if (design == "window") window else NULL,
@@ -226,7 +240,7 @@ calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
   paste0(c(deterministic = "linear", stochastic = "stochastic")[[trend]], " trend + ",
          switch(season,
                 dummy      = "seasonal dummies",
-                fourier    = paste0("Fourier terms (K = ", K, ")"),
+                fourier    = paste0("Fourier terms (", K, if (K == 1) " harmonic)" else " harmonics)"),
                 stochastic = "seasonal ARIMA"))
 }
 
@@ -283,8 +297,9 @@ calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
 print.calvar_classic <- function(x, ...) {
   e <- .classic_effect(x)
   cat("Classical calendar variation model:", .classic_label(x$trend, x$season, x$K), "\n")
-  cat("Calendar design:", .design_label(x), "\n")
-  cat(as.character(x$fit), "| AICc =", round(x$fit$aicc, 1), "\n")
+  cat("Holiday design:", .design_label(x), "\n")
+  cat("Errors: ", .arima_text(x$fit), " (regression with ARIMA errors), AICc = ",
+      format(round(x$fit$aicc, 1)), "\n", sep = "")
   cat("Holiday effects (same every year, ",
       if (is.null(x$lambda)) "original scale" else "transformed scale", "):\n",
       sep = "")
@@ -321,7 +336,7 @@ print.calvar_classic <- function(x, ...) {
 #' names(fc)
 #' }
 #' @export
-calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
+calvar_classic_all <- function(y, dates, K = "auto",
                                lambda = NULL, design = "month",
                                window = list(before = "auto", holiday = c(0, 3)),
                                window_grid = c(7, 14, 21, 28), ...) {
@@ -443,7 +458,7 @@ forecast.calvar_classic <- function(object, h = 2 * frequency(object$y),
   fc$method <- paste0("classical calendar variation model: ",
                       .classic_label(object$trend, object$season, object$K), ", ",
                       sub(":.*", "", .design_label(object)), "; ",
-                      sub("^Regression with ", "", as.character(object$fit)))
+                      .arima_text(object$fit), " errors")
   class(fc) <- c("lunarcast_forecast", class(fc))
   fc
 }

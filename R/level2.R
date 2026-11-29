@@ -123,3 +123,15 @@
   if (!is.finite(v1)) v1 <- 0
   v1 * seq_len(m)
 }
+
+.l2_label <- function(method, k = 3) {
+  switch(method,
+    mean  = sprintf("mean of the last %d effects", k),
+    wmean = sprintf("precision-weighted mean of the last %d effects", k),
+    rw    = "last effect (random walk)",
+    ses   = "simple exponential smoothing of the effects",
+    holt  = "damped trend of the effects (Holt)",
+    local = "local level model of the effects",
+    fixed = "value fixed by the user",
+    method)
+}

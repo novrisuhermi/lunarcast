@@ -49,7 +49,7 @@ lunarcast relaxes each of its assumptions:
 
 The classical model is included too (`calvar_classic()`), as a benchmark and
 as a special case of lunarcast, with three calendar designs: a holiday-month
-dummy, lead--lag dummies for the months before and after, and proportional
+dummy, lead and lag dummies for the months before and after, and proportional
 windows (Bell and Hillmer, 1983).
 
 ## Installation

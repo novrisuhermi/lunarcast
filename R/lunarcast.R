@@ -508,8 +508,8 @@ print.lunarcast <- function(x, ...) {
                      else "cross-validation",
                 aicc = "AICc", fixed = "the user", x$select)
   cat("\nTrend and seasonality: ", .st_label(st), " (chosen by ", sel, ")\n", sep = "")
-  cat("Model: ", as.character(x$fit), ", AICc = ", format(round(x$fit$aicc, 1)), "\n",
-      sep = "")
+  cat("Errors: ", .arima_text(x$fit), " (regression with ARIMA errors), AICc = ",
+      format(round(x$fit$aicc, 1)), "\n", sep = "")
   if (!is.null(x$outliers) && nrow(x$outliers))
     cat("Outliers:", paste0(x$outliers$name, " (t = ",
                             format(x$outliers$tstat, digits = 2), ")",
@@ -520,8 +520,8 @@ print.lunarcast <- function(x, ...) {
     print(cv, digits = 3, row.names = FALSE)
   }
   for (nm in names(x$holidays)) if (x$effect[[nm]] == "two-level") {
-    cat("\nEffect of every occurrence of ", nm, " (level 2 rule: ",
-        x$level2[[nm]]$method, "):\n", sep = "")
+    cat("\nEffect of every occurrence of ", nm, "; the next effect is forecast by the ",
+        .l2_label(x$level2[[nm]]$method, x$k), ":\n", sep = "")
     print(x$effects[[nm]], digits = 3, row.names = FALSE)
   }
   invisible(x)

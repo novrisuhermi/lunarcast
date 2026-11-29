@@ -7,7 +7,7 @@
 calvar_classic_all(
   y,
   dates,
-  K = frequency(y)/2 - 1,
+  K = "auto",
   lambda = NULL,
   design = "month",
   window = list(before = "auto", holiday = c(0, 3)),
@@ -22,8 +22,9 @@ at least three years.}
 \item{dates}{\code{Date} vector of holiday occurrences. The dates should cover
 the series and the period to be forecast; a warning is given otherwise.}
 
-\item{K}{Number of Fourier pairs for \code{season = "fourier"} (default 5 for
-monthly data).}
+\item{K}{Number of Fourier harmonics (pairs of sine and cosine terms) for
+\code{season = "fourier"}, from 1 to \eqn{s/2 - 1} for a series with \eqn{s}
+periods per year; \code{"auto"} (default) chooses it by AICc.}
 
 \item{lambda}{Box-Cox parameter; \code{NULL} (default) keeps the original scale,
 so the holiday effect is additive.}

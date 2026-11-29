@@ -18,8 +18,8 @@
 #'   effects are on the transformed scale (log effects when `lambda = 0`).
 #'
 #'   `glance()`: one row with the number of observations, the innovation
-#'   variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model, the
-#'   trend and seasonal structure and the holidays.
+#'   variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model of the
+#'   errors (`errors`), the trend and seasonal structure and the holidays.
 #'
 #'   `augment()`: one row per period with the first day of the period
 #'   (`date`), the observed values (`.observed`), the fitted values
@@ -83,7 +83,7 @@ glance.lunarcast <- function(x, ...) {
   f <- x$fit
   data.frame(nobs = length(x$y), sigma2 = f$sigma2, logLik = f$loglik,
              AIC = f$aic, AICc = f$aicc, BIC = f$bic,
-             model = as.character(f), structure = .st_label(x$structure),
+             errors = .arima_text(f), structure = .st_label(x$structure),
              holidays = paste(names(x$holidays), collapse = ", "),
              lambda = x$lambda %||% NA_real_, stringsAsFactors = FALSE)
 }
@@ -114,7 +114,7 @@ glance.calvar_classic <- function(x, ...) {
   f <- x$fit
   data.frame(nobs = length(x$y), sigma2 = f$sigma2, logLik = f$loglik,
              AIC = f$aic, AICc = f$aicc, BIC = f$bic,
-             model = as.character(f),
+             errors = .arima_text(f),
              structure = .classic_label(x$trend, x$season, x$K),
              holidays = sub(":.*", "", .design_label(x)),
              lambda = x$lambda %||% NA_real_, stringsAsFactors = FALSE)

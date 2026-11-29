@@ -134,5 +134,5 @@ forecast.lunarcast <- function(object, h = .default_h(object$y),
     paste0(names(o$holidays), " (", unlist(o$effect[names(o$holidays)]), ")", collapse = ", ")
   else "no holiday effects"
   paste0("lunarcast: ", hol, "; ", .st_label(o$structure), "; ",
-         sub("^Regression with ", "", as.character(o$fit)))
+         .arima_text(o$fit), " errors")
 }

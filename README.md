@@ -38,8 +38,8 @@ every year. lunarcast relaxes each of its assumptions:
 
 The classical model is included too (`calvar_classic()`), as a benchmark
 and as a special case of lunarcast, with three calendar designs: a
-holiday-month dummy, lead–lag dummies for the months before and after,
-and proportional windows (Bell and Hillmer, 1983).
+holiday-month dummy, lead and lag dummies for the months before and
+after, and proportional windows (Bell and Hillmer, 1983).
 
 ## Installation
 
@@ -91,16 +91,16 @@ fit
 #>   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure RMSE    SE
-#>  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003
-#>         stochastic trend + Fourier (K=2) 4.75 0.717
-#>        stochastic trend + no seasonality 4.83 0.686
-#>      stochastic trend + seasonal dummies 5.06 0.785
+#>                                       structure RMSE    SE
+#>        stochastic trend + seasonal ARIMA(2,0,0) 4.52 1.003
+#>  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717
+#>               stochastic trend + no seasonality 4.83 0.686
+#>             stochastic trend + seasonal dummies 5.06 0.785
 #> 
-#> Effect of every occurrence of idul_adha (level 2 rule: wmean):
+#> Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.242 0.1925 0.785
 #>  2005-01-21  0.132 0.1112 1.141
@@ -176,8 +176,8 @@ seasonal ARIMA errors:
 ``` r
 calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = "sarima")
 #> Classical calendar variation model: stochastic trend + seasonal ARIMA 
-#> Calendar design: holiday-month dummy 
-#> Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 
+#> Holiday design: holiday-month dummy 
+#> Errors: ARIMA(1,1,1)(1,0,2)[12] (regression with ARIMA errors), AICc = 1708.9
 #> Holiday effects (same every year, original scale):
 #>     term estimate   se
 #>  holiday    18.92 2.01
