@@ -53,7 +53,7 @@ fit_x
 #>  -0.127 0.0421 0.881
 holiday_effects(fit_m)
 #>   holiday     type event      alpha         se   ratio
-#> 1     cny constant  <NA> -0.2512087 0.03782437 0.77786
+#> 1     cny constant  <NA> -0.2512087 0.03782436 0.77786
 ```
 
 For both series lunarcast chooses a constant effect: on the log scale

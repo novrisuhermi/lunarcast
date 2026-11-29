@@ -74,20 +74,20 @@ knitr::kable(summ, col.names = c("Keyword", "Window (days)", "Effect",
 
 | Keyword | Window (days) | Effect | Trend + seasonality | Latest effect (ratio) |
 |:---|:---|:---|:---|---:|
-| kurma (dates) | \[-28, +0\] | two-level | stochastic + SARMA(2,0,0) | 2.79 |
+| kurma (dates) | \[-28, +0\] | two-level | stochastic + SARMA(2,0,0) | 2.73 |
 | peci (cap) | \[-28, +0\] | constant | stochastic + none | 2.29 |
 | ketupat (rice cake) | \[-14, +14\] | constant | stochastic + SARMA(2,1,1) | 3.11 |
 | sarung (sarong) | \[-28, +0\] | two-level | stochastic + none | 2.09 |
 | sate (satay) | \[+0, +3\] | constant | stochastic + SARMA(2,0,1) | 1.87 |
 | opor ayam (chicken curry) | \[-28, +14\] | constant | stochastic + none | 5.32 |
-| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | none + SARMA(2,1,1) | 9.70 |
+| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | none + SARMA(2,1,1) | 9.85 |
 
 The window is given in days relative to the holiday: `[-28, +0]` covers
 the last four weeks of Ramadan and Eid itself. The ratio is the factor
 by which the holiday multiplies the usual level of a month that contains
 the whole window; for an effect that differs between occurrences it is
 the effect of the latest one. The ratios range from 1.9 (sate (satay))
-to 9.7 (lebaran (Eid al-Fitr)). For Eid al-Fitr the windows start two to
+to 9.8 (lebaran (Eid al-Fitr)). For Eid al-Fitr the windows start two to
 four weeks before the holiday: people search for what they need during
 Ramadan.
 
@@ -139,9 +139,9 @@ knitr::kable(wide, digits = 2, row.names = FALSE,
 
 | Keyword | All: lunarcast | Holiday: lunarcast | All: classical m6 | Holiday: classical m6 | All: seasonal ARIMA | Holiday: seasonal ARIMA |
 |:---|---:|---:|---:|---:|---:|---:|
-| kurma (dates) | 12.34 | 30.84 | 12.32 | 28.85 | 12.97 | 33.56 |
+| kurma (dates) | 11.50 | 28.38 | 12.32 | 28.85 | 12.97 | 33.56 |
 | peci (cap) | 8.17 | 17.37 | 6.56 | 12.95 | 6.42 | 10.88 |
-| ketupat (rice cake) | 5.59 | 3.34 | 6.08 | 9.72 | 10.90 | 9.95 |
+| ketupat (rice cake) | 10.53 | 18.00 | 6.08 | 9.72 | 10.90 | 9.95 |
 | sarung (sarong) | 4.24 | 4.76 | 7.53 | 11.08 | 7.90 | 16.09 |
 | sate (satay) | 5.81 | 12.11 | 4.12 | 4.54 | 7.45 | 12.59 |
 | opor ayam (chicken curry) | 3.57 | 5.63 | 5.37 | 13.52 | 7.69 | 15.52 |
@@ -154,12 +154,11 @@ best_hol <- tapply(seq_len(nrow(res)), res$keyword, function(i) res$model[i][whi
 ```
 
 lunarcast has the smallest error over all months for 3 of the seven
-keywords (ketupat (rice cake), opor ayam (chicken curry), sarung
-(sarong)) and the smallest error in the holiday months for 4 (ketupat
-(rice cake), lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
-(sarong)). For the other keywords the classical or the seasonal ARIMA
-model forecast better in this period. Two Eids are a small test, so
-these numbers vary from period to period; the [rolling-origin evaluation
-of
+keywords (kurma (dates), opor ayam (chicken curry), sarung (sarong)) and
+the smallest error in the holiday months for 4 (kurma (dates), lebaran
+(Eid al-Fitr), opor ayam (chicken curry), sarung (sarong)). For the
+other keywords the classical or the seasonal ARIMA model forecast better
+in this period. Two Eids are a small test, so these numbers vary from
+period to period; the [rolling-origin evaluation of
 sapi](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.md)
 over fourteen years is a more reliable comparison.

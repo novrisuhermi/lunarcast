@@ -196,14 +196,14 @@ structures is used for all six.</p>
 <span><span class="co">#&gt;  m6_dummy   stoch. stoch.  (1,1,1)(1,0,2)[12] 1647.5             18.90 (2.06)            </span></span>
 <span><span class="co">#&gt;  m1_leadlag det.   dummy   (5,0,2)            1755.0 2.80 (1.65) 29.39 (1.75) 6.44 (1.83)</span></span>
 <span><span class="co">#&gt;  m2_leadlag det.   Fourier (5,0,2)            1768.7 3.24 (1.60) 30.51 (1.64) 7.67 (1.67)</span></span>
-<span><span class="co">#&gt;  m3_leadlag stoch. dummy   (5,1,2)            1734.8 2.39 (1.67) 28.15 (1.68) 3.98 (1.78)</span></span>
+<span><span class="co">#&gt;  m3_leadlag stoch. dummy   (5,1,2)            1734.8 2.39 (1.67) 28.16 (1.68) 3.98 (1.78)</span></span>
 <span><span class="co">#&gt;  m4_leadlag stoch. Fourier (5,1,2)            1732.6 2.39 (1.68) 28.15 (1.68) 3.98 (1.78)</span></span>
 <span><span class="co">#&gt;  m5_leadlag det.   stoch.  (1,0,2)(2,0,0)[12] 1649.4 5.39 (1.88) 20.52 (2.01) 4.67 (1.85)</span></span>
 <span><span class="co">#&gt;  m6_leadlag stoch. stoch.  (2,1,2)(0,0,2)[12] 1640.9 7.10 (1.95) 21.51 (1.97) 3.91 (1.80)</span></span>
-<span><span class="co">#&gt;  m1_window  det.   dummy   (5,0,4)            1738.4 7.81 (2.38) 26.07 (2.21)            </span></span>
+<span><span class="co">#&gt;  m1_window  det.   dummy   (4,0,3)            1711.8 5.61 (2.41) 25.59 (2.27)            </span></span>
 <span><span class="co">#&gt;  m2_window  det.   Fourier (4,0,3)            1709.4 5.60 (2.41) 25.60 (2.27)            </span></span>
 <span><span class="co">#&gt;  m3_window  stoch. dummy   (3,1,3)            1701.6 5.62 (2.41) 25.58 (2.27)            </span></span>
-<span><span class="co">#&gt;  m4_window  stoch. Fourier (3,1,3)            1699.3 5.62 (2.41) 25.57 (2.27)            </span></span>
+<span><span class="co">#&gt;  m4_window  stoch. Fourier (3,1,3)            1699.3 5.61 (2.41) 25.59 (2.27)            </span></span>
 <span><span class="co">#&gt;  m5_window  det.   stoch.  (1,0,1)(2,0,0)[12] 1598.6 7.32 (2.33) 21.10 (1.64)            </span></span>
 <span><span class="co">#&gt;  m6_window  stoch. stoch.  (2,1,2)(2,0,0)[12] 1593.2 6.46 (2.31) 21.83 (1.68)            </span></span>
 <span><span class="co">#&gt; Windows: before [-14, -1] days, holiday [0, +3] days </span></span>
@@ -217,10 +217,10 @@ structures is used for all six.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">aicc_w</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"model"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"w ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">14</span>, <span class="fl">21</span>, <span class="fl">28</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">aicc_w</span></span>
 <span><span class="co">#&gt;    model    w = 7   w = 14   w = 21   w = 28</span></span>
-<span><span class="co">#&gt; 1     m1 1711.955 1738.359 1713.539 1740.679</span></span>
+<span><span class="co">#&gt; 1     m1 1711.970 1711.780 1713.540 1740.679</span></span>
 <span><span class="co">#&gt; 5     m2 1746.501 1709.425 1711.181 1712.199</span></span>
-<span><span class="co">#&gt; 9     m3 1701.799 1701.624 1703.392 1704.419</span></span>
-<span><span class="co">#&gt; 13    m4 1699.512 1699.326 1701.089 1702.117</span></span>
+<span><span class="co">#&gt; 9     m3 1701.816 1701.624 1705.233 1704.420</span></span>
+<span><span class="co">#&gt; 13    m4 1699.495 1699.327 1701.089 1702.116</span></span>
 <span><span class="co">#&gt; 17    m5 1602.238 1598.647 1598.365 1599.603</span></span>
 <span><span class="co">#&gt; 21    m6 1598.094 1593.170 1594.908 1596.227</span></span></code></pre></div>
 <p>Most structures prefer <span class="math inline">w = 14</span> days,
@@ -247,7 +247,7 @@ to m4.</p>
 <span><span class="co">#&gt;          stochastic + none 6.50 1.05</span></span>
 <span><span class="co">#&gt;         stochastic + dummy 6.59 1.17</span></span>
 <span><span class="co">#&gt;  stochastic + fourier(K=2) 6.67 1.27</span></span>
-<span><span class="co">#&gt;  stochastic + SARMA(2,0,0) 7.58 1.98</span></span>
+<span><span class="co">#&gt;  stochastic + SARMA(2,0,0) 7.63 2.00</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; adha: two-level effect, window [-3, +7] days, level 2 = ses (CV-RMSE 0.15)</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
@@ -295,15 +295,15 @@ to m4.</p>
 <span><span class="co">#&gt; 18  m6_window 3.14 2.64 10.46 10.59</span></span>
 <span><span class="co">#&gt; 5    m5_dummy 3.55 2.68 12.70 11.49</span></span>
 <span><span class="co">#&gt; 11 m5_leadlag 3.85 3.07 14.40 12.98</span></span>
-<span><span class="co">#&gt; 16  m4_window 3.90 3.28 14.89 13.67</span></span>
+<span><span class="co">#&gt; 16  m4_window 3.90 3.27 14.88 13.66</span></span>
 <span><span class="co">#&gt; 15  m3_window 3.91 3.29 14.92 13.69</span></span>
 <span><span class="co">#&gt; 10 m4_leadlag 4.36 3.48 15.94 14.27</span></span>
 <span><span class="co">#&gt; 17  m5_window 4.39 3.69 16.64 14.94</span></span>
-<span><span class="co">#&gt; 9  m3_leadlag 4.40 3.48 15.92 14.21</span></span>
+<span><span class="co">#&gt; 9  m3_leadlag 4.40 3.48 15.91 14.20</span></span>
 <span><span class="co">#&gt; 3    m3_dummy 4.67 3.57 17.25 15.19</span></span>
 <span><span class="co">#&gt; 4    m4_dummy 4.67 3.58 17.34 15.29</span></span>
 <span><span class="co">#&gt; 14  m2_window 4.99 4.02 19.14 16.60</span></span>
-<span><span class="co">#&gt; 13  m1_window 5.79 4.77 22.74 19.53</span></span>
+<span><span class="co">#&gt; 13  m1_window 5.01 4.04 19.19 16.63</span></span>
 <span><span class="co">#&gt; 1    m1_dummy 6.13 4.54 22.07 18.25</span></span>
 <span><span class="co">#&gt; 2    m2_dummy 6.64 4.95 23.91 19.48</span></span>
 <span><span class="co">#&gt; 8  m2_leadlag 6.91 5.34 25.34 20.95</span></span>

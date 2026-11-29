@@ -31,11 +31,11 @@ fit
 #> lunarcast: Regression with ARIMA(0,1,4)(2,1,1)[12] errors | AICc = -467.1 
 #> Structure (cv, 1se): stochastic + SARMA(2,1,1), d = 1
 #> Cross-validated RMSE of the candidate structures:
-#>                  structure  RMSE   SE
-#>  stochastic + SARMA(2,1,1)  6.29 0.75
-#>         stochastic + dummy  7.26 1.10
-#>  stochastic + fourier(K=5)  7.55 1.27
-#>          stochastic + none 11.44 1.10
+#>                  structure  RMSE    SE
+#>  stochastic + SARMA(2,1,1)  6.09 0.819
+#>         stochastic + dummy  7.26 1.096
+#>  stochastic + fourier(K=5)  7.56 1.257
+#>          stochastic + none 11.44 1.103
 #> 
 #> diwali: constant effect, window [-3, +7] days
 #>    alpha      se ratio
