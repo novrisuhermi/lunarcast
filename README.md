@@ -207,8 +207,8 @@ lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcas
 | Classical m1 (deterministic trend, dummies), month dummy | 10.42 | 27.12 |
 | Classical m6 (stochastic trend and seasonality), month dummy | 7.95 | 20.25 |
 | Classical m6, proportional windows | 7.30 | 19.66 |
-| lunarcast, structure chosen by AICc | 5.73 | 12.28 |
-| **lunarcast (default)** | 4.94 | 8.30 |
+| lunarcast, structure chosen by AICc | 5.68 | 12.00 |
+| **lunarcast (default)** | 4.93 | 8.54 |
 
 These results come from a single series; they show what the method can
 do, not a general ranking.

@@ -54,6 +54,10 @@
 * The comparison with the classical model moved from a vignette to an
   article on the package website, because it takes several minutes to run.
   The other vignettes use fixed specifications and build in seconds.
+* The stored rolling-origin forecasts of the lunarcast models were
+  recomputed with this version. Over the test years 2012 to 2025 the RMSE of
+  the default model is 4.93 (4.94 with version 0.2.0) and 8.54 in holiday
+  months (8.30).
 # lunarcast 0.2.0
 
 ## Proportional windows and lead-lag dummies

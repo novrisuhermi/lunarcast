@@ -119,7 +119,9 @@ every year.
 167 months) are used. With proportional windows, the length of the window
 before the holiday is chosen again by AICc at every origin. Running it for all
 models takes about an hour and a half, so the forecasts for `sapi` are stored
-in the package (they were computed with version 0.2.0).
+in the package. The forecasts of the lunarcast models were computed with
+version 0.3.0; those of the classical models, whose code has not changed, date
+from version 0.2.0.
 
 ```{r rolling-read}
 r <- read.csv(system.file("extdata", "rolling_sapi.csv", package = "lunarcast"))
