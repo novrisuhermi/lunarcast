@@ -57,7 +57,7 @@ rolling_origin <- function(y, dates, models, first = start(y)[1] + 8) {
   r
 }
 
-#' Summarise a rolling-origin evaluation
+#' Summarize a rolling-origin evaluation
 #'
 #' @param r Output of [rolling_origin()] (columns `year`, `model`, `actual`,
 #'   `pred`, `holiday`, `moving`).

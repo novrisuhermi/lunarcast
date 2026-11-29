@@ -2,7 +2,7 @@
 % Please edit documentation in R/holidays.R
 \name{easter_dates}
 \alias{easter_dates}
-\title{Dates of Easter and related moveable feasts}
+\title{Dates of Easter and related movable feasts}
 \usage{
 easter_dates(years, offset = 0, type = c("western", "orthodox"))
 }

@@ -126,7 +126,7 @@
     gap <- stats::median(as.numeric(diff(d)))
     if (as.numeric(min(d) - t0) > gap)
       warning(sprintf(paste("The dates of '%s' start on %s, after the start of",
-                            "the series (%s); earlier occurrences are not modelled."),
+                            "the series (%s); earlier occurrences are not modeled."),
                       nm, format(min(d)), format(t0)), call. = FALSE)
     if (as.numeric(t1 - max(d)) > gap)
       warning(sprintf(paste("The dates of '%s' end on %s, before the end of the",

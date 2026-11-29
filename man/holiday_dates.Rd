@@ -28,7 +28,7 @@ Dates of holidays whose Gregorian date moves from year to year: Islamic,
 Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian holidays, with the
 status and the source of every date. \code{\link[=holiday_catalog]{holiday_catalog()}} lists the
 holidays, the years covered and where they are observed. For a holiday that
-is not in the catalogue, or dates observed in another country, pass your
+is not in the catalog, or dates observed in another country, pass your
 own vector of dates to \code{\link[=lunarcast]{lunarcast()}}.
 }
 \details{

@@ -21,7 +21,7 @@
 }
 
 # Forward selection on the regARIMA residuals: candidates are the largest
-# robustly standardised residuals outside two-level holiday periods; the best
+# robustly standardized residuals outside two-level holiday periods; the best
 # candidate (AICc) is kept while its |t-statistic| exceeds cval.
 .detect_outliers <- function(z, X, ord, const, protect, cval = 3.5,
                              types = c("AO", "LS", "TC"), max_out = 5) {

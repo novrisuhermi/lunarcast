@@ -23,7 +23,7 @@
 #'     holiday and the three following days, the tasyrik days of Eid
 #'     al-Adha).}
 #' }
-#' [lunarcast()] generalises the window design: its window is chosen
+#' [lunarcast()] generalizes the window design: its window is chosen
 #' automatically and its effect may change from one occurrence to the next.
 #'
 #' @details The trend and the seasonal component combine into six

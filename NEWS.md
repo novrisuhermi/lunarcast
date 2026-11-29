@@ -4,7 +4,7 @@
   tries the moving holidays of `country`, or one holiday of each calendar if
   no country is given, and keeps those that lower the AICc by at least
   `detect`.
-* Weekly, daily, hourly and other regular series can be modelled. Give them
+* Weekly, daily, hourly and other regular series can be modeled. Give them
   as a tsibble or as a data frame with a date or time column.
 * `holiday_dates()` covers Islamic, Chinese, Korean, Vietnamese, Hindu,
   Hebrew and Christian holidays. New `holiday_catalog()` and

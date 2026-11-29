@@ -2,7 +2,7 @@
 % Please edit documentation in R/holidays.R
 \name{holiday_catalog}
 \alias{holiday_catalog}
-\title{Catalogue of the available moving holidays}
+\title{Catalog of the available moving holidays}
 \usage{
 holiday_catalog()
 }

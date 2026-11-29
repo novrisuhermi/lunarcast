@@ -4,11 +4,12 @@ This is a new submission.
 
 ## Test environments
 
-* local: Ubuntu 24.04, R 4.5.3 (`R CMD check --as-cran`)
-* GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel,
-  release and oldrel-1)
-* TODO before submission: add the results of win-builder (R-devel) and of the
-  macOS builder, then delete this line
+* local: Ubuntu 24.04, R 4.5.3
+* GitHub Actions, `R CMD check --as-cran` with the remote incoming checks:
+  macOS (R 4.6.2), Windows (R 4.6.2 and R-devel 2026-11-17 r90926), Ubuntu
+  (R 4.5.3 and R-devel 2026-11-28 r91005)
+* TODO before submission: add the win-builder (R-devel) result, then delete
+  this line
 
 ## R CMD check results
 

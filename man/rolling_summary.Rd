@@ -2,7 +2,7 @@
 % Please edit documentation in R/evaluate.R
 \name{rolling_summary}
 \alias{rolling_summary}
-\title{Summarise a rolling-origin evaluation}
+\title{Summarize a rolling-origin evaluation}
 \usage{
 rolling_summary(r)
 }
@@ -16,7 +16,7 @@ months, moving years, other (stable) years, and the mean and the median
 of the yearly RMSEs.
 }
 \description{
-Summarise a rolling-origin evaluation
+Summarize a rolling-origin evaluation
 }
 \examples{
 hol <- holiday_dates("idul_adha")

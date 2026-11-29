@@ -83,7 +83,7 @@ is the share of the \eqn{w} days before the holiday and
 holiday and the three following days, the tasyrik days of Eid
 al-Adha).}
 }
-\code{\link[=lunarcast]{lunarcast()}} generalises the window design: its window is chosen
+\code{\link[=lunarcast]{lunarcast()}} generalizes the window design: its window is chosen
 automatically and its effect may change from one occurrence to the next.
 }
 \details{

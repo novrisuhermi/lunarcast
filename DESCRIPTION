@@ -35,7 +35,7 @@ BugReports: https://github.com/novrisuhermi/lunarcast/issues
 Encoding: UTF-8
 Language: en-US
 LazyData: true
-Depends: R (>= 4.1.0)
+Depends: R (>= 4.2.0)
 Imports: forecast, generics, ggplot2 (>= 3.4.0), graphics, grDevices, stats,
     utils
 Suggests: knitr, rmarkdown, seasonal, testthat (>= 3.0.0), tsibble

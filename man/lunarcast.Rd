@@ -153,8 +153,8 @@ of Suhartono, Lee and Prastyo (2015). See
 With \code{share = "level"} the model is nonlinear in the effects, because the
 mapped shares \eqn{\tilde w} depend on \eqn{\alpha}. It is estimated by
 Gauss-Newton iterations: the calendar component
-\eqn{g(\alpha, w) = \log\{1 + (e^{\alpha} - 1) w\}} is linearised around the
-current effects, the linearised model is fitted as a regression with ARIMA
+\eqn{g(\alpha, w) = \log\{1 + (e^{\alpha} - 1) w\}} is linearized around the
+current effects, the linearized model is fitted as a regression with ARIMA
 errors, and the steps are repeated until the effects no longer change. The
 estimates are therefore maximum likelihood estimates of the model above,
 and their standard errors take the mapping into account. An occurrence at

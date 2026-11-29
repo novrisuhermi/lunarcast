@@ -37,7 +37,7 @@
                   "Orthodox Christian countries"),
   stringsAsFactors = FALSE)
 
-#' Catalogue of the available moving holidays
+#' Catalog of the available moving holidays
 #'
 #' Lists the holidays whose dates [holiday_dates()] provides: their calendar,
 #' where they are observed, the years covered and the sources of the dates.
@@ -78,7 +78,7 @@ holiday_catalog <- function() {
 #' Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian holidays, with the
 #' status and the source of every date. [holiday_catalog()] lists the
 #' holidays, the years covered and where they are observed. For a holiday that
-#' is not in the catalogue, or dates observed in another country, pass your
+#' is not in the catalog, or dates observed in another country, pass your
 #' own vector of dates to [lunarcast()].
 #'
 #' @details
@@ -184,7 +184,7 @@ holiday_dates <- function(holiday, years = NULL, details = FALSE) {
   if (isTRUE(details)) tab else tab$date
 }
 
-#' Dates of Easter and related moveable feasts
+#' Dates of Easter and related movable feasts
 #'
 #' Easter Sunday in the Gregorian calendar, computed with the anonymous
 #' Gregorian algorithm (Meeus/Jones/Butcher), or Orthodox Easter, computed
