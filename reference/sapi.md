@@ -26,5 +26,5 @@ same query can differ slightly.
 ## Examples
 
 ``` r
-plot(sapi)
+autoplot(sapi)
 ```

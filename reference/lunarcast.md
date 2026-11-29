@@ -176,7 +176,9 @@ selected windows (`window`), effect types (`effect`) and structure
 [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)),
 the level-2 rules (`level2`) and the cross-validation table (`cv`).
 Methods: [`print()`](https://rdrr.io/r/base/print.html),
-[`plot()`](https://rdrr.io/r/graphics/plot.default.html),
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) (the same
+figure as
+[`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)),
 [fitted()](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md),
 [residuals()](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
 and
