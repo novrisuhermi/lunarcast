@@ -16,3 +16,7 @@ holdout <- function(y, hol, n_test, hwin = c(0, 0)) {
              holiday = vapply(fc, function(f) rmse((te - f)[hm]), numeric(1)),
              row.names = NULL)
 }
+
+# name of a model in a sentence
+model_name <- function(m) c("lunarcast" = "lunarcast", "classical m6" = "the classical model m6",
+                            "seasonal ARIMA" = "the seasonal ARIMA model")[[m]]

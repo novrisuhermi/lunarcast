@@ -86,11 +86,11 @@ best <- function(s, col) {
 }
 ```
 
-The results are mixed. Over all months the smallest error is that of the
-`r best("exports", "all")` for exports and of the `r best("imports", "all")`
-for imports; in the New Year months it is that of the
-`r best("exports", "holiday")` for exports and of the
-`r best("imports", "holiday")` for imports. With two New Years in the test
+The results are mixed. Over all months the smallest error is that of
+`r model_name(best("exports", "all"))` for exports and of
+`r model_name(best("imports", "all"))` for imports; in the New Year months it
+is that of `r model_name(best("exports", "holiday"))` for exports and of
+`r model_name(best("imports", "holiday"))` for imports. With two New Years in the test
 period such comparisons are noisy. The classical model is fitted on the
 original scale and the other two on the log scale; for series with a strong
 trend it is worth comparing both, for example with `lambda = NULL` (additive

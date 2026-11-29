@@ -58,8 +58,13 @@ knitr::kable(res, digits = 2, col.names = c("Model", "RMSE, all months",
                                             "RMSE, holiday months"))
 ```
 
-Here the `r res$model[which.min(res$all)]` has the smallest error over all
-months and the `r res$model[which.min(res$holiday)]` in the Diwali months.
+```{r best, include = FALSE}
+b_all <- res$model[which.min(res$all)]
+b_hol <- res$model[which.min(res$holiday)]
+```
+
+Here `r model_name(b_all)` has the smallest error over all months
+`r if (b_all == b_hol) "and also in the Diwali months" else paste("and", model_name(b_hol), "in the Diwali months")`.
 The series is short (less than eight years before the test period) and the
 Diwali effect is small, so the gain from modelling the holiday is probably
 smaller than the cost of choosing a richer model from few data. lunarcast is most

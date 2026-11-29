@@ -77,8 +77,8 @@ table(`Indonesia minus Umm al-Qura (days)` = as.numeric(fitri_id - fitri_uq))
 
 The dates agree in `r sum(fitri_id == fitri_uq)` of the `r length(fitri_id)`
 years from 2004 to 2026; in the other years Eid al-Fitr in Indonesia fell
-`r paste(sort(unique(abs(as.numeric(fitri_id - fitri_uq)[fitri_id != fitri_uq]))), collapse = " or ")`
-day(s) later. For an Indonesian series the official Indonesian dates are the
+`r if (all(abs(as.numeric(fitri_id - fitri_uq)) <= 1)) "one day" else "one or two days"`
+later. For an Indonesian series the official Indonesian dates are the
 right choice.
 
 The Chinese, Korean and Vietnamese calendars use the same rules but the time
