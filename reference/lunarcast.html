@@ -334,9 +334,9 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-out co"><span class="r-pr">#&gt;</span>   adha              two-level window [-3, +7] days; effects x2.31 to x3.68, next x2.54</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Model: Regression with ARIMA(1,1,1) errors, AICc = -227.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Errors: ARIMA(1,1,1) (regression with ARIMA errors), AICc = -227.3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha (level 2 rule: wmean):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       event alpha     se ratio</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2012-10-26 0.869 0.1084  2.38</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2013-10-15 0.923 0.0894  2.52</span>
@@ -382,16 +382,16 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-out co"><span class="r-pr">#&gt;</span>   fitri             constant  window [-28, +3] days; effect x1.17 (+17%); AICc gain 23.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cross-validated RMSE of the candidate structures:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                structure RMSE    SE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic trend + seasonal ARMA(2,0,0) 4.53 1.029</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         stochastic trend + Fourier (K=4) 5.02 0.801</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      stochastic trend + seasonal dummies 5.04 0.778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        stochastic trend + no seasonality 5.56 0.811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                       structure RMSE    SE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        stochastic trend + seasonal ARIMA(2,0,0) 4.53 1.029</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic trend + Fourier terms (4 harmonics) 5.02 0.801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             stochastic trend + seasonal dummies 5.04 0.778</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               stochastic trend + no seasonality 5.56 0.811</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha (level 2 rule: wmean):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       event  alpha     se ratio</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2004-02-01 -0.228 0.1923 0.796</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2005-01-21  0.139 0.1118 1.149</span>

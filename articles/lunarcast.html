@@ -190,9 +190,9 @@ takes seconds:</p>
 <span><span class="co">#&gt;   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Effect of every occurrence of idul_adha (level 2 rule: wmean):</span></span>
+<span><span class="co">#&gt; Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.242 0.1925 0.785</span></span>
 <span><span class="co">#&gt;  2005-01-21  0.132 0.1112 1.141</span></span>
@@ -242,9 +242,9 @@ which gives the same model in a few seconds:</p>
 <span><span class="co">#&gt;   fitri             constant  window [-28, +3] days; effect x1.17 (+17%)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(5,1,1) errors, AICc = -281.2</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Effect of every occurrence of adha (level 2 rule: wmean):</span></span>
+<span><span class="co">#&gt; Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.228 0.1923 0.796</span></span>
 <span><span class="co">#&gt;  2005-01-21  0.139 0.1118 1.149</span></span>
@@ -440,8 +440,8 @@ ARIMA errors:</p>
 <code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"sarima"</span><span class="op">)</span></span>
 <span><span class="va">classic</span></span>
 <span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA </span></span>
-<span><span class="co">#&gt; Calendar design: holiday-month dummy </span></span>
-<span><span class="co">#&gt; Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 </span></span>
+<span><span class="co">#&gt; Holiday design: holiday-month dummy </span></span>
+<span><span class="co">#&gt; Errors: ARIMA(1,1,1)(1,0,2)[12] (regression with ARIMA errors), AICc = 1708.9</span></span>
 <span><span class="co">#&gt; Holiday effects (same every year, original scale):</span></span>
 <span><span class="co">#&gt;     term estimate   se</span></span>
 <span><span class="co">#&gt;  holiday    18.92 2.01</span></span></code></pre></div>
@@ -456,8 +456,8 @@ default the number of days before the holiday is chosen by AICc):</p>
 <span>               design <span class="op">=</span> <span class="st">"window"</span>,</span>
 <span>               window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA </span></span>
-<span><span class="co">#&gt; Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days </span></span>
-<span><span class="co">#&gt; Regression with ARIMA(2,1,2)(2,0,0)[12] errors | AICc = 1654 </span></span>
+<span><span class="co">#&gt; Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days </span></span>
+<span><span class="co">#&gt; Errors: ARIMA(2,1,2)(2,0,0)[12] (regression with ARIMA errors), AICc = 1654</span></span>
 <span><span class="co">#&gt; Holiday effects (same every year, original scale):</span></span>
 <span><span class="co">#&gt;     term estimate    se</span></span>
 <span><span class="co">#&gt;   before    5.895 2.185</span></span>
@@ -485,11 +485,9 @@ broom package does for other models:</p>
 <span><span class="co">#&gt; 4  ar4     arima    &lt;NA&gt;  &lt;NA&gt;  0.15139589 0.07826335   1.9344418</span></span>
 <span><span class="co">#&gt; 5  ar5     arima    &lt;NA&gt;  &lt;NA&gt; -0.17917941 0.07406541  -2.4192050</span></span>
 <span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75513411 0.06800839 -11.1035435</span></span>
-<span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"model"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   nobs      AICc                               model</span></span>
-<span><span class="co">#&gt; 1  263 -281.2127 Regression with ARIMA(5,1,1) errors</span></span>
-<span><span class="co">#&gt;                           structure</span></span>
-<span><span class="co">#&gt; 1 stochastic trend + no seasonality</span></span>
+<span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"errors"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   nobs      AICc       errors                         structure</span></span>
+<span><span class="co">#&gt; 1  263 -281.2127 ARIMA(5,1,1) stochastic trend + no seasonality</span></span>
 <span><span class="va">aug</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">aug</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         date .observed  .fitted      .resid       .innov</span></span>

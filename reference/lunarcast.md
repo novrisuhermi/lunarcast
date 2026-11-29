@@ -290,9 +290,9 @@ fit
 #>   adha              two-level window [-3, +7] days; effects x2.31 to x3.68, next x2.54
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
-#> Model: Regression with ARIMA(1,1,1) errors, AICc = -227.3
+#> Errors: ARIMA(1,1,1) (regression with ARIMA errors), AICc = -227.3
 #> 
-#> Effect of every occurrence of adha (level 2 rule: wmean):
+#> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event alpha     se ratio
 #>  2012-10-26 0.869 0.1084  2.38
 #>  2013-10-15 0.923 0.0894  2.52
@@ -338,16 +338,16 @@ auto
 #>   fitri             constant  window [-28, +3] days; effect x1.17 (+17%); AICc gain 23.0
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.2
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure RMSE    SE
-#>  stochastic trend + seasonal ARMA(2,0,0) 4.53 1.029
-#>         stochastic trend + Fourier (K=4) 5.02 0.801
-#>      stochastic trend + seasonal dummies 5.04 0.778
-#>        stochastic trend + no seasonality 5.56 0.811
+#>                                       structure RMSE    SE
+#>        stochastic trend + seasonal ARIMA(2,0,0) 4.53 1.029
+#>  stochastic trend + Fourier terms (4 harmonics) 5.02 0.801
+#>             stochastic trend + seasonal dummies 5.04 0.778
+#>               stochastic trend + no seasonality 5.56 0.811
 #> 
-#> Effect of every occurrence of adha (level 2 rule: wmean):
+#> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.228 0.1923 0.796
 #>  2005-01-21  0.139 0.1118 1.149

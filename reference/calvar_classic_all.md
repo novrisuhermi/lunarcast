@@ -12,7 +12,7 @@ designs.
 calvar_classic_all(
   y,
   dates,
-  K = frequency(y)/2 - 1,
+  K = "auto",
   lambda = NULL,
   design = "month",
   window = list(before = "auto", holiday = c(0, 3)),
@@ -35,8 +35,9 @@ calvar_classic_all(
 
 - K:
 
-  Number of Fourier pairs for `season = "fourier"` (default 5 for
-  monthly data).
+  Number of Fourier harmonics (pairs of sine and cosine terms) for
+  `season = "fourier"`, from 1 to \\s/2 - 1\\ for a series with \\s\\
+  periods per year; `"auto"` (default) chooses it by AICc.
 
 - lambda:
 
@@ -88,16 +89,16 @@ set
 #> 6 classical calendar variation models; holiday-month dummy
 #>  model              trend      season         ARIMA              AICc  
 #>  linear_dummies     linear     dummies        (3,0,1)            1851.4
-#>  linear_fourier     linear     Fourier        (3,0,1)            1849.3
+#>  linear_fourier     linear     Fourier        (3,0,1)            1836.4
 #>  stochastic_dummies stochastic dummies        (2,1,2)            1843.1
-#>  stochastic_fourier stochastic Fourier        (2,1,2)            1841.0
+#>  stochastic_fourier stochastic Fourier        (2,1,2)            1822.4
 #>  linear_sarima      linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1718.2
 #>  stochastic_sarima  stochastic seasonal ARIMA (1,1,1)(1,0,2)[12] 1708.9
 #>  holiday     
 #>  29.78 (1.72)
-#>  29.77 (1.72)
+#>  29.68 (1.72)
 #>  29.78 (1.72)
-#>  29.77 (1.73)
+#>  29.05 (1.75)
 #>  17.61 (1.91)
 #>  18.92 (2.01)
 #> Holiday effects: estimate (s.e.); with proportional windows they are effects of a full window.

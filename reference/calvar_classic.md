@@ -40,7 +40,7 @@ calvar_classic(
   dates,
   trend = c("linear", "stochastic"),
   season = c("dummies", "fourier", "sarima"),
-  K = frequency(y)/2 - 1,
+  K = "auto",
   lambda = NULL,
   design = c("month", "leadlag", "window"),
   window = list(before = "auto", holiday = c(0, 3)),
@@ -73,8 +73,9 @@ calvar_classic(
 
 - K:
 
-  Number of Fourier pairs for `season = "fourier"` (default 5 for
-  monthly data).
+  Number of Fourier harmonics (pairs of sine and cosine terms) for
+  `season = "fourier"`, from 1 to \\s/2 - 1\\ for a series with \\s\\
+  periods per year; `"auto"` (default) chooses it by AICc.
 
 - lambda:
 
@@ -191,8 +192,8 @@ y   <- window(sapi, start = c(2012, 1))
 m <- calvar_classic(y, hol, trend = "stochastic", season = "dummies")
 m
 #> Classical calendar variation model: stochastic trend + seasonal dummies 
-#> Calendar design: holiday-month dummy 
-#> Regression with ARIMA(0,1,2) errors | AICc = 1119 
+#> Holiday design: holiday-month dummy 
+#> Errors: ARIMA(0,1,2) (regression with ARIMA errors), AICc = 1119
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
 #>  holiday     43.3 1.848
@@ -214,8 +215,8 @@ forecast(m, h = 12)
 # lead-lag dummies and proportional windows (14 days before, holiday + 3)
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 #> Classical calendar variation model: stochastic trend + seasonal dummies 
-#> Calendar design: lead and lag dummies (period before, of and after the holiday) 
-#> Regression with ARIMA(2,1,1) errors | AICc = 1825.3 
+#> Holiday design: lead and lag dummies (period before, of and after the holiday) 
+#> Errors: ARIMA(2,1,1) (regression with ARIMA errors), AICc = 1825.3
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
 #>   before    3.273 1.551
@@ -224,8 +225,8 @@ calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
 #> Classical calendar variation model: stochastic trend + seasonal dummies 
-#> Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
-#> Regression with ARIMA(3,1,3) errors | AICc = 1767.8 
+#> Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
+#> Errors: ARIMA(3,1,3) (regression with ARIMA errors), AICc = 1767.8
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
 #>   before    5.338 2.296

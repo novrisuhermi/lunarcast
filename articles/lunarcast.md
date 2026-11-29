@@ -134,9 +134,9 @@ found
 #>   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4
 #> 
-#> Effect of every occurrence of idul_adha (level 2 rule: wmean):
+#> Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.242 0.1925 0.785
 #>  2005-01-21  0.132 0.1112 1.141
@@ -191,9 +191,9 @@ fit
 #>   fitri             constant  window [-28, +3] days; effect x1.17 (+17%)
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by the user)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.2
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2
 #> 
-#> Effect of every occurrence of adha (level 2 rule: wmean):
+#> Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.228 0.1923 0.796
 #>  2005-01-21  0.139 0.1118 1.149
@@ -340,8 +340,8 @@ ARIMA errors:
 classic <- calvar_classic(sapi, adha, trend = "stochastic", season = "sarima")
 classic
 #> Classical calendar variation model: stochastic trend + seasonal ARIMA 
-#> Calendar design: holiday-month dummy 
-#> Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 
+#> Holiday design: holiday-month dummy 
+#> Errors: ARIMA(1,1,1)(1,0,2)[12] (regression with ARIMA errors), AICc = 1708.9
 #> Holiday effects (same every year, original scale):
 #>     term estimate   se
 #>  holiday    18.92 2.01
@@ -360,8 +360,8 @@ calvar_classic(sapi, adha, trend = "stochastic", season = "stochastic",
                design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
 #> Classical calendar variation model: stochastic trend + seasonal ARIMA 
-#> Calendar design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
-#> Regression with ARIMA(2,1,2)(2,0,0)[12] errors | AICc = 1654 
+#> Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days 
+#> Errors: ARIMA(2,1,2)(2,0,0)[12] (regression with ARIMA errors), AICc = 1654
 #> Holiday effects (same every year, original scale):
 #>     term estimate    se
 #>   before    5.895 2.185
@@ -397,11 +397,9 @@ head(tidy(fit))
 #> 4  ar4     arima    <NA>  <NA>  0.15139589 0.07826335   1.9344418
 #> 5  ar5     arima    <NA>  <NA> -0.17917941 0.07406541  -2.4192050
 #> 6  ma1     arima    <NA>  <NA> -0.75513411 0.06800839 -11.1035435
-glance(fit)[, c("nobs", "AICc", "model", "structure")]
-#>   nobs      AICc                               model
-#> 1  263 -281.2127 Regression with ARIMA(5,1,1) errors
-#>                           structure
-#> 1 stochastic trend + no seasonality
+glance(fit)[, c("nobs", "AICc", "errors", "structure")]
+#>   nobs      AICc       errors                         structure
+#> 1  263 -281.2127 ARIMA(5,1,1) stochastic trend + no seasonality
 aug <- augment(fit)
 head(aug)
 #>         date .observed  .fitted      .resid       .innov

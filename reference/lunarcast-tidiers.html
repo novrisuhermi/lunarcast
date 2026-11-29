@@ -111,8 +111,8 @@ holiday and, for an effect that differs between occurrences, the date of
 the occurrence), <code>estimate</code>, <code>std.error</code> and <code>statistic</code>. Holiday
 effects are on the transformed scale (log effects when <code>lambda = 0</code>).</p>
 <p><code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>: one row with the number of observations, the innovation
-variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model, the
-trend and seasonal structure and the holidays.</p>
+variance, the log-likelihood, AIC, AICc and BIC, the ARIMA model of the
+errors (<code>errors</code>), the trend and seasonal structure and the holidays.</p>
 <p><code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>: one row per period with the first day of the period
 (<code>date</code>), the observed values (<code>.observed</code>), the fitted values
 (<code>.fitted</code>), the residuals on the original scale (<code>.resid</code>) and the
@@ -134,12 +134,10 @@ innovation residuals on the transformed scale (<code>.innov</code>).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 adha_20141005   holiday    adha 2014-10-05  0.8367569 0.08967380   9.331119</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 adha_20150924   holiday    adha 2015-09-24  1.1021317 0.10083135  10.930446</span>
 <span class="r-in"><span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   nobs     sigma2   logLik       AIC      AICc       BIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                 model                         structure</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Regression with ARIMA(1,1,1) errors stochastic trend + no seasonality</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   holidays lambda</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     adha      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   nobs     sigma2   logLik       AIC      AICc       BIC       errors</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129 ARIMA(1,1,1)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                           structure holidays lambda</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 stochastic trend + no seasonality     adha      0</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date .observed  .fitted        .resid        .innov</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2012-01-01        17 16.95190  4.809643e-02  2.833212e-03</span>

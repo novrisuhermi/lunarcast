@@ -61,8 +61,8 @@ transformed scale (log effects when `lambda = 0`).
 
 [`glance()`](https://generics.r-lib.org/reference/glance.html): one row
 with the number of observations, the innovation variance, the
-log-likelihood, AIC, AICc and BIC, the ARIMA model, the trend and
-seasonal structure and the holidays.
+log-likelihood, AIC, AICc and BIC, the ARIMA model of the errors
+(`errors`), the trend and seasonal structure and the holidays.
 
 [`augment()`](https://generics.r-lib.org/reference/augment.html): one
 row per period with the first day of the period (`date`), the observed
@@ -86,12 +86,10 @@ head(tidy(fit))
 #> 5 adha_20141005   holiday    adha 2014-10-05  0.8367569 0.08967380   9.331119
 #> 6 adha_20150924   holiday    adha 2015-09-24  1.1021317 0.10083135  10.930446
 glance(fit)
-#>   nobs     sigma2   logLik       AIC      AICc       BIC
-#> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129
-#>                                 model                         structure
-#> 1 Regression with ARIMA(1,1,1) errors stochastic trend + no seasonality
-#>   holidays lambda
-#> 1     adha      0
+#>   nobs     sigma2   logLik       AIC      AICc       BIC       errors
+#> 1  167 0.01306746 132.7083 -231.4167 -227.2815 -178.5129 ARIMA(1,1,1)
+#>                           structure holidays lambda
+#> 1 stochastic trend + no seasonality     adha      0
 head(augment(fit))
 #>         date .observed  .fitted        .resid        .innov
 #> 1 2012-01-01        17 16.95190  4.809643e-02  2.833212e-03

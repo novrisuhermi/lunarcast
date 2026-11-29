@@ -63,6 +63,9 @@
 
 ### Classical model
 
+- The number of Fourier harmonics (`K`) is chosen by AICc by default
+  (`K = "auto"`); a fixed number from 1 to s/2 - 1 can still be given.
+
 - The structures and designs have descriptive names instead of m1 to m6
   and D1 to D3: `trend = "linear"` or `"stochastic"`,
   `season = "dummies"`, `"fourier"` or `"sarima"`, `design = "month"`,
@@ -109,7 +112,10 @@
   (two-level), idul_fitri (constant); stochastic trend + no seasonality;
   ARIMA(5,1,1) errors”, and
   [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
-  shows this description below the title.
+  shows this description below the title. Printed models report the
+  error model as “Errors: ARIMA(5,1,1) (regression with ARIMA errors)”,
+  [`glance()`](https://generics.r-lib.org/reference/glance.html) has a
+  column `errors`, and the level-2 rule is described in words.
 - [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
   methods (ggplot2): the effect of every occurrence of a holiday for a
   fitted model, and forecasts with prediction intervals on a date axis

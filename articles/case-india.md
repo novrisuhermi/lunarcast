@@ -34,15 +34,15 @@ fit
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   diwali            constant  window [0, +7] days; effect x0.97 (-3%); AICc gain 24.3
 #> 
-#> Trend and seasonality: stochastic trend + Fourier (K=5) (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(2,1,0) errors, AICc = -520.8
+#> Trend and seasonality: stochastic trend + Fourier terms (5 harmonics) (chosen by cross-validation, one-standard-error rule)
+#> Errors: ARIMA(2,1,0) (regression with ARIMA errors), AICc = -520.8
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure  RMSE    SE
-#>         stochastic trend + Fourier (K=5)  6.37 0.639
-#>      stochastic trend + seasonal dummies  7.32 0.993
-#>  stochastic trend + seasonal ARMA(2,1,1)  7.49 0.980
-#>        stochastic trend + no seasonality 10.68 0.990
+#>                                       structure  RMSE    SE
+#>  stochastic trend + Fourier terms (5 harmonics)  6.37 0.639
+#>             stochastic trend + seasonal dummies  7.32 0.993
+#>        stochastic trend + seasonal ARIMA(2,1,1)  7.49 0.980
+#>               stochastic trend + no seasonality 10.68 0.990
 ```
 
 The window chosen by lunarcast runs from three days before to a week

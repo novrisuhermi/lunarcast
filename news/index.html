@@ -71,7 +71,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="classical-model-0-3-0">Classical model<a class="anchor" aria-label="anchor" href="#classical-model-0-3-0"></a></h3>
-<ul><li>The structures and designs have descriptive names instead of m1 to m6 and D1 to D3: <code>trend = "linear"</code> or <code>"stochastic"</code>, <code>season = "dummies"</code>, <code>"fourier"</code> or <code>"sarima"</code>, <code>design = "month"</code>, <code>"leadlag"</code> or <code>"window"</code> (the earlier names are still accepted). The documentation gives references for every part, and an article section checks the regressors against <code><a href="https://rdrr.io/pkg/seasonal/man/genhol.html" class="external-link">seasonal::genhol()</a></code> and the fit against <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima()</a></code>.</li>
+<ul><li><p>The number of Fourier harmonics (<code>K</code>) is chosen by AICc by default (<code>K = "auto"</code>); a fixed number from 1 to s/2 - 1 can still be given.</p></li>
+<li><p>The structures and designs have descriptive names instead of m1 to m6 and D1 to D3: <code>trend = "linear"</code> or <code>"stochastic"</code>, <code>season = "dummies"</code>, <code>"fourier"</code> or <code>"sarima"</code>, <code>design = "month"</code>, <code>"leadlag"</code> or <code>"window"</code> (the earlier names are still accepted). The documentation gives references for every part, and an article section checks the regressors against <code><a href="https://rdrr.io/pkg/seasonal/man/genhol.html" class="external-link">seasonal::genhol()</a></code> and the fit against <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima()</a></code>.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="holiday-dates-0-3-0">Holiday dates<a class="anchor" aria-label="anchor" href="#holiday-dates-0-3-0"></a></h3>
@@ -82,7 +83,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="graphics-tidy-data-and-other-packages-0-3-0">Graphics, tidy data and other packages<a class="anchor" aria-label="anchor" href="#graphics-tidy-data-and-other-packages-0-3-0"></a></h3>
-<ul><li>Forecasts are named after the model, e.g. “lunarcast: idul_adha (two-level), idul_fitri (constant); stochastic trend + no seasonality; ARIMA(5,1,1) errors”, and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> shows this description below the title.</li>
+<ul><li>Forecasts are named after the model, e.g. “lunarcast: idul_adha (two-level), idul_fitri (constant); stochastic trend + no seasonality; ARIMA(5,1,1) errors”, and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> shows this description below the title. Printed models report the error model as “Errors: ARIMA(5,1,1) (regression with ARIMA errors)”, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> has a column <code>errors</code>, and the level-2 rule is described in words.</li>
 <li>
 <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> methods (ggplot2): the effect of every occurrence of a holiday for a fitted model, and forecasts with prediction intervals on a date axis with the holidays marked. Forecasts now have the class <code>c("lunarcast_forecast", "forecast")</code>.</li>
 <li>

@@ -96,16 +96,16 @@ fit
 #>   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure RMSE    SE
-#>  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003
-#>         stochastic trend + Fourier (K=2) 4.75 0.717
-#>        stochastic trend + no seasonality 4.83 0.686
-#>      stochastic trend + seasonal dummies 5.06 0.785
+#>                                       structure RMSE    SE
+#>        stochastic trend + seasonal ARIMA(2,0,0) 4.52 1.003
+#>  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717
+#>               stochastic trend + no seasonality 4.83 0.686
+#>             stochastic trend + seasonal dummies 5.06 0.785
 #> 
-#> Effect of every occurrence of idul_adha (level 2 rule: wmean):
+#> Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.242 0.1925 0.785
 #>  2005-01-21  0.132 0.1112 1.141
@@ -165,8 +165,8 @@ fit_d
 #>   idul_fitri        constant  window [-7, +3] days; effect x1.47 (+47%); AICc gain 376.1
 #>   not found: idul_adha (AICc gain 2.8), chinese_new_year (AICc gain 0.5), easter (AICc gain 4.6)
 #> 
-#> Trend and seasonality: no trend + Fourier (period 7: K=3; period 365.25: K=1) (chosen by AICc)
-#> Model: Regression with ARIMA(1,0,1) errors, AICc = -5173.4
+#> Trend and seasonality: no trend + Fourier terms (period 7: 3 harmonics; period 365.25: 1 harmonic) (chosen by AICc)
+#> Errors: ARIMA(1,0,1) (regression with ARIMA errors), AICc = -5173.4
 autoplot(forecast(fit_d, h = 120), include = 240) + labs(y = "Sales")
 ```
 
@@ -196,8 +196,8 @@ fit0
 #>   without calendar variation, compare standard models with benchmark_models().
 #>   not found: idul_fitri (AICc gain -2.4), idul_adha (AICc gain  0.9), chinese_new_year (AICc gain -0.2), easter (AICc gain  3.7)
 #> 
-#> Trend and seasonality: no trend + Fourier (K=1) (chosen by AICc)
-#> Model: Regression with ARIMA(1,0,0) errors, AICc = -713.6
+#> Trend and seasonality: no trend + Fourier terms (1 harmonic) (chosen by AICc)
+#> Errors: ARIMA(1,0,0) (regression with ARIMA errors), AICc = -713.6
 ```
 
 No holiday is kept, so the model has no holiday regressors: it is a

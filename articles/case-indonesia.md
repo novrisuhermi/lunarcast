@@ -72,13 +72,13 @@ knitr::kable(summ, col.names = c("Keyword", "Window (days)", "Effect",
 
 | Keyword | Window (days) | Effect | Trend + seasonality | Latest effect (ratio) |
 |:---|:---|:---|:---|---:|
-| kurma (dates) | \[-28, +0\] | two-level | stochastic trend + seasonal ARMA(2,0,0) | 2.79 |
+| kurma (dates) | \[-28, +0\] | two-level | stochastic trend + seasonal ARIMA(2,0,0) | 2.79 |
 | peci (cap) | \[-28, +0\] | constant | stochastic trend + no seasonality | 2.29 |
-| ketupat (rice cake) | \[-14, +7\] | two-level | stochastic trend + Fourier (K=5) | 3.53 |
+| ketupat (rice cake) | \[-14, +7\] | two-level | stochastic trend + Fourier terms (5 harmonics) | 3.53 |
 | sarung (sarong) | \[-28, +0\] | constant | stochastic trend + no seasonality | 1.99 |
-| sate (satay) | \[+0, +3\] | constant | stochastic trend + seasonal ARMA(2,0,1) | 1.87 |
+| sate (satay) | \[+0, +3\] | constant | stochastic trend + seasonal ARIMA(2,0,1) | 1.87 |
 | opor ayam (chicken curry) | \[-28, +14\] | constant | stochastic trend + no seasonality | 5.32 |
-| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | no trend + seasonal ARMA(2,1,1) | 9.70 |
+| lebaran (Eid al-Fitr) | \[-28, +7\] | constant | no trend + seasonal ARIMA(2,1,1) | 9.70 |
 
 The window is given in days relative to the holiday: `[-28, +0]` covers
 the last four weeks of Ramadan and Eid itself. The ratio is the factor

@@ -232,16 +232,16 @@ and AICc gains, and those that were not:</p>
 <span><span class="co">#&gt;   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
-<span><span class="co">#&gt;                                structure RMSE    SE</span></span>
-<span><span class="co">#&gt;  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003</span></span>
-<span><span class="co">#&gt;         stochastic trend + Fourier (K=2) 4.75 0.717</span></span>
-<span><span class="co">#&gt;        stochastic trend + no seasonality 4.83 0.686</span></span>
-<span><span class="co">#&gt;      stochastic trend + seasonal dummies 5.06 0.785</span></span>
+<span><span class="co">#&gt;                                       structure RMSE    SE</span></span>
+<span><span class="co">#&gt;        stochastic trend + seasonal ARIMA(2,0,0) 4.52 1.003</span></span>
+<span><span class="co">#&gt;  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717</span></span>
+<span><span class="co">#&gt;               stochastic trend + no seasonality 4.83 0.686</span></span>
+<span><span class="co">#&gt;             stochastic trend + seasonal dummies 5.06 0.785</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Effect of every occurrence of idul_adha (level 2 rule: wmean):</span></span>
+<span><span class="co">#&gt; Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.242 0.1925 0.785</span></span>
 <span><span class="co">#&gt;  2005-01-21  0.132 0.1112 1.141</span></span>
@@ -295,8 +295,8 @@ by 65% from a week before Eid al-Fitr to two days after it:</p>
 <span><span class="co">#&gt;   idul_fitri        constant  window [-7, +3] days; effect x1.47 (+47%); AICc gain 376.1</span></span>
 <span><span class="co">#&gt;   not found: idul_adha (AICc gain 2.8), chinese_new_year (AICc gain 0.5), easter (AICc gain 4.6)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: no trend + Fourier (period 7: K=3; period 365.25: K=1) (chosen by AICc)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(1,0,1) errors, AICc = -5173.4</span></span>
+<span><span class="co">#&gt; Trend and seasonality: no trend + Fourier terms (period 7: 3 harmonics; period 365.25: 1 harmonic) (chosen by AICc)</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(1,0,1) (regression with ARIMA errors), AICc = -5173.4</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit_d</span>, h <span class="op">=</span> <span class="fl">120</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">240</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Sales"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="frequencies_files/figure-html/daily-fit-1.png" class="r-plt" alt="" width="672"></p>
 <p>The window and the size of the effect are recovered from the data,
@@ -322,8 +322,8 @@ and the forecasts carry the effect to the Eid of 2025.</p>
 <span><span class="co">#&gt;   without calendar variation, compare standard models with benchmark_models().</span></span>
 <span><span class="co">#&gt;   not found: idul_fitri (AICc gain -2.4), idul_adha (AICc gain  0.9), chinese_new_year (AICc gain -0.2), easter (AICc gain  3.7)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: no trend + Fourier (K=1) (chosen by AICc)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(1,0,0) errors, AICc = -713.6</span></span></code></pre></div>
+<span><span class="co">#&gt; Trend and seasonality: no trend + Fourier terms (1 harmonic) (chosen by AICc)</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(1,0,0) (regression with ARIMA errors), AICc = -713.6</span></span></code></pre></div>
 <p>No holiday is kept, so the model has no holiday regressors: it is a
 regression with ARIMA errors with the trend and seasonality chosen as
 usual, and <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> works as before. For such a series a

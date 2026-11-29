@@ -77,8 +77,8 @@ and
 Two other calendar designs are common in applied work and are available
 through the argument `design`:
 
-- **Lead–lag dummies** (`design = "leadlag"`): separate dummies for the
-  month before, the month of and the month after the holiday,
+- **Lead and lag dummies** (`design = "leadlag"`): separate dummies for
+  the month before, the month of and the month after the holiday,
   \alpha\_{-1} V\_{t+1} + \alpha_0 V_t + \alpha\_{+1} V\_{t-1}.
 - **Proportional windows** (`design = "window"`; Bell and Hillmer, 1983;
   Lin and Liu, 2003): the share of the days of a window that falls in
@@ -305,9 +305,9 @@ seasonal ARIMA errors. Three design choices matter.
 
 - **Dummies are Fourier terms.** With K = s/2 (six for monthly data) the
   Fourier terms span exactly the same space as s - 1 seasonal dummies,
-  so the dummy and Fourier models are nested. This is why the classical
-  models with dummies and with Fourier terms (K = 5) give almost the
-  same fit.
+  so the dummy and Fourier models are nested. This is why a model with
+  Fourier terms comes close to one with dummies when the number of
+  harmonics approaches s/2.
 - **The calendar comes first.** The windows and effect types are
   selected before the seasonal structure. With a poor calendar
   component, a seasonal ARMA error absorbs the holiday misfit and looks

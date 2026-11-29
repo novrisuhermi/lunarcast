@@ -62,7 +62,7 @@ the six structures of its table, for one or several holiday designs.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">calvar_classic_all</span><span class="op">(</span></span>
 <span>  <span class="va">y</span>,</span>
 <span>  <span class="va">dates</span>,</span>
-<span>  K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">frequency</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span> <span class="op">-</span> <span class="fl">1</span>,</span>
+<span>  K <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  lambda <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  design <span class="op">=</span> <span class="st">"month"</span>,</span>
 <span>  window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="st">"auto"</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -86,8 +86,9 @@ the series and the period to be forecast; a warning is given otherwise.</p></dd>
 
 
 <dt id="arg-k">K<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
-<dd><p>Number of Fourier pairs for <code>season = "fourier"</code> (default 5 for
-monthly data).</p></dd>
+<dd><p>Number of Fourier harmonics (pairs of sine and cosine terms) for
+<code>season = "fourier"</code>, from 1 to \(s/2 - 1\) for a series with \(s\)
+periods per year; <code>"auto"</code> (default) chooses it by AICc.</p></dd>
 
 
 <dt id="arg-lambda">lambda<a class="anchor" aria-label="anchor" href="#arg-lambda"></a></dt>
@@ -139,16 +140,16 @@ their calendar regressors are the same.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 classical calendar variation models; holiday-month dummy</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  model              trend      season         ARIMA              AICc  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  linear_dummies     linear     dummies        (3,0,1)            1851.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  linear_fourier     linear     Fourier        (3,0,1)            1849.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  linear_fourier     linear     Fourier        (3,0,1)            1836.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic_dummies stochastic dummies        (2,1,2)            1843.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic_fourier stochastic Fourier        (2,1,2)            1841.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic_fourier stochastic Fourier        (2,1,2)            1822.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  linear_sarima      linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1718.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  stochastic_sarima  stochastic seasonal ARIMA (1,1,1)(1,0,2)[12] 1708.9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  holiday     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  29.78 (1.72)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  29.77 (1.72)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  29.68 (1.72)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  29.78 (1.72)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  29.77 (1.73)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  29.05 (1.75)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  17.61 (1.91)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  18.92 (2.01)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects: estimate (s.e.); with proportional windows they are effects of a full window.</span>

@@ -23,14 +23,14 @@ Each model is a regression with ARIMA errors on the original scale, so
 the holiday effects are additive and the same in every year. The six
 structures combine a trend and a seasonal component:
 
-| Name                 | Trend                        | Seasonality          |
-|:---------------------|:-----------------------------|:---------------------|
-| `linear_dummies`     | linear (\beta_0 + \beta_1 t) | 11 monthly dummies   |
-| `linear_fourier`     | linear                       | Fourier terms, K = 5 |
-| `stochastic_dummies` | stochastic (differencing)    | 11 monthly dummies   |
-| `stochastic_fourier` | stochastic                   | Fourier terms, K = 5 |
-| `linear_sarima`      | linear                       | seasonal ARIMA       |
-| `stochastic_sarima`  | stochastic                   | seasonal ARIMA       |
+| Name | Trend | Seasonality |
+|:---|:---|:---|
+| `linear_dummies` | linear (\beta_0 + \beta_1 t) | 11 monthly dummies |
+| `linear_fourier` | linear | Fourier terms (number of harmonics chosen by AICc) |
+| `stochastic_dummies` | stochastic (differencing) | 11 monthly dummies |
+| `stochastic_fourier` | stochastic | Fourier terms (number of harmonics chosen by AICc) |
+| `linear_sarima` | linear | seasonal ARIMA |
+| `stochastic_sarima` | stochastic | seasonal ARIMA |
 
 The calendar part C_t has three designs:
 
@@ -54,40 +54,40 @@ classic
 #> 18 classical calendar variation models
 #>  model                      trend      season         ARIMA              AICc   before     
 #>  linear_dummies_month       linear     dummies        (3,0,2)            1783.9            
-#>  linear_fourier_month       linear     Fourier        (3,0,2)            1781.5            
+#>  linear_fourier_month       linear     Fourier        (3,0,2)            1760.3            
 #>  stochastic_dummies_month   stochastic dummies        (2,1,2)            1774.4            
-#>  stochastic_fourier_month   stochastic Fourier        (2,1,2)            1772.2            
+#>  stochastic_fourier_month   stochastic Fourier        (2,1,2)            1754.3            
 #>  linear_sarima_month        linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1655.8            
 #>  stochastic_sarima_month    stochastic seasonal ARIMA (1,1,1)(1,0,2)[12] 1647.5            
 #>  linear_dummies_leadlag     linear     dummies        (5,0,2)            1755.0 2.80 (1.65)
-#>  linear_fourier_leadlag     linear     Fourier        (5,0,2)            1768.7 3.24 (1.60)
+#>  linear_fourier_leadlag     linear     Fourier        (4,0,2)            1741.7 2.80 (1.63)
 #>  stochastic_dummies_leadlag stochastic dummies        (5,1,2)            1734.8 2.39 (1.67)
-#>  stochastic_fourier_leadlag stochastic Fourier        (5,1,2)            1732.6 2.39 (1.68)
+#>  stochastic_fourier_leadlag stochastic Fourier        (5,1,2)            1727.1 1.86 (1.72)
 #>  linear_sarima_leadlag      linear     seasonal ARIMA (1,0,2)(2,0,0)[12] 1649.4 5.39 (1.88)
 #>  stochastic_sarima_leadlag  stochastic seasonal ARIMA (2,1,2)(0,0,2)[12] 1640.9 7.10 (1.95)
 #>  linear_dummies_window      linear     dummies        (5,0,4)            1738.4 7.81 (2.38)
-#>  linear_fourier_window      linear     Fourier        (4,0,3)            1709.4 5.60 (2.41)
+#>  linear_fourier_window      linear     Fourier        (4,0,3)            1705.2 5.53 (2.41)
 #>  stochastic_dummies_window  stochastic dummies        (3,1,3)            1701.6 5.62 (2.41)
-#>  stochastic_fourier_window  stochastic Fourier        (3,1,3)            1699.3 5.62 (2.41)
+#>  stochastic_fourier_window  stochastic Fourier        (3,1,3)            1686.7 5.56 (2.41)
 #>  linear_sarima_window       linear     seasonal ARIMA (1,0,1)(2,0,0)[12] 1598.6 7.32 (2.33)
 #>  stochastic_sarima_window   stochastic seasonal ARIMA (2,1,2)(2,0,0)[12] 1593.2 6.46 (2.31)
 #>  holiday      after      
 #>  29.83 (1.81)            
-#>  29.68 (1.80)            
+#>  29.25 (1.87)            
 #>  29.69 (1.81)            
-#>  29.70 (1.82)            
+#>  29.16 (1.85)            
 #>  17.53 (1.95)            
 #>  18.90 (2.06)            
 #>  29.39 (1.75) 6.44 (1.83)
-#>  30.51 (1.64) 7.67 (1.67)
+#>  30.31 (1.65) 7.60 (1.69)
 #>  28.15 (1.68) 3.98 (1.78)
-#>  28.15 (1.68) 3.98 (1.78)
+#>  27.79 (1.77) 4.19 (1.87)
 #>  20.52 (2.01) 4.67 (1.85)
 #>  21.51 (1.97) 3.91 (1.80)
 #>  26.07 (2.21)            
-#>  25.60 (2.27)            
+#>  25.63 (2.28)            
 #>  25.58 (2.27)            
-#>  25.57 (2.27)            
+#>  25.56 (2.28)            
 #>  21.10 (1.64)            
 #>  21.83 (1.68)            
 #> Windows: before [-14, -1] days, holiday [0, +3] days 
@@ -105,22 +105,23 @@ names(aicc_w) <- c("model", paste("w =", c(7, 14, 21, 28)))
 aicc_w
 #>                 model    w = 7   w = 14   w = 21   w = 28
 #> 1      linear_dummies 1711.955 1738.359 1713.539 1740.679
-#> 5      linear_fourier 1746.501 1709.425 1711.181 1712.199
+#> 5      linear_fourier 1696.547 1705.164 1698.078 1707.842
 #> 9  stochastic_dummies 1701.799 1701.624 1703.392 1704.419
-#> 13 stochastic_fourier 1699.512 1699.326 1701.089 1702.117
+#> 13 stochastic_fourier 1688.520 1686.691 1688.381 1689.373
 #> 17      linear_sarima 1602.238 1598.647 1598.365 1599.603
 #> 21  stochastic_sarima 1598.094 1593.170 1594.908 1596.227
 ```
 
-Most structures prefer w = 14 days, and within every structure the
+Most structures prefer w = 14 days, and in 6 of the 6 structures the
 proportional windows give the smallest AICc of the three designs. The
 effect of the days before the holiday is small compared with that of the
 holiday window, which is spread correctly over two months when Eid
-al-Adha falls at the end of a month. The lead–lag dummies show the same
-thing more crudely: the months before and after the holiday month have
-small positive effects. With seasonal ARIMA errors part of the holiday
-effect is carried by the seasonal autoregression, so the estimated
-effects are smaller than with seasonal dummies or Fourier terms.
+al-Adha falls at the end of a month. The lead and lag dummies show the
+same thing more crudely: the months before and after the holiday month
+have small positive effects. With seasonal ARIMA errors part of the
+holiday effect is carried by the seasonal autoregression, so the
+estimated effects tend to be smaller than with seasonal dummies or
+Fourier terms.
 
 ## lunarcast on the same data
 
@@ -136,16 +137,16 @@ lc
 #>   fitri             constant  window [-28, +3] days; effect x1.18 (+18%); AICc gain 26.2
 #> 
 #> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(5,1,1) errors, AICc = -264.4
+#> Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -264.4
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure RMSE   SE
-#>        stochastic trend + no seasonality 6.50 1.05
-#>      stochastic trend + seasonal dummies 6.59 1.17
-#>         stochastic trend + Fourier (K=2) 6.67 1.27
-#>  stochastic trend + seasonal ARMA(2,0,0) 7.58 1.98
+#>                                       structure RMSE   SE
+#>               stochastic trend + no seasonality 6.50 1.05
+#>             stochastic trend + seasonal dummies 6.59 1.17
+#>  stochastic trend + Fourier terms (2 harmonics) 6.67 1.27
+#>        stochastic trend + seasonal ARIMA(2,0,0) 7.58 1.98
 #> 
-#> Effect of every occurrence of adha (level 2 rule: ses):
+#> Effect of every occurrence of adha; the next effect is forecast by the simple exponential smoothing of the effects:
 #>       event  alpha     se ratio
 #>  2004-02-01 -0.222 0.1937 0.801
 #>  2005-01-21  0.148 0.1123 1.160
@@ -187,20 +188,20 @@ acc[order(acc$RMSE), ]
 #> 12  stochastic_sarima_leadlag 2.63 1.86  7.92  7.90
 #> 18   stochastic_sarima_window 3.14 2.64 10.46 10.59
 #> 5         linear_sarima_month 3.55 2.68 12.70 11.49
+#> 4    stochastic_fourier_month 3.76 3.27 14.34 14.45
 #> 11      linear_sarima_leadlag 3.85 3.07 14.40 12.98
-#> 16  stochastic_fourier_window 3.90 3.28 14.89 13.67
+#> 16  stochastic_fourier_window 3.89 3.26 14.96 13.67
 #> 15  stochastic_dummies_window 3.91 3.29 14.92 13.69
-#> 10 stochastic_fourier_leadlag 4.36 3.48 15.94 14.27
+#> 10 stochastic_fourier_leadlag 4.07 3.17 14.65 13.30
 #> 17       linear_sarima_window 4.39 3.69 16.64 14.94
 #> 9  stochastic_dummies_leadlag 4.40 3.48 15.92 14.21
 #> 3    stochastic_dummies_month 4.67 3.57 17.25 15.19
-#> 4    stochastic_fourier_month 4.67 3.58 17.34 15.29
-#> 14      linear_fourier_window 4.99 4.02 19.14 16.60
+#> 14      linear_fourier_window 5.00 3.98 19.08 16.50
+#> 2        linear_fourier_month 5.69 4.70 22.24 19.44
 #> 13      linear_dummies_window 5.79 4.77 22.74 19.53
 #> 1        linear_dummies_month 6.13 4.54 22.07 18.25
-#> 2        linear_fourier_month 6.64 4.95 23.91 19.48
-#> 8      linear_fourier_leadlag 6.91 5.34 25.34 20.95
 #> 7      linear_dummies_leadlag 7.05 5.29 25.92 21.34
+#> 8      linear_fourier_leadlag 7.15 5.60 26.83 22.38
 ```
 
 ``` r
@@ -263,17 +264,17 @@ s[order(s[, "all"]), ]
 #> classic_linear_sarima_month         8.04   20.54  5.65   8.75   7.61      7.20        5.68
 #> classic_stochastic_sarima_leadlag   8.05   21.09  5.48   9.00   7.47      7.25        5.97
 #> lunarcast_split                     8.07   20.23  5.80   8.79   7.64      7.31        6.35
+#> classic_stochastic_fourier_window   8.87   24.95  5.38   8.54   9.05      8.36        8.66
+#> classic_stochastic_fourier_leadlag  9.04   24.62  5.82   9.22   8.94      8.53        9.31
 #> classic_stochastic_dummies_window   9.26   25.25  5.93   9.33   9.22      8.87        9.20
-#> classic_stochastic_fourier_window   9.27   25.16  5.98   9.28   9.26      8.87        9.23
-#> classic_stochastic_fourier_leadlag  9.41   24.56  6.43   9.55   9.33      8.89        9.40
 #> classic_stochastic_dummies_leadlag  9.43   24.65  6.44   9.61   9.33      8.92        9.32
-#> classic_linear_fourier_window       9.68   27.27  5.85  10.16   9.39      9.27        9.57
-#> classic_stochastic_fourier_month    9.73   25.83  6.50  10.38   9.34      9.31       10.31
+#> classic_stochastic_fourier_month    9.54   25.41  6.34  10.27   9.10      9.06        9.97
+#> classic_linear_fourier_window       9.60   26.11  6.18   9.98   9.38      9.24        9.68
 #> classic_stochastic_dummies_month    9.75   25.91  6.50  10.43   9.34      9.33       10.27
 #> classic_linear_dummies_window       9.82   27.26  6.11  10.27   9.56      9.43        9.47
+#> classic_linear_fourier_leadlag      9.89   24.53  7.19  10.24   9.68      9.53        9.35
 #> classic_linear_dummies_leadlag      9.92   26.00  6.75  10.31   9.69      9.57        9.81
-#> classic_linear_fourier_leadlag     10.06   26.46  6.81  10.36   9.88      9.67       10.25
-#> classic_linear_fourier_month       10.27   26.55  7.12  11.18   9.73      9.86        9.94
+#> classic_linear_fourier_month       10.05   25.80  7.03  11.03   9.46      9.63        9.51
 #> classic_linear_dummies_month       10.42   27.12  7.15  11.29   9.90      9.98       10.30
 ```
 

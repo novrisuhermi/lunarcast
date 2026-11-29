@@ -147,10 +147,10 @@ and <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a
 available through the argument <code>design</code>:</p>
 <ul>
 <li>
-<strong>Lead–lag dummies</strong> (<code>design = "leadlag"</code>):
-separate dummies for the month before, the month of and the month after
-the holiday, <span class="math inline">\alpha_{-1} V_{t+1} + \alpha_0
-V_t + \alpha_{+1} V_{t-1}</span>.</li>
+<strong>Lead and lag dummies</strong>
+(<code>design = "leadlag"</code>): separate dummies for the month
+before, the month of and the month after the holiday, <span class="math inline">\alpha_{-1} V_{t+1} + \alpha_0 V_t + \alpha_{+1}
+V_{t-1}</span>.</li>
 <li>
 <strong>Proportional windows</strong>
 (<code>design = "window"</code>; Bell and Hillmer, 1983; Lin and Liu,
@@ -411,8 +411,8 @@ seasonal ARIMA errors. Three design choices matter.</p>
 <strong>Dummies are Fourier terms.</strong> With <span class="math inline">K = s/2</span> (six for monthly data) the Fourier
 terms span exactly the same space as <span class="math inline">s -
 1</span> seasonal dummies, so the dummy and Fourier models are nested.
-This is why the classical models with dummies and with Fourier terms
-(<span class="math inline">K = 5</span>) give almost the same fit.</li>
+This is why a model with Fourier terms comes close to one with dummies
+when the number of harmonics approaches <span class="math inline">s/2</span>.</li>
 <li>
 <strong>The calendar comes first.</strong> The windows and effect
 types are selected before the seasonal structure. With a poor calendar

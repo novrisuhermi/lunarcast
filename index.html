@@ -87,7 +87,7 @@
 <li>
 <strong>Calendar-aware selection.</strong> After the calendar part has been specified, so that the seasonal part cannot absorb the holiday effect, the trend type is chosen by KPSS tests and the seasonality (none, Fourier terms, dummies or seasonal ARIMA, the building blocks of the six classical structures) by cross-validated forecasts with a one-standard-error rule.</li>
 </ul>
-<p>The classical model is included too (<code><a href="reference/calvar_classic.html">calvar_classic()</a></code>), as a benchmark and as a special case of lunarcast, with three calendar designs: a holiday-month dummy, lead–lag dummies for the months before and after, and proportional windows (Bell and Hillmer, 1983).</p>
+<p>The classical model is included too (<code><a href="reference/calvar_classic.html">calvar_classic()</a></code>), as a benchmark and as a special case of lunarcast, with three calendar designs: a holiday-month dummy, lead and lag dummies for the months before and after, and proportional windows (Bell and Hillmer, 1983).</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -121,16 +121,16 @@
 <span><span class="co">#&gt;   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span></span>
-<span><span class="co">#&gt; Model: Regression with ARIMA(5,1,1) errors, AICc = -281.4</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
-<span><span class="co">#&gt;                                structure RMSE    SE</span></span>
-<span><span class="co">#&gt;  stochastic trend + seasonal ARMA(2,0,0) 4.52 1.003</span></span>
-<span><span class="co">#&gt;         stochastic trend + Fourier (K=2) 4.75 0.717</span></span>
-<span><span class="co">#&gt;        stochastic trend + no seasonality 4.83 0.686</span></span>
-<span><span class="co">#&gt;      stochastic trend + seasonal dummies 5.06 0.785</span></span>
+<span><span class="co">#&gt;                                       structure RMSE    SE</span></span>
+<span><span class="co">#&gt;        stochastic trend + seasonal ARIMA(2,0,0) 4.52 1.003</span></span>
+<span><span class="co">#&gt;  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717</span></span>
+<span><span class="co">#&gt;               stochastic trend + no seasonality 4.83 0.686</span></span>
+<span><span class="co">#&gt;             stochastic trend + seasonal dummies 5.06 0.785</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Effect of every occurrence of idul_adha (level 2 rule: wmean):</span></span>
+<span><span class="co">#&gt; Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.242 0.1925 0.785</span></span>
 <span><span class="co">#&gt;  2005-01-21  0.132 0.1112 1.141</span></span>
@@ -181,8 +181,8 @@
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="fu"><a href="reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"sarima"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA </span></span>
-<span><span class="co">#&gt; Calendar design: holiday-month dummy </span></span>
-<span><span class="co">#&gt; Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 </span></span>
+<span><span class="co">#&gt; Holiday design: holiday-month dummy </span></span>
+<span><span class="co">#&gt; Errors: ARIMA(1,1,1)(1,0,2)[12] (regression with ARIMA errors), AICc = 1708.9</span></span>
 <span><span class="co">#&gt; Holiday effects (same every year, original scale):</span></span>
 <span><span class="co">#&gt;     term estimate   se</span></span>
 <span><span class="co">#&gt;  holiday    18.92 2.01</span></span></code></pre></div>

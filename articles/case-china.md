@@ -45,17 +45,17 @@ fit_x
 #> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
 #>   cny               two-level window [-28, 0] days; effects x0.42 to x1.49, next x1.27; AICc gain 103.7
 #> 
-#> Trend and seasonality: stochastic trend + seasonal ARMA(2,1,1) (chosen by cross-validation, one-standard-error rule)
-#> Model: Regression with ARIMA(0,1,2)(2,1,1)[12] errors, AICc = -715.9
+#> Trend and seasonality: stochastic trend + seasonal ARIMA(2,1,1) (chosen by cross-validation, one-standard-error rule)
+#> Errors: ARIMA(0,1,2)(2,1,1)[12] (regression with ARIMA errors), AICc = -715.9
 #> 
 #> Cross-validated RMSE of the candidate structures:
-#>                                structure RMSE   SE
-#>         stochastic trend + Fourier (K=5)  148 19.1
-#>      stochastic trend + seasonal dummies  152 17.3
-#>  stochastic trend + seasonal ARMA(2,1,1)  155 23.1
-#>        stochastic trend + no seasonality  253 46.4
+#>                                       structure RMSE   SE
+#>  stochastic trend + Fourier terms (5 harmonics)  148 19.1
+#>             stochastic trend + seasonal dummies  152 17.3
+#>        stochastic trend + seasonal ARIMA(2,1,1)  155 23.1
+#>               stochastic trend + no seasonality  253 46.4
 #> 
-#> Effect of every occurrence of cny (level 2 rule: wmean):
+#> Effect of every occurrence of cny; the next effect is forecast by the precision-weighted mean of the last 3 effects:
 #>       event    alpha     se ratio
 #>  1984-02-02 -0.30385 0.0751 0.738
 #>  1985-02-20 -0.17311 0.0990 0.841
