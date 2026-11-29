@@ -133,6 +133,6 @@ forecast.lunarcast <- function(object, h = .default_h(object$y),
   hol <- if (length(o$holidays))
     paste0(names(o$holidays), " (", unlist(o$effect[names(o$holidays)]), ")", collapse = ", ")
   else "no holiday effects"
-  paste0("lunarcast: ", hol, "; ", .st_label(o$structure), "; ",
-         .arima_text(o$fit), " errors")
+  st <- sub("seasonal ARIMA\\([^)]*\\)", "seasonal ARIMA", .st_label(o$structure))
+  paste0("lunarcast: ", hol, "; ", st, "; ", .arima_text(o$fit), " errors")
 }

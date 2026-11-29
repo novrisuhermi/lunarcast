@@ -24,6 +24,6 @@ is a textbook case of a moving-holiday effect that also changes over the
 years.
 }
 \examples{
-plot(sapi)
+autoplot(sapi)
 }
 \keyword{datasets}

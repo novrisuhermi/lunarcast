@@ -135,7 +135,7 @@
 #'   the selected windows (`window`), effect types (`effect`) and structure
 #'   (`structure`), the occurrence effects (`effects`, see
 #'   [holiday_effects()]), the level-2 rules (`level2`) and the
-#'   cross-validation table (`cv`). Methods: `print()`, `plot()`,
+#'   cross-validation table (`cv`). Methods: `print()`, `plot()` (the same figure as `autoplot()`),
 #'   [fitted()][fitted.lunarcast], [residuals()][residuals.lunarcast] and
 #'   [forecast()][forecast.lunarcast].
 #' @references
@@ -541,29 +541,9 @@ print.lunarcast <- function(x, ...) {
 
 #' @export
 plot.lunarcast <- function(x, holiday = NULL, ...) {
-  tl <- names(x$effect)[unlist(x$effect) == "two-level"]
-  if (!length(tl)) stop("No two-level holiday effect to plot.")
-  nm <- if (is.null(holiday)) tl[1] else holiday
-  e  <- x$effects[[nm]]
-  rt <- "ratio" %in% names(e)
-  g  <- if (rt) exp else identity
-  lo <- e$alpha - 1.96 * e$se
-  hi <- e$alpha + 1.96 * e$se
-  nx <- x$holidays[[nm]][x$holidays[[nm]] > max(e$event)][1]   # next occurrence
-  af <- .l2_forecast(e$alpha, e$se, x$level2[[nm]], x$k, 1)
-  sf <- sqrt(.l2_var(e$alpha, e$se, x$level2[[nm]], x$k, 1))
-  plot(e$event, g(e$alpha), type = "b", pch = 19,
-       xlim = range(c(e$event, nx), na.rm = TRUE),
-       ylim = g(range(lo, hi, af - 1.96 * sf, af + 1.96 * sf, na.rm = TRUE)),
-       xlab = "", ylab = if (rt) "Effect (ratio)" else "Effect",
-       main = paste("Holiday effect per occurrence:", nm), ...)
-  segments(e$event, g(lo), e$event, g(hi))
-  if (!is.na(nx)) {
-    points(nx, g(af), pch = 1, cex = 1.4)
-    segments(nx, g(af - 1.96 * sf), nx, g(af + 1.96 * sf), lty = 2)
-  }
-  abline(h = g(0), lty = 3)
-  invisible(x)
+  p <- autoplot(x, holiday = holiday, ...)
+  print(p)
+  invisible(p)
 }
 
 

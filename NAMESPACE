@@ -60,12 +60,6 @@ importFrom(ggplot2,
   .data,
   autoplot
 )
-importFrom(graphics,
-  abline,
-  plot,
-  points,
-  segments
-)
 importFrom(stats,
   coef,
   complete.cases,

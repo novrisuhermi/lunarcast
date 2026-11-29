@@ -36,8 +36,7 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Depends: R (>= 4.2.0)
-Imports: forecast, generics, ggplot2 (>= 3.4.0), graphics, grDevices, stats,
-    utils
+Imports: forecast, generics, ggplot2 (>= 3.4.0), grDevices, stats, utils
 Suggests: knitr, rmarkdown, seasonal, testthat (>= 3.0.0), tsibble
 VignetteBuilder: knitr
 Config/testthat/edition: 3

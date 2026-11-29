@@ -151,16 +151,25 @@ pA <- ggplot(data.frame(year = as.numeric(format(adha, "%Y")), day = as.numeric(
 # B: a window split between two months
 d0 <- as.Date("2020-07-31")
 days <- data.frame(day = seq(d0 - 3, d0 + 7, by = "day"))
-days$month <- format(days$day, "%B")
-sh <- table(days$month)[unique(days$month)] / nrow(days)
+days$month <- factor(format(days$day, "%B"), levels = c("July", "August"))
+sh <- data.frame(month = levels(days$month),
+                 day = as.Date(c("2020-07-29", "2020-08-04")) + c(0.5, 0),
+                 n = as.integer(table(days$month)))
+sh$label <- sprintf("%s\n%d/11 = %.2f", sh$month, sh$n, sh$n / 11)
 pB <- ggplot(days, aes(day, 1, fill = month)) +
   geom_tile(colour = "white", height = 0.6) +
-  geom_vline(xintercept = d0, linetype = "dashed") +
-  annotate("text", x = c(d0 - 2.3, d0 + 4), y = 1.6, size = 3,
-           label = sprintf("%s: %d/11 = %.2f", names(sh), as.integer(sh * 11), as.numeric(sh))) +
-  annotate("text", x = d0, y = 0.5, size = 2.8, label = "Eid al-Adha, 31 July") +
-  scale_fill_manual(values = c("#9ec3e6", "#f6c48f")) +
-  scale_y_continuous(limits = c(0.4, 1.8), breaks = NULL) +
+  geom_tile(data = days[days$day == d0, ], fill = NA, colour = "grey20",
+            linewidth = 0.8, height = 0.6) +
+  annotate("text", x = d0, y = 1.48, label = "Eid al-Adha", size = 2.9) +
+  annotate("segment", x = d0, xend = d0, y = 1.42, yend = 1.32,
+           arrow = arrow(length = unit(1.5, "mm"))) +
+  geom_text(data = sh, aes(day, 0.42, label = label), size = 2.9, lineheight = 0.9,
+            inherit.aes = FALSE) +
+  scale_fill_manual(values = c(July = "#f6c48f", August = "#9ec3e6")) +
+  scale_x_date(date_labels = "%d %b", breaks = d0 + c(-3, 0, 3, 7),
+               expand = expansion(add = 1)) +
+  scale_y_continuous(limits = c(0.2, 1.6), breaks = NULL) +
+  coord_cartesian(clip = "off") +
   labs(x = NULL, y = NULL, subtitle = "Window of 3 days before to 7 after, Eid 2020")
 # C: an effect for every occurrence, the next one forecast
 e <- fit$effects$idul_adha
@@ -178,6 +187,8 @@ pD <- ggplot(cv, aes(reorder(label, RMSE), RMSE, fill = chosen)) +
   geom_col(width = 0.65) +
   geom_errorbar(aes(ymin = RMSE - SE, ymax = RMSE + SE), width = 0.2, colour = "grey40") +
   geom_hline(yintercept = min(cv$RMSE) + cv$SE[which.min(cv$RMSE)], linetype = "dashed") +
+  annotate("text", x = 0.55, y = min(cv$RMSE) + cv$SE[which.min(cv$RMSE)], size = 2.7,
+           hjust = 1.05, label = "best + 1 SE") +
   scale_fill_manual(values = c(`FALSE` = "#c9c0dc", `TRUE` = "#6a51a3")) +
   coord_flip() +
   labs(x = NULL, y = "cross-validated RMSE", subtitle = "Simplest within one SE of the best")

@@ -40,8 +40,8 @@ first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
 ggplot(drift, aes(date, day)) +
   geom_hline(yintercept = first, colour = "grey85") +
   geom_point(colour = "darkorange", size = 2) +
-  scale_y_continuous(breaks = first + 14, labels = month.abb, limits = c(1, 366),
-                     expand = c(0, 0)) +
+  scale_y_continuous(breaks = first + 14, labels = month.abb,
+                     expand = expansion(add = 8)) +
   labs(x = NULL, y = NULL, title = "Eid al-Adha drifts through the Gregorian year") +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```

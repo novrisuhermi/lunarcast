@@ -12,7 +12,7 @@
 #'   searches and scales it so that the largest value of the requested period
 #'   is 100, so a later download of the same query can differ slightly.
 #' @examples
-#' plot(sapi)
+#' autoplot(sapi)
 "sapi"
 
 

@@ -121,7 +121,7 @@ fitted regression with ARIMA errors of the last Gauss-Newton step (\code{fit}),
 the selected windows (\code{window}), effect types (\code{effect}) and structure
 (\code{structure}), the occurrence effects (\code{effects}, see
 \code{\link[=holiday_effects]{holiday_effects()}}), the level-2 rules (\code{level2}) and the
-cross-validation table (\code{cv}). Methods: \code{print()}, \code{plot()},
+cross-validation table (\code{cv}). Methods: \code{print()}, \code{plot()} (the same figure as \code{autoplot()}),
 \link[=fitted.lunarcast]{fitted()}, \link[=residuals.lunarcast]{residuals()} and
 \link[=forecast.lunarcast]{forecast()}.
 }

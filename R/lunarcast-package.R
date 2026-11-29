@@ -43,7 +43,6 @@
 #' @importFrom stats coef vcov residuals fitted lm qnorm var ts tsp frequency
 #'   start end window setNames complete.cases mad time sd median
 #' @importFrom utils head tail
-#' @importFrom graphics plot segments abline points
 NULL
 
 #' @importFrom forecast forecast
