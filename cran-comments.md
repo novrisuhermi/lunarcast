@@ -4,10 +4,11 @@ This is a new submission.
 
 ## Test environments
 
-* local: Ubuntu 24.04, R 4.5.3 with forecast 9.0.2 (`R CMD check --as-cran`)
-* local: Ubuntu 24.04, R 4.3.3 with forecast 8.21.1 (test suite)
-* TODO before submission: add the results of win-builder (R-devel, R-release,
-  R-oldrelease) and of the macOS builder, then delete this line
+* local: Ubuntu 24.04, R 4.5.3 (`R CMD check --as-cran`)
+* GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel,
+  release and oldrel-1)
+* TODO before submission: add the results of win-builder (R-devel) and of the
+  macOS builder, then delete this line
 
 ## R CMD check results
 
@@ -15,9 +16,9 @@ This is a new submission.
 
 * checking CRAN incoming feasibility ... NOTE: New submission.
 
-  Possibly misspelled words in DESCRIPTION: Adha, Eid, Fitr (names of
-  holidays), Hillmer, Khandakar, Prastyo, Suhartono (author names) and ARIMA
-  (explained in the text).
+  Possibly misspelled words in DESCRIPTION are names of holidays (Adha, Eid,
+  Fitr), names of authors (Hillmer, Khandakar, Prastyo, Suhartono) and
+  ARIMA, which is spelled out in the text.
 
 ## Comments
 

@@ -8,25 +8,26 @@ Authors@R: c(
     person("Suhartono", role = "aut"),
     person("Andra Eka", "Wijayanti", role = "aut"),
     person("Dimas Wahyu", "Saputra", role = "aut"))
-Description: Models and forecasts monthly and quarterly time series affected
-    by moving holidays, whose Gregorian dates change from year to year, such
-    as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Holiday
-    effects enter through window regressors that spread an effect over the
-    periods in proportion to the days of a window around the holiday, as in
-    Bell and Hillmer (1983) <doi:10.1080/01621459.1983.10478005>. The effects
-    may differ between occurrences: in a two-level model, related to the
-    two-level calendar variation models of Suhartono, Lee and Prastyo (2015)
+Description: Models and forecasts time series affected by moving holidays,
+    whose Gregorian dates change from year to year, such as Eid al-Fitr, Eid
+    al-Adha, the Chinese New Year and Easter. The holidays that affect a
+    series can be found automatically among the moving holidays of the
+    Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian
+    calendars, whose dates are included. Holiday effects enter through window
+    regressors that spread an effect over the periods in proportion to the
+    days of a window around the holiday, as in Bell and Hillmer (1983)
+    <doi:10.1080/01621459.1983.10478005>. The effects may differ between
+    occurrences: in a two-level model, related to the two-level calendar
+    variation models of Suhartono, Lee and Prastyo (2015)
     <doi:10.1063/1.4937108>, the effect of the next occurrence is forecast
     from the past effects. The holiday effects are combined with a regression
     with autoregressive integrated moving average (ARIMA) errors, fitted with
     the 'forecast' package of Hyndman and Khandakar (2008)
     <doi:10.18637/jss.v027.i03>, whose trend and seasonal structure is chosen
-    by unit root tests and calendar-aware cross-validation. The classical
-    calendar variation model with a constant effect is included for
-    comparison, together with a database of the dates of moving holidays in
-    the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian
-    calendars, tools for rolling-origin evaluation, 'ggplot2' graphics and
-    tidy summaries.
+    by unit root tests and cross-validation. Monthly, quarterly, weekly, daily
+    and sub-daily data are supported. The classical calendar variation model
+    with a constant effect is included for comparison, together with tools
+    for rolling-origin evaluation, 'ggplot2' graphics and tidy summaries.
 License: GPL (>= 3)
 URL: https://novrisuhermi.github.io/lunarcast/,
     https://github.com/novrisuhermi/lunarcast

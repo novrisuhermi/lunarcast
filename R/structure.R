@@ -169,13 +169,13 @@
                     SE = NA_real_,
                     complexity = vapply(cands, .st_complexity, numeric(1), f = f))
   for (i in seq_along(cands)) {
-    E <- lapply(origins, function(T) {
-      h  <- min(f, n - T)
+    E <- lapply(origins, function(orig) {
+      h  <- min(f, n - orig)
       sp <- spec
-      sp$y <- ts(y[seq_len(T)], start = start(y), frequency = f)
-      if (!is.null(sp$xreg)) sp$xreg <- sp$xreg[seq_len(T + h), , drop = FALSE]
+      sp$y <- ts(y[seq_len(orig)], start = start(y), frequency = f)
+      if (!is.null(sp$xreg)) sp$xreg <- sp$xreg[seq_len(orig + h), , drop = FALSE]
       if (!is.null(sp$outliers))
-        sp$outliers <- sp$outliers[sp$outliers$t < T, , drop = FALSE]
+        sp$outliers <- sp$outliers[sp$outliers$t < orig, , drop = FALSE]
       sp$st <- cands[[i]]
       sp$method <- "CSS"
       sp$maxit <- 3
@@ -183,7 +183,7 @@
       p <- tryCatch(suppressWarnings(
              as.numeric(forecast(do.call(.fit_spec, sp), h = h)$mean)),
            error = function(e) rep(NA_real_, h))
-      p - y[T + seq_len(h)]
+      p - y[orig + seq_len(h)]
     })
     e <- unlist(E)
     if (all(is.na(e))) next

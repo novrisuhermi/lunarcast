@@ -7,7 +7,7 @@
 #' years.
 #'
 #' @format A monthly `ts` of length 263.
-#' @source Google Trends (<https://trends.google.com>), retrieved by the
+#' @source Google Trends, retrieved by the
 #'   package author. Google Trends computes its index from a sample of the
 #'   searches and scales it so that the largest value of the requested period
 #'   is 100, so a later download of the same query can differ slightly.
@@ -29,7 +29,7 @@
 #'   integer columns. Each keyword is scaled separately so that its largest
 #'   value is 100; some keywords have zeros in the early years, when the
 #'   search volume was too low.
-#' @source Google Trends (<https://trends.google.com>), retrieved by the
+#' @source Google Trends, retrieved by the
 #'   package author in November 2026; the partial month of November 2026 is
 #'   left out. Google Trends computes its index from a sample of the searches,
 #'   so a later download of the same keyword can differ slightly.

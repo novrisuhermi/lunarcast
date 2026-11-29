@@ -120,7 +120,7 @@ m <- calvar_classic(y, hol, trend = "stochastic", season = "dummies")
 m
 forecast(m, h = 12)
 \donttest{
-# lead-lag dummies and proportional windows (14 days before, holiday + 3)
+# lead and lag dummies and proportional windows (14 days before, holiday + 3)
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))

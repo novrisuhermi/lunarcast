@@ -11,7 +11,7 @@ value is 100; some keywords have zeros in the early years, when the
 search volume was too low.
 }
 \source{
-Google Trends (\url{https://trends.google.com}), retrieved by the
+Google Trends, retrieved by the
 package author in November 2026; the partial month of November 2026 is
 left out. Google Trends computes its index from a sample of the searches,
 so a later download of the same keyword can differ slightly.
