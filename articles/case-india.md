@@ -79,7 +79,7 @@ knitr::kable(res, digits = 2, col.names = c("Model", "RMSE, all months",
 Here the seasonal ARIMA model has the smallest error over all months and
 also in the Diwali months. The series is short (less than eight years
 before the test period) and the Diwali effect is small, so the gain from
-modelling the holiday is probably smaller than the cost of choosing a
+modeling the holiday is probably smaller than the cost of choosing a
 richer model from few data. lunarcast is most useful when the holiday
 effect is large or changes over time, as in the [Indonesian case
 study](https://novrisuhermi.github.io/lunarcast/articles/case-indonesia.md);

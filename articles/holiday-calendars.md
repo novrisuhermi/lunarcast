@@ -167,7 +167,7 @@ data.frame(western = easter_dates(2025:2030),
 
 ## Using other dates
 
-A holiday that is not in the catalogue, or the dates observed in a
+A holiday that is not in the catalog, or the dates observed in a
 particular country or region, is simply a vector of dates. For example,
 the first days of Hari Raya Aidilfitri in Malaysia could be passed to
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)

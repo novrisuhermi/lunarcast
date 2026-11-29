@@ -29,7 +29,7 @@ process and \\C_t\\ the holiday component given by `design`:
   Eid al-Adha).
 
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
-generalises the window design: its window is chosen automatically and
+generalizes the window design: its window is chosen automatically and
 its effect may change from one occurrence to the next.
 
 ## Usage

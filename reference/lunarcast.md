@@ -204,8 +204,8 @@ the two-level calendar variation models of Suhartono, Lee and Prastyo
 With `share = "level"` the model is nonlinear in the effects, because
 the mapped shares \\\tilde w\\ depend on \\\alpha\\. It is estimated by
 Gauss-Newton iterations: the calendar component \\g(\alpha, w) =
-\log\\1 + (e^{\alpha} - 1) w\\\\ is linearised around the current
-effects, the linearised model is fitted as a regression with ARIMA
+\log\\1 + (e^{\alpha} - 1) w\\\\ is linearized around the current
+effects, the linearized model is fitted as a regression with ARIMA
 errors, and the steps are repeated until the effects no longer change.
 The estimates are therefore maximum likelihood estimates of the model
 above, and their standard errors take the mapping into account. An

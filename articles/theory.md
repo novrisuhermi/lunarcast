@@ -38,7 +38,7 @@ ggplot(drift, aes(date, day)) +
 
 ![](theory_files/figure-html/drift-1.png)
 
-Each grey line is the start of a month. A point that crosses a line
+Each gray line is the start of a month. A point that crosses a line
 means the holiday has moved to another month, which is exactly what a
 monthly model has to cope with. In 2006 the holiday occurred twice (10
 January and 31 December).
@@ -346,7 +346,7 @@ maximum likelihood.
 With `outliers = TRUE`, lunarcast looks for additive outliers
 (\omega\\I(t = \tau)), level shifts (\omega\\I(t \ge \tau)) and
 temporary changes (\omega\\0.7^{t-\tau} I(t \ge \tau)) among the largest
-robustly standardised residuals, and keeps them while \|t\| \> 3.5.
+robustly standardized residuals, and keeps them while \|t\| \> 3.5.
 Months covered by a two-level holiday are excluded, because an outlier
 there would be indistinguishable from that year’s holiday effect.
 
@@ -384,7 +384,7 @@ doubles the level.
 
 lunarcast reduces exactly to the classical model when
 
-- the series is modelled on its original scale (`lambda = NULL`),
+- the series is modeled on its original scale (`lambda = NULL`),
 - the window is the holiday month itself (`window = c(0, 0)`),
 - the effect is constant (`effect = "constant"`),
 - only one holiday is used, and

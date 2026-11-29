@@ -1,4 +1,4 @@
-# Catalogue of the available moving holidays
+# Catalog of the available moving holidays
 
 Lists the holidays whose dates
 [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)

@@ -1,4 +1,4 @@
-# Dates of Easter and related moveable feasts
+# Dates of Easter and related movable feasts
 
 Easter Sunday in the Gregorian calendar, computed with the anonymous
 Gregorian algorithm (Meeus/Jones/Butcher), or Orthodox Easter, computed

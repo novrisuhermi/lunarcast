@@ -1,6 +1,6 @@
-# Summarise a rolling-origin evaluation
+# Summarize a rolling-origin evaluation
 
-Summarise a rolling-origin evaluation
+Summarize a rolling-origin evaluation
 
 ## Usage
 

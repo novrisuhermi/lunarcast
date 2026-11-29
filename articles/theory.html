@@ -111,7 +111,7 @@ but within a band of about a month.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"Eid al-Adha drifts through the Gregorian year"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="theory_files/figure-html/drift-1.png" class="r-plt" alt="" width="672"></p>
-<p>Each grey line is the start of a month. A point that crosses a line
+<p>Each gray line is the start of a month. A point that crosses a line
 means the holiday has moved to another month, which is exactly what a
 monthly model has to cope with. In 2006 the holiday occurred twice (10
 January and 31 December).</p>
@@ -457,7 +457,7 @@ invertible; a fit that is not is re-estimated by maximum likelihood.</p>
 outliers (<span class="math inline">\omega\,I(t = \tau)</span>), level
 shifts (<span class="math inline">\omega\,I(t \ge \tau)</span>) and
 temporary changes (<span class="math inline">\omega\,0.7^{t-\tau} I(t
-\ge \tau)</span>) among the largest robustly standardised residuals, and
+\ge \tau)</span>) among the largest robustly standardized residuals, and
 keeps them while <span class="math inline">|t| &gt; 3.5</span>. Months
 covered by a two-level holiday are excluded, because an outlier there
 would be indistinguishable from that year’s holiday effect.</p>
@@ -503,7 +503,7 @@ al-Adha that doubles the level.</p>
 </h2>
 <p>lunarcast reduces exactly to the classical model when</p>
 <ul>
-<li>the series is modelled on its original scale
+<li>the series is modeled on its original scale
 (<code>lambda = NULL</code>),</li>
 <li>the window is the holiday month itself
 (<code>window = c(0, 0)</code>),</li>

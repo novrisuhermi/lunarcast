@@ -5,7 +5,7 @@ Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian holidays, with
 the status and the source of every date.
 [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md)
 lists the holidays, the years covered and where they are observed. For a
-holiday that is not in the catalogue, or dates observed in another
+holiday that is not in the catalog, or dates observed in another
 country, pass your own vector of dates to
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md).
 
