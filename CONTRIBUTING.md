@@ -22,11 +22,9 @@ generated `.Rd` files under `man/`.
 2.  Fork the repository and create a branch.
 3.  Make the change, add tests in `tests/testthat/` and a bullet to
     `NEWS.md`.
-4.  Run
-    [`devtools::document()`](https://rdrr.io/pkg/devtools/man/document.html),
-    [`devtools::test()`](https://rdrr.io/pkg/devtools/man/test.html) and
-    [`devtools::check()`](https://rdrr.io/pkg/devtools/man/check.html);
-    the check should report no errors, warnings or notes.
+4.  Run `devtools::document()`, `devtools::test()` and
+    `devtools::check()`; the check should report no errors, warnings or
+    notes.
 5.  Open a pull request.
 
 The code follows the [tidyverse style

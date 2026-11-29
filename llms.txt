@@ -1,5 +1,10 @@
 # lunarcast
 
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![License: GPL
+v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 **lunarcast** forecasts monthly and quarterly time series that react to
 **moving holidays**: holidays whose Gregorian date changes every year,
 such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Most
@@ -35,18 +40,22 @@ and after, and proportional windows (Bell and Hillmer, 1983).
 lunarcast is not on CRAN yet. Install the development version from
 GitHub:
 
-\
-`# install.packages("pak")`\
-`pak``::`[`pak`](https://rdrr.io/pkg/pak/man/pak.html)`(``"novrisuhermi/lunarcast"``)`
+``` r
 
-[`pak::pak()`](https://rdrr.io/pkg/pak/man/pak.html) does not build the
-vignettes; read them online at
+# install.packages("pak")
+pak::pak("novrisuhermi/lunarcast")
+```
+
+[`pak::pak()`](https://pak.r-lib.org/reference/pak.html) does not build
+the vignettes; read them online at
 <https://novrisuhermi.github.io/lunarcast/articles/> or install with:
 
-\
-`# install.packages("remotes")`\
-`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"novrisuhermi/lunarcast"``, build_vignettes ``=`` ``TRUE``)`\
-[`browseVignettes`](https://rdrr.io/r/utils/browseVignettes.html)`(``"lunarcast"``)`
+``` r
+
+# install.packages("remotes")
+remotes::install_github("novrisuhermi/lunarcast", build_vignettes = TRUE)
+browseVignettes("lunarcast")
+```
 
 lunarcast needs R 4.1 or later and builds on the
 [forecast](https://pkg.robjhyndman.com/forecast/) and
@@ -58,59 +67,63 @@ lunarcast needs R 4.1 or later and builds on the
 Indonesia. Searches peak before Eid al-Adha, when cattle are bought for
 the sacrifice.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`lunarcast`](https://novrisuhermi.github.io/lunarcast/)`)`\
-\
-`hol`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``adha  ``=`` `[`holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)`(``"idul_adha"``)``,`\
-`            fitri ``=`` `[`holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)`(``"idul_fitri"``)``)`\
-\
-`fit`` ``<-`` `[`lunarcast`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)`(``sapi``, ``hol``)``   ``# fully automatic, about a minute`\
-`fit`\
-`#> lunarcast: Regression with ARIMA(5,1,1) errors | AICc = -281.2 `\
-`#> Structure (cv, 1se): stochastic + none, d = 1`\
-`#> Cross-validated RMSE of the candidate structures:`\
-`#>                  structure RMSE    SE`\
-`#>  stochastic + SARMA(2,0,0) 4.53 1.029`\
-`#>  stochastic + fourier(K=4) 5.02 0.801`\
-`#>         stochastic + dummy 5.04 0.778`\
-`#>          stochastic + none 5.56 0.811`\
-`#> `\
-`#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.12)`\
-`#>       event  alpha     se ratio`\
-`#>  2004-02-01 -0.228 0.1923 0.796`\
-`#>  2005-01-21  0.139 0.1118 1.149`\
-`#>  2006-01-10 -0.188 0.1045 0.829`\
-`#>  2006-12-31 -0.422 0.2084 0.656`\
-`#>  2007-12-20  0.220 0.0995 1.246`\
-`#>  2008-12-08  0.269 0.0995 1.309`\
-`#>  2009-11-27  0.536 0.1411 1.709`\
-`#>  2010-11-17  0.524 0.1005 1.689`\
-`#>  2011-11-06  0.606 0.1005 1.832`\
-`#>  2012-10-26  0.861 0.1206 2.366`\
-`#>  2013-10-15  0.973 0.0999 2.645`\
-`#>  2014-10-05  0.886 0.1002 2.424`\
-`#>  2015-09-24  1.089 0.1124 2.970`\
-`#>  2016-09-12  1.141 0.0995 3.129`\
-`#>  2017-09-01  1.317 0.1177 3.733`\
-`#>  2018-08-22  1.123 0.0994 3.073`\
-`#>  2019-08-11  1.152 0.1003 3.164`\
-`#>  2020-07-31  1.025 0.1278 2.787`\
-`#>  2021-07-20  1.000 0.0994 2.718`\
-`#>  2022-07-10  0.957 0.0998 2.604`\
-`#>  2023-06-29  1.149 0.1215 3.155`\
-`#>  2024-06-17  0.891 0.0995 2.438`\
-`#>  2025-06-06  0.855 0.1012 2.350`\
-`#> `\
-`#> fitri: constant effect, window [-28, +3] days`\
-`#>  alpha     se ratio`\
-`#>   0.16 0.0298  1.17`
+``` r
+
+library(lunarcast)
+
+hol <- list(adha  = holiday_dates("idul_adha"),
+            fitri = holiday_dates("idul_fitri"))
+
+fit <- lunarcast(sapi, hol)   # fully automatic, about a minute
+fit
+#> lunarcast: Regression with ARIMA(5,1,1) errors | AICc = -281.2 
+#> Structure (cv, 1se): stochastic + none, d = 1
+#> Cross-validated RMSE of the candidate structures:
+#>                  structure RMSE    SE
+#>  stochastic + SARMA(2,0,0) 4.53 1.029
+#>  stochastic + fourier(K=4) 5.02 0.801
+#>         stochastic + dummy 5.04 0.778
+#>          stochastic + none 5.56 0.811
+#> 
+#> adha: two-level effect, window [-3, +7] days, level 2 = wmean (CV-RMSE 0.12)
+#>       event  alpha     se ratio
+#>  2004-02-01 -0.228 0.1923 0.796
+#>  2005-01-21  0.139 0.1118 1.149
+#>  2006-01-10 -0.188 0.1045 0.829
+#>  2006-12-31 -0.422 0.2084 0.656
+#>  2007-12-20  0.220 0.0995 1.246
+#>  2008-12-08  0.269 0.0995 1.309
+#>  2009-11-27  0.536 0.1411 1.709
+#>  2010-11-17  0.524 0.1005 1.689
+#>  2011-11-06  0.606 0.1005 1.832
+#>  2012-10-26  0.861 0.1206 2.366
+#>  2013-10-15  0.973 0.0999 2.645
+#>  2014-10-05  0.886 0.1002 2.424
+#>  2015-09-24  1.089 0.1124 2.970
+#>  2016-09-12  1.141 0.0995 3.129
+#>  2017-09-01  1.317 0.1177 3.733
+#>  2018-08-22  1.123 0.0994 3.073
+#>  2019-08-11  1.152 0.1003 3.164
+#>  2020-07-31  1.025 0.1278 2.787
+#>  2021-07-20  1.000 0.0994 2.718
+#>  2022-07-10  0.957 0.0998 2.604
+#>  2023-06-29  1.149 0.1215 3.155
+#>  2024-06-17  0.891 0.0995 2.438
+#>  2025-06-06  0.855 0.1012 2.350
+#> 
+#> fitri: constant effect, window [-28, +3] days
+#>  alpha     se ratio
+#>   0.16 0.0298  1.17
+```
 
 The selected model spreads Eid al-Adha over a window from 3 days before
 to 7 days after the holiday, lets its effect differ every year, and adds
 a constant Eid al-Fitr effect over the last four weeks of Ramadan.
 
-\
-[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fit``)`
+``` r
+
+autoplot(fit)
+```
 
 ![Estimated Eid al-Adha effect for every occurrence with 95% intervals
 and the forecast for 2026](reference/figures/README-effects-1.png)
@@ -119,40 +132,48 @@ The effect of Eid al-Adha grew from almost nothing in 2004 to more than
 three times the usual level and has declined since; the open circle is
 the forecast for the next occurrence.
 
-\
-`fc`` ``<-`` `[`forecast`](https://rdrr.io/pkg/generics/man/forecast.html)`(``fit``, h ``=`` ``13``)`\
-[`autoplot`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)`(``fc``, include ``=`` ``60``)`
+``` r
+
+fc <- forecast(fit, h = 13)
+autoplot(fc, include = 60)
+```
 
 ![Forecast of the sapi series with a 95%
 interval](reference/figures/README-forecast-1.png)
 
-\
-`fc``$``future_effects`\
-`#> $adha`\
-`#>        event    alpha         se method    ratio`\
-`#> 1 2026-05-27 0.943301 0.06229079  wmean 2.568446`
+``` r
+
+fc$future_effects
+#> $adha
+#>        event    alpha         se method    ratio
+#> 1 2026-05-27 0.943301 0.06229079  wmean 2.568446
+```
 
 Scenarios fix the effect of the next occurrence:
 
-\
-`sc`` ``<-`` `[`forecast`](https://rdrr.io/pkg/generics/man/forecast.html)`(``fit``, h ``=`` ``13``, level2 ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``adha ``=`` `[`log`](https://rdrr.io/r/base/Log.html)`(``2``)``)``)``   ``# doubles the level`\
-[`round`](https://rdrr.io/r/base/Round.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``model ``=`` ``fc``$``mean``, scenario ``=`` ``sc``$``mean``)``[``5``:``7``, ``]``, ``1``)`\
-`#>      model scenario`\
-`#> [1,]  21.3     21.3`\
-`#> [2,]  45.3     36.5`\
-`#> [3,]  30.0     26.8`
+``` r
+
+sc <- forecast(fit, h = 13, level2 = list(adha = log(2)))   # doubles the level
+round(cbind(model = fc$mean, scenario = sc$mean)[5:7, ], 1)
+#>      model scenario
+#> [1,]  21.3     21.3
+#> [2,]  45.3     36.5
+#> [3,]  30.0     26.8
+```
 
 The classical model in one line, here m6 (stochastic trend and
 seasonality):
 
-\
-[`calvar_classic`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)`(``sapi``, ``hol``$``adha``, trend ``=`` ``"stochastic"``, season ``=`` ``"stochastic"``)`\
-`#> Classical calendar variation model: stochastic trend + stochastic seasonality `\
-`#> Calendar design: holiday dummy `\
-`#> Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 `\
-`#> Holiday effects (same every year, original scale):`\
-`#>     term estimate   se`\
-`#>  holiday    18.92 2.01`
+``` r
+
+calvar_classic(sapi, hol$adha, trend = "stochastic", season = "stochastic")
+#> Classical calendar variation model: stochastic trend + stochastic seasonality 
+#> Calendar design: holiday dummy 
+#> Regression with ARIMA(1,1,1)(1,0,2)[12] errors | AICc = 1708.9 
+#> Holiday effects (same every year, original scale):
+#>     term estimate   se
+#>  holiday    18.92 2.01
+```
 
 ## How it works
 
@@ -163,12 +184,12 @@ effects](reference/figures/README-pipeline-1.png)
 
 On the log scale, with z_t = \log y_t,
 
-z_t = \sum_h \sum_j \alpha\_{hj}\\,\tilde w\_{hj,t} +
+z_t = \sum_h \sum_j \alpha\_{hj}\\\tilde w\_{hj,t} +
 \mathbf{x}\_t^\top\boldsymbol\beta + N_t, \qquad w\_{hj,t} =
 \frac{\|\[D\_{hj} + a_h,\\ D\_{hj} + b_h\] \cap P_t\|}{b_h - a_h + 1},
 
 where D\_{hj} is the date of occurrence j of holiday h, P_t the days of
-month t, \tilde w = \log\\{1 + (e^{\alpha} - 1) w\\}/\alpha maps the
+month t, \tilde w = \log\\1 + (e^{\alpha} - 1) w\\/\alpha maps the
 window shares to the log scale, \mathbf{x}\_t holds the trend, seasonal
 and outlier regressors and N_t is an ARIMA error. The model is estimated
 by maximum likelihood (Gauss–Newton iterations). The next effect is
@@ -203,8 +224,8 @@ do, not a general ranking.
 | Function | Purpose |
 |:---|:---|
 | [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md) | automatic two-level calendar variation model |
-| [`forecast()`](https://rdrr.io/pkg/generics/man/forecast.html), [`fitted()`](https://rdrr.io/r/stats/fitted.values.html), [`residuals()`](https://rdrr.io/r/stats/residuals.html) | forecasts with prediction intervals, scenarios, fitted values and residuals |
-| [`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html), [`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html), [`glance()`](https://rdrr.io/pkg/generics/man/glance.html), [`augment()`](https://rdrr.io/pkg/generics/man/augment.html) | ggplot2 graphics and tidy data frames |
+| [`forecast()`](https://generics.r-lib.org/reference/forecast.html), [`fitted()`](https://rdrr.io/r/stats/fitted.values.html), [`residuals()`](https://rdrr.io/r/stats/residuals.html) | forecasts with prediction intervals, scenarios, fitted values and residuals |
+| [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), [`tidy()`](https://generics.r-lib.org/reference/tidy.html), [`glance()`](https://generics.r-lib.org/reference/glance.html), [`augment()`](https://generics.r-lib.org/reference/augment.html) | ggplot2 graphics and tidy data frames |
 | [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md) | effect of every holiday occurrence |
 | [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md), [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md) | classical model: structures m1 to m6, month dummy, lead–lag dummies or proportional windows |
 | [`holiday_dates()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md), [`holiday_catalog()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_catalog.md), [`easter_dates()`](https://novrisuhermi.github.io/lunarcast/reference/easter_dates.md) | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |

@@ -75,6 +75,7 @@
 </div>
 <!-- badges: start -->
 
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <a href="https://www.gnu.org/licenses/gpl-3.0" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License: GPL v3"></a> <!-- badges: end --></p>
 <p><strong>lunarcast</strong> forecasts monthly and quarterly time series that react to <strong>moving holidays</strong>: holidays whose Gregorian date changes every year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Most of them follow the moon, hence the name.</p>
 <p>The classical <em>calendar variation model</em> puts a dummy for the holiday month into a regression with ARIMA errors and assumes the same effect every year. lunarcast relaxes each of its assumptions:</p>
 <ul>
@@ -92,11 +93,11 @@
 <p>lunarcast is not on CRAN yet. Install the development version from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pak/man/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="https://rdrr.io/pkg/pak/man/pak.html" class="external-link">pak::pak()</a></code> does not build the vignettes; read them online at <a href="https://novrisuhermi.github.io/lunarcast/articles/" class="uri">https://novrisuhermi.github.io/lunarcast/articles/</a> or install with:</p>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> does not build the vignettes; read them online at <a href="https://novrisuhermi.github.io/lunarcast/articles/" class="uri">https://novrisuhermi.github.io/lunarcast/articles/</a> or install with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/browseVignettes.html" class="external-link">browseVignettes</a></span><span class="op">(</span><span class="st">"lunarcast"</span><span class="op">)</span></span></code></pre></div>
 <p>lunarcast needs R 4.1 or later and builds on the <a href="https://pkg.robjhyndman.com/forecast/" class="external-link">forecast</a> and <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> packages.</p>
 </div>
@@ -152,12 +153,12 @@
 <span><span class="co">#&gt;   0.16 0.0298  1.17</span></span></code></pre></div>
 <p>The selected model spreads Eid al-Adha over a window from 3 days before to 7 days after the holiday, lets its effect differ every year, and adds a constant Eid al-Fitr effect over the last four weeks of Ramadan.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%"></p>
 <p>The effect of Eid al-Adha grew from almost nothing in 2004 to more than three times the usual level and has declined since; the open circle is the forecast for the next occurrence.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%"></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span><span class="op">$</span><span class="va">future_effects</span></span>
@@ -166,7 +167,7 @@
 <span><span class="co">#&gt; 1 2026-05-27 0.943301 0.06229079  wmean 2.568446</span></span></code></pre></div>
 <p>Scenarios fix the effect of the next occurrence:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># doubles the level</span></span>
+<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># doubles the level</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">mean</span>, scenario <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">7</span>, <span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      model scenario</span></span>
 <span><span class="co">#&gt; [1,]  21.3     21.3</span></span>
@@ -257,13 +258,13 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 </tr>
 <tr>
 <td align="left">
-<code><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>
 </td>
 <td align="left">forecasts with prediction intervals, scenarios, fitted values and residuals</td>
 </tr>
 <tr>
 <td align="left">
-<code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code>
+<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>, <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>
 </td>
 <td align="left">ggplot2 graphics and tidy data frames</td>
 </tr>
@@ -322,7 +323,7 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 </h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Suhermi N, Suhartono, Wijayanti A, Saputra <span class="fu">D</span> (<span class="dv">2026</span>). _lunarcast<span class="sc">:</span></span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>Calendar Variation Models <span class="cf">for</span> Time Series with Moving Holidays_. R</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>package version <span class="fl">0.3</span>.0, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>package version <span class="dv">0</span>.<span class="fl">3.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
@@ -375,8 +376,7 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
-<li><a href="https://www.gnu.org/licenses/gpl-3.0" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License: GPL v3"></a></li>
+<li><a href="https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 </ul>
 </div>
 

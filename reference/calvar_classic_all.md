@@ -56,13 +56,13 @@ calvar_classic_all(
 
 - window_grid:
 
-  Candidate lengths \\(w\\) (days) for a window given as `"auto"`, which
-  then covers the \\(w\\) days before the holiday.
+  Candidate lengths \\w\\ (days) for a window given as `"auto"`, which
+  then covers the \\w\\ days before the holiday.
 
 - ...:
 
   Passed to
-  [`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html).
+  [`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
 
 ## Value
 

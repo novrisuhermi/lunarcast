@@ -46,7 +46,7 @@ m1 to m6 as in its table, for one or several calendar designs."><meta property="
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>The six classical calendar variation models</h1>
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/R/classic.R" class="external-link"><code>R/classic.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/R/classic.R" class="external-link"><code>R/classic.R</code></a></small>
       <div class="d-none name"><code>calvar_classic_all.Rd</code></div>
     </div>
 
@@ -112,7 +112,7 @@ length of the window before the holiday by AICc.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Passed to <code><a href="https://rdrr.io/pkg/forecast/man/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>.</p></dd>
+<dd><p>Passed to <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -145,7 +145,7 @@ their calendar regressors are the same.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Trend: det. = deterministic, stoch. = stochastic; seasonality: stoch. = seasonal ARIMA.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects: estimate (s.e.); with the window design they are effects of a full window.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Note: AICc is comparable only between models with the same order of differencing.</span>
-<span class="r-in"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">set</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">set</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fc</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "m1" "m2" "m3" "m4" "m5" "m6"</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

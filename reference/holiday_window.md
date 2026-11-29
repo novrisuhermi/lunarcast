@@ -3,8 +3,8 @@
 Computes, for every period of a monthly or quarterly series, the share
 of each holiday window `[date + window[1], date + window[2]]` (in days)
 that falls in that period: \$\$w\_{j,t} = \|W_j \cap P_t\| /
-\|W_j\|,\$\$ where \\(W_j\\) is the window around occurrence \\(j\\) and
-\\(P_t\\) the set of days of period \\(t\\).
+\|W_j\|,\$\$ where \\W_j\\ is the window around occurrence \\j\\ and
+\\P_t\\ the set of days of period \\t\\.
 
 ## Usage
 

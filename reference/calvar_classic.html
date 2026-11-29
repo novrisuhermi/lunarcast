@@ -98,7 +98,7 @@ automatically and its effect may change from one occurrence to the next."><meta 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Classical calendar variation model</h1>
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/R/classic.R" class="external-link"><code>R/classic.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/R/classic.R" class="external-link"><code>R/classic.R</code></a></small>
       <div class="d-none name"><code>calvar_classic.Rd</code></div>
     </div>
 
@@ -199,7 +199,7 @@ length of the window before the holiday by AICc.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Passed to <code><a href="https://rdrr.io/pkg/forecast/man/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>.</p></dd>
+<dd><p>Passed to <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -218,7 +218,7 @@ and <a href="forecast.calvar_classic.html">forecast()</a>.</p>
 a seasonal component:</p><table class="table table"><tr><td>model</td><td>trend</td><td>seasonality</td></tr><tr><td>m1</td><td>deterministic</td><td>dummy</td></tr><tr><td>m2</td><td>deterministic</td><td>Fourier</td></tr><tr><td>m3</td><td>stochastic</td><td>dummy</td></tr><tr><td>m4</td><td>stochastic</td><td>Fourier</td></tr><tr><td>m5</td><td>deterministic</td><td>stochastic (seasonal ARIMA)</td></tr><tr><td>m6</td><td>stochastic</td><td>stochastic (seasonal ARIMA)</td></tr></table><p>"Deterministic" adds the linear trend regressor \(\beta_1 t\);
 "stochastic" leaves the trend to differencing. In both cases the ARIMA
 orders, including the order of differencing, are chosen by
-<code><a href="https://rdrr.io/pkg/forecast/man/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>. Seasonal dummies use the last season (December)
+<code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>. Seasonal dummies use the last season (December)
 as reference.</p>
 <p>With <code>design = "window"</code>, a window given as <code>"auto"</code> (by default the
 <code>before</code> window) is chosen by AICc among \([D - w, D - 1]\) for \(w\)
@@ -252,7 +252,7 @@ based on ARIMAX for forecasting sales data with Ramadhan effect.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Holiday effects (same every year, original scale):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     term estimate    se</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  holiday     43.3 1.848</span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">m3</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">m3</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Point Forecast     Lo 80    Hi 80     Lo 95    Hi 95</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Dec 2025       16.52018  8.023316 25.01705  3.525347 29.51501</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Jan 2026       17.15413  8.656859 25.65139  4.158677 30.14958</span>

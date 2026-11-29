@@ -56,12 +56,12 @@ holidays as dashed vertical lines."><meta property="og:image" content="https://n
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Plot calendar variation models with ggplot2</h1>
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/R/ggplot.R" class="external-link"><code>R/ggplot.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/R/ggplot.R" class="external-link"><code>R/ggplot.R</code></a></small>
       <div class="d-none name"><code>lunarcast-autoplot.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p><code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code> methods that return ggplot2 plots, which can be modified with
+    <p><code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> methods that return ggplot2 plots, which can be modified with
 the usual ggplot2 functions. For a fitted <code><a href="lunarcast.html">lunarcast()</a></code> model the plot
 shows the estimated effect of every occurrence of each holiday with a
 two-level effect, with its interval, and the forecast of the effect of the
@@ -74,10 +74,10 @@ holidays as dashed vertical lines.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'lunarcast'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">object</span>, holiday <span class="op">=</span> <span class="cn">NULL</span>, level <span class="op">=</span> <span class="fl">95</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">object</span>, holiday <span class="op">=</span> <span class="cn">NULL</span>, level <span class="op">=</span> <span class="fl">95</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'lunarcast_forecast'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">object</span>, include <span class="op">=</span> <span class="cn">NULL</span>, show_holidays <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">object</span>, include <span class="op">=</span> <span class="cn">NULL</span>, show_holidays <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -122,9 +122,9 @@ drawn as dashed vertical lines.</p></dd>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                 window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, effect <span class="op">=</span> <span class="st">"two-level"</span>,</span></span>
 <span class="r-in"><span>                 trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="lunarcast-autoplot-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">48</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">48</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="lunarcast-autoplot-2.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

@@ -2,30 +2,30 @@
 
 Regression with ARIMA errors in which a moving holiday has the same
 effect in every year: \$\$Y_t = \beta_0 + \beta_1 t + S_t + C_t +
-N_t,\$\$ where \\(S_t\\) is the seasonal component, \\(N_t\\) an ARIMA
-process and \\(C_t\\) the calendar component given by `design`:
+N_t,\$\$ where \\S_t\\ is the seasonal component, \\N_t\\ an ARIMA
+process and \\C_t\\ the calendar component given by `design`:
 
 - `"dummy"` (D1):
 
-  \\(C_t = \alpha V_t\\), with \\(V_t = 1\\) if period \\(t\\) contains
-  the holiday. This is the calendar variation model commonly used in
-  applied work.
+  \\C_t = \alpha V_t\\, with \\V_t = 1\\ if period \\t\\ contains the
+  holiday. This is the calendar variation model commonly used in applied
+  work.
 
 - `"leadlag"` (D2):
 
-  \\(C_t = \alpha\_{-1} V\_{t+1} + \alpha_0 V_t + \alpha\_{+1}
-  V\_{t-1}\\): separate dummies for the period before, the period of and
+  \\C_t = \alpha\_{-1} V\_{t+1} + \alpha_0 V_t + \alpha\_{+1}
+  V\_{t-1}\\: separate dummies for the period before, the period of and
   the period after the holiday.
 
 - `"window"` (D3):
 
   proportional window regressors (Bell and Hillmer, 1983): for every
-  window \\(\[D + a, D + b\]\\) in `window`, the share of its days that
-  falls in period \\(t\\), e.g. \\(C_t =
-  \alpha\_{\mathrm{before}}\\,\mathrm{PRE}\_t(w) +
-  \alpha\_{\mathrm{holiday}}\\,\mathrm{HOL}\_t\\), where
-  \\(\mathrm{PRE}\_t(w)\\) is the share of the \\(w\\) days before the
-  holiday and \\(\mathrm{HOL}\_t\\) the share of the holiday window (by
+  window \\\[D + a, D + b\]\\ in `window`, the share of its days that
+  falls in period \\t\\, e.g. \\C_t =
+  \alpha\_{\mathrm{before}}\\\mathrm{PRE}\_t(w) +
+  \alpha\_{\mathrm{holiday}}\\\mathrm{HOL}\_t\\, where
+  \\\mathrm{PRE}\_t(w)\\ is the share of the \\w\\ days before the
+  holiday and \\\mathrm{HOL}\_t\\ the share of the holiday window (by
   default the holiday and the three following days, the tasyrik days of
   Eid al-Adha).
 
@@ -93,13 +93,13 @@ calvar_classic(
 
 - window_grid:
 
-  Candidate lengths \\(w\\) (days) for a window given as `"auto"`, which
-  then covers the \\(w\\) days before the holiday.
+  Candidate lengths \\w\\ (days) for a window given as `"auto"`, which
+  then covers the \\w\\ days before the holiday.
 
 - ...:
 
   Passed to
-  [`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html).
+  [`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
 
 ## Value
 
@@ -129,15 +129,15 @@ seasonal component:
 | m5    | deterministic | stochastic (seasonal ARIMA) |
 | m6    | stochastic    | stochastic (seasonal ARIMA) |
 
-"Deterministic" adds the linear trend regressor \\(\beta_1 t\\);
+"Deterministic" adds the linear trend regressor \\\beta_1 t\\;
 "stochastic" leaves the trend to differencing. In both cases the ARIMA
 orders, including the order of differencing, are chosen by
-[`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html).
+[`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
 Seasonal dummies use the last season (December) as reference.
 
 With `design = "window"`, a window given as `"auto"` (by default the
-`before` window) is chosen by AICc among \\(\[D - w, D - 1\]\\) for
-\\(w\\) in `window_grid`, with all other choices fixed.
+`before` window) is chosen by AICc among \\\[D - w, D - 1\]\\ for \\w\\
+in `window_grid`, with all other choices fixed.
 
 ## References
 

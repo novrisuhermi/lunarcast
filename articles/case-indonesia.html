@@ -73,7 +73,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Case study: Ramadan and Eid in Indonesia</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/vignettes/articles/case-indonesia.Rmd" class="external-link"><code>vignettes/articles/case-indonesia.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/vignettes/articles/case-indonesia.Rmd" class="external-link"><code>vignettes/articles/case-indonesia.Rmd</code></a></small>
       <div class="d-none name"><code>case-indonesia.Rmd</code></div>
     </div>
 
@@ -104,12 +104,12 @@ searches to be positive, because the model works on the log scale.</p>
 <span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">d</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">long</span><span class="op">$</span><span class="va">date</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">d</span> <span class="op">&lt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">long</span><span class="op">$</span><span class="va">date</span><span class="op">)</span><span class="op">]</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>keyword <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">kw</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span>, <span class="va">kw</span><span class="op">)</span>, date <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">long</span>, <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">marks</span>, <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">date</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"darkorange"</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">marks</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">date</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"darkorange"</span>,</span>
 <span>             alpha <span class="op">=</span> <span class="fl">0.5</span>, linewidth <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">keyword</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>,</span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">keyword</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>,</span>
 <span>       caption <span class="op">=</span> <span class="st">"Orange lines: Eid al-Fitr (for sate: Eid al-Adha)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="case-indonesia_files/figure-html/data-1.png" class="r-plt" alt="" width="672"></p>
 <table class="table">
@@ -177,7 +177,7 @@ structure.</p>
 <span>  <span class="va">f</span> <span class="op">&lt;-</span> <span class="va">fits</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span></span>
 <span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="va">holiday_of</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>keyword <span class="op">=</span> <span class="va">kw</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span>, window <span class="op">=</span> <span class="fu">win_text</span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">window</span><span class="op">[[</span><span class="va">h</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
-<span>             effect <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">effect</span><span class="op">[[</span><span class="va">h</span><span class="op">]</span><span class="op">]</span>, structure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">$</span><span class="va">structure</span>,</span>
+<span>             effect <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">effect</span><span class="op">[[</span><span class="va">h</span><span class="op">]</span><span class="op">]</span>, structure <span class="op">=</span> <span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">$</span><span class="va">structure</span>,</span>
 <span>             ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">$</span><span class="va">ratio</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">summ</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Keyword"</span>, <span class="st">"Window (days)"</span>, <span class="st">"Effect"</span>,</span>
@@ -203,7 +203,7 @@ structure.</p>
 <td align="left">[-28, +0]</td>
 <td align="left">two-level</td>
 <td align="left">stochastic + SARMA(2,0,0)</td>
-<td align="right">2.42</td>
+<td align="right">2.79</td>
 </tr>
 <tr class="even">
 <td align="left">peci (cap)</td>
@@ -245,7 +245,7 @@ structure.</p>
 <td align="left">[-28, +7]</td>
 <td align="left">constant</td>
 <td align="left">none + SARMA(2,1,1)</td>
-<td align="right">8.65</td>
+<td align="right">9.70</td>
 </tr>
 </tbody>
 </table>
@@ -254,22 +254,22 @@ structure.</p>
 itself. The ratio is the factor by which the holiday multiplies the
 usual level of a month that contains the whole window; for an effect
 that differs between occurrences it is the effect of the latest one. The
-ratios range from 1.9 (sate (satay)) to 8.7 (lebaran (Eid al-Fitr)). For
+ratios range from 1.9 (sate (satay)) to 9.7 (lebaran (Eid al-Fitr)). For
 Eid al-Fitr the windows start two to four weeks before the holiday:
 people search for what they need during Ramadan.</p>
-<p>Where the effect differs between occurrences, <code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code>
+<p>Where the effect differs between occurrences, <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>
 shows how it has changed and what lunarcast expects for the next
 Eid:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">two_level</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">fits</span>, <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">effect</span><span class="op">)</span> <span class="op">==</span> <span class="st">"two-level"</span><span class="op">)</span>,</span>
 <span>                                <span class="fu"><a href="https://rdrr.io/r/base/logical.html" class="external-link">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="va">two_level</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fits</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="va">kw</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="va">two_level</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fits</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="va">kw</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="case-indonesia_files/figure-html/effects-1.png" class="r-plt" alt="" width="672"><img src="case-indonesia_files/figure-html/effects-2.png" class="r-plt" alt="" width="672"></p>
 <p>The forecasts follow the holiday into the right month. For searches
 for “lebaran”:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fits</span><span class="op">$</span><span class="va">lebaran</span>, h <span class="op">=</span> <span class="fl">18</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Google Trends index"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fits</span><span class="op">$</span><span class="va">lebaran</span>, h <span class="op">=</span> <span class="fl">18</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Google Trends index"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="case-indonesia_files/figure-html/forecast-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level2">
@@ -291,7 +291,7 @@ regressors.</p>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">wide</span>, digits <span class="op">=</span> <span class="fl">2</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>             col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Keyword"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"All:"</span>, <span class="st">"Holiday:"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>                                            <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<table style="width:99%;" class="table">
+<table style="width:100%;" class="table">
 <colgroup>
 <col width="18%">
 <col width="10%">
@@ -313,8 +313,8 @@ regressors.</p>
 <tbody>
 <tr class="odd">
 <td align="left">kurma (dates)</td>
-<td align="right">11.57</td>
-<td align="right">28.54</td>
+<td align="right">12.34</td>
+<td align="right">30.84</td>
 <td align="right">12.32</td>
 <td align="right">28.85</td>
 <td align="right">12.97</td>
@@ -331,8 +331,8 @@ regressors.</p>
 </tr>
 <tr class="odd">
 <td align="left">ketupat (rice cake)</td>
-<td align="right">10.53</td>
-<td align="right">18.00</td>
+<td align="right">5.59</td>
+<td align="right">3.34</td>
 <td align="right">6.08</td>
 <td align="right">9.72</td>
 <td align="right">10.90</td>
@@ -380,14 +380,13 @@ regressors.</p>
 <code class="sourceCode R"><span><span class="va">best_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">all</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">best_hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">holiday</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p>lunarcast has the smallest error over all months for 3 of the seven
-keywords (kurma (dates), opor ayam (chicken curry), sarung (sarong)) and
-the smallest error in the holiday months for 4 (kurma (dates), lebaran
-(Eid al-Fitr), opor ayam (chicken curry), sarung (sarong)). For the
-other keywords the classical or the seasonal ARIMA model forecast better
-in this period. Two Eids are a small test, so these numbers vary from
-period to period; the <a href="classic-vs-lunarcast.html">rolling-origin
-evaluation of sapi</a> over fourteen years is a more reliable
-comparison.</p>
+keywords (ketupat (rice cake), opor ayam (chicken curry), sarung
+(sarong)) and the smallest error in the holiday months for 4 (ketupat
+(rice cake), lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
+(sarong)). For the other keywords the classical or the seasonal ARIMA
+model forecast better in this period. Two Eids are a small test, so
+these numbers vary from period to period; the <a href="classic-vs-lunarcast.html">rolling-origin evaluation of sapi</a>
+over fourteen years is a more reliable comparison.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

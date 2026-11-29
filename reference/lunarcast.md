@@ -135,7 +135,7 @@ lunarcast(
 - ...:
 
   Passed to
-  [`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html).
+  [`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
 
 ## Value
 
@@ -154,16 +154,16 @@ and
 
 ## Model
 
-On the log scale (`lambda = 0`), with \\(z_t = \log y_t\\), \$\$z_t =
-\sum_h \sum_j \alpha\_{hj}\\,\tilde w\_{hj,t} + \mathbf{x}\_t^\top
-\boldsymbol\beta + N_t,\$\$ where \\(w\_{hj,t}\\) is the share of the
-window \\(\[D\_{hj} + a_h, D\_{hj} + b_h\]\\) around occurrence \\(j\\)
-of holiday \\(h\\) that falls in period \\(t\\), mapped to the log scale
-by \\(\tilde w = \log\\{1 + (e^{\alpha} - 1) w\\} / \alpha\\);
-\\(\mathbf{x}\_t\\) holds the trend, seasonal and outlier regressors and
-\\(N_t\\) is an ARIMA process. With a *constant* effect \\(\alpha\_{hj}
-= \alpha_h\\); with a *two-level* effect every occurrence has its own
-\\(\alpha\_{hj}\\) (level 1) and the effect of the next occurrence is
+On the log scale (`lambda = 0`), with \\z_t = \log y_t\\, \$\$z_t =
+\sum_h \sum_j \alpha\_{hj}\\\tilde w\_{hj,t} + \mathbf{x}\_t^\top
+\boldsymbol\beta + N_t,\$\$ where \\w\_{hj,t}\\ is the share of the
+window \\\[D\_{hj} + a_h, D\_{hj} + b_h\]\\ around occurrence \\j\\ of
+holiday \\h\\ that falls in period \\t\\, mapped to the log scale by
+\\\tilde w = \log\\1 + (e^{\alpha} - 1) w\\ / \alpha\\;
+\\\mathbf{x}\_t\\ holds the trend, seasonal and outlier regressors and
+\\N_t\\ is an ARIMA process. With a *constant* effect \\\alpha\_{hj} =
+\alpha_h\\; with a *two-level* effect every occurrence has its own
+\\\alpha\_{hj}\\ (level 1) and the effect of the next occurrence is
 forecast from the sequence of past effects (level 2), in the spirit of
 the two-level calendar variation models of Suhartono, Lee and Prastyo
 (2015). See
@@ -172,9 +172,9 @@ the two-level calendar variation models of Suhartono, Lee and Prastyo
 ## Estimation
 
 With `share = "level"` the model is nonlinear in the effects, because
-the mapped shares \\(\tilde w\\) depend on \\(\alpha\\). It is estimated
-by Gauss-Newton iterations: the calendar component \\(g(\alpha, w) =
-\log\\{1 + (e^{\alpha} - 1) w\\}\\) is linearised around the current
+the mapped shares \\\tilde w\\ depend on \\\alpha\\. It is estimated by
+Gauss-Newton iterations: the calendar component \\g(\alpha, w) =
+\log\\1 + (e^{\alpha} - 1) w\\\\ is linearised around the current
 effects, the linearised model is fitted as a regression with ARIMA
 errors, and the steps are repeated until the effects no longer change.
 The estimates are therefore maximum likelihood estimates of the model
@@ -193,7 +193,7 @@ trend is considered only if they indicate trend stationarity) and the
 seasonality is chosen by calendar-aware cross-validation with a
 one-standard-error rule (`select = "cv"`), or by AICc
 (`select = "aicc"`); (6) the final ARIMA order by
-[`forecast::auto.arima()`](https://rdrr.io/pkg/forecast/man/auto.arima.html)
+[`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html)
 (for stochastic seasonality the seasonal order comes from a small grid);
 (7) the level-2 rule by one-step-ahead cross-validation on the sequence
 of occurrence effects.
@@ -318,30 +318,30 @@ split <- lunarcast(sapi, hol,
                                              holiday = c(0, 3))),
                    trend = "stochastic", season = "none")
 holiday_effects(split)
-#>         holiday      type      event       alpha        se     ratio
-#> 1   adha_before two-level 2004-02-01  0.50174514 0.1759903 1.6516010
-#> 2   adha_before two-level 2005-01-21 -0.61122944 0.1671444 0.5426833
-#> 3   adha_before two-level 2006-01-10 -1.02220232 0.4190066 0.3598017
-#> 4   adha_before two-level 2006-12-31 -0.07236935 0.1500588 0.9301873
-#> 5   adha_before two-level 2007-12-20 -0.41561433 0.1548724 0.6599347
-#> 6   adha_before two-level 2008-12-08 -0.31013927 0.2986415 0.7333448
-#> 7   adha_before two-level 2009-11-27 -0.25174000 0.1550066 0.7774469
-#> 8   adha_before two-level 2010-11-17 -0.07425468 0.1550648 0.9284352
-#> 9   adha_before two-level 2011-11-06  0.20783401 0.2155446 1.2310088
-#> 10  adha_before two-level 2012-10-26  0.07700505 0.1561723 1.0800475
-#> 11  adha_before two-level 2013-10-15  0.34061817 0.1547941 1.4058163
-#> 12  adha_before two-level 2014-10-05  0.41880412 0.1917040 1.5201426
-#> 13  adha_before two-level 2015-09-24  0.38758514 0.1574629 1.4734184
-#> 14  adha_before two-level 2016-09-12  0.62058205 0.1856806 1.8600104
-#> 15  adha_before two-level 2017-09-01  0.21560550 0.1480253 1.2406129
-#> 16  adha_before two-level 2018-08-22  0.47648030 0.1550098 1.6103963
-#> 17  adha_before two-level 2019-08-11  0.56969527 0.1962883 1.7677283
-#> 18  adha_before two-level 2020-07-31  0.18399561 0.1485967 1.2020105
-#> 19  adha_before two-level 2021-07-20  0.41499694 0.1572056 1.5143661
-#> 20  adha_before two-level 2022-07-10  0.54386002 0.1985525 1.7226435
-#> 21  adha_before two-level 2023-06-29  0.33252239 0.1486605 1.3944811
-#> 22  adha_before two-level 2024-06-17  0.27437259 0.1547448 1.3157049
-#> 23  adha_before two-level 2025-06-06  0.39399147 0.2015906 1.4828879
-#> 24 adha_holiday  constant       <NA>  0.62444427 0.0555473 1.8672080
+#>         holiday      type      event       alpha         se     ratio
+#> 1   adha_before two-level 2004-02-01  0.50174568 0.17599040 1.6516019
+#> 2   adha_before two-level 2005-01-21 -0.61123660 0.16714488 0.5426794
+#> 3   adha_before two-level 2006-01-10 -1.02221111 0.41900911 0.3597985
+#> 4   adha_before two-level 2006-12-31 -0.07236239 0.15005881 0.9301937
+#> 5   adha_before two-level 2007-12-20 -0.41561241 0.15487240 0.6599360
+#> 6   adha_before two-level 2008-12-08 -0.31014157 0.29864197 0.7333431
+#> 7   adha_before two-level 2009-11-27 -0.25173991 0.15500663 0.7774469
+#> 8   adha_before two-level 2010-11-17 -0.07425372 0.15506480 0.9284361
+#> 9   adha_before two-level 2011-11-06  0.20783365 0.21554478 1.2310084
+#> 10  adha_before two-level 2012-10-26  0.07701016 0.15617235 1.0800530
+#> 11  adha_before two-level 2013-10-15  0.34062041 0.15479406 1.4058195
+#> 12  adha_before two-level 2014-10-05  0.41880429 0.19170409 1.5201428
+#> 13  adha_before two-level 2015-09-24  0.38757676 0.15746293 1.4734060
+#> 14  adha_before two-level 2016-09-12  0.62058194 0.18568070 1.8600101
+#> 15  adha_before two-level 2017-09-01  0.21560963 0.14802529 1.2406180
+#> 16  adha_before two-level 2018-08-22  0.47648519 0.15500980 1.6104042
+#> 17  adha_before two-level 2019-08-11  0.56969518 0.19628830 1.7677281
+#> 18  adha_before two-level 2020-07-31  0.18399715 0.14859666 1.2020124
+#> 19  adha_before two-level 2021-07-20  0.41499490 0.15720564 1.5143630
+#> 20  adha_before two-level 2022-07-10  0.54385995 0.19855263 1.7226434
+#> 21  adha_before two-level 2023-06-29  0.33252478 0.14866044 1.3944845
+#> 22  adha_before two-level 2024-06-17  0.27437117 0.15474476 1.3157031
+#> 23  adha_before two-level 2025-06-06  0.39399341 0.20159054 1.4828908
+#> 24 adha_holiday  constant       <NA>  0.62444613 0.05554742 1.8672115
 # }
 ```

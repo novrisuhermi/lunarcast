@@ -6,8 +6,10 @@ where those assumptions break down, and how the proposed model repairs
 them. The mathematics is kept to what is needed; every formula is
 followed by its meaning in words.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`lunarcast`](https://novrisuhermi.github.io/lunarcast/)`)`
+``` r
+
+library(lunarcast)
+```
 
 ## 1. Holidays that move
 
@@ -18,19 +20,21 @@ previous month roughly every **2.8 years**. Lunisolar holidays such as
 the Chinese New Year and Easter also move, but within a band of about a
 month.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`lunarcast`](https://novrisuhermi.github.io/lunarcast/)`)`\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
-`adha``  ``<-`` `[`holiday_dates`](https://novrisuhermi.github.io/lunarcast/reference/holiday_dates.md)`(``"idul_adha"``, years ``=`` ``2004``:``2027``)`\
-`drift`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``date ``=`` ``adha``, day ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`format`](https://rdrr.io/r/base/format.html)`(``adha``, ``"%j"``)``)``)`\
-`first`` ``<-`` `[`cumsum`](https://rdrr.io/r/base/cumsum.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``31``, ``28``, ``31``, ``30``, ``31``, ``30``, ``31``, ``31``, ``30``, ``31``, ``30``)``)`\
-[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``drift``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``date``, ``day``)``)`` ``+`\
-`  `[`geom_hline`](https://rdrr.io/pkg/ggplot2/man/geom_abline.html)`(``yintercept ``=`` ``first``, colour ``=`` ``"grey85"``)`` ``+`\
-`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``colour ``=`` ``"darkorange"``, size ``=`` ``2``)`` ``+`\
-`  `[`scale_y_continuous`](https://rdrr.io/pkg/ggplot2/man/scale_continuous.html)`(``breaks ``=`` ``first`` ``+`` ``14``, labels ``=`` ``month.abb``, limits ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``366``)``,`\
-`                     expand ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)``)`` ``+`\
-`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``NULL``, title ``=`` ``"Eid al-Adha drifts through the Gregorian year"``)`` ``+`\
-`  `[`theme`](https://rdrr.io/pkg/ggplot2/man/theme.html)`(``panel.grid.major.y ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``, panel.grid.minor ``=`` `[`element_blank`](https://rdrr.io/pkg/ggplot2/man/element.html)`(``)``)`
+``` r
+
+library(lunarcast)
+library(ggplot2)
+adha  <- holiday_dates("idul_adha", years = 2004:2027)
+drift <- data.frame(date = adha, day = as.numeric(format(adha, "%j")))
+first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
+ggplot(drift, aes(date, day)) +
+  geom_hline(yintercept = first, colour = "grey85") +
+  geom_point(colour = "darkorange", size = 2) +
+  scale_y_continuous(breaks = first + 14, labels = month.abb, limits = c(1, 366),
+                     expand = c(0, 0)) +
+  labs(x = NULL, y = NULL, title = "Eid al-Adha drifts through the Gregorian year") +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
 
 ![](theory_files/figure-html/drift-1.png)
 
@@ -58,13 +62,13 @@ Y_t = \underbrace{\beta_0 + \beta_1 t}\_{\text{trend}} +
 \underbrace{S_t}\_{\text{seasonality}} + \underbrace{\alpha
 V_t}\_{\text{holiday}} + \underbrace{N_t}\_{\text{ARIMA error}}, \qquad
 V_t = \begin{cases} 1 & \text{if month } t \text{ contains the
-holiday,}\\\\ 0 & \text{otherwise.} \end{cases}
+holiday,}\\ 0 & \text{otherwise.} \end{cases}
 
 The trend is either *deterministic* (the regressor \beta_1 t) or
 *stochastic* (differencing in N_t). The seasonality is a set of monthly
-dummies, Fourier terms \sum\_{k=1}^{K}\\{a_k \sin(2\pi k t/12) + b_k
-\cos(2\pi k t/12)\\}, or a seasonal ARIMA error. Crossing the two
-choices gives six structures, m1 to m6, available in
+dummies, Fourier terms \sum\_{k=1}^{K}\\a_k \sin(2\pi k t/12) + b_k
+\cos(2\pi k t/12)\\, or a seasonal ARIMA error. Crossing the two choices
+gives six structures, m1 to m6, available in
 [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
 and
 [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md).
@@ -81,11 +85,11 @@ through the argument `design`:
   before the holiday, when the sacrificial animals are bought, and one
   for the holiday and the three tasyrik days:
 
-\alpha\_{\text{before}}\\,\mathrm{PRE}\_t(w) +
-\alpha\_{\text{holiday}}\\,\mathrm{HOL}\_t, \qquad \mathrm{PRE}\_t(w) =
-\frac{\\#\\{\text{days of } \[D - w,\\, D - 1\] \text{ in month }
-t\\}}{w}, \qquad \mathrm{HOL}\_t = \frac{\\#\\{\text{days of } \[D,\\,
-D + 3\] \text{ in month } t\\}}{4}.
+\alpha\_{\text{before}}\\\mathrm{PRE}\_t(w) +
+\alpha\_{\text{holiday}}\\\mathrm{HOL}\_t, \qquad \mathrm{PRE}\_t(w) =
+\frac{\\\\\text{days of } \[D - w,\\ D - 1\] \text{ in month } t\\}{w},
+\qquad \mathrm{HOL}\_t = \frac{\\\\\text{days of } \[D,\\ D + 3\] \text{
+in month } t\\}{4}.
 
 The length w is chosen by AICc from 7, 14, 21 and 28 days. The three
 designs crossed with the six structures give 18 models:
@@ -112,18 +116,20 @@ and *after* the holiday, and here most of those days were in August.
 measure is the highest month around the holiday divided by the median of
 the other months of the same year:
 
-\
-`y``     ``<-`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``sapi``)`\
-`yr``    ``<-`` `[`floor`](https://rdrr.io/r/base/Round.html)`(`[`time`](https://rdrr.io/r/stats/time.html)`(``sapi``)`` ``+`` ``1e-6``)`\
-`hmon``  ``<-`` `[`holiday_window`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)`(``adha``, `[`c`](https://rdrr.io/r/base/c.html)`(``-``3``, ``7``)``, ``sapi``)``[``, ``1``]`` ``>`` ``0``   ``# months touched by the holiday`\
-`ratio`` ``<-`` `[`tapply`](https://rdrr.io/r/base/tapply.html)`(`[`seq_along`](https://rdrr.io/r/base/seq.html)`(``y``)``, ``yr``, ``function``(``i``)`` `[`max`](https://rdrr.io/r/base/Extremes.html)`(``y``[``i``]``[``hmon``[``i``]``]``)`` ``/`` `[`median`](https://rdrr.io/r/stats/median.html)`(``y``[``i``]``[``!``hmon``[``i``]``]``)``)`\
-`rt``    ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``year ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`names`](https://rdrr.io/r/base/names.html)`(``ratio``)``)``, ratio ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``ratio``)``)`\
-[`ggplot`](https://rdrr.io/pkg/ggplot2/man/ggplot.html)`(``rt``, `[`aes`](https://rdrr.io/pkg/ggplot2/man/aes.html)`(``year``, ``ratio``)``)`` ``+`\
-`  `[`geom_hline`](https://rdrr.io/pkg/ggplot2/man/geom_abline.html)`(``yintercept ``=`` ``1``, linetype ``=`` ``"dotted"``, colour ``=`` ``"grey40"``)`` ``+`\
-`  `[`geom_line`](https://rdrr.io/pkg/ggplot2/man/geom_path.html)`(``colour ``=`` ``"grey65"``)`` ``+`\
-`  `[`geom_point`](https://rdrr.io/pkg/ggplot2/man/geom_point.html)`(``colour ``=`` ``"#2c5d8f"``, size ``=`` ``2``)`` ``+`\
-`  `[`labs`](https://rdrr.io/pkg/ggplot2/man/labs.html)`(``x ``=`` ``NULL``, y ``=`` ``"Holiday month / median month"``,`\
-`       title ``=`` ``"The holiday effect changes over time"``)`
+``` r
+
+y     <- as.numeric(sapi)
+yr    <- floor(time(sapi) + 1e-6)
+hmon  <- holiday_window(adha, c(-3, 7), sapi)[, 1] > 0   # months touched by the holiday
+ratio <- tapply(seq_along(y), yr, function(i) max(y[i][hmon[i]]) / median(y[i][!hmon[i]]))
+rt    <- data.frame(year = as.numeric(names(ratio)), ratio = as.numeric(ratio))
+ggplot(rt, aes(year, ratio)) +
+  geom_hline(yintercept = 1, linetype = "dotted", colour = "grey40") +
+  geom_line(colour = "grey65") +
+  geom_point(colour = "#2c5d8f", size = 2) +
+  labs(x = NULL, y = "Holiday month / median month",
+       title = "The holiday effect changes over time")
+```
 
 ![](theory_files/figure-html/ratio-1.png)
 
@@ -154,11 +160,13 @@ of the window fall in month t and divide by the length of the window.
 The shares of an occurrence add up to one, and the window (a_h, b_h) =
 (0, 0) gives back the classical dummy.
 
-\
-`w`` ``<-`` `[`holiday_window`](https://novrisuhermi.github.io/lunarcast/reference/holiday_window.md)`(``adha``, window ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``3``, ``7``)``, y ``=`` ``sapi``)`\
-[`window`](https://rdrr.io/r/stats/window.html)`(``w``, start ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2020``, ``6``)``, end ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2020``, ``9``)``)`\
-`#>            Jun       Jul       Aug       Sep`\
-`#> 2020 0.0000000 0.3636364 0.6363636 0.0000000`
+``` r
+
+w <- holiday_window(adha, window = c(-3, 7), y = sapi)
+window(w, start = c(2020, 6), end = c(2020, 9))
+#>            Jun       Jul       Aug       Sep
+#> 2020 0.0000000 0.3636364 0.6363636 0.0000000
+```
 
 For 31 July 2020 the window runs from 28 July to 7 August: 4 of its 11
 days are in July (share 0.36) and 7 in August (0.64). The window is
@@ -171,9 +179,11 @@ occurrence. As in the proportional window design of the classical model,
 a holiday can also be described by several windows with their own
 effects, for example the days before Eid al-Adha and the holiday itself:
 
-\
-[`lunarcast`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)`(``sapi``, `[`list`](https://rdrr.io/r/base/list.html)`(``adha ``=`` ``adha``)``,`\
-`          window ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``adha ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``before ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``14``, ``-``1``)``, holiday ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``3``)``)``)``)`
+``` r
+
+lunarcast(sapi, list(adha = adha),
+          window = list(adha = list(before = c(-14, -1), holiday = c(0, 3))))
+```
 
 The holiday is then split into the parts `adha_before` and
 `adha_holiday`. Each part has its own window regressor, its own choice
@@ -190,11 +200,11 @@ times a high level are very different numbers of searches.
 
 When only a share w of the window falls in a month, the natural
 assumption is that a share w of the extra activity falls there, so the
-level of the month is multiplied by 1 + (e^{\alpha} - 1)\\,w. On the log
+level of the month is multiplied by 1 + (e^{\alpha} - 1)\\w. On the log
 scale this is achieved with the regressor
 
-\tilde w = \frac{\log\\{1 + (e^{\alpha} - 1)\\,w\\}}{\alpha}, \qquad
-\alpha\\,\tilde w = \log\\{1 + (e^{\alpha} - 1)\\,w\\}.
+\tilde w = \frac{\log\\1 + (e^{\alpha} - 1)\\w\\}{\alpha}, \qquad
+\alpha\\\tilde w = \log\\1 + (e^{\alpha} - 1)\\w\\.
 
 For example, if the full effect triples the level (e^{\alpha} = 3) and
 64% of the window is in August, August rises by 1 + 2 \times 0.64 = 2.28
@@ -204,12 +214,12 @@ original scale and the shares are used directly.
 
 Because \tilde w depends on \alpha, the model is nonlinear in the
 effects. lunarcast estimates it by **Gauss–Newton iterations**. Write
-g(\alpha, w) = \log\\{1 + (e^{\alpha} - 1)\\,w\\} for the calendar
+g(\alpha, w) = \log\\1 + (e^{\alpha} - 1)\\w\\ for the calendar
 component and d(\alpha, w) = \partial g / \partial\alpha = e^{\alpha} w
-/ \\{1 + (e^{\alpha} - 1)\\,w\\} for its derivative. Around the current
+/ \\1 + (e^{\alpha} - 1)\\w\\ for its derivative. Around the current
 value a of an effect, g(\alpha, w) \approx g(a, w) + d(a, w)(\alpha -
 a), so the next value is the coefficient of the regressor d(a, w) in a
-regression with ARIMA errors of z_t - \\{g(a, w_t) - a\\,d(a, w_t)\\}.
+regression with ARIMA errors of z_t - \\g(a, w_t) - a\\d(a, w_t)\\.
 Starting from a = 0 the first step is the model with the plain shares,
 and a few steps are enough for the effects to stop changing. The result
 is the maximum likelihood estimate of the model, and the standard errors
@@ -223,7 +233,7 @@ effect.
 
 **Level 1** (estimation):
 
-z_t = \sum_h \sum_j \alpha\_{hj}\\,\tilde w\_{hj,t} +
+z_t = \sum_h \sum_j \alpha\_{hj}\\\tilde w\_{hj,t} +
 \mathbf{x}\_t^\top\boldsymbol\beta + N_t .
 
 The occurrence effects \alpha\_{hj} are estimated jointly with the
@@ -252,12 +262,12 @@ Each rule forecasts every past effect from the effects before it, and
 the rule with the smallest mean squared one-step error is used:
 
 \mathrm{CV}(g) = \frac{1}{\|\mathcal J\|}\sum\_{j \in \mathcal J}
-\big\\{\hat\alpha\_{hj} - g(\hat\alpha\_{h1}, \ldots,
-\hat\alpha\_{h,j-1})\big\\}^2 .
+\big\\\hat\alpha\_{hj} - g(\hat\alpha\_{h1}, \ldots,
+\hat\alpha\_{h,j-1})\big\\^2 .
 
 This error also tells how uncertain the next effect is (Section 9).
-[`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) on a
-fitted model shows the estimated effects and the forecast for the next
+[`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) on
+a fitted model shows the estimated effects and the forecast for the next
 occurrence.
 
 A sixth rule, `level2 = "local"`, is not part of the automatic
@@ -313,8 +323,8 @@ seasonal ARIMA errors. Three design choices matter.
   structures whose cross-validated RMSE is within one standard error of
   the best, it takes the simplest,
 
-c^\ast = \arg\min_c \\{\kappa_c : \mathrm{CV}\_c \le
-\mathrm{CV}\_{\min} + \mathrm{SE}\_{\min}\\},
+c^\ast = \arg\min_c \\\kappa_c : \mathrm{CV}\_c \le
+\mathrm{CV}\_{\min} + \mathrm{SE}\_{\min}\\,
 
 where \kappa_c counts the structural parameters (trend slope, Fourier or
 dummy columns, seasonal ARMA terms). Simple structures are less likely
@@ -327,12 +337,11 @@ maximum likelihood.
 ## 8. Outliers
 
 With `outliers = TRUE`, lunarcast looks for additive outliers
-(\omega\\,I(t = \tau)), level shifts (\omega\\,I(t \ge \tau)) and
-temporary changes (\omega\\,0.7^{t-\tau} I(t \ge \tau)) among the
-largest robustly standardised residuals, and keeps them while \|t\| \>
-3.5. Months covered by a two-level holiday are excluded, because an
-outlier there would be indistinguishable from that year’s holiday
-effect.
+(\omega\\I(t = \tau)), level shifts (\omega\\I(t \ge \tau)) and
+temporary changes (\omega\\0.7^{t-\tau} I(t \ge \tau)) among the largest
+robustly standardised residuals, and keeps them while \|t\| \> 3.5.
+Months covered by a two-level holiday are excluded, because an outlier
+there would be indistinguishable from that year’s holiday effect.
 
 ## 9. Forecasting
 
@@ -343,7 +352,7 @@ the level-2 forecast \hat\alpha\_{h,J+1}. The point forecast is \hat
 y\_{T+\ell} = \exp(\hat z\_{T+\ell}), which is the median of the
 forecast distribution, and the forecast variance on the log scale is
 
-\mathrm{Var}(\hat z\_{T+\ell}) = \sigma^2\_{\ell} + \sum\_{m} m\\,v_g\\;
+\mathrm{Var}(\hat z\_{T+\ell}) = \sigma^2\_{\ell} + \sum\_{m} m\\v_g\\
 d(\hat\alpha\_{h,J+m}, w\_{h,J+m,T+\ell})^2, \qquad v_g =
 \widehat{\mathrm{MSE}}\_g - \overline{\mathrm{se}^2},
 

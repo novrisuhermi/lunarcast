@@ -1,4 +1,4 @@
-pandoc: '3.14'
+pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -9,7 +9,7 @@ articles:
   articles/holiday-calendars: holiday-calendars.html
   lunarcast: lunarcast.html
   theory: theory.html
-last_built: 2026-11-29T12:02Z
+last_built: 2026-11-29T12:14Z
 urls:
   reference: https://novrisuhermi.github.io/lunarcast/reference
   article: https://novrisuhermi.github.io/lunarcast/articles

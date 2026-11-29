@@ -63,7 +63,7 @@ models <- list(
 r <- rolling_origin(sapi, hol, models, first = 2023)
 rolling_summary(r)
 #>             all holiday other moving stable mean_year median_year
-#> classic_m6 4.47    6.25  4.26   4.29   4.56      4.20        4.29
+#> classic_m6 4.43    6.02  4.25   4.17   4.56      4.16        4.17
 #> snaive     9.24   14.84  8.53  12.60   6.86      8.25        9.00
 # }
 ```

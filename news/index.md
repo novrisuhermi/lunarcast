@@ -29,7 +29,7 @@
 - A two-level occurrence at the edge of the sample of which at most half
   of the window is observed now shares the effect of the nearest
   estimated occurrence; its observed days were left unexplained before.
-- [`forecast()`](https://rdrr.io/pkg/generics/man/forecast.html) for
+- [`forecast()`](https://generics.r-lib.org/reference/forecast.html) for
   `lunarcast` objects accepts several `level`s (default 80 and 95
   percent, as in ‘forecast’; it was 95), `fan = TRUE` and
   `biasadj = TRUE` for mean instead of median forecasts.
@@ -66,16 +66,16 @@
 
 ### Graphics, tidy data and other packages
 
-- [`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) methods
-  (ggplot2): the effect of every occurrence of a holiday for a fitted
-  model, and forecasts with prediction intervals on a date axis with the
-  holidays marked. Forecasts now have the class
+- [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+  methods (ggplot2): the effect of every occurrence of a holiday for a
+  fitted model, and forecasts with prediction intervals on a date axis
+  with the holidays marked. Forecasts now have the class
   `c("lunarcast_forecast", "forecast")`.
-- [`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html),
-  [`glance()`](https://rdrr.io/pkg/generics/man/glance.html) and
-  [`augment()`](https://rdrr.io/pkg/generics/man/augment.html) methods
-  (generics, as used by broom) for `lunarcast` and `calvar_classic`
-  models.
+- [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
+  [`glance()`](https://generics.r-lib.org/reference/glance.html) and
+  [`augment()`](https://generics.r-lib.org/reference/augment.html)
+  methods (generics, as used by broom) for `lunarcast` and
+  `calvar_classic` models.
 - [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md),
   [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md),
   [`calvar_classic_all()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic_all.md),
@@ -182,10 +182,10 @@ First release.
   seasonal structure is chosen by calendar-aware cross-validation with a
   one-standard-error rule. Outliers (AO, LS, TC) can be detected outside
   holiday periods.
-- [`forecast()`](https://rdrr.io/pkg/generics/man/forecast.html) builds
-  future holiday regressors from the dates, forecasts the effect of new
-  occurrences with the selected level-2 rule and supports scenarios
-  through `level2`.
+- [`forecast()`](https://generics.r-lib.org/reference/forecast.html)
+  builds future holiday regressors from the dates, forecasts the effect
+  of new occurrences with the selected level-2 rule and supports
+  scenarios through `level2`.
 - [`holiday_effects()`](https://novrisuhermi.github.io/lunarcast/reference/holiday_effects.md)
   returns the effect of every holiday occurrence.
 - [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)

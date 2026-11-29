@@ -5,14 +5,14 @@ to see their documentation.
 
 - forecast:
 
-  [`forecast`](https://rdrr.io/pkg/generics/man/forecast.html)
+  [`forecast`](https://generics.r-lib.org/reference/forecast.html)
 
 - generics:
 
-  [`augment()`](https://rdrr.io/pkg/generics/man/augment.html),
-  [`glance()`](https://rdrr.io/pkg/generics/man/glance.html),
-  [`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html)
+  [`augment()`](https://generics.r-lib.org/reference/augment.html),
+  [`glance()`](https://generics.r-lib.org/reference/glance.html),
+  [`tidy()`](https://generics.r-lib.org/reference/tidy.html)
 
 - ggplot2:
 
-  [`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html)
+  [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)

@@ -1,9 +1,10 @@
 # Tidy summaries of calendar variation models
 
 Methods for the
-[`generics::tidy()`](https://rdrr.io/pkg/generics/man/tidy.html),
-[`generics::glance()`](https://rdrr.io/pkg/generics/man/glance.html) and
-[`generics::augment()`](https://rdrr.io/pkg/generics/man/augment.html)
+[`generics::tidy()`](https://generics.r-lib.org/reference/tidy.html),
+[`generics::glance()`](https://generics.r-lib.org/reference/glance.html)
+and
+[`generics::augment()`](https://generics.r-lib.org/reference/augment.html)
 generics, which are also used by the 'broom' package. They return data
 frames that work well with 'ggplot2' and the 'tidyverse'.
 
@@ -50,7 +51,7 @@ augment(x, ...)
 
 ## Value
 
-[`tidy()`](https://rdrr.io/pkg/generics/man/tidy.html): one row per
+[`tidy()`](https://generics.r-lib.org/reference/tidy.html): one row per
 coefficient of the regression with ARIMA errors, with the columns
 `term`, `component` (`"holiday"`, `"trend"`, `"seasonal"`, `"arima"` or
 `"regression"`), `holiday` and `event` (the holiday and, for an effect
@@ -58,13 +59,13 @@ that differs between occurrences, the date of the occurrence),
 `estimate`, `std.error` and `statistic`. Holiday effects are on the
 transformed scale (log effects when `lambda = 0`).
 
-[`glance()`](https://rdrr.io/pkg/generics/man/glance.html): one row with
-the number of observations, the innovation variance, the log-likelihood,
-AIC, AICc and BIC, the ARIMA model, the trend and seasonal structure and
-the holidays.
+[`glance()`](https://generics.r-lib.org/reference/glance.html): one row
+with the number of observations, the innovation variance, the
+log-likelihood, AIC, AICc and BIC, the ARIMA model, the trend and
+seasonal structure and the holidays.
 
-[`augment()`](https://rdrr.io/pkg/generics/man/augment.html): one row
-per period with the first day of the period (`date`), the observed
+[`augment()`](https://generics.r-lib.org/reference/augment.html): one
+row per period with the first day of the period (`date`), the observed
 values (`.observed`), the fitted values (`.fitted`), the residuals on
 the original scale (`.resid`) and the innovation residuals on the
 transformed scale (`.innov`).

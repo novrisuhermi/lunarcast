@@ -1,8 +1,8 @@
 # Plot calendar variation models with ggplot2
 
-[`autoplot()`](https://rdrr.io/pkg/ggplot2/man/autoplot.html) methods
-that return ggplot2 plots, which can be modified with the usual ggplot2
-functions. For a fitted
+[`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+methods that return ggplot2 plots, which can be modified with the usual
+ggplot2 functions. For a fitted
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
 model the plot shows the estimated effect of every occurrence of each
 holiday with a two-level effect, with its interval, and the forecast of

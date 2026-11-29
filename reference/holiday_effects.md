@@ -22,7 +22,7 @@ holiday_effects(object)
 A data frame with columns `holiday`, `type` (`"two-level"` or
 `"constant"`), `event` (occurrence date), `alpha` (effect on the
 transformed scale), `se` and, when `lambda = 0`, `ratio` (multiplicative
-effect \\(e^{\alpha}\\)).
+effect \\e^{\alpha}\\).
 
 ## Examples
 

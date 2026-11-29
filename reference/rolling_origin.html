@@ -48,7 +48,7 @@ different month than in the previous year (&quot;moving years&quot;)."><meta pro
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Calendar-aware rolling-origin evaluation</h1>
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/R/evaluate.R" class="external-link"><code>R/evaluate.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/R/evaluate.R" class="external-link"><code>R/evaluate.R</code></a></small>
       <div class="d-none name"><code>rolling_origin.Rd</code></div>
     </div>
 
@@ -113,12 +113,12 @@ holiday fell in a different month than in the previous year).</p>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  classic_m6 <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span></span>
-<span class="r-in"><span>  snaive <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu">forecast</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forecast/man/forecast.rw_model.html" class="external-link">snaive</a></span><span class="op">(</span><span class="va">y</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span></span>
+<span class="r-in"><span>  snaive <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu">forecast</span><span class="fu">::</span><span class="fu"><a href="https://pkg.robjhyndman.com/forecast/reference/forecast.rw_model.html" class="external-link">snaive</a></span><span class="op">(</span><span class="va">y</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">rolling_origin</span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>, <span class="va">models</span>, first <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             all holiday other moving stable mean_year median_year</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> classic_m6 4.47    6.25  4.26   4.29   4.56      4.20        4.29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> classic_m6 4.43    6.02  4.25   4.17   4.56      4.16        4.17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> snaive     9.24   14.84  8.53  12.60   6.86      8.25        9.00</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

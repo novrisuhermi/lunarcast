@@ -42,7 +42,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -58,7 +58,7 @@
 <li>New level-2 rule <code>level2 = "local"</code>: a local level model for the effects that weights every effect by its standard error and gives a model-based variance for future effects. It is not among the candidates of <code>"auto"</code>.</li>
 <li>A two-level occurrence at the edge of the sample of which at most half of the window is observed now shares the effect of the nearest estimated occurrence; its observed days were left unexplained before.</li>
 <li>
-<code><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast()</a></code> for <code>lunarcast</code> objects accepts several <code>level</code>s (default 80 and 95 percent, as in ‘forecast’; it was 95), <code>fan = TRUE</code> and <code>biasadj = TRUE</code> for mean instead of median forecasts.</li>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> for <code>lunarcast</code> objects accepts several <code>level</code>s (default 80 and 95 percent, as in ‘forecast’; it was 95), <code>fan = TRUE</code> and <code>biasadj = TRUE</code> for mean instead of median forecasts.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="holiday-dates-0-3-0">Holiday dates<a class="anchor" aria-label="anchor" href="#holiday-dates-0-3-0"></a></h3>
@@ -70,9 +70,9 @@
 <div class="section level3">
 <h3 id="graphics-tidy-data-and-other-packages-0-3-0">Graphics, tidy data and other packages<a class="anchor" aria-label="anchor" href="#graphics-tidy-data-and-other-packages-0-3-0"></a></h3>
 <ul><li>
-<code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code> methods (ggplot2): the effect of every occurrence of a holiday for a fitted model, and forecasts with prediction intervals on a date axis with the holidays marked. Forecasts now have the class <code>c("lunarcast_forecast", "forecast")</code>.</li>
+<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> methods (ggplot2): the effect of every occurrence of a holiday for a fitted model, and forecasts with prediction intervals on a date axis with the holidays marked. Forecasts now have the class <code>c("lunarcast_forecast", "forecast")</code>.</li>
 <li>
-<code><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance()</a></code> and <code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code> methods (generics, as used by broom) for <code>lunarcast</code> and <code>calvar_classic</code> models.</li>
+<code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> and <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> methods (generics, as used by broom) for <code>lunarcast</code> and <code>calvar_classic</code> models.</li>
 <li>
 <code><a href="../reference/lunarcast.html">lunarcast()</a></code>, <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code>, <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code>, <code><a href="../reference/holiday_window.html">holiday_window()</a></code> and <code><a href="../reference/rolling_origin.html">rolling_origin()</a></code> accept a tsibble with one monthly or quarterly series.</li>
 </ul></div>
@@ -120,7 +120,7 @@
 <ul><li>
 <code><a href="../reference/lunarcast.html">lunarcast()</a></code> fits the automatic two-level calendar variation model: window regressors for moving holidays, multiplicative effects with a log-scale mapping of window shares, occurrence-specific (two-level) or constant effects, and a regression with ARIMA errors whose trend and seasonal structure is chosen by calendar-aware cross-validation with a one-standard-error rule. Outliers (AO, LS, TC) can be detected outside holiday periods.</li>
 <li>
-<code><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast()</a></code> builds future holiday regressors from the dates, forecasts the effect of new occurrences with the selected level-2 rule and supports scenarios through <code>level2</code>.</li>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> builds future holiday regressors from the dates, forecasts the effect of new occurrences with the selected level-2 rule and supports scenarios through <code>level2</code>.</li>
 <li>
 <code><a href="../reference/holiday_effects.html">holiday_effects()</a></code> returns the effect of every holiday occurrence.</li>
 <li>

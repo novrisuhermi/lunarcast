@@ -73,7 +73,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>How lunarcast works</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/vignettes/theory.Rmd" class="external-link"><code>vignettes/theory.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/vignettes/theory.Rmd" class="external-link"><code>vignettes/theory.Rmd</code></a></small>
       <div class="d-none name"><code>theory.Rmd</code></div>
     </div>
 
@@ -101,13 +101,13 @@ but within a band of about a month.</p>
 <span><span class="va">adha</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span>, years <span class="op">=</span> <span class="fl">2004</span><span class="op">:</span><span class="fl">2027</span><span class="op">)</span></span>
 <span><span class="va">drift</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="va">adha</span>, day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">adha</span>, <span class="st">"%j"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">first</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">31</span>, <span class="fl">28</span>, <span class="fl">31</span>, <span class="fl">30</span>, <span class="fl">31</span>, <span class="fl">30</span>, <span class="fl">31</span>, <span class="fl">31</span>, <span class="fl">30</span>, <span class="fl">31</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">drift</span>, <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">day</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="va">first</span>, colour <span class="op">=</span> <span class="st">"grey85"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"darkorange"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">first</span> <span class="op">+</span> <span class="fl">14</span>, labels <span class="op">=</span> <span class="va">month.abb</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">366</span><span class="op">)</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">drift</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">day</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="va">first</span>, colour <span class="op">=</span> <span class="st">"grey85"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"darkorange"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">first</span> <span class="op">+</span> <span class="fl">14</span>, labels <span class="op">=</span> <span class="va">month.abb</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">366</span><span class="op">)</span>,</span>
 <span>                     expand <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"Eid al-Adha drifts through the Gregorian year"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"Eid al-Adha drifts through the Gregorian year"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="theory_files/figure-html/drift-1.png" class="r-plt" alt="" width="672"></p>
 <p>Each grey line is the start of a month. A point that crosses a line
 means the holiday has moved to another month, which is exactly what a
@@ -125,12 +125,14 @@ one day; <code><a href="../reference/holiday_dates.html">?holiday_dates</a></cod
 </h2>
 <p>The usual approach is a regression with ARIMA errors with a dummy for
 the month that contains the holiday:</p>
-<p><span class="math display">Y_t = \underbrace{\beta_0 + \beta_1
-t}_{\text{trend}} + \underbrace{S_t}_{\text{seasonality}}
+<p><span class="math display">
+Y_t = \underbrace{\beta_0 + \beta_1 t}_{\text{trend}} +
+\underbrace{S_t}_{\text{seasonality}}
       + \underbrace{\alpha V_t}_{\text{holiday}} +
 \underbrace{N_t}_{\text{ARIMA error}},
 \qquad V_t = \begin{cases} 1 &amp; \text{if month } t \text{ contains
-the holiday,}\\ 0 &amp; \text{otherwise.} \end{cases}</span></p>
+the holiday,}\\ 0 &amp; \text{otherwise.} \end{cases}
+</span></p>
 <p>The trend is either <em>deterministic</em> (the regressor <span class="math inline">\beta_1 t</span>) or <em>stochastic</em>
 (differencing in <span class="math inline">N_t</span>). The seasonality
 is a set of monthly dummies, Fourier terms <span class="math inline">\sum_{k=1}^{K}\{a_k \sin(2\pi k t/12) + b_k
@@ -153,14 +155,16 @@ for the <span class="math inline">w</span> days before the holiday, when
 the sacrificial animals are bought, and one for the holiday and the
 three tasyrik days:</li>
 </ul>
-<p><span class="math display">\alpha_{\text{before}}\,\mathrm{PRE}_t(w)
-+ \alpha_{\text{holiday}}\,\mathrm{HOL}_t,
+<p><span class="math display">
+\alpha_{\text{before}}\,\mathrm{PRE}_t(w) +
+\alpha_{\text{holiday}}\,\mathrm{HOL}_t,
 \qquad
 \mathrm{PRE}_t(w) = \frac{\#\{\text{days of } [D - w,\, D - 1] \text{ in
 month } t\}}{w},
 \qquad
 \mathrm{HOL}_t = \frac{\#\{\text{days of } [D,\, D + 3] \text{ in month
-} t\}}{4}.</span></p>
+} t\}}{4}.
+</span></p>
 <p>The length <span class="math inline">w</span> is chosen by AICc from
 7, 14, 21 and 28 days. The three designs crossed with the six structures
 give 18 models:
@@ -195,11 +199,11 @@ divided by the median of the other months of the same year:</p>
 <span><span class="va">hmon</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_window.html">holiday_window</a></span><span class="op">(</span><span class="va">adha</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="va">sapi</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">0</span>   <span class="co"># months touched by the holiday</span></span>
 <span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span>, <span class="va">yr</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="va">hmon</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="op">!</span><span class="va">hmon</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">rt</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ratio</span><span class="op">)</span><span class="op">)</span>, ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">ratio</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">rt</span>, <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">ratio</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey65"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#2c5d8f"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Holiday month / median month"</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">rt</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">ratio</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey65"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#2c5d8f"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Holiday month / median month"</span>,</span>
 <span>       title <span class="op">=</span> <span class="st">"The holiday effect changes over time"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="theory_files/figure-html/ratio-1.png" class="r-plt" alt="" width="672"></p>
 <p>The effect is almost absent in 2004 to 2006, grows to more than three
@@ -222,8 +226,9 @@ the holiday effect into the “normal” level of the month.</p>
 <p>lunarcast replaces the dummy by the <strong>share of a holiday
 window</strong> that falls in each month. For occurrence <span class="math inline">j</span> of holiday <span class="math inline">h</span> on date <span class="math inline">D_{hj}</span>, the window is <span class="math inline">W_{hj} = [D_{hj} + a_h,\ D_{hj} + b_h]</span>
 and</p>
-<p><span class="math display">w_{hj,t} = \frac{|W_{hj} \cap
-P_t|}{|W_{hj}|},</span></p>
+<p><span class="math display">
+w_{hj,t} = \frac{|W_{hj} \cap P_t|}{|W_{hj}|},
+</span></p>
 <p>where <span class="math inline">P_t</span> is the set of days in
 month <span class="math inline">t</span>. In words: count how many days
 of the window fall in month <span class="math inline">t</span> and
@@ -268,9 +273,10 @@ falls in a month, the natural assumption is that a share <span class="math inlin
 level of the month is multiplied by <span class="math inline">1 +
 (e^{\alpha} - 1)\,w</span>. On the log scale this is achieved with the
 regressor</p>
-<p><span class="math display">\tilde w = \frac{\log\{1 + (e^{\alpha} -
-1)\,w\}}{\alpha},
-\qquad \alpha\,\tilde w = \log\{1 + (e^{\alpha} - 1)\,w\}.</span></p>
+<p><span class="math display">
+\tilde w = \frac{\log\{1 + (e^{\alpha} - 1)\,w\}}{\alpha},
+\qquad \alpha\,\tilde w = \log\{1 + (e^{\alpha} - 1)\,w\}.
+</span></p>
 <p>For example, if the full effect triples the level (<span class="math inline">e^{\alpha} = 3</span>) and 64% of the window is in
 August, August rises by <span class="math inline">1 + 2 \times 0.64 =
 2.28</span> times, not by <span class="math inline">3^{0.64} =
@@ -301,8 +307,10 @@ w)</span>, the actual sensitivity of each month to the effect.</p>
 <p>To let the effect change over time, every occurrence gets its own
 effect.</p>
 <p><strong>Level 1</strong> (estimation):</p>
-<p><span class="math display">z_t = \sum_h \sum_j \alpha_{hj}\,\tilde
-w_{hj,t} + \mathbf{x}_t^\top\boldsymbol\beta + N_t .</span></p>
+<p><span class="math display">
+z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} +
+\mathbf{x}_t^\top\boldsymbol\beta + N_t .
+</span></p>
 <p>The occurrence effects <span class="math inline">\alpha_{hj}</span>
 are estimated jointly with the trend, the seasonality and the ARIMA
 error by maximum likelihood. A <em>constant</em> effect is the special
@@ -312,8 +320,9 @@ for a two-level effect.</p>
 <p><strong>Level 2</strong> (forecasting the next effect). The effect of
 a future occurrence is not observed, so it is forecast from the sequence
 of past effects:</p>
-<p><span class="math display">\hat\alpha_{h,J+1} = g(\hat\alpha_{h1},
-\ldots, \hat\alpha_{hJ}).</span></p>
+<p><span class="math display">
+\hat\alpha_{h,J+1} = g(\hat\alpha_{h1}, \ldots, \hat\alpha_{hJ}).
+</span></p>
 <p>Five rules <span class="math inline">g</span> are compared:</p>
 <table class="table">
 <colgroup>
@@ -352,23 +361,26 @@ effects weighted by <span class="math inline">1/\mathrm{se}^2</span>
 </table>
 <p>Each rule forecasts every past effect from the effects before it, and
 the rule with the smallest mean squared one-step error is used:</p>
-<p><span class="math display">\mathrm{CV}(g) = \frac{1}{|\mathcal
-J|}\sum_{j \in \mathcal J}
+<p><span class="math display">
+\mathrm{CV}(g) = \frac{1}{|\mathcal J|}\sum_{j \in \mathcal J}
 \big\{\hat\alpha_{hj} - g(\hat\alpha_{h1}, \ldots,
-\hat\alpha_{h,j-1})\big\}^2 .</span></p>
+\hat\alpha_{h,j-1})\big\}^2 .
+</span></p>
 <p>This error also tells how uncertain the next effect is (Section 9).
-<code><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot()</a></code> on a fitted model shows the estimated effects
+<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> on a fitted model shows the estimated effects
 and the forecast for the next occurrence.</p>
 <p>A sixth rule, <code>level2 = "local"</code>, is not part of the
 automatic comparison. It treats the two levels as one model: the
 estimated effect is the true effect plus an estimation error with the
 standard error from level 1, and the true effect follows a random
 walk,</p>
-<p><span class="math display">\hat\alpha_{hj} = \alpha_{hj} + e_{hj},
-\quad e_{hj} \sim N(0, \mathrm{se}_{hj}^2),
+<p><span class="math display">
+\hat\alpha_{hj} = \alpha_{hj} + e_{hj}, \quad e_{hj} \sim N(0,
+\mathrm{se}_{hj}^2),
 \qquad
 \alpha_{hj} = \alpha_{h,j-1} + \eta_{hj}, \quad \eta_{hj} \sim N(0,
-q_h).</span></p>
+q_h).
+</span></p>
 <p>The Kalman filter gives the forecast of the next effect, in which
 precisely estimated occurrences count more, and its variance; <span class="math inline">q_h</span> is estimated by maximum likelihood
 (Harvey, 1989).</p>
@@ -417,8 +429,10 @@ machinery and computes the RMSE. By default it applies the
 cross-validated RMSE is within one standard error of the best, it takes
 the simplest,</li>
 </ul>
-<p><span class="math display">c^\ast = \arg\min_c \{\kappa_c :
-\mathrm{CV}_c \le \mathrm{CV}_{\min} + \mathrm{SE}_{\min}\},</span></p>
+<p><span class="math display">
+c^\ast = \arg\min_c \{\kappa_c : \mathrm{CV}_c \le \mathrm{CV}_{\min} +
+\mathrm{SE}_{\min}\},
+</span></p>
 <p>where <span class="math inline">\kappa_c</span> counts the structural
 parameters (trend slope, Fourier or dummy columns, seasonal ARMA terms).
 Simple structures are less likely to repeat last year’s anomalies. With
@@ -449,11 +463,11 @@ the level-2 forecast <span class="math inline">\hat\alpha_{h,J+1}</span>. The po
 <span class="math inline">\hat y_{T+\ell} = \exp(\hat
 z_{T+\ell})</span>, which is the median of the forecast distribution,
 and the forecast variance on the log scale is</p>
-<p><span class="math display">\mathrm{Var}(\hat z_{T+\ell}) =
-\sigma^2_{\ell}
+<p><span class="math display">
+\mathrm{Var}(\hat z_{T+\ell}) = \sigma^2_{\ell}
   + \sum_{m} m\,v_g\; d(\hat\alpha_{h,J+m}, w_{h,J+m,T+\ell})^2,
-\qquad v_g = \widehat{\mathrm{MSE}}_g -
-\overline{\mathrm{se}^2},</span></p>
+\qquad v_g = \widehat{\mathrm{MSE}}_g - \overline{\mathrm{se}^2},
+</span></p>
 <p>the ARIMA variance plus the uncertainty of the effect of each new
 occurrence <span class="math inline">m</span> in that month, carried to
 the month by the derivative <span class="math inline">d</span> of

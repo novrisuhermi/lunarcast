@@ -73,7 +73,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Get started with lunarcast</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/HEAD/vignettes/lunarcast.Rmd" class="external-link"><code>vignettes/lunarcast.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/vignettes/lunarcast.Rmd" class="external-link"><code>vignettes/lunarcast.Rmd</code></a></small>
       <div class="d-none name"><code>lunarcast.Rmd</code></div>
     </div>
 
@@ -94,7 +94,7 @@ with the classical calendar variation model.</p>
 <span></span>
 <span><span class="co"># development version</span></span>
 <span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pak/man/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="the-data">The data<a class="anchor" aria-label="anchor" href="#the-data"></a>
@@ -105,8 +105,8 @@ al-Adha, when cattle are bought for the sacrifice.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://novrisuhermi.github.io/lunarcast/">lunarcast</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, title <span class="op">=</span> <span class="st">"Search interest in \"sapi\""</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, title <span class="op">=</span> <span class="st">"Search interest in \"sapi\""</span><span class="op">)</span></span></code></pre></div>
 <p><img src="lunarcast_files/figure-html/data-1.png" class="r-plt" alt="" width="672"></p>
 <p>Two features make this series hard: the peaks move to an earlier
 month every few years, and their size changes, from almost nothing in
@@ -242,7 +242,7 @@ by 2.5.</li>
 <span><span class="co">#&gt; 2    adha two-level 2005-01-21  0.1387159 0.1117846 1.1487977</span></span>
 <span><span class="co">#&gt; 3    adha two-level 2006-01-10 -0.1880671 0.1044641 0.8285591</span></span>
 <span><span class="co">#&gt; 4    adha two-level 2006-12-31 -0.4217229 0.2083846 0.6559158</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <p><img src="lunarcast_files/figure-html/effects-1.png" class="r-plt" alt="" width="672"></p>
 <p>Each point is the effect of one Eid al-Adha with its 95% confidence
 interval; the open circle is the forecast for the next occurrence. The
@@ -253,8 +253,8 @@ constant effect cannot represent.</p>
 <h2 id="step-5-forecast">Step 5: forecast<a class="anchor" aria-label="anchor" href="#step-5-forecast"></a>
 </h2>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
 <p><img src="lunarcast_files/figure-html/forecast-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span><span class="op">$</span><span class="va">future_effects</span></span>
@@ -288,7 +288,7 @@ occurrence and the rule that produced it.</p>
 <p>To ask “what if the next Eid al-Adha doubles the level?”, fix its
 effect:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">mean</span>, scenario <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">7</span>, <span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      model scenario</span></span>
 <span><span class="co">#&gt; [1,]  21.3     21.3</span></span>
@@ -404,7 +404,7 @@ default the number of days before the holiday is chosen by AICc):</p>
 <span><span class="co">#&gt;   before    5.895 2.185</span></span>
 <span><span class="co">#&gt;  holiday   22.082 1.651</span></span></code></pre></div>
 <p><code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code> fits all six structures at once,
-for one or several designs, and <code><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast()</a></code> works for both
+for one or several designs, and <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> works for both
 kinds of models. The approaches are compared in the article <a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From
 the classical model to lunarcast</a>, and the case studies on the
 package website apply lunarcast to Indonesian, Chinese and Indian
@@ -414,11 +414,11 @@ data.</p>
 <h2 id="ggplot2-tidy-data-and-tsibbles">ggplot2, tidy data and tsibbles<a class="anchor" aria-label="anchor" href="#ggplot2-tidy-data-and-tsibbles"></a>
 </h2>
 <p>The plots above are ggplot2 objects, so they can be changed with the
-usual ggplot2 functions. <code><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance()</a></code> and
-<code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code> turn a fitted model into data frames, as the
+usual ggplot2 functions. <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> and
+<code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> turn a fitted model into data frames, as the
 broom package does for other models:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/generics/man/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   term component holiday event    estimate  std.error   statistic</span></span>
 <span><span class="co">#&gt; 1  ar1     arima    &lt;NA&gt;  &lt;NA&gt;  0.36926977 0.09320713   3.9618189</span></span>
 <span><span class="co">#&gt; 2  ar2     arima    &lt;NA&gt;  &lt;NA&gt;  0.05311742 0.07826525   0.6786846</span></span>
@@ -426,10 +426,10 @@ broom package does for other models:</p>
 <span><span class="co">#&gt; 4  ar4     arima    &lt;NA&gt;  &lt;NA&gt;  0.15139589 0.07826335   1.9344418</span></span>
 <span><span class="co">#&gt; 5  ar5     arima    &lt;NA&gt;  &lt;NA&gt; -0.17917941 0.07406541  -2.4192050</span></span>
 <span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75513411 0.06800839 -11.1035435</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/generics/man/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"model"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"model"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;   nobs      AICc                               model         structure</span></span>
 <span><span class="co">#&gt; 1  263 -281.2127 Regression with ARIMA(5,1,1) errors stochastic + none</span></span>
-<span><span class="va">aug</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="va">aug</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">aug</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         date .observed  .fitted      .resid       .innov</span></span>
 <span><span class="co">#&gt; 1 2004-01-01        20 19.93903  0.06096616  0.003052964</span></span>
@@ -438,21 +438,21 @@ broom package does for other models:</p>
 <span><span class="co">#&gt; 4 2004-04-01        12 20.40875 -8.40875063 -0.531057111</span></span>
 <span><span class="co">#&gt; 5 2004-05-01        16 15.04851  0.95149232  0.061309893</span></span>
 <span><span class="co">#&gt; 6 2004-06-01        15 14.63941  0.36059233  0.024333153</span></span></code></pre></div>
-<p><code><a href="https://rdrr.io/pkg/generics/man/augment.html" class="external-link">augment()</a></code> makes it easy to build your own plots, for
+<p><code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> makes it easy to build your own plots, for
 example the observed and fitted values of the last five years:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">aug</span>, <span class="va">date</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2021-01-01"</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.observed</span>, colour <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.fitted</span>, colour <span class="op">=</span> <span class="st">"fitted"</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>observed <span class="op">=</span> <span class="st">"grey20"</span>, fitted <span class="op">=</span> <span class="st">"#2c5d8f"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">aug</span>, <span class="va">date</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2021-01-01"</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.observed</span>, colour <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.fitted</span>, colour <span class="op">=</span> <span class="st">"fitted"</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>observed <span class="op">=</span> <span class="st">"grey20"</span>, fitted <span class="op">=</span> <span class="st">"#2c5d8f"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 <p><img src="lunarcast_files/figure-html/augment-plot-1.png" class="r-plt" alt="" width="672"></p>
 <p><code><a href="../reference/lunarcast.html">lunarcast()</a></code>, <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> and the other
 functions also accept a tsibble with one monthly
 (<code>yearmonth</code>) or quarterly (<code>yearquarter</code>)
 series:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sapi_tbl</span> <span class="op">&lt;-</span> <span class="fu">tsibble</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tsibble/man/as-tsibble.html" class="external-link">as_tsibble</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">sapi_tbl</span> <span class="op">&lt;-</span> <span class="fu">tsibble</span><span class="fu">::</span><span class="fu"><a href="https://tsibble.tidyverts.org/reference/as-tsibble.html" class="external-link">as_tsibble</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span></span>
 <span><span class="va">sapi_tbl</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tsibble: 263 x 2 [1M]</span></span></span>
 <span><span class="co">#&gt;       index value</span></span>
@@ -485,8 +485,8 @@ another month, and the mean and median of the yearly RMSEs.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  classic_m6 <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">adha</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
-<span>  lunarcast  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/generics/man/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
+<span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">adha</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>  lunarcast  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_origin.html">rolling_origin</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, <span class="va">models</span>, first <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></code></pre></div>
