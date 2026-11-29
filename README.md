@@ -4,6 +4,7 @@
 # lunarcast <img src="man/figures/logo.png" align="right" height="138" alt="lunarcast logo" />
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml)
 
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)

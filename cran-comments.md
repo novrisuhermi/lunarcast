@@ -21,6 +21,10 @@ This is a new submission.
 
 ## Comments
 
+* The data sets `china_trade` and `india_iip`, and the dates of Diwali in the
+  internal holiday table, are taken from the CRAN package 'seasonal' (GPL-3);
+  their help pages name that package and the original sources.
+
 * The fully automatic model selection of `lunarcast()` takes about a minute,
   so it is shown inside `\donttest{}`; every help page also has a fast example
   that is run.
