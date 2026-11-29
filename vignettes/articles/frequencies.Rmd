@@ -1,0 +1,132 @@
+---
+title: "Frequencies, automatic detection and fallbacks"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.6)
+options(width = 100)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+```
+
+lunarcast is built for monthly data, where moving holidays matter most, but
+the same model works for data of any regular frequency. This article gives
+the rules that lunarcast follows for each frequency, shows how it finds out
+which holidays affect a series, and what it does when none does.
+
+## Rules for each frequency
+
+| Data | Give `y` as | Holiday regressor of a period | Seasonality | Structure chosen by |
+|---|---|---|---|---|
+| Monthly, quarterly | `ts`, tsibble or data frame | share of the holiday window in the period | none, Fourier terms, seasonal dummies or seasonal ARMA errors | rolling-origin cross-validation, one-standard-error rule |
+| Weekly | tsibble (`yearweek`) or data frame with dates | share of the window, relative to the shorter of the window and the week | Fourier terms for the year (52.18 weeks) | AICc |
+| Daily | tsibble or data frame with `Date` | 1 for every day inside the window | Fourier terms for the week and the year | AICc |
+| Hourly, minutes, other regular steps | tsibble or data frame with `POSIXct` | 1 for every period on a day inside the window | Fourier terms for the day, the week and the year | AICc |
+| Yearly | not supported: every year contains each holiday, so there is no calendar variation | | | |
+
+The rules behind the table:
+
+* **Placing the holidays in time.** A `ts` only knows the calendar for
+  monthly and quarterly data, so weekly and finer data must carry their
+  dates. Sub-daily data are read in the local clock time of their time zone,
+  and the holidays are whole local days.
+* **Window regressors.** For monthly and quarterly data the regressor is the
+  share of the window that falls in the period (Bell and Hillmer, 1983), so
+  the effect is that of a period containing the whole window. For weekly and
+  finer data the share is taken relative to the shorter of the window and the
+  period: a day or an hour inside the window gets the whole effect, and so
+  does a week inside a long window.
+* **Seasonal periods.** For weekly and finer data the seasonal periods are one
+  day, one week and one year, expressed in periods, kept when they are longer
+  than two periods and the series covers them at least twice. Their Fourier
+  terms are chosen one period at a time by AICc. Seasonal ARMA errors are not
+  used, because their periods (7, 52.18, 168, ...) are long or not whole
+  numbers.
+* **Selection.** Cross-validation refits the full model many times, which is
+  affordable for monthly data; for weekly and finer data the structure is
+  chosen by AICc, and with more than 3000 observations the candidates are
+  ranked with fast conditional-sum-of-squares fits. The holidays of weekly
+  and finer data are selected with a preliminary seasonal structure, because
+  the cycles of the week and the day dominate such data.
+* **Very long series.** Holiday effects are day-level effects. For data of
+  minutes over many months, aggregating to hours or days first loses
+  nothing about the holidays and makes the model much faster.
+
+## Automatic detection
+
+With `holidays = "auto"` and a `country`, lunarcast tries the moving
+holidays of that country:
+
+```{r candidates}
+library(lunarcast)
+library(ggplot2)
+country_holidays("Indonesia")
+head(country_holidays(), 8)
+```
+
+For every candidate it chooses the window and the type of effect (constant or
+different for every occurrence). It then keeps a holiday only if it lowers
+the AICc by at least `detect` (10 by default) compared with the same model
+without it. In that comparison a fixed seasonal pattern (seasonal dummies, or
+Fourier terms for weekly and finer data) is included in both models, so that
+a holiday cannot stand in for ordinary seasonality, and the threshold is
+high enough to guard against effects found by chance in the search over
+windows. The output lists the holidays that were found, with their windows,
+effects and AICc gains, and those that were not:
+
+```{r auto}
+fit <- lunarcast(sapi, country = "Indonesia")
+fit
+```
+
+For the searches for "sapi", lunarcast finds both Eids and neither the
+Chinese New Year nor Easter.
+
+## A daily series
+
+The same call works for daily data. Here a simulated series of five years
+of daily sales has a weekly and a yearly pattern, and sales rise by
+`r round(100 * (exp(0.5) - 1))`% from a week before Eid al-Fitr to two days
+after it:
+
+```{r daily-data}
+set.seed(1)
+day <- seq(as.Date("2020-01-01"), as.Date("2024-12-31"), by = "day")
+eid <- holiday_window(holiday_dates("idul_fitri"), c(-7, 2),
+                      data.frame(date = day, value = 1))[, 1]
+sales <- 100 * exp(0.15 * sin(2 * pi * as.numeric(format(day, "%u")) / 7) +
+                   0.2 * sin(2 * pi * as.numeric(format(day, "%j")) / 365.25) +
+                   0.5 * eid + arima.sim(list(ar = 0.6), length(day), sd = 0.05))
+daily <- data.frame(date = day, sales = as.numeric(sales))
+```
+
+```{r daily-fit}
+fit_d <- lunarcast(daily, country = "Indonesia")
+fit_d
+autoplot(forecast(fit_d, h = 120), include = 240) + labs(y = "Sales")
+```
+
+The window and the size of the effect are recovered from the data, and the
+forecasts carry the effect to the Eid of 2025.
+
+## When there is no calendar variation
+
+A monthly series with a seasonal pattern but no holiday effect:
+
+```{r none}
+set.seed(2)
+y0 <- ts(100 + 8 * sin(2 * pi * (1:180) / 12) + arima.sim(list(ar = 0.5), 180, sd = 3),
+         start = c(2010, 1), frequency = 12)
+fit0 <- lunarcast(y0, country = "Indonesia", select = "aicc")
+fit0
+```
+
+No holiday is kept, so the model has no holiday regressors: it is a
+regression with ARIMA errors with the trend and seasonality chosen as usual,
+and `forecast()` works as before. For such a series a standard model may be
+just as good. `benchmark_models()` holds out the last year and compares the
+seasonal naive method, automatic ARIMA, exponential smoothing, STL with
+exponential smoothing and the Theta method:
+
+```{r benchmark}
+benchmark_models(y0)
+```

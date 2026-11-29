@@ -32,10 +32,29 @@
 #' the edge of the sample of which at most half of the window is observed
 #' shares the effect of the nearest estimated occurrence.
 #'
+#' @section Data frequency:
+#' Monthly and quarterly data can be a `ts`. Weekly, daily and sub-daily data
+#' (hourly, minutes or any regular step) must be a tsibble, or a data frame
+#' with one `Date` or `POSIXct` column and one numeric column, so that the
+#' holidays can be placed in time. The rules: (1) a window regressor is the
+#' share of the window in a period, relative to the window for monthly and
+#' quarterly data (Bell and Hillmer, 1983) and relative to the shorter of the
+#' window and the period for weekly and finer data, so that a day or an hour
+#' inside the window gets the whole effect; (2) the seasonality of monthly
+#' and quarterly data is none, Fourier terms, dummies or seasonal ARMA errors,
+#' chosen by cross-validation; for weekly and finer data it is Fourier terms
+#' for the periods of one day, one week and one year (those covered at least
+#' twice), with harmonics chosen by AICc; (3) the holidays of weekly and
+#' finer data are selected given a preliminary seasonal structure. The
+#' article "Frequencies, automatic detection and fallbacks" on the package
+#' website gives the details.
+#'
 #' @section Automatic specification:
 #' (1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 #' effect and (3) the window of every holiday by AICc on a grid
 #' (coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+#' (3b) which holidays have an effect at all: a holiday whose effect is
+#' chosen automatically is kept only if it lowers the AICc by `detect`;
 #' (4) optionally outliers outside two-level holiday periods; (5) the trend
 #' and seasonal structure: the trend type follows KPSS tests (a deterministic
 #' trend is considered only if they indicate trend stationarity) and the
@@ -49,9 +68,20 @@
 #' @param y Monthly or quarterly `ts` (or a tsibble with one measured variable
 #'   and a `yearmonth` or `yearquarter` index) without missing values,
 #'   covering at least three years; positive when `lambda = 0`.
-#' @param holidays Named list of `Date` vectors, e.g.
+#' @param holidays The holidays to consider: `"auto"` (default) for the moving
+#'   holidays of `country` (see [country_holidays()]), a character vector of
+#'   names from [holiday_catalog()], or a named list of `Date` vectors, e.g.
 #'   `list(adha = holiday_dates("idul_adha"))`. The dates should cover the
 #'   series and the period to be forecast; a warning is given otherwise.
+#' @param country Country whose moving holidays are the candidates when
+#'   `holidays = "auto"`, for example `"Indonesia"`, `"China"` or `"KR"`.
+#' @param detect Minimum decrease of the AICc for a holiday whose effect is
+#'   chosen automatically to be kept (default 10, which guards against
+#'   effects found by chance in the search over windows). The decrease is
+#'   computed with a fixed seasonal pattern in both models. Holidays that do not reach
+#'   it are reported as not found; with `Inf` every holiday is kept. When no
+#'   holiday is found the model has no holiday regressors, and
+#'   [benchmark_models()] compares it with standard models.
 #' @param effect `"auto"`, `"constant"` or `"two-level"`, or a named list.
 #' @param window `"auto"` or `c(pre, post)` in days, or a named list with one
 #'   entry per holiday. An entry may itself be a named list of several
@@ -139,7 +169,8 @@
 #' holiday_effects(split)
 #' }
 #' @export
-lunarcast <- function(y, holidays, effect = "auto", window = "auto",
+lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
+                      window = "auto", detect = 10,
                    grid = list(pre = c(0, 3, 7, 14, 28), post = c(0, 3, 7, 14)),
                    level2 = "auto", k = 3, lambda = 0,
                    share = c("level", "linear"),
@@ -157,10 +188,32 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   series <- deparse1(substitute(y))
   y <- .as_ts(y)
   .check_y(y, lambda)
+  hf <- .is_hf(y)
+  if (hf) select <- "aicc"          # cross-validation is for monthly and quarterly data
+  if (is.character(holidays)) {
+    if (identical(holidays, "auto")) {
+      if (is.null(country))
+        stop("With `holidays = \"auto\"` give `country` (for example \"Indonesia\"), ",
+             "or name the candidate holidays, e.g. c(\"idul_fitri\", \"idul_adha\").",
+             call. = FALSE)
+      holidays <- country_holidays(country)
+    }
+    holidays <- stats::setNames(lapply(holidays, holiday_dates),
+                                ifelse(holidays == "imlek", "chinese_new_year", holidays))
+  }
+  if (is.null(holidays)) holidays <- stats::setNames(list(), character(0))
   if (inherits(holidays, "Date")) holidays <- list(holiday = holidays)
-  if (!is.list(holidays) || is.null(names(holidays)) || any(names(holidays) == ""))
-    stop("`holidays` must be a named list of Date vectors.")
+  if (!is.list(holidays) || (length(holidays) &&
+                             (is.null(names(holidays)) || any(names(holidays) == ""))))
+    stop("`holidays` must be \"auto\", holiday names or a named list of Date vectors.")
   holidays <- Map(.check_dates, holidays, names(holidays))
+  # holidays with no occurrence in the sample cannot be estimated
+  none <- names(holidays)[vapply(names(holidays), function(nm)
+    all(.obs_frac(holidays[[nm]], c(-28, 14), y) == 0), logical(1))]
+  if (length(none)) {
+    message("No occurrence in the sample, left out: ", paste(none, collapse = ", "))
+    holidays <- holidays[setdiff(names(holidays), none)]
+  }
   .check_coverage(holidays, y)
   sp <- .split_windows(holidays, window, effect, level2)
   holidays <- sp$holidays; window <- sp$window
@@ -182,24 +235,54 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   eff  <- lapply(effect, function(e) if (identical(e, "auto")) "constant" else e)
   calX <- function(win, eff) .cal_fit_X(holidays, win, eff, y)
 
+  # weekly and finer data: the holidays are selected with a preliminary
+  # seasonal structure (Fourier terms with up to three harmonics per period),
+  # since day-of-week and time-of-day cycles dominate such data
+  periods <- if (hf) .lc_time(y)$periods else NULL
+  Xs0 <- if (hf) .fourier_X(periods, vapply(periods, function(p) min(3, floor((p - 1) / 2)),
+                                            numeric(1)), n) else NULL
+  meth <- if (hf) .sel_method(z) else "ML"
+
   # (1) preliminary trend, given dummy windows and constant effects
-  st <- .select_trend(z, cbind(calX(win, eff)$X, xin),
+  st <- .select_trend(z, cbind(calX(win, eff)$X, xin, Xs0),
                       if (trend == "cv") "auto" else trend)
   Xt <- .struct_X(st, y)
-  if (any(effect == "auto") || any(window == "auto") || outliers) {
-    base <- auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, xin), d = st$d,
+  if (any(unlist(effect) == "auto") || any(unlist(window) == "auto") || outliers) {
+    base <- auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xs0, xin), d = st$d,
                        seasonal = FALSE, ...)
     ord <- arimaorder(base)
     cst <- .const(base)
+    # monthly and quarterly data that are clearly seasonal (seasonal dummies
+    # lower the AICc by 10 or more) keep seasonal dummies while the holidays
+    # are selected, so that a holiday cannot stand in for the seasonal pattern
+    if (!hf) {
+      Xsd0 <- .mat(seasonaldummy(y))
+      pre2 <- tryCatch(auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xsd0, xin),
+                                  d = st$d, seasonal = FALSE, ...), error = function(e) NULL)
+      if (!is.null(pre2) && is.finite(pre2$aicc) && pre2$aicc < base$aicc - 10) {
+        Xs0 <- Xsd0
+        ord <- arimaorder(pre2)
+        cst <- .const(pre2)
+      }
+    }
   }
-  crit <- function(win, eff) tryCatch(
-    Arima(z, order = ord[1:3], xreg = cbind(calX(win, eff)$X, Xt, xin),
-          include.constant = cst, method = "ML")$aicc,
-    error = function(e) NA_real_)
+  crit_k <- function(keep, win, eff) .aicc_any(
+    z, ord[1:3], cbind(if (length(keep)) .cal_fit_X(holidays[keep], win[keep],
+                                                     eff[keep], y)$X, Xt, Xs0, xin),
+    cst, meth)
+  crit <- function(win, eff) crit_k(names(holidays), win, eff)
+  # detection compares models with and without a holiday given a fixed
+  # seasonal pattern (seasonal dummies; Fourier terms for weekly and finer
+  # data), so that a holiday cannot stand in for ordinary seasonality
+  Xsd <- if (hf || !is.null(Xs0)) NULL else .mat(seasonaldummy(y))
+  crit_det <- function(keep) .aicc_any(
+    z, ord_d[1:3], cbind(if (length(keep)) .cal_fit_X(holidays[keep], win[keep],
+                                                       eff[keep], y)$X, Xt, Xs0, Xsd, xin),
+    cst_d, meth)
 
   # (2) constant vs two-level effect
   for (nm in hn) if (identical(effect[[nm]], "auto")) {
-    nev <- sum(colSums(.cal_block(holidays[[nm]], win[[nm]], y, nm)) > 0.5)
+    nev <- sum(.obs_frac(holidays[[nm]], win[[nm]], y) > 0.5)
     if (nev >= min_events) {
       e2 <- eff
       e2[[nm]] <- "two-level"
@@ -220,6 +303,37 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
     win[[nm]]  <- c(g$pre[b], g$post[b])
     wtab[[nm]] <- g[order(g$AICc), ]
   }
+  # (3b) detection: keep a holiday whose effect was chosen automatically only
+  # if it lowers the AICc by at least `detect`; the weakest is dropped first
+  detection <- data.frame(holiday = hn, effect = as.character(unlist(eff[hn])),
+                          automatic = vapply(effect[hn], identical, logical(1), "auto"),
+                          aicc_gain = rep(NA_real_, length(hn)),
+                          found = rep(TRUE, length(hn)), stringsAsFactors = FALSE)
+  keep <- hn
+  if (is.finite(detect) && any(detection$automatic)) {
+    # ARMA order of the comparison, chosen with the seasonal pattern included
+    pre_d <- tryCatch(auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xs0, Xsd, xin),
+                                 d = st$d, seasonal = FALSE, ...), error = function(e) NULL)
+    ord_d <- if (is.null(pre_d)) ord else arimaorder(pre_d)
+    cst_d <- if (is.null(pre_d)) cst else .const(pre_d)
+  }
+  if (is.finite(detect) && any(detection$automatic)) repeat {
+    cand <- intersect(hn[detection$automatic], keep)
+    if (!length(cand)) break
+    full  <- crit_det(keep)
+    gains <- vapply(cand, function(nm) crit_det(setdiff(keep, nm)) - full, numeric(1))
+    detection$aicc_gain[match(cand, hn)] <- gains
+    g <- ifelse(is.finite(gains), gains, -Inf)
+    if (min(g) >= detect) break
+    worst <- cand[which.min(g)]
+    keep  <- setdiff(keep, worst)
+    detection$found[hn == worst] <- FALSE
+  }
+  if (length(keep) < length(hn)) {
+    holidays <- holidays[keep]; win <- win[keep]; eff <- eff[keep]
+    level2 <- level2[keep]; window <- window[keep]; effect <- effect[keep]
+    hn <- keep
+  }
   cb <- calX(win, eff)
 
   # (4) outliers outside the periods of two-level occurrences
@@ -237,7 +351,9 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
                lambda = lambda, share = share, k = k, level2 = level2,
                outliers = oinfo)
   cvtab <- NULL
-  if (select == "aicc") {
+  if (hf) {
+    st <- .select_season_hf(z, cbind(cb$X, Xt, xin, Xo), st, season, periods, ...)
+  } else if (select == "aicc") {
     st <- .select_season(z, cbind(cb$X, Xt, xin, Xo), st, season, ...)
   } else {
     trends <- switch(trend,
@@ -253,9 +369,12 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   }
 
   # (6)-(7) final fit (ML), occurrence effects and level-2 rules
-  obj <- do.call(.fit_spec, c(spec, list(st = st, method = "ML", search = TRUE),
+  obj <- do.call(.fit_spec, c(spec, list(st = st, search = TRUE,
+                                          method = if (hf && n > 3000) "CSS-ML" else "ML"),
                               list(...)))
   obj$series <- series
+  obj$detection <- detection
+  obj$detect <- detect
   obj$window_aicc <- wtab
   obj$cv <- cvtab
   obj$select <- if (select == "aicc") "aicc" else
@@ -300,6 +419,7 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
     best
   }
   lin <- function(a) {
+    if (!length(cc)) return(list(X = Xo, offset = numeric(n)))
     cg <- .cal_g(cb$X, a, share)
     list(X = cbind(cg$D, Xo), offset = rowSums(cg$G) - as.numeric(cg$D %*% a))
   }
@@ -310,7 +430,7 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
   else arma(z, cur$X, st$order,
             if (st$season == "stochastic") st$sord else c(0, 0, 0), st$const)
   iter <- 0
-  if (share == "level") {
+  if (share == "level" && length(cc)) {
     ord <- arimaorder(fit)
     cst <- .const(fit)
     for (i in seq_len(maxit)) {
@@ -349,36 +469,65 @@ lunarcast <- function(y, holidays, effect = "auto", window = "auto",
 
 #' @export
 print.lunarcast <- function(x, ...) {
-  st <- x$structure
-  cat("lunarcast:", as.character(x$fit), "| AICc =", round(x$fit$aicc, 1), "\n")
-  cat("Structure (", x$select, "): ", .st_label(st), ", d = ", st$d, "\n",
-      sep = "")
-  if (!is.null(x$cv)) {
-    cv <- x$cv[order(x$cv$RMSE), c("structure", "RMSE", "SE")]
-    cat("Cross-validated RMSE of the candidate structures:\n")
-    print(cv, digits = 3, row.names = FALSE)
+  st  <- x$structure
+  det <- x$detection
+  auto <- !is.null(det) && any(det$automatic)
+  cat("lunarcast: automatic calendar variation model\n")
+  cat(.describe_data(x$y), "\n\n", sep = "")
+  cat(if (auto) "Calendar effects found automatically" else "Calendar effects",
+      if (auto && is.finite(x$detect %||% Inf))
+        sprintf(" (kept when they lower the AICc by %g or more)", x$detect), ":\n", sep = "")
+  if (!length(x$holidays))
+    cat("  none. No candidate holiday improves the model, so it has no holiday\n",
+        "  regressors (trend, seasonality and ARIMA errors only). For a series\n",
+        "  without calendar variation, compare standard models with benchmark_models().\n",
+        sep = "")
+  for (nm in names(x$holidays)) {
+    g <- if (!is.null(det)) det$aicc_gain[det$holiday == nm] else NA
+    cat(sprintf("  %-17s %-9s window %s; %s%s\n", nm, x$effect[[nm]],
+                .fmt_win(x$window[[nm]]), .effect_text(x, nm),
+                if (length(g) && is.finite(g)) sprintf("; AICc gain %.1f", g) else ""))
   }
+  if (auto && any(!det$found)) {
+    nf <- det[!det$found, ]
+    cat("  not found: ", paste0(nf$holiday, " (AICc gain ",
+                                format(round(nf$aicc_gain, 1)), ")", collapse = ", "),
+        "\n", sep = "")
+  }
+  sel <- switch(sub(",.*", "", x$select %||% ""),
+                cv = if (grepl("1se", x$select)) "cross-validation, one-standard-error rule"
+                     else "cross-validation",
+                aicc = "AICc", fixed = "the user", x$select)
+  cat("\nTrend and seasonality: ", .st_label(st), " (chosen by ", sel, ")\n", sep = "")
+  cat("Model: ", as.character(x$fit), ", AICc = ", format(round(x$fit$aicc, 1)), "\n",
+      sep = "")
   if (!is.null(x$outliers) && nrow(x$outliers))
     cat("Outliers:", paste0(x$outliers$name, " (t = ",
                             format(x$outliers$tstat, digits = 2), ")",
                             collapse = ", "), "\n")
-  for (nm in names(x$holidays)) {
-    w <- x$window[[nm]]
-    e <- x$effects[[nm]]
-    cat("\n", nm, ": ", x$effect[[nm]], " effect, window ", .fmt_win(w), sep = "")
-    if (x$effect[[nm]] == "two-level") {
-      l <- x$level2[[nm]]
-      cat(", level 2 = ", l$method,
-          if (l$method != "fixed" && is.finite(l$mse))
-            paste0(" (CV-RMSE ", format(sqrt(l$mse), digits = 2), ")"),
-          "\n", sep = "")
-      print(e, digits = 3, row.names = FALSE)
-    } else {
-      cat("\n")
-      print(e[, -1], digits = 3, row.names = FALSE)
-    }
+  if (!is.null(x$cv)) {
+    cv <- x$cv[order(x$cv$RMSE), c("structure", "RMSE", "SE")]
+    cat("\nCross-validated RMSE of the candidate structures:\n")
+    print(cv, digits = 3, row.names = FALSE)
+  }
+  for (nm in names(x$holidays)) if (x$effect[[nm]] == "two-level") {
+    cat("\nEffect of every occurrence of ", nm, " (level 2 rule: ",
+        x$level2[[nm]]$method, "):\n", sep = "")
+    print(x$effects[[nm]], digits = 3, row.names = FALSE)
   }
   invisible(x)
+}
+
+.effect_text <- function(x, nm) {
+  e  <- x$effects[[nm]]
+  lg <- "ratio" %in% names(e)
+  f  <- function(a) if (lg) sprintf("x%.2f", exp(a)) else format(signif(a, 3))
+  if (x$effect[[nm]] == "constant") {
+    return(if (lg) sprintf("effect %s (%+.0f%%)", f(e$alpha), 100 * (exp(e$alpha) - 1))
+           else paste("effect", f(e$alpha)))
+  }
+  nxt <- .l2_forecast(e$alpha, e$se, x$level2[[nm]], x$k, 1)
+  sprintf("effects %s to %s, next %s", f(min(e$alpha)), f(max(e$alpha)), f(nxt))
 }
 
 #' @export
@@ -429,6 +578,9 @@ plot.lunarcast <- function(x, holiday = NULL, ...) {
 #' @export
 holiday_effects <- function(object) {
   if (!inherits(object, "lunarcast")) stop("`object` must be a lunarcast fit.")
+  if (!length(object$effects))
+    return(data.frame(holiday = character(), type = character(),
+                      event = as.Date(character()), alpha = numeric(), se = numeric()))
   out <- lapply(names(object$effects), function(nm)
     data.frame(holiday = nm, type = object$effect[[nm]], object$effects[[nm]]))
   do.call(rbind, out)

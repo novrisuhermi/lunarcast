@@ -27,6 +27,37 @@
   and 95 percent, as in 'forecast'; it was 95), `fan = TRUE` and
   `biasadj = TRUE` for mean instead of median forecasts.
 
+## Automatic detection, other frequencies and fallbacks
+
+* `lunarcast()` finds out which holidays affect a series. With
+  `holidays = "auto"` and `country` it tries the moving holidays of the
+  country (`country_holidays()`, about 45 countries); holiday names from
+  `holiday_catalog()` or a list of dates work as before. A holiday whose
+  effect is chosen automatically is kept only if it lowers the AICc by at
+  least `detect` (10), with a fixed seasonal pattern in both models. The
+  printed summary starts with the holidays found, their windows, effects and
+  AICc gains, and the holidays not found.
+* Weekly, daily, hourly and other regular data, given as a tsibble or a
+  data frame with a date or time column: window regressors relative to the
+  shorter of the window and the period, Fourier seasonality for the day, the
+  week and the year, selection by AICc. See the article "Frequencies,
+  automatic detection and fallbacks".
+* When no holiday is found the model has no holiday regressors, and the new
+  `benchmark_models()` compares standard models (seasonal naive, ARIMA,
+  exponential smoothing, STL, Theta) on held-out data.
+* Clearly seasonal monthly and quarterly series keep seasonal dummies while
+  the holidays are selected, so that a holiday cannot stand in for the
+  seasonal pattern.
+
+## Classical model
+
+* The structures and designs have descriptive names instead of m1 to m6 and
+  D1 to D3: `trend = "linear"` or `"stochastic"`, `season = "dummies"`,
+  `"fourier"` or `"sarima"`, `design = "month"`, `"leadlag"` or `"window"`
+  (the earlier names are still accepted). The documentation gives references
+  for every part, and an article section checks the regressors against
+  `seasonal::genhol()` and the fit against `stats::arima()`.
+
 ## Holiday dates
 
 * New database of moving holidays: `holiday_dates()` now also gives the

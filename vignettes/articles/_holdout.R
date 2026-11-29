@@ -5,8 +5,8 @@ holdout <- function(y, hol, n_test, hwin = c(0, 0)) {
   tr <- window(y, end = time(y)[n - n_test])
   te <- window(y, start = time(y)[n - n_test + 1])
   fc <- list(lunarcast = forecast(lunarcast(tr, hol), h = n_test)$mean,
-             "classical m6" = forecast(calvar_classic(tr, hol[[1]], "stochastic",
-                                                      "stochastic"), h = n_test)$mean,
+             "classical" = forecast(calvar_classic(tr, hol[[1]], "stochastic", "sarima"),
+                                   h = n_test)$mean,
              "seasonal ARIMA" = forecast(forecast::auto.arima(tr, lambda = 0),
                                          h = n_test)$mean)
   hm <- holiday_window(hol[[1]], hwin, te)[, 1] > 0
@@ -18,5 +18,5 @@ holdout <- function(y, hol, n_test, hwin = c(0, 0)) {
 }
 
 # name of a model in a sentence
-model_name <- function(m) c("lunarcast" = "lunarcast", "classical m6" = "the classical model m6",
+model_name <- function(m) c("lunarcast" = "lunarcast", "classical" = "the classical model",
                             "seasonal ARIMA" = "the seasonal ARIMA model")[[m]]

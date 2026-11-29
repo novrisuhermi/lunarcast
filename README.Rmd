@@ -79,19 +79,23 @@ lunarcast needs R 4.1 or later and builds on the
 `sapi` is the monthly Google Trends index for "sapi" (cattle) in Indonesia.
 Searches peak before Eid al-Adha, when cattle are bought for the sacrifice.
 
+The fully automatic model needs only the series and the country. lunarcast
+tries the moving holidays of the country, keeps those that have an effect,
+chooses their windows and types of effect, and then the trend and the
+seasonality:
+
 ```{r fit, message = FALSE}
 library(lunarcast)
-
-hol <- list(adha  = holiday_dates("idul_adha"),
-            fitri = holiday_dates("idul_fitri"))
-
-fit <- lunarcast(sapi, hol)   # fully automatic, about a minute
+fit <- lunarcast(sapi, country = "Indonesia")   # fully automatic, about a minute
 fit
 ```
 
-The selected model spreads Eid al-Adha over a window from 3 days before to
-7 days after the holiday, lets its effect differ every year, and adds a
-constant Eid al-Fitr effect over the last four weeks of Ramadan.
+lunarcast found both Eids and no effect of the Chinese New Year or Easter.
+Eid al-Adha is spread over a window from 3 days before to 7 days after the
+holiday, with an effect that differs every year; Eid al-Fitr has a constant
+effect over the last four weeks of Ramadan. Data of other frequencies (weekly,
+daily, hourly, ...) work the same way; see the article
+[Frequencies, automatic detection and fallbacks](https://novrisuhermi.github.io/lunarcast/articles/frequencies.html).
 
 ```{r effects, fig.alt = "Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026"}
 autoplot(fit)
@@ -110,34 +114,81 @@ fc$future_effects
 Scenarios fix the effect of the next occurrence:
 
 ```{r scenario}
-sc <- forecast(fit, h = 13, level2 = list(adha = log(2)))   # doubles the level
+sc <- forecast(fit, h = 13, level2 = list(idul_adha = log(2)))   # doubles the level
 round(cbind(model = fc$mean, scenario = sc$mean)[5:7, ], 1)
 ```
 
-The classical model in one line, here m6 (stochastic trend and seasonality):
+The classical model in one line, here with a stochastic trend and seasonal
+ARIMA errors:
 
 ```{r classic}
-calvar_classic(sapi, hol$adha, trend = "stochastic", season = "stochastic")
+calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = "sarima")
 ```
 
 ## How it works
 
-```{r pipeline, echo = FALSE, fig.width = 9, fig.height = 1.9, fig.alt = "The lunarcast modelling pipeline: series and holiday dates, window regressors, holiday effects, trend and seasonality, regression with ARIMA errors and forecasts of the next effects"}
+```{r pipeline, echo = FALSE, message = FALSE, fig.width = 10, fig.height = 6.2, fig.alt = "How lunarcast works in five panels: the dates of Eid al-Adha drift through the year; a window around the holiday is split between two months; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
 library(ggplot2)
-steps <- data.frame(x = 1:5, label = c(
-  "Series and\nholiday dates",
-  "Window regressors\n(window chosen\nfrom the data)",
-  "Holiday effects:\nconstant or one per\noccurrence (level 1)",
-  "Trend and seasonality\n(KPSS tests and\ncalendar-aware CV)",
-  "Regression with ARIMA\nerrors; next effects\nforecast (level 2)"))
-ggplot(steps, aes(x, 0)) +
-  geom_tile(width = 0.86, height = 1, fill = "#eaf1f8", colour = "#2c5d8f") +
-  geom_text(aes(label = label), size = 3.2, lineheight = 0.95) +
-  geom_segment(data = data.frame(x = 1:4 + 0.43, xend = 2:5 - 0.43),
-               aes(x = x, xend = xend, y = 0, yend = 0), colour = "#2c5d8f",
-               arrow = arrow(length = unit(2, "mm"))) +
-  coord_cartesian(ylim = c(-0.55, 0.55)) +
-  theme_void()
+library(patchwork)
+panel <- function(p, title, fill) {
+  p + labs(title = title) + theme_minimal(base_size = 9) +
+    theme(plot.background = element_rect(fill = fill, colour = "white", linewidth = 3),
+          panel.grid.minor = element_blank(), legend.position = "none",
+          plot.title = element_text(face = "bold", size = 10.5, colour = "grey15"))
+}
+blue <- "#2c5d8f"; orange <- "#d95f02"
+# A: holiday dates drift through the year
+adha <- holiday_dates("idul_adha", years = 2004:2026)
+first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
+pA <- ggplot(data.frame(year = as.numeric(format(adha, "%Y")), day = as.numeric(format(adha, "%j"))),
+             aes(year, day)) +
+  geom_hline(yintercept = first, colour = "white") +
+  geom_point(colour = blue, size = 1.6) +
+  scale_y_continuous(breaks = first[c(1, 4, 7, 10)] + 14, labels = month.abb[c(1, 4, 7, 10)]) +
+  labs(x = NULL, y = NULL, subtitle = "Eid al-Adha comes 11 days earlier every year")
+# B: a window split between two months
+d0 <- as.Date("2020-07-31")
+days <- data.frame(day = seq(d0 - 3, d0 + 7, by = "day"))
+days$month <- format(days$day, "%B")
+sh <- table(days$month)[unique(days$month)] / nrow(days)
+pB <- ggplot(days, aes(day, 1, fill = month)) +
+  geom_tile(colour = "white", height = 0.6) +
+  geom_vline(xintercept = d0, linetype = "dashed") +
+  annotate("text", x = c(d0 - 2.3, d0 + 4), y = 1.6, size = 3,
+           label = sprintf("%s: %d/11 = %.2f", names(sh), as.integer(sh * 11), as.numeric(sh))) +
+  annotate("text", x = d0, y = 0.5, size = 2.8, label = "Eid al-Adha, 31 July") +
+  scale_fill_manual(values = c("#9ec3e6", "#f6c48f")) +
+  scale_y_continuous(limits = c(0.4, 1.8), breaks = NULL) +
+  labs(x = NULL, y = NULL, subtitle = "Window of 3 days before to 7 after, Eid 2020")
+# C: an effect for every occurrence, the next one forecast
+e <- fit$effects$idul_adha
+nx <- forecast(fit, h = 13)$future_effects$idul_adha
+pC <- ggplot(e, aes(event, ratio)) +
+  geom_hline(yintercept = 1, linetype = "dotted") +
+  geom_line(colour = "grey60") + geom_point(colour = blue, size = 1.6) +
+  geom_point(data = nx, colour = orange, size = 2.6, shape = 21, fill = "white", stroke = 1.2) +
+  labs(x = NULL, y = "ratio to usual level", subtitle = "Level 1: effect of every Eid; level 2: next")
+# D: structure chosen by cross-validation
+cv <- fit$cv
+cv$chosen <- cv$structure == lunarcast:::.st_label(fit$structure)
+cv$label <- sub("stochastic trend \\+ ", "", cv$structure)
+pD <- ggplot(cv, aes(reorder(label, RMSE), RMSE, fill = chosen)) +
+  geom_col(width = 0.65) +
+  geom_errorbar(aes(ymin = RMSE - SE, ymax = RMSE + SE), width = 0.2, colour = "grey40") +
+  geom_hline(yintercept = min(cv$RMSE) + cv$SE[which.min(cv$RMSE)], linetype = "dashed") +
+  scale_fill_manual(values = c(`FALSE` = "#c9c0dc", `TRUE` = "#6a51a3")) +
+  coord_flip() +
+  labs(x = NULL, y = "cross-validated RMSE", subtitle = "Simplest within one SE of the best")
+# E: forecasts follow the holiday
+pE <- autoplot(fc, include = 36, show_holidays = TRUE) +
+  labs(x = NULL, y = NULL, title = NULL, subtitle = "Forecasts with 80% and 95% intervals")
+pE <- panel(pE, "5  Forecasts", "#fde3d0") + theme(legend.position = "none")
+(panel(pA, "1  Holiday dates", "#dce9f5") | panel(pB, "2  Window regressors", "#fdf0c8") |
+   panel(pC, "3  Effects of every occurrence", "#dcefd8")) /
+  (panel(pD, "4  Trend and seasonality", "#ece3f4") | pE) +
+  plot_annotation(title = "How lunarcast works",
+                  subtitle = "Holiday dates -> window regressors -> effects (level 1 and 2) -> trend and seasonality -> forecasts",
+                  theme = theme(plot.title = element_text(face = "bold", size = 14)))
 ```
 
 On the log scale, with $z_t = \log y_t$,
@@ -169,9 +220,9 @@ the article [From the classical model to lunarcast](https://novrisuhermi.github.
 r <- read.csv(system.file("extdata", "rolling_sapi.csv", package = "lunarcast"))
 r$model <- factor(r$model, levels = unique(r$model))
 s <- rolling_summary(r)
-rows <- c("Classical m1 (deterministic trend, dummies), month dummy" = "classic_m1",
-          "Classical m6 (stochastic trend and seasonality), month dummy" = "classic_m6",
-          "Classical m6, proportional windows" = "classic_m6_window",
+rows <- c("Classical: linear trend, seasonal dummies, holiday-month dummy" = "classic_linear_dummies_month",
+          "Classical: stochastic trend, seasonal ARIMA, holiday-month dummy" = "classic_stochastic_sarima_month",
+          "Classical: stochastic trend, seasonal ARIMA, proportional windows" = "classic_stochastic_sarima_window",
           "lunarcast, structure chosen by AICc" = "lunarcast_aicc",
           "**lunarcast (default)**" = "lunarcast")
 knitr::kable(data.frame(Model = names(rows), RMSE = s[rows, "all"],
@@ -190,7 +241,7 @@ not a general ranking.
 | `forecast()`, `fitted()`, `residuals()` | forecasts with prediction intervals, scenarios, fitted values and residuals |
 | `autoplot()`, `tidy()`, `glance()`, `augment()` | ggplot2 graphics and tidy data frames |
 | `holiday_effects()` | effect of every holiday occurrence |
-| `calvar_classic()`, `calvar_classic_all()` | classical model: structures m1 to m6, month dummy, lead--lag dummies or proportional windows |
+| `calvar_classic()`, `calvar_classic_all()` | classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows |
 | `holiday_dates()`, `holiday_catalog()`, `easter_dates()` | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |
 | `holiday_window()` | window regressors from any vector of dates |
 | `rolling_origin()`, `rolling_summary()` | calendar-aware rolling-origin evaluation |
@@ -206,7 +257,7 @@ The articles of the package website, <https://novrisuhermi.github.io/lunarcast/>
 * [Holiday calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html): the moving holidays in the
   package and how they move through the Gregorian year.
 * [From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html): the
-  classical models m1 to m6 and the rolling-origin evaluation.
+  classical models and the rolling-origin evaluation.
 * Case studies: [Ramadan and Eid in Indonesia](https://novrisuhermi.github.io/lunarcast/articles/case-indonesia.html),
   [Chinese New Year in China's foreign trade](https://novrisuhermi.github.io/lunarcast/articles/case-china.html) and
   [Diwali in India's industrial production](https://novrisuhermi.github.io/lunarcast/articles/case-india.html).

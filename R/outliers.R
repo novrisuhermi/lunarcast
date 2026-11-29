@@ -14,6 +14,7 @@
 }
 
 .period_label <- function(y, t) {
+  if (.is_hf(y)) return(gsub("[^0-9]", "", format(.time_label(y, t))))
   tt <- time(y)[t]
   yr <- floor(tt + 1e-6)
   sprintf("%d_%02d", yr, round((tt - yr) * frequency(y)) + 1)

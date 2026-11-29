@@ -92,11 +92,12 @@ autoplot.lunarcast <- function(object, holiday = NULL, level = 95, ...) {
 #' @export
 autoplot.lunarcast_forecast <- function(object, include = NULL,
                                         show_holidays = TRUE, ...) {
-  x <- object$x
-  if (!is.null(include) && include < length(x))
-    x <- stats::window(x, start = stats::time(x)[length(x) - include + 1])
-  hist <- data.frame(date = .ts_dates(x), value = as.numeric(x))
-  fd   <- .ts_dates(object$mean)
+  x    <- object$x
+  yref <- if (inherits(object$model, "lunarcast")) object$model$y else x
+  n    <- length(x)
+  idx  <- if (!is.null(include) && include < n) seq.int(n - include + 1, n) else seq_len(n)
+  hist <- data.frame(date = .time_label(yref, idx), value = as.numeric(x)[idx])
+  fd   <- .time_label(yref, n + seq_along(object$mean))
   lev  <- object$level
   low  <- matrix(object$lower, ncol = length(lev))
   upp  <- matrix(object$upper, ncol = length(lev))
@@ -109,8 +110,10 @@ autoplot.lunarcast_forecast <- function(object, include = NULL,
     paste0(rev(lev), "%"))
   p <- ggplot2::ggplot()
   if (show_holidays && length(object$holidays)) {
-    hd  <- sort(unique(do.call(c, unname(object$holidays))))
-    hd  <- hd[hd >= min(hist$date) & hd <= max(fd) + 31]
+    hd <- sort(unique(do.call(c, unname(object$holidays))))
+    hd <- hd[as.numeric(hd) >= as.numeric(as.Date(min(hist$date))) &
+             as.numeric(hd) <= as.numeric(as.Date(max(fd))) + 31]
+    if (inherits(fd, "POSIXt")) hd <- as.POSIXct(hd)
     if (length(hd))
       p <- p + ggplot2::geom_vline(xintercept = hd, colour = "grey75",
                                    linetype = "dashed", linewidth = 0.4)

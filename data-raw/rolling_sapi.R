@@ -12,7 +12,8 @@ only_lunarcast <- nzchar(Sys.getenv("LUNARCAST_ONLY"))
 # Classical models: six structures and three calendar designs. With the
 # window design the length of the window before the holiday is chosen by
 # AICc at every origin.
-spec <- data.frame(model = paste0("m", 1:6),
+spec <- data.frame(model = c("linear_dummies", "linear_fourier", "stochastic_dummies",
+                             "stochastic_fourier", "linear_sarima", "stochastic_sarima"),
                    trend = rep(c("deterministic", "stochastic"), 3)[c(1, 1, 2, 2, 1, 2)],
                    season = c("dummy", "fourier", "dummy", "fourier", "stochastic",
                               "stochastic"))
@@ -24,7 +25,7 @@ classic_design <- function(design, suffix) {
   })
   setNames(m, paste0("classic_", spec$model, suffix))
 }
-classic_models <- c(classic_design("dummy", ""),
+classic_models <- c(classic_design("dummy", "_month"),
                     classic_design("leadlag", "_leadlag"),
                     classic_design("window", "_window"))
 

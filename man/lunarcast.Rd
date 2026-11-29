@@ -6,9 +6,11 @@
 \usage{
 lunarcast(
   y,
-  holidays,
+  holidays = "auto",
+  country = NULL,
   effect = "auto",
   window = "auto",
+  detect = 10,
   grid = list(pre = c(0, 3, 7, 14, 28), post = c(0, 3, 7, 14)),
   level2 = "auto",
   k = 3,
@@ -31,9 +33,14 @@ lunarcast(
 and a \code{yearmonth} or \code{yearquarter} index) without missing values,
 covering at least three years; positive when \code{lambda = 0}.}
 
-\item{holidays}{Named list of \code{Date} vectors, e.g.
+\item{holidays}{The holidays to consider: \code{"auto"} (default) for the moving
+holidays of \code{country} (see \code{\link[=country_holidays]{country_holidays()}}), a character vector of
+names from \code{\link[=holiday_catalog]{holiday_catalog()}}, or a named list of \code{Date} vectors, e.g.
 \code{list(adha = holiday_dates("idul_adha"))}. The dates should cover the
 series and the period to be forecast; a warning is given otherwise.}
+
+\item{country}{Country whose moving holidays are the candidates when
+\code{holidays = "auto"}, for example \code{"Indonesia"}, \code{"China"} or \code{"KR"}.}
 
 \item{effect}{\code{"auto"}, \code{"constant"} or \code{"two-level"}, or a named list.}
 
@@ -44,6 +51,14 @@ for the days before the holiday and the holiday itself; the holiday is
 then split into parts (\code{adha_before}, \code{adha_holiday}) with one
 proportional window regressor and one effect each. Settings in \code{effect}
 and \code{level2} given for \code{adha} apply to every part.}
+
+\item{detect}{Minimum decrease of the AICc for a holiday whose effect is
+chosen automatically to be kept (default 10, which guards against
+effects found by chance in the search over windows). The decrease is
+computed with a fixed seasonal pattern in both models. Holidays that do not reach
+it are reported as not found; with \code{Inf} every holiday is kept. When no
+holiday is found the model has no holiday regressors, and
+\code{\link[=benchmark_models]{benchmark_models()}} compares it with standard models.}
 
 \item{grid}{List with candidate \code{pre} and \code{post} offsets (days, >= 0).}
 
@@ -140,11 +155,32 @@ the edge of the sample of which at most half of the window is observed
 shares the effect of the nearest estimated occurrence.
 }
 
+\section{Data frequency}{
+
+Monthly and quarterly data can be a \code{ts}. Weekly, daily and sub-daily data
+(hourly, minutes or any regular step) must be a tsibble, or a data frame
+with one \code{Date} or \code{POSIXct} column and one numeric column, so that the
+holidays can be placed in time. The rules: (1) a window regressor is the
+share of the window in a period, relative to the window for monthly and
+quarterly data (Bell and Hillmer, 1983) and relative to the shorter of the
+window and the period for weekly and finer data, so that a day or an hour
+inside the window gets the whole effect; (2) the seasonality of monthly
+and quarterly data is none, Fourier terms, dummies or seasonal ARMA errors,
+chosen by cross-validation; for weekly and finer data it is Fourier terms
+for the periods of one day, one week and one year (those covered at least
+twice), with harmonics chosen by AICc; (3) the holidays of weekly and
+finer data are selected given a preliminary seasonal structure. The
+article "Frequencies, automatic detection and fallbacks" on the package
+website gives the details.
+}
+
 \section{Automatic specification}{
 
 (1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 effect and (3) the window of every holiday by AICc on a grid
 (coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+(3b) which holidays have an effect at all: a holiday whose effect is
+chosen automatically is kept only if it lowers the AICc by \code{detect};
 (4) optionally outliers outside two-level holiday periods; (5) the trend
 and seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the

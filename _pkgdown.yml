@@ -30,14 +30,16 @@ reference:
   contents:
   - holiday_dates
   - holiday_catalog
+  - country_holidays
   - easter_dates
   - holiday_window
 - title: Graphics and tidy summaries
   contents:
   - lunarcast-autoplot
   - lunarcast-tidiers
-- title: Evaluation
+- title: Evaluation and benchmarks
   contents:
+  - benchmark_models
   - rolling_origin
   - rolling_summary
   - forecast_accuracy
@@ -61,6 +63,7 @@ articles:
   contents:
   - theory
   - articles/holiday-calendars
+  - articles/frequencies
   - articles/classic-vs-lunarcast
 - title: Case studies
   navbar: Case studies

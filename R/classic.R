@@ -4,17 +4,18 @@
 #' in every year:
 #' \deqn{Y_t = \beta_0 + \beta_1 t + S_t + C_t + N_t,}
 #' where \eqn{S_t} is the seasonal component, \eqn{N_t} an ARIMA process and
-#' \eqn{C_t} the calendar component given by `design`:
+#' \eqn{C_t} the holiday component given by `design`:
 #' \describe{
-#'   \item{`"dummy"` (D1)}{\eqn{C_t = \alpha V_t}, with \eqn{V_t = 1} if period
-#'     \eqn{t} contains the holiday. This is the calendar variation model
-#'     commonly used in applied work.}
-#'   \item{`"leadlag"` (D2)}{\eqn{C_t = \alpha_{-1} V_{t+1} + \alpha_0 V_t +
-#'     \alpha_{+1} V_{t-1}}: separate dummies for the period before, the period
-#'     of and the period after the holiday.}
-#'   \item{`"window"` (D3)}{proportional window regressors (Bell and Hillmer,
-#'     1983): for every window \eqn{[D + a, D + b]} in `window`, the share of
-#'     its days that falls in period \eqn{t}, e.g.
+#'   \item{`"month"` (holiday-month dummy)}{\eqn{C_t = \alpha V_t}, with
+#'     \eqn{V_t = 1} if period \eqn{t} contains the holiday: the calendar
+#'     variation model of Liu (1980) and of much applied work (e.g. Lee,
+#'     Suhartono and Hamzah, 2010).}
+#'   \item{`"leadlag"` (lead and lag dummies)}{\eqn{C_t = \alpha_{-1} V_{t+1} +
+#'     \alpha_0 V_t + \alpha_{+1} V_{t-1}}: separate dummies for the period
+#'     before, the period of and the period after the holiday.}
+#'   \item{`"window"` (proportional windows)}{window regressors (Bell and
+#'     Hillmer, 1983): for every window \eqn{[D + a, D + b]} in `window`, the
+#'     share of its days that falls in period \eqn{t}, e.g.
 #'     \eqn{C_t = \alpha_{\mathrm{before}}\,\mathrm{PRE}_t(w) +
 #'     \alpha_{\mathrm{holiday}}\,\mathrm{HOL}_t}, where \eqn{\mathrm{PRE}_t(w)}
 #'     is the share of the \eqn{w} days before the holiday and
@@ -25,22 +26,27 @@
 #' [lunarcast()] generalises the window design: its window is chosen
 #' automatically and its effect may change from one occurrence to the next.
 #'
-#' @details The six structures of the classical approach combine a trend and
-#' a seasonal component:
+#' @details The trend and the seasonal component combine into six
+#' structures, named by their parts:
 #' \tabular{lll}{
-#'   model \tab trend \tab seasonality \cr
-#'   m1 \tab deterministic \tab dummy \cr
-#'   m2 \tab deterministic \tab Fourier \cr
-#'   m3 \tab stochastic \tab dummy \cr
-#'   m4 \tab stochastic \tab Fourier \cr
-#'   m5 \tab deterministic \tab stochastic (seasonal ARIMA) \cr
-#'   m6 \tab stochastic \tab stochastic (seasonal ARIMA)
+#'   name \tab trend \tab seasonality \cr
+#'   `linear_dummies` \tab linear \tab seasonal dummies \cr
+#'   `linear_fourier` \tab linear \tab Fourier terms \cr
+#'   `stochastic_dummies` \tab stochastic (differencing) \tab seasonal dummies \cr
+#'   `stochastic_fourier` \tab stochastic \tab Fourier terms \cr
+#'   `linear_sarima` \tab linear \tab seasonal ARIMA errors \cr
+#'   `stochastic_sarima` \tab stochastic \tab seasonal ARIMA errors
 #' }
-#' "Deterministic" adds the linear trend regressor \eqn{\beta_1 t};
-#' "stochastic" leaves the trend to differencing. In both cases the ARIMA
-#' orders, including the order of differencing, are chosen by
-#' [forecast::auto.arima()]. Seasonal dummies use the last season (December)
-#' as reference.
+#' A linear trend adds the regressor \eqn{\beta_1 t}; a stochastic trend is
+#' left to differencing. In both cases the ARIMA orders, including the order
+#' of differencing, are chosen by [forecast::auto.arima()]. Seasonal dummies
+#' use the last season (December) as reference. Each part is standard:
+#' regression with ARIMA errors for holiday effects (Bell and Hillmer, 1983;
+#' Findley et al., 1998), seasonal dummies and Fourier terms in dynamic
+#' regression (Hyndman and Athanasopoulos, 2021) and time series regression
+#' with holiday dummies (Lee, Suhartono and Hamzah, 2010). The earlier
+#' names of the arguments (`"deterministic"`, `"dummy"`, `"stochastic"` for
+#' the seasonality) are still accepted.
 #'
 #' With `design = "window"`, a window given as `"auto"` (by default the
 #' `before` window) is chosen by AICc among \eqn{[D - w, D - 1]} for \eqn{w}
@@ -50,14 +56,16 @@
 #'   at least three years.
 #' @param dates `Date` vector of holiday occurrences. The dates should cover
 #'   the series and the period to be forecast; a warning is given otherwise.
-#' @param trend `"deterministic"` or `"stochastic"`.
-#' @param season `"dummy"`, `"fourier"` or `"stochastic"`.
+#' @param trend `"linear"` (a linear trend regressor) or `"stochastic"`
+#'   (differencing).
+#' @param season `"dummies"` (seasonal dummies), `"fourier"` (Fourier terms) or
+#'   `"sarima"` (seasonal ARIMA errors).
 #' @param K Number of Fourier pairs for `season = "fourier"` (default 5 for
 #'   monthly data).
 #' @param lambda Box-Cox parameter; `NULL` (default) keeps the original scale,
 #'   so the holiday effect is additive.
-#' @param design Calendar design: `"dummy"` (default), `"leadlag"` or
-#'   `"window"`.
+#' @param design Holiday design: `"month"` (holiday-month dummy, default),
+#'   `"leadlag"` (lead and lag dummies) or `"window"` (proportional windows).
 #' @param window For `design = "window"`: a named list of windows `c(a, b)` in
 #'   days relative to the holiday, one regressor (and one effect) per window.
 #'   The default, `list(before = "auto", holiday = c(0, 3))`, chooses the
@@ -73,6 +81,21 @@
 #'   [fitted()][fitted.calvar_classic], [residuals()][residuals.calvar_classic]
 #'   and [forecast()][forecast.calvar_classic].
 #' @references
+#' Liu, L.-M. (1980). Analysis of time series with calendar effects.
+#' *Management Science*, 26(1), 106-112. \doi{10.1287/mnsc.26.1.106}
+#'
+#' Cleveland, W. S. and Devlin, S. J. (1982). Calendar effects in monthly
+#' time series: modeling and adjustment. *Journal of the American Statistical
+#' Association*, 77(379), 520-528.
+#'
+#' Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C. and Chen, B.-C.
+#' (1998). New capabilities and methods of the X-12-ARIMA seasonal-adjustment
+#' program. *Journal of Business & Economic Statistics*, 16(2), 127-152.
+#' \doi{10.1080/07350015.1998.10524743}
+#'
+#' Hyndman, R. J. and Athanasopoulos, G. (2021). *Forecasting: Principles and
+#' Practice* (3rd ed.). OTexts. <https://otexts.com/fpp3/>
+#'
 #' Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
 #' variation. *Journal of the American Statistical Association*, 78(383),
 #' 526-534. \doi{10.1080/01621459.1983.10478005}
@@ -86,9 +109,9 @@
 #' @examples
 #' hol <- holiday_dates("idul_adha")
 #' y   <- window(sapi, start = c(2012, 1))
-#' m3  <- calvar_classic(y, hol, trend = "stochastic", season = "dummy")
-#' m3
-#' forecast(m3, h = 12)
+#' m <- calvar_classic(y, hol, trend = "stochastic", season = "dummies")
+#' m
+#' forecast(m, h = 12)
 #' \donttest{
 #' # lead-lag dummies and proportional windows (14 days before, holiday + 3)
 #' calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
@@ -96,16 +119,20 @@
 #'                window = list(before = c(-14, -1), holiday = c(0, 3)))
 #' }
 #' @export
-calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
-                           season = c("dummy", "fourier", "stochastic"),
+calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
+                           season = c("dummies", "fourier", "sarima"),
                            K = frequency(y) / 2 - 1, lambda = NULL,
-                           design = c("dummy", "leadlag", "window"),
+                           design = c("month", "leadlag", "window"),
                            window = list(before = "auto", holiday = c(0, 3)),
                            window_grid = c(7, 14, 21, 28), ...) {
-  trend  <- match.arg(trend)
-  season <- match.arg(season)
-  design <- match.arg(design)
+  a <- .classic_args(trend[1], season[1], design[1])
+  trend <- a$trend
+  season <- a$season
+  design <- a$design
   y <- .as_ts(y)
+  if (.is_hf(y))
+    stop("The classical model is defined for monthly and quarterly data; use ",
+         "lunarcast() for weekly, daily or sub-daily data.", call. = FALSE)
   .check_y(y, lambda, na_ok = TRUE)
   dates <- .check_dates(dates)
   .check_coverage(list(holiday = dates), y)
@@ -196,10 +223,31 @@ calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
 }
 
 .classic_label <- function(trend, season, K) {
-  paste0(trend, " trend + ", switch(season,
-    dummy      = "dummy seasonality",
-    fourier    = paste0("Fourier seasonality (K = ", K, ")"),
-    stochastic = "stochastic seasonality"))
+  paste0(c(deterministic = "linear", stochastic = "stochastic")[[trend]], " trend + ",
+         switch(season,
+                dummy      = "seasonal dummies",
+                fourier    = paste0("Fourier terms (K = ", K, ")"),
+                stochastic = "seasonal ARIMA"))
+}
+
+# Short names of the classical structures and calendar designs
+.classic_key <- function(trend, season) {
+  paste(c(deterministic = "linear", stochastic = "stochastic")[[trend]],
+        c(dummy = "dummies", fourier = "fourier", stochastic = "sarima")[[season]], sep = "_")
+}
+.design_key <- function(design) c(dummy = "month", leadlag = "leadlag", window = "window")[[design]]
+
+# Accepted spellings of the arguments of the classical model
+.classic_args <- function(trend, season, design) {
+  trend  <- c(linear = "deterministic", deterministic = "deterministic",
+              stochastic = "stochastic")[trend]
+  season <- c(dummy = "dummy", dummies = "dummy", fourier = "fourier",
+              stochastic = "stochastic", sarima = "stochastic")[season]
+  design <- c(month = "dummy", dummy = "dummy", leadlag = "leadlag",
+              window = "window")[design]
+  if (anyNA(c(trend, season, design)))
+    stop("Unknown trend, seasonality or design; see ?calvar_classic.", call. = FALSE)
+  list(trend = unname(trend), season = unname(season), design = unname(design))
 }
 
 # "[-14, -1] days", "[0, +3] days"
@@ -208,8 +256,8 @@ calvar_classic <- function(y, dates, trend = c("deterministic", "stochastic"),
 
 .design_label <- function(x) {
   switch(x$design %||% "dummy",
-    dummy   = "holiday dummy",
-    leadlag = "lead-lag dummies (period before, of and after the holiday)",
+    dummy   = "holiday-month dummy",
+    leadlag = "lead and lag dummies (period before, of and after the holiday)",
     window  = paste0("proportional windows: ", paste(names(x$window),
               vapply(x$window, .fmt_win, ""), collapse = ", ")))
 }
@@ -252,11 +300,12 @@ print.calvar_classic <- function(x, ...) {
 #'
 #' Fits the six combinations of trend (deterministic or stochastic) and
 #' seasonality (dummy, Fourier or stochastic) of [calvar_classic()], named
-#' `m1` to `m6` as in its table, for one or several calendar designs.
+#' the six structures of its table, for one or several holiday designs.
 #'
 #' @inheritParams calvar_classic
 #' @param design One or more of `"dummy"`, `"leadlag"` and `"window"`. With
-#'   several designs the models are named `m1_dummy`, `m1_leadlag`, ...
+#'   several designs the names get the design as suffix, e.g.
+#'   `stochastic_sarima_month`, `stochastic_sarima_window`.
 #' @details With `design = "window"` and a window given as `"auto"`, every
 #'   structure ranks the candidate windows by AICc, and the window chosen by
 #'   most structures (the shorter one in a tie) is used for all six, so that
@@ -273,17 +322,18 @@ print.calvar_classic <- function(x, ...) {
 #' }
 #' @export
 calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
-                               lambda = NULL, design = "dummy",
+                               lambda = NULL, design = "month",
                                window = list(before = "auto", holiday = c(0, 3)),
                                window_grid = c(7, 14, 21, 28), ...) {
-  design <- match.arg(design, c("dummy", "leadlag", "window"), several.ok = TRUE)
+  design <- unique(vapply(design, function(d) .classic_args("linear", "dummies", d)$design,
+                          character(1)))
   y <- .as_ts(y)
   st <- data.frame(
-    model  = paste0("m", 1:6),
     trend  = c("deterministic", "deterministic", "stochastic", "stochastic",
                "deterministic", "stochastic"),
     season = c("dummy", "fourier", "dummy", "fourier", "stochastic",
                "stochastic"))
+  st$model <- mapply(.classic_key, st$trend, st$season)
   models <- list()
   wtab <- NULL
   for (d in design) {
@@ -311,7 +361,7 @@ calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
       }
     }
     for (i in seq_len(6)) {
-      nm <- if (length(design) > 1) paste0(st$model[i], "_", d) else st$model[i]
+      nm <- if (length(design) > 1) paste0(st$model[i], "_", .design_key(d)) else st$model[i]
       models[[nm]] <- calvar_classic(y, dates, st$trend[i], st$season[i], K = K,
                                      lambda = lambda, design = d, window = win, ...)
     }
@@ -319,7 +369,10 @@ calvar_classic_all <- function(y, dates, K = frequency(y) / 2 - 1,
   spec <- data.frame(model = names(models),
                      trend = vapply(models, `[[`, "", "trend"),
                      season = vapply(models, `[[`, "", "season"),
-                     design = vapply(models, `[[`, "", "design"), row.names = NULL)
+                     design = vapply(models, function(m) .design_key(m$design), ""),
+                     label = vapply(models, function(m) paste0(
+                       .classic_label(m$trend, m$season, m$K), ", ",
+                       sub(":.*", "", .design_label(m))), ""), row.names = NULL)
   structure(list(models = models, spec = spec, window_aicc = wtab),
             class = "calvar_classic_set")
 }
@@ -338,9 +391,9 @@ print.calvar_classic_set <- function(x, ...) {
       if (is.na(i)) "" else sprintf("%.2f (%.2f)", e$estimate[i], e$se[i])
     }, "")
     data.frame(model = nm,
-               trend = c(deterministic = "det.", stochastic = "stoch.")[[m$trend]],
-               season = c(dummy = "dummy", fourier = "Fourier",
-                          stochastic = "stoch.")[[m$season]],
+               trend = c(deterministic = "linear", stochastic = "stochastic")[[m$trend]],
+               season = c(dummy = "dummies", fourier = "Fourier",
+                          stochastic = "seasonal ARIMA")[[m$season]],
                ARIMA = sub(" errors", "", sub("Regression with ARIMA", "",
                                                as.character(m$fit))),
                AICc = round(m$fit$aicc, 1), t(cell), check.names = FALSE)
@@ -354,9 +407,8 @@ print.calvar_classic_set <- function(x, ...) {
     w <- x$models[[which(vapply(x$models, `[[`, "", "design") == "window")[1]]]$window
     cat("Windows:", paste(names(w), vapply(w, .fmt_win, ""), collapse = ", "), "\n")
   }
-  cat("Trend: det. = deterministic, stoch. = stochastic; seasonality: stoch. =",
-      "seasonal ARIMA.\nHoliday effects: estimate (s.e.); with the window design",
-      "they are effects of a full window.\n")
+  cat("Holiday effects: estimate (s.e.); with proportional windows they are",
+      "effects of a full window.\n")
   cat("Note: AICc is comparable only between models with the same order of",
       "differencing.\n")
   invisible(x)
@@ -375,9 +427,9 @@ print.calvar_classic_set <- function(x, ...) {
 #'   `calvar_classic_set`.
 #' @examples
 #' y  <- window(sapi, start = c(2012, 1))
-#' m3 <- calvar_classic(y, holiday_dates("idul_adha"),
+#' m <- calvar_classic(y, holiday_dates("idul_adha"),
 #'                      trend = "stochastic", season = "dummy")
-#' forecast(m3, h = 12)
+#' forecast(m, h = 12)
 #' @method forecast calvar_classic
 #' @export
 forecast.calvar_classic <- function(object, h = 2 * frequency(object$y),

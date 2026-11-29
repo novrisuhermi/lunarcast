@@ -6,7 +6,7 @@
 \usage{
 \method{forecast}{lunarcast}(
   object,
-  h = 2 * frequency(object$y),
+  h = .default_h(object$y),
   level = c(80, 95),
   fan = FALSE,
   level2 = NULL,
@@ -17,7 +17,9 @@
 \arguments{
 \item{object}{A \code{lunarcast} object.}
 
-\item{h}{Forecast horizon (periods).}
+\item{h}{Forecast horizon in periods (default: two years of monthly or
+quarterly data, one year of weekly data, eight weeks of daily data, one
+week of hourly data and one day of minute data).}
 
 \item{level}{Confidence levels of the prediction intervals (percent).}
 

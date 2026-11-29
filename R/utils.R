@@ -74,11 +74,19 @@
 
 .check_y <- function(y, lambda = NULL, na_ok = FALSE) {
   if (!stats::is.ts(y) || is.matrix(y) || !is.numeric(y))
-    stop("`y` must be a univariate monthly or quarterly ts object.", call. = FALSE)
-  if (!frequency(y) %in% c(4, 12))
-    stop("`y` must be a monthly or quarterly ts.", call. = FALSE)
-  if (length(y) < 3 * frequency(y))
-    stop("`y` must cover at least three years.", call. = FALSE)
+    stop("`y` must be a univariate time series: a monthly or quarterly ts, or a ",
+         "tsibble or data frame with a date or time column.", call. = FALSE)
+  if (.is_hf(y)) {
+    if (length(y) < 30)
+      stop("`y` must have at least 30 observations.", call. = FALSE)
+  } else {
+    if (!frequency(y) %in% c(4, 12))
+      stop("A ts `y` must be monthly or quarterly. For weekly, daily or ",
+           "sub-daily data use a tsibble or a data frame with a date or time ",
+           "column.", call. = FALSE)
+    if (length(y) < 3 * frequency(y))
+      stop("`y` must cover at least three years.", call. = FALSE)
+  }
   if (!na_ok && anyNA(y))
     stop("`y` contains missing values, which are not supported.", call. = FALSE)
   if (.is_log(lambda) && any(y <= 0, na.rm = TRUE))
@@ -110,8 +118,8 @@
 # sample and the forecast period: the occurrences outside the dates would be
 # left out silently.
 .check_coverage <- function(holidays, y, h = 0) {
-  t0 <- .period_start(y, 1)
-  t1 <- .period_start(y, length(y) + h + 1) - 1
+  t0 <- as.Date(floor(.time_at(y, 1) + 1e-9), origin = "1970-01-01")
+  t1 <- as.Date(ceiling(.time_at(y, length(y) + h + 1) - 1e-9) - 1, origin = "1970-01-01")
   for (nm in names(holidays)) {
     d <- holidays[[nm]]
     if (length(d) < 2) next
@@ -129,30 +137,46 @@
   invisible(TRUE)
 }
 
-# A tsibble with one monthly or quarterly series is converted to a ts
+# A tsibble, or a data frame with one Date or POSIXct column and one numeric
+# column, is converted: monthly and quarterly data to a ts on the calendar;
+# weekly, daily and sub-daily data with .series_from_times()
 .as_ts <- function(y) {
-  if (!inherits(y, "tbl_ts")) return(y)
-  if (!requireNamespace("tsibble", quietly = TRUE))
-    stop("Package 'tsibble' is needed to use a tsibble.", call. = FALSE)
-  if (length(tsibble::key_vars(y)))
-    stop("`y` must hold a single series; filter the tsibble to one key first.",
-         call. = FALSE)
-  mv <- tsibble::measured_vars(y)
-  if (length(mv) != 1)
-    stop("`y` must have one measured variable; select it first, for example ",
-         "with dplyr::select().", call. = FALSE)
-  idx <- y[[tsibble::index_var(y)]]
-  f <- if (inherits(idx, "yearmonth")) 12 else if (inherits(idx, "yearquarter")) 4 else
-    stop("The index of `y` must be a yearmonth or a yearquarter.", call. = FALSE)
-  o <- order(idx)
-  d <- as.Date(idx[o])
-  k <- as.integer(format(d, "%Y")) * 12 + as.integer(format(d, "%m")) - 1
-  if (any(diff(k) != 12 / f))
-    stop("`y` must be regular without gaps (see tsibble::fill_gaps()).",
-         call. = FALSE)
-  stats::ts(as.numeric(y[[mv]][o]), start = c(k[1] %/% 12, (k[1] %% 12) %/% (12 / f) + 1),
-            frequency = f)
+  if (inherits(y, "tbl_ts")) {
+    if (!requireNamespace("tsibble", quietly = TRUE))
+      stop("Package 'tsibble' is needed to use a tsibble.", call. = FALSE)
+    if (length(tsibble::key_vars(y)))
+      stop("`y` must hold a single series; filter the tsibble to one key first.",
+           call. = FALSE)
+    mv <- tsibble::measured_vars(y)
+    if (length(mv) != 1)
+      stop("`y` must have one measured variable; select it first, for example ",
+           "with dplyr::select().", call. = FALSE)
+    idx <- y[[tsibble::index_var(y)]]
+    val <- as.numeric(y[[mv]])
+    if (inherits(idx, "yearmonth") || inherits(idx, "yearquarter")) {
+      f <- if (inherits(idx, "yearmonth")) 12 else 4
+      o <- order(idx)
+      d <- as.Date(idx[o])
+      k <- as.integer(format(d, "%Y")) * 12 + as.integer(format(d, "%m")) - 1
+      if (any(diff(k) != 12 / f))
+        stop("`y` must be regular without gaps (see tsibble::fill_gaps()).",
+             call. = FALSE)
+      return(stats::ts(val[o], start = c(k[1] %/% 12, (k[1] %% 12) %/% (12 / f) + 1),
+                       frequency = f))
+    }
+    if (inherits(idx, "yearweek")) idx <- as.Date(idx)
+    return(.series_from_times(idx, val))
+  }
+  if (is.data.frame(y)) {
+    tcol <- names(y)[vapply(y, function(v) inherits(v, c("Date", "POSIXt")), logical(1))]
+    vcol <- setdiff(names(y)[vapply(y, is.numeric, logical(1))], tcol)
+    if (length(tcol) != 1 || length(vcol) != 1)
+      stop("A data frame `y` must have one Date or date-time column and one ",
+           "numeric column.", call. = FALSE)
+    return(.series_from_times(y[[tcol]], y[[vcol]]))
+  }
+  y
 }
 
 # First day of every period of a monthly or quarterly ts
-.ts_dates <- function(y) .period_start(y, seq_along(y))
+.ts_dates <- function(y) .time_label(y, seq_along(y))

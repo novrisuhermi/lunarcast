@@ -12,7 +12,9 @@
 #' @param window Numeric `c(pre, post)` in days relative to each date, e.g.
 #'   `c(-3, 7)` for three days before to seven days after. `c(0, 0)`
 #'   reproduces the usual dummy for the period containing the holiday.
-#' @param y A `ts` object (frequency 12 or 4) defining start and length.
+#' @param y The series that defines the periods: a monthly or quarterly `ts`,
+#'   or a tsibble or data frame with a date or time column for weekly, daily
+#'   or sub-daily data.
 #' @param h Number of future periods to append.
 #' @param per_event If `TRUE`, one column per occurrence; otherwise their sum
 #'   (one column named `holiday`).
@@ -24,15 +26,36 @@
 #' @export
 holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE) {
   y <- .as_ts(y)
-  if (!stats::is.ts(y)) stop("`y` must be a ts object.", call. = FALSE)
+  if (!stats::is.ts(y)) stop("`y` must be a ts object, a tsibble or a data frame.",
+                             call. = FALSE)
   f <- frequency(y)
-  if (!f %in% c(4, 12)) stop("Only monthly or quarterly series are supported.")
+  if (!.is_hf(y) && !f %in% c(4, 12))
+    stop("A ts `y` must be monthly or quarterly; give weekly, daily or sub-daily ",
+         "data as a tsibble or a data frame with a date or time column.", call. = FALSE)
   if (!(is.numeric(window) && length(window) == 2 && !anyNA(window) &&
         window[1] <= window[2]))
     stop("`window` must be c(a, b) with a <= b (days relative to the holiday).",
          call. = FALSE)
   dates <- .check_dates(dates)
   n <- length(y) + h
+  if (.is_hf(y)) {
+    # weekly and finer data: the share of the window in a period, relative to
+    # the shorter of the window and the period (a period covered by the window,
+    # or containing all of it, gets the full effect)
+    tm  <- .lc_time(y)
+    st0 <- .time_at(y, seq_len(n))
+    en0 <- st0 + tm$step
+    den <- min(window[2] - window[1] + 1, tm$step)
+    X <- vapply(seq_along(dates), function(j) {
+      a <- as.numeric(dates[j]) + window[1]
+      b <- as.numeric(dates[j]) + window[2] + 1
+      pmax(0, pmin(en0, b) - pmax(st0, a)) / den
+    }, numeric(n))
+    X <- matrix(X, nrow = n,
+                dimnames = list(NULL, paste0("event_", format(dates, "%Y-%m-%d"))))
+    if (!per_event) X <- matrix(rowSums(X), ncol = 1, dimnames = list(NULL, "holiday"))
+    return(X)
+  }
   s <- start(y)
   X <- vapply(seq_along(dates), function(j) {
     d   <- seq(dates[j] + window[1], dates[j] + window[2], by = "day")
@@ -63,7 +86,7 @@ holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
     W <- .cal_block(holidays[[nm]], win[[nm]], y, nm)
     if (eff[[nm]] != "two-level")
       return(matrix(rowSums(W), ncol = 1, dimnames = list(NULL, nm)))
-    cs   <- colSums(W)
+    cs   <- if (.is_hf(y)) .obs_frac(holidays[[nm]], win[[nm]], y) else colSums(W)
     keep <- cs > 0.5
     Wk   <- W[, keep, drop = FALSE]
     if (any(keep)) for (j in which(cs > 0 & !keep)) {

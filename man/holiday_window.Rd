@@ -14,7 +14,9 @@ duplicates on return).}
 \code{c(-3, 7)} for three days before to seven days after. \code{c(0, 0)}
 reproduces the usual dummy for the period containing the holiday.}
 
-\item{y}{A \code{ts} object (frequency 12 or 4) defining start and length.}
+\item{y}{The series that defines the periods: a monthly or quarterly \code{ts},
+or a tsibble or data frame with a date or time column for weekly, daily
+or sub-daily data.}
 
 \item{h}{Number of future periods to append.}
 

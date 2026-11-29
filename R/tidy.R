@@ -115,8 +115,8 @@ glance.calvar_classic <- function(x, ...) {
   data.frame(nobs = length(x$y), sigma2 = f$sigma2, logLik = f$loglik,
              AIC = f$aic, AICc = f$aicc, BIC = f$bic,
              model = as.character(f),
-             structure = paste(x$trend, "trend +", x$season, "seasonality"),
-             holidays = paste("design:", x$design %||% "dummy"),
+             structure = .classic_label(x$trend, x$season, x$K),
+             holidays = sub(":.*", "", .design_label(x)),
              lambda = x$lambda %||% NA_real_, stringsAsFactors = FALSE)
 }
 

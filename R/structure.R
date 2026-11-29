@@ -5,6 +5,7 @@
   X <- NULL
   if (st$trend == "deterministic")
     X <- cbind(X, trend = if (h == 0) seq_len(n) else n + seq_len(h))
+  if (!is.null(st$periods)) return(cbind(X, .fourier_X(st$periods, st$K, n, h)))
   if (st$K > 0)
     X <- cbind(X, .mat(if (h == 0) fourier(y, K = st$K)
                        else fourier(y, K = st$K, h = h)))
@@ -88,11 +89,19 @@
 }
 
 .st_label <- function(st) {
-  s <- switch(st$season,
-    fourier    = paste0("fourier(K=", st$K, ")"),
-    stochastic = paste0("SARMA(", paste(st$sord, collapse = ","), ")"),
+  tr <- switch(st$trend, none = "no trend", deterministic = "linear trend",
+               stochastic = "stochastic trend", st$trend)
+  se <- if (!is.null(st$periods) && st$season == "fourier") {
+    k <- st$K > 0
+    paste0("Fourier (", paste0("period ", .fmt_period(st$periods[k]), ": K=",
+                               st$K[k], collapse = "; "), ")")
+  } else switch(st$season,
+    none       = "no seasonality",
+    dummy      = "seasonal dummies",
+    fourier    = paste0("Fourier (K=", st$K, ")"),
+    stochastic = paste0("seasonal ARMA(", paste(st$sord, collapse = ","), ")"),
     st$season)
-  paste(st$trend, "+", s)
+  paste(tr, "+", se)
 }
 
 # Candidate structures for cross-validation: for every trend type, no

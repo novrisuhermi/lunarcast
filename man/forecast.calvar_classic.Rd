@@ -33,7 +33,7 @@ with the fitted regression with ARIMA errors.
 }
 \examples{
 y  <- window(sapi, start = c(2012, 1))
-m3 <- calvar_classic(y, holiday_dates("idul_adha"),
+m <- calvar_classic(y, holiday_dates("idul_adha"),
                      trend = "stochastic", season = "dummy")
-forecast(m3, h = 12)
+forecast(m, h = 12)
 }

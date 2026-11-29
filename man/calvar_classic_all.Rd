@@ -9,7 +9,7 @@ calvar_classic_all(
   dates,
   K = frequency(y)/2 - 1,
   lambda = NULL,
-  design = "dummy",
+  design = "month",
   window = list(before = "auto", holiday = c(0, 3)),
   window_grid = c(7, 14, 21, 28),
   ...
@@ -29,7 +29,8 @@ monthly data).}
 so the holiday effect is additive.}
 
 \item{design}{One or more of \code{"dummy"}, \code{"leadlag"} and \code{"window"}. With
-several designs the models are named \code{m1_dummy}, \code{m1_leadlag}, ...}
+several designs the names get the design as suffix, e.g.
+\code{stochastic_sarima_month}, \code{stochastic_sarima_window}.}
 
 \item{window}{For \code{design = "window"}: a named list of windows \code{c(a, b)} in
 days relative to the holiday, one regressor (and one effect) per window.
@@ -49,7 +50,7 @@ window, the AICc of every structure and candidate (\code{window_aicc}).
 \description{
 Fits the six combinations of trend (deterministic or stochastic) and
 seasonality (dummy, Fourier or stochastic) of \code{\link[=calvar_classic]{calvar_classic()}}, named
-\code{m1} to \code{m6} as in its table, for one or several calendar designs.
+the six structures of its table, for one or several holiday designs.
 }
 \details{
 With \code{design = "window"} and a window given as \code{"auto"}, every

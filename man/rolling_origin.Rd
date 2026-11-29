@@ -35,7 +35,7 @@ r <- rolling_origin(sapi, hol, list(naive = function(y, h) rep(tail(y, 1), h)),
 head(r)
 \donttest{
 models <- list(
-  classic_m6 = function(y, h)
+  classic = function(y, h)
     forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
   snaive = function(y, h) forecast::snaive(y, h = h)$mean)
 r <- rolling_origin(sapi, hol, models, first = 2023)

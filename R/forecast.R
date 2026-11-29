@@ -16,7 +16,9 @@
 #' whose window continues into the forecast period.
 #'
 #' @param object A `lunarcast` object.
-#' @param h Forecast horizon (periods).
+#' @param h Forecast horizon in periods (default: two years of monthly or
+#'   quarterly data, one year of weekly data, eight weeks of daily data, one
+#'   week of hourly data and one day of minute data).
 #' @param level Confidence levels of the prediction intervals (percent).
 #' @param fan If `TRUE`, `level` is set to `seq(51, 99, by = 3)`, which is
 #'   suitable for fan plots.
@@ -44,7 +46,7 @@
 #' forecast(fit, h = 12, level2 = list(adha = log(2)))$mean
 #' @method forecast lunarcast
 #' @export
-forecast.lunarcast <- function(object, h = 2 * frequency(object$y),
+forecast.lunarcast <- function(object, h = .default_h(object$y),
                                level = c(80, 95), fan = FALSE, level2 = NULL,
                                biasadj = FALSE, ...) {
   o <- object
@@ -99,7 +101,8 @@ forecast.lunarcast <- function(object, h = 2 * frequency(object$y),
   xf <- if (is.null(o$xreg)) NULL else o$xreg[idx, , drop = FALSE]
   Xn <- cbind(matrix(0, h, length(cc), dimnames = list(NULL, cc)),
               .struct_X(o$structure, o$y, h), xf, .outlier_X(o$outliers, n, h))
-  fc <- forecast(o$fit, xreg = Xn[, colnames(o$X), drop = FALSE], level = 95)
+  xr <- if (is.null(o$X) || !ncol(o$X)) NULL else Xn[, colnames(o$X), drop = FALSE]
+  fc <- forecast(o$fit, xreg = xr, h = h, level = 95)
   zf <- as.numeric(fc$mean)
   zm <- zf + cal_m
   s2 <- ((as.numeric(fc$upper[, 1]) - zf) / qnorm(0.975))^2 + cal_v

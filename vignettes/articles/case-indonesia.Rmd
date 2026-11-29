@@ -109,7 +109,8 @@ The last 22 months, January 2025 to October 2026, contain two Eids of each
 kind. The models are fitted to the data up to December 2024 and forecast
 these months; the table gives the RMSE over all months and over the months
 that contain the holiday or the four weeks before it. The classical model is
-m6 (stochastic trend and seasonality with a holiday-month dummy), and the
+the classical model with a stochastic trend, seasonal ARIMA errors and a
+holiday-month dummy, and the
 seasonal ARIMA model has no holiday regressors.
 
 ```{r holdout}
