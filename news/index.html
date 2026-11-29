@@ -48,115 +48,44 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="lunarcast-030">lunarcast 0.3.0<a class="anchor" aria-label="anchor" href="#lunarcast-030"></a></h2>
-<div class="section level3">
-<h3 id="authors-0-3-0">Authors<a class="anchor" aria-label="anchor" href="#authors-0-3-0"></a></h3>
-<ul><li>Suhartono, Andra Eka Wijayanti and Dimas Wahyu Saputra join as authors.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="method-0-3-0">Method<a class="anchor" aria-label="anchor" href="#method-0-3-0"></a></h3>
-<ul><li>With <code>share = "level"</code> the model is now estimated by Gauss-Newton iterations instead of two fixed-point updates of the mapped window shares. The effects are the maximum likelihood estimates of the stated model and their standard errors account for the mapping; the standard errors of occurrences whose window is split between two periods were too large before. Estimates and forecasts change slightly.</li>
-<li>Prediction intervals: the uncertainty of the holiday effects is propagated with the delta method; the variance of a future effect is the cross-validated error of the level-2 rule net of the estimation error of the effects it was evaluated on; the estimation error of an occurrence whose window continues into the forecast period is included.</li>
-<li>New level-2 rule <code>level2 = "local"</code>: a local level model for the effects that weights every effect by its standard error and gives a model-based variance for future effects. It is not among the candidates of <code>"auto"</code>.</li>
-<li>A two-level occurrence at the edge of the sample of which at most half of the window is observed now shares the effect of the nearest estimated occurrence; its observed days were left unexplained before.</li>
-<li>
-<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> for <code>lunarcast</code> objects accepts several <code>level</code>s (default 80 and 95 percent, as in ‘forecast’; it was 95), <code>fan = TRUE</code> and <code>biasadj = TRUE</code> for mean instead of median forecasts.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="automatic-detection-other-frequencies-and-fallbacks-0-3-0">Automatic detection, other frequencies and fallbacks<a class="anchor" aria-label="anchor" href="#automatic-detection-other-frequencies-and-fallbacks-0-3-0"></a></h3>
 <ul><li>
-<code><a href="../reference/lunarcast.html">lunarcast()</a></code> finds out which holidays affect a series. By default (<code>holidays = "auto"</code>) it tries the moving holidays of <code>country</code> (<code><a href="../reference/country_holidays.html">country_holidays()</a></code>, about 45 countries) or, without a country, one holiday of every calendar; holiday names from <code><a href="../reference/holiday_catalog.html">holiday_catalog()</a></code> or a list of dates work as before. A holiday whose effect is chosen automatically is kept only if it lowers the AICc by at least <code>detect</code> (10), with a fixed seasonal pattern in both models. The printed summary starts with the holidays found, their windows, effects and AICc gains, and the holidays not found.</li>
-<li>Weekly, daily, hourly and other regular data, given as a tsibble or a data frame with a date or time column: window regressors relative to the shorter of the window and the period, Fourier seasonality for the day, the week and the year, selection by AICc. See the article “Frequencies, automatic detection and fallbacks”.</li>
-<li>When no holiday is found the model has no holiday regressors, and the new <code><a href="../reference/benchmark_models.html">benchmark_models()</a></code> compares standard models (seasonal naive, ARIMA, exponential smoothing, STL, Theta) on held-out data.</li>
-<li>Clearly seasonal monthly and quarterly series keep seasonal dummies while the holidays are selected, so that a holiday cannot stand in for the seasonal pattern.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="classical-model-0-3-0">Classical model<a class="anchor" aria-label="anchor" href="#classical-model-0-3-0"></a></h3>
-<ul><li><p>The number of Fourier harmonics (<code>K</code>) is chosen by AICc by default (<code>K = "auto"</code>); a fixed number from 1 to s/2 - 1 can still be given.</p></li>
-<li><p>The structures and designs have descriptive names instead of m1 to m6 and D1 to D3: <code>trend = "linear"</code> or <code>"stochastic"</code>, <code>season = "dummies"</code>, <code>"fourier"</code> or <code>"sarima"</code>, <code>design = "month"</code>, <code>"leadlag"</code> or <code>"window"</code> (the earlier names are still accepted). The documentation gives references for every part, and an article section checks the regressors against <code><a href="https://rdrr.io/pkg/seasonal/man/genhol.html" class="external-link">seasonal::genhol()</a></code> and the fit against <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima()</a></code>.</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="holiday-dates-0-3-0">Holiday dates<a class="anchor" aria-label="anchor" href="#holiday-dates-0-3-0"></a></h3>
-<ul><li><p>New database of moving holidays: <code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> now also gives the Islamic holidays of the Umm al-Qura calendar (Eid al-Fitr, Eid al-Adha, the first day of Ramadan, the Islamic New Year, Mawlid, Isra and Mi’raj), the Chinese New Year, Lantern Festival, Qingming, Dragon Boat and Mid-Autumn Festivals, the Korean Seollal and Chuseok, the Vietnamese Tet, Diwali, the main Hebrew holidays and Easter, Good Friday, Ascension Day, Pentecost and Orthodox Easter. <code><a href="../reference/holiday_catalog.html">holiday_catalog()</a></code> lists them with the years covered and the sources. The Chinese, Korean and Vietnamese dates are computed from astronomical new moons and solar terms and agree with the published tables for 1950 to 2050.</p></li>
-<li><p><code><a href="../reference/easter_dates.html">easter_dates()</a></code> gains <code>type = "orthodox"</code>.</p></li>
-<li><p><code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> now documents the source of every date and has the arguments <code>years</code> and <code>details</code>. Official dates are the decisions of the Minister of Religious Affairs after the isbat session (Eid al-Fitr since 1962, Eid al-Adha since 2004); 2027 follows the joint ministerial decree; 2028 to 2050 are projected with the Neo-MABIMS visibility criteria, which reproduce all official dates since 2022. Chinese New Year dates run from 1962 to 2050. All dates of 0.2.0 were confirmed.</p></li>
-<li><p>A warning is given when the holiday dates do not span the series or the forecast period; such occurrences were silently left out before.</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="graphics-tidy-data-and-other-packages-0-3-0">Graphics, tidy data and other packages<a class="anchor" aria-label="anchor" href="#graphics-tidy-data-and-other-packages-0-3-0"></a></h3>
-<ul><li>Forecasts are named after the model, e.g. “lunarcast: idul_adha (two-level), idul_fitri (constant); stochastic trend + no seasonality; ARIMA(5,1,1) errors”, and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> shows this description below the title. Printed models report the error model as “Errors: ARIMA(5,1,1) (regression with ARIMA errors)”, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> has a column <code>errors</code>, and the level-2 rule is described in words.</li>
+<code><a href="../reference/lunarcast.html">lunarcast()</a></code> now finds the holidays that affect a series. By default it tries the moving holidays of <code>country</code>, or one holiday of each calendar if no country is given, and keeps those that lower the AICc by at least <code>detect</code>.</li>
+<li>Weekly, daily, hourly and other regular series can be modelled. Give them as a tsibble or as a data frame with a date or time column.</li>
 <li>
-<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> methods (ggplot2): the effect of every occurrence of a holiday for a fitted model, and forecasts with prediction intervals on a date axis with the holidays marked. Forecasts now have the class <code>c("lunarcast_forecast", "forecast")</code>.</li>
+<code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> covers Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian holidays. New <code><a href="../reference/holiday_catalog.html">holiday_catalog()</a></code> and <code><a href="../reference/country_holidays.html">country_holidays()</a></code>.</li>
+<li>The Indonesian dates of Eid al-Fitr and Eid al-Adha follow the decisions of the Ministry of Religious Affairs, with projections up to 2050.</li>
+<li>New <code><a href="../reference/benchmark_models.html">benchmark_models()</a></code> to compare standard forecasting methods, for example when a series has no calendar effect.</li>
+<li>Holiday effects on the log scale are estimated by maximum likelihood, and prediction intervals include the uncertainty of future holiday effects. <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> gives 80% and 95% intervals and gains <code>fan</code> and <code>biasadj</code>.</li>
+<li>New level-2 rule <code>"local"</code>, a local level model for the holiday effects.</li>
 <li>
-<code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> and <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> methods (generics, as used by broom) for <code>lunarcast</code> and <code>calvar_classic</code> models.</li>
+<code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> takes descriptive values: <code>trend = "linear"</code> or <code>"stochastic"</code>, <code>season = "dummies"</code>, <code>"fourier"</code> or <code>"sarima"</code>, and <code>design = "month"</code>, <code>"leadlag"</code> or <code>"window"</code>. The old values still work. The number of Fourier harmonics is chosen by AICc.</li>
 <li>
-<code><a href="../reference/lunarcast.html">lunarcast()</a></code>, <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code>, <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code>, <code><a href="../reference/holiday_window.html">holiday_window()</a></code> and <code><a href="../reference/rolling_origin.html">rolling_origin()</a></code> accept a tsibble with one monthly or quarterly series.</li>
+<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> and <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> methods.</li>
+<li>New data sets <code>trends_id</code>, <code>china_trade</code> and <code>india_iip</code>.</li>
+<li>New articles on holiday calendars, data frequencies and case studies.</li>
+<li>Suhartono, Andra Eka Wijayanti and Dimas Wahyu Saputra are now authors.</li>
 </ul></div>
-<div class="section level3">
-<h3 id="data-and-case-studies-0-3-0">Data and case studies<a class="anchor" aria-label="anchor" href="#data-and-case-studies-0-3-0"></a></h3>
-<ul><li>New data sets <code>trends_id</code> (Google Trends index of seven Indonesian keywords), <code>china_trade</code> (exports and imports of China) and <code>india_iip</code> (industrial production of India).</li>
-<li>New articles on the package website: case studies for Indonesia, China and India, and an overview of the holiday calendars. All figures of the vignettes, articles and README are drawn with ggplot2.</li>
-<li>The guide in Bahasa Indonesia was removed.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="other-changes-0-3-0">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-0-3-0"></a></h3>
-<ul><li>Inputs are checked: <code><a href="../reference/lunarcast.html">lunarcast()</a></code> stops with a clear message for series with missing values, fewer than three years, or non-positive values on the log scale, and for invalid dates and windows.</li>
-<li>New methods <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> for <code>lunarcast</code> and <code>calvar_classic</code> objects.</li>
-<li>The help pages are now rendered from Markdown (code and links were shown as plain text before) and every exported function has an example that runs in a few seconds.</li>
-<li>The comparison with the classical model moved from a vignette to an article on the package website, because it takes several minutes to run. The other vignettes use fixed specifications and build in seconds.</li>
-<li>The stored rolling-origin forecasts of the lunarcast models were recomputed with this version. Over the test years 2012 to 2025 the RMSE of the default model is 4.93 (4.94 with version 0.2.0) and 8.54 in holiday months (8.30). # lunarcast 0.2.0</li>
-</ul></div>
-<div class="section level3">
-<h3 id="proportional-windows-and-lead-lag-dummies-0-3-0">Proportional windows and lead-lag dummies<a class="anchor" aria-label="anchor" href="#proportional-windows-and-lead-lag-dummies-0-3-0"></a></h3>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="lunarcast-020">lunarcast 0.2.0<a class="anchor" aria-label="anchor" href="#lunarcast-020"></a></h2>
 <ul><li>
-<code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> has a new argument <code>design</code> for the calendar part of the classical model: <code>"dummy"</code> (the holiday-month dummy, as before), <code>"leadlag"</code> (dummies for the period before, of and after the holiday) and <code>"window"</code> (proportional window regressors, Bell and Hillmer, 1983: the share of the days of each window that falls in a period, one effect per window). The default windows are the <code>w</code> days before the holiday, with <code>w</code> chosen by AICc from 7, 14, 21 and 28 (<code>window_grid</code>), and the holiday with the three following days.</li>
+<code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> gains <code>design</code>: a holiday-month dummy, lead and lag dummies, or proportional windows.</li>
 <li>
-<code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code> fits the six structures for one or several designs; <code>design = c("dummy", "leadlag", "window")</code> gives 18 models. With an automatic window, the length chosen by most structures is used for all six. The results reproduce the analysis of <code>calendar_variation_model_all_v2.Rmd</code> exactly.</li>
+<code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code> can fit several designs at once.</li>
 <li>
-<code><a href="../reference/lunarcast.html">lunarcast()</a></code> accepts several windows for one holiday, e.g. <code>window = list(adha = list(before = c(-14, -1), holiday = c(0, 3)))</code>. The holiday is split into parts with their own window regressor, effect type and level-2 rule.</li>
+<code><a href="../reference/lunarcast.html">lunarcast()</a></code> accepts several windows per holiday.</li>
 <li>
-<code><a href="../reference/rolling_summary.html">rolling_summary()</a></code> also reports the mean of the yearly RMSEs (<code>mean_year</code>).</li>
-<li>Windows are printed with their signs, e.g. <code>[-14, -1] days</code>.</li>
-<li>Rolling-origin results for <code>sapi</code> (14 test years) now include the lead-lag and window designs and a lunarcast model with the two classical windows. Proportional windows improve every classical structure (m6: RMSE 7.30 instead of 7.95) but remain far from lunarcast (4.94). Splitting Eid al-Adha into the two classical windows inside lunarcast is less accurate (7.76) than the single window it chooses by AICc, so the default is unchanged.</li>
+<code><a href="../reference/rolling_summary.html">rolling_summary()</a></code> reports the mean of the yearly RMSEs.</li>
 </ul></div>
-</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="lunarcast-011">lunarcast 0.1.1<a class="anchor" aria-label="anchor" href="#lunarcast-011"></a></h2>
-<ul><li>The trend type now follows KPSS tests by default (<code>trend = "auto"</code>): a stochastic trend is always a candidate and a deterministic linear trend only when the tests indicate trend stationarity. This avoids extrapolating a straight line when the slope of a series has changed. <code>trend = "cv"</code> compares both trend types by cross-validation, as in 0.1.0.</li>
-<li>Every ARIMA model, including those refitted during cross-validation, must be stationary and invertible; a fit that is not is re-estimated by maximum likelihood. Fitting no longer produces “NaNs produced” or “MA part of model is not invertible” warnings.</li>
-<li>The precision-weighted level-2 rule (<code>wmean</code>) ignores occurrences without a standard error.</li>
-<li>The vignettes are published already run and rendered, as on CRAN, at <a href="https://novrisuhermi.github.io/lunarcast/vignettes/" class="uri">https://novrisuhermi.github.io/lunarcast/vignettes/</a>.</li>
-<li>Rolling-origin results for <code>sapi</code> updated: RMSE 4.94 (was 5.00); the 2025 forecast error drops from 4.40 to 1.83.</li>
+<ul><li>The trend type is chosen by KPSS tests by default.</li>
+<li>Every fitted ARIMA model is checked for stationarity and invertibility.</li>
+<li>The precision-weighted level-2 rule ignores occurrences without a standard error.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="lunarcast-010">lunarcast 0.1.0<a class="anchor" aria-label="anchor" href="#lunarcast-010"></a></h2>
-<p>First release.</p>
-<div class="section level3">
-<h3 id="models-0-1-0">Models<a class="anchor" aria-label="anchor" href="#models-0-1-0"></a></h3>
-<ul><li>
-<code><a href="../reference/lunarcast.html">lunarcast()</a></code> fits the automatic two-level calendar variation model: window regressors for moving holidays, multiplicative effects with a log-scale mapping of window shares, occurrence-specific (two-level) or constant effects, and a regression with ARIMA errors whose trend and seasonal structure is chosen by calendar-aware cross-validation with a one-standard-error rule. Outliers (AO, LS, TC) can be detected outside holiday periods.</li>
-<li>
-<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> builds future holiday regressors from the dates, forecasts the effect of new occurrences with the selected level-2 rule and supports scenarios through <code>level2</code>.</li>
-<li>
-<code><a href="../reference/holiday_effects.html">holiday_effects()</a></code> returns the effect of every holiday occurrence.</li>
-<li>
-<code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> and <code><a href="../reference/calvar_classic_all.html">calvar_classic_all()</a></code> fit the classical calendar variation model (holiday-month dummy, constant effect) with the six structures m1 to m6.</li>
+<ul><li>First version.</li>
 </ul></div>
-<div class="section level3">
-<h3 id="holidays-and-regressors-0-1-0">Holidays and regressors<a class="anchor" aria-label="anchor" href="#holidays-and-regressors-0-1-0"></a></h3>
-<ul><li>
-<code><a href="../reference/holiday_dates.html">holiday_dates()</a></code> gives Indonesian dates of Eid al-Adha, Eid al-Fitr and the Chinese New Year (2004 to 2027); <code><a href="../reference/easter_dates.html">easter_dates()</a></code> computes Easter-based holidays; <code><a href="../reference/holiday_window.html">holiday_window()</a></code> turns any dates into window regressors.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="evaluation-0-1-0">Evaluation<a class="anchor" aria-label="anchor" href="#evaluation-0-1-0"></a></h3>
-<ul><li>
-<code><a href="../reference/rolling_origin.html">rolling_origin()</a></code>, <code><a href="../reference/rolling_summary.html">rolling_summary()</a></code> and <code><a href="../reference/forecast_accuracy.html">forecast_accuracy()</a></code>.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="data-and-documentation-0-1-0">Data and documentation<a class="anchor" aria-label="anchor" href="#data-and-documentation-0-1-0"></a></h3>
-<ul><li>Data set <code>sapi</code> (Google Trends interest in “sapi”, 2004 to 2025).</li>
-<li>Vignettes: getting started, theory, classical model versus lunarcast, and a guide in Indonesian.</li>
-</ul></div>
-</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
