@@ -281,3 +281,7 @@ Please note that the lunarcast project is released with a [Contributor
 Code of
 Conduct](https://novrisuhermi.github.io/lunarcast/CODE_OF_CONDUCT.html).
 By contributing to this project, you agree to abide by its terms.
+
+## License
+
+This package is free and open source software, licensed under GPL (>= 3).

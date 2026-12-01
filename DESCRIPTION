@@ -4,8 +4,8 @@ Title: Calendar Variation Models for Time Series with Moving Holidays
 Version: 0.3.0
 Authors@R: c(
     person("Novri", "Suhermi", email = "novri.suhermi@its.ac.id",
-           role = c("aut", "cre", "cph")),
-    person("Suhartono", role = "aut"),
+           role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-8016-5803")),
+    person("Suhartono", role = "aut", comment = c(ORCID = "0000-0002-4194-7220")),
     person("Andra Eka", "Wijayanti", role = "aut"),
     person("Dimas Wahyu", "Saputra", role = "aut"))
 Description: Models and forecasts time series affected by moving holidays,
