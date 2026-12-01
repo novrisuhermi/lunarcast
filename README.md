@@ -187,6 +187,8 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 <img src="man/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%" />
 
+[Open the figure at full size (PNG, 3000 × 1860 pixels)](https://novrisuhermi.github.io/lunarcast/how-it-works.png)
+
 On the log scale, with $z_t = \log y_t$,
 
 $$z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} + \mathbf{x}_t^\top\boldsymbol\beta + N_t,

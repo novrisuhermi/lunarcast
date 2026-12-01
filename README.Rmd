@@ -129,18 +129,19 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 ## How it works
 
-```{r pipeline, echo = FALSE, message = FALSE, fig.width = 10, fig.height = 6.2, dev = "svglite", fig.ext = "svg", fig.alt = "Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
+```{r pipeline, echo = FALSE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6.2, dev = "svg", fig.ext = "svg", fig.alt = "Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
 library(ggplot2)
 library(grid)
+ff     <- "Fira Sans"   # falls back to the default sans where it is not installed
 accent <- c("#3a6ea5", "#d98c2b", "#2a9d8f", "#7b6bb0", "#e76f51")
 ink  <- "#1f2a44"
-soft <- "#5a6478"
-mini <- theme_minimal(base_size = 8) +
+soft <- "#4a5568"
+mini <- theme_minimal(base_size = 10, base_family = ff) +
   theme(plot.background = element_blank(), panel.background = element_blank(),
         panel.grid.minor = element_blank(),
         panel.grid.major = element_line(colour = alpha(ink, 0.07), linewidth = 0.25),
-        axis.text = element_text(colour = soft, size = 6.5),
-        axis.title = element_text(colour = soft, size = 6.5),
+        axis.text = element_text(colour = soft, size = 8.5),
+        axis.title = element_text(colour = soft, size = 8.5),
         legend.position = "none", plot.margin = margin(2, 6, 2, 2))
 
 # 1 the holiday drifts through the year
@@ -148,7 +149,7 @@ adha  <- holiday_dates("idul_adha", years = 2004:2026)
 first <- cumsum(c(1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30))
 p1 <- ggplot(data.frame(year = as.numeric(format(adha, "%Y")),
                         day = as.numeric(format(adha, "%j"))), aes(year, day)) +
-  geom_point(colour = accent[1], size = 1.4) +
+  geom_point(colour = accent[1], size = 1.7) +
   scale_y_continuous(breaks = first[c(1, 4, 7, 10)] + 14,
                      labels = month.abb[c(1, 4, 7, 10)], expand = expansion(add = 12)) +
   labs(x = NULL, y = NULL) + mini
@@ -165,11 +166,12 @@ p2 <- ggplot(days, aes(day, 1, fill = month)) +
   geom_tile(colour = "white", height = 0.55, linewidth = 0.7) +
   geom_tile(data = days[days$day == d0, ], fill = NA, colour = ink, linewidth = 0.6,
             height = 0.55) +
-  annotate("text", x = d0, y = 1.55, label = "Eid al-Adha", size = 2.5, colour = ink) +
+  annotate("text", x = d0, y = 1.55, label = "Eid al-Adha", size = 3.1, colour = ink,
+           family = ff) +
   annotate("segment", x = d0, xend = d0, y = 1.47, yend = 1.32, colour = ink,
            linewidth = 0.3, arrow = arrow(length = unit(1.2, "mm"))) +
-  geom_text(data = sh, aes(day, 0.47, label = label), inherit.aes = FALSE, size = 2.4,
-            colour = soft) +
+  geom_text(data = sh, aes(day, 0.47, label = label), inherit.aes = FALSE, size = 3,
+            colour = soft, family = ff) +
   scale_fill_manual(values = c(July = alpha(accent[2], 0.55), August = alpha(accent[1], 0.4))) +
   scale_x_date(date_labels = "%d %b", breaks = d0 + c(-3, 0, 3, 7),
                expand = expansion(add = 1)) +
@@ -183,8 +185,8 @@ nx <- fc_all$future_effects$idul_adha
 p3 <- ggplot(e, aes(event, ratio)) +
   geom_hline(yintercept = 1, colour = alpha(ink, 0.35), linetype = "dotted") +
   geom_line(colour = alpha(accent[3], 0.45)) +
-  geom_point(colour = accent[3], size = 1.4) +
-  geom_point(data = nx, shape = 21, fill = "white", colour = accent[5], size = 2.4,
+  geom_point(colour = accent[3], size = 1.7) +
+  geom_point(data = nx, shape = 21, fill = "white", colour = accent[5], size = 2.8,
              stroke = 1) +
   labs(x = NULL, y = "times the usual level") + mini
 
@@ -198,8 +200,8 @@ p4 <- ggplot(cv, aes(reorder(label, -RMSE), RMSE)) +
   geom_errorbar(aes(ymin = RMSE - SE, ymax = RMSE + SE), width = 0.18,
                 colour = alpha(ink, 0.45), linewidth = 0.3) +
   geom_hline(yintercept = lim, linetype = "dashed", colour = ink, linewidth = 0.3) +
-  annotate("text", x = 0.4, y = lim, label = "best + 1 SE", hjust = 1.05, size = 2.3,
-           colour = ink) +
+  annotate("text", x = 0.4, y = lim, label = "best + 1 SE", hjust = 1.05, size = 2.9,
+           colour = ink, family = ff) +
   scale_fill_manual(values = c(`FALSE` = alpha(accent[4], 0.25), `TRUE` = accent[4])) +
   coord_flip(clip = "off") + labs(x = NULL, y = "cross-validated RMSE") + mini
 
@@ -230,9 +232,9 @@ cards <- data.frame(
   y0 = c(32.5, 32.5, 32.5, 2, 2), y1 = c(60, 60, 60, 29.5, 29.5),
   title = c("Holiday dates", "Window regressors", "Effect of every occurrence",
             "Trend and seasonality", "Forecasts"),
-  sub = c("Eid al-Adha comes 11 days earlier every year",
-          "The window is shared by the months it covers",
-          "Level 1: each Eid; level 2: the next one",
+  sub = c("Eid al-Adha comes 11 days\nearlier every year",
+          "The window is shared by\nthe months it covers",
+          "Level 1: each Eid;\nlevel 2: the next one",
           "The simplest structure within one SE of the best",
           "With 80% and 95% prediction intervals"))
 rounded <- function(x0, y0, x1, y1, r = 1.8, n = 12) {
@@ -248,30 +250,28 @@ shapes <- function(dx = 0, dy = 0)
   do.call(rbind, lapply(seq_len(nrow(cards)), function(i)
     cbind(rounded(cards$x0[i] + dx, cards$y0[i] + dy, cards$x1[i] + dx, cards$y1[i] + dy),
           id = cards$id[i])))
-gradient <- local({
-  x <- seq(0, 1, length.out = 120)
-  y <- seq(1, 0, length.out = 75)
-  t <- outer(y, x, function(yy, xx) (xx + 1 - yy) / 2)
-  rgb_t <- colorRamp(c("#dde9f7", "#ebe5f7", "#fbe8dc"))(t)
-  glow <- outer(y, x, function(yy, xx)
-    0.45 * exp(-((xx - 0.18)^2 + (yy - 0.82)^2) / 0.04) +
-      0.35 * exp(-((xx - 0.85)^2 + (yy - 0.2)^2) / 0.05))
-  rgb_t <- rgb_t + (255 - rgb_t) * as.vector(glow)
-  matrix(rgb(rgb_t[, 1], rgb_t[, 2], rgb_t[, 3], maxColorValue = 255), nrow = length(y))
-})
+# a soft gradient drawn with vector gradients, so the SVG stays small
+fade <- function(cx, cy, r, a) grid::radialGradient(
+  c(alpha("white", a), alpha("white", a * 0.45), alpha("white", 0)), stops = c(0, 0.5, 1),
+  cx1 = cx, cy1 = cy, r1 = 0, cx2 = cx, cy2 = cy, r2 = r)
+backdrop <- grid::grobTree(
+  grid::rectGrob(gp = grid::gpar(col = NA, fill = grid::linearGradient(
+    c("#dde9f7", "#ebe5f7", "#fbe8dc"), x1 = 0, y1 = 1, x2 = 1, y2 = 0))),
+  grid::rectGrob(gp = grid::gpar(col = NA, fill = fade(0.18, 0.82, 0.35, 0.45))),
+  grid::rectGrob(gp = grid::gpar(col = NA, fill = fade(0.85, 0.20, 0.40, 0.35))))
 canvas <- ggplot() +
-  annotation_raster(gradient, 0, W, 0, H, interpolate = TRUE) +
+  annotation_custom(backdrop, 0, W, 0, H) +
   geom_polygon(data = shapes(0.5, -0.7), aes(x, y, group = id), fill = alpha(ink, 0.05)) +
   geom_polygon(data = shapes(0.25, -0.35), aes(x, y, group = id), fill = alpha(ink, 0.05)) +
   geom_polygon(data = shapes(), aes(x, y, group = id), fill = alpha("white", 0.62),
                colour = alpha("white", 0.95), linewidth = 0.6) +
-  geom_point(data = cards, aes(x0 + 3.4, y1 - 3.4), colour = accent, size = 7) +
-  geom_text(data = cards, aes(x0 + 3.4, y1 - 3.4, label = id), colour = "white",
-            fontface = "bold", size = 3.6) +
-  geom_text(data = cards, aes(x0 + 6.6, y1 - 2.5, label = title), hjust = 0,
-            fontface = "bold", size = 3.5, colour = ink) +
-  geom_text(data = cards, aes(x0 + 6.6, y1 - 5, label = sub), hjust = 0, size = 2.6,
-            colour = soft) +
+  geom_point(data = cards, aes(x0 + 3.6, y1 - 3.5), colour = accent, size = 8.4) +
+  geom_text(data = cards, aes(x0 + 3.6, y1 - 3.5, label = id), colour = "white",
+            fontface = "bold", size = 4.2, family = ff) +
+  geom_text(data = cards, aes(x0 + 7.2, y1 - 2.7, label = title), hjust = 0,
+            fontface = "bold", size = 4.2, colour = ink, family = ff) +
+  geom_text(data = cards, aes(x0 + 7.2, y1 - 4.5, label = sub), hjust = 0, vjust = 1,
+            size = 3.1, lineheight = 0.95, colour = soft, family = ff) +
   annotate("segment", x = c(32.9, 65.55, 49.2), xend = c(34.45, 67.1, 50.8),
            y = c(46.25, 46.25, 15.75), yend = c(46.25, 46.25, 15.75),
            colour = alpha(ink, 0.35), linewidth = 0.5,
@@ -282,9 +282,18 @@ plots <- list(p1, p2, p3, p4, p5)
 for (i in seq_along(plots))
   canvas <- canvas + annotation_custom(ggplotGrob(plots[[i]]),
                                        xmin = cards$x0[i] + 1, xmax = cards$x1[i] - 1,
-                                       ymin = cards$y0[i] + 1, ymax = cards$y1[i] - 6.8)
+                                       ymin = cards$y0[i] + 1,
+                                       ymax = cards$y1[i] - c(8.4, 8.4, 8.4, 6.9, 6.9)[i])
 canvas
+# a full-size copy for the website (pkgdown/assets is copied to the site root)
+if (dir.exists("pkgdown")) {
+  dir.create(file.path("pkgdown", "assets"), showWarnings = FALSE)
+  ggsave(file.path("pkgdown", "assets", "how-it-works.png"), canvas,
+         width = 10, height = 6.2, dpi = 300, bg = "white")
+}
 ```
+
+[Open the figure at full size (PNG, 3000 × 1860 pixels)](https://novrisuhermi.github.io/lunarcast/how-it-works.png)
 
 On the log scale, with $z_t = \log y_t$,
 
