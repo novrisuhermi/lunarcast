@@ -479,12 +479,12 @@ broom package does for other models:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   term component holiday event    estimate  std.error   statistic</span></span>
-<span><span class="co">#&gt; 1  ar1     arima    &lt;NA&gt;  &lt;NA&gt;  0.36926977 0.09320713   3.9618187</span></span>
-<span><span class="co">#&gt; 2  ar2     arima    &lt;NA&gt;  &lt;NA&gt;  0.05311742 0.07826524   0.6786847</span></span>
-<span><span class="co">#&gt; 3  ar3     arima    &lt;NA&gt;  &lt;NA&gt; -0.28484288 0.07234104  -3.9375004</span></span>
+<span><span class="co">#&gt; 1  ar1     arima    &lt;NA&gt;  &lt;NA&gt;  0.36926977 0.09320713   3.9618189</span></span>
+<span><span class="co">#&gt; 2  ar2     arima    &lt;NA&gt;  &lt;NA&gt;  0.05311742 0.07826525   0.6786846</span></span>
+<span><span class="co">#&gt; 3  ar3     arima    &lt;NA&gt;  &lt;NA&gt; -0.28484288 0.07234104  -3.9375003</span></span>
 <span><span class="co">#&gt; 4  ar4     arima    &lt;NA&gt;  &lt;NA&gt;  0.15139589 0.07826335   1.9344418</span></span>
 <span><span class="co">#&gt; 5  ar5     arima    &lt;NA&gt;  &lt;NA&gt; -0.17917941 0.07406541  -2.4192050</span></span>
-<span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75513411 0.06800839 -11.1035434</span></span>
+<span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75513411 0.06800839 -11.1035435</span></span>
 <span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"errors"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;   nobs      AICc       errors                         structure</span></span>
 <span><span class="co">#&gt; 1  263 -281.2127 ARIMA(5,1,1) stochastic trend + no seasonality</span></span>

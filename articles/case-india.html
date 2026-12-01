@@ -108,22 +108,22 @@ November 2014 (from the R package seasonal).</p>
 <span><span class="co">#&gt; Monthly data, 116 observations from 2005-04 to 2014-11</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
-<span><span class="co">#&gt;   diwali            constant  window [0, +7] days; effect x0.96 (-4%); AICc gain 24.3</span></span>
+<span><span class="co">#&gt;   diwali            constant  window [0, +7] days; effect x0.97 (-3%); AICc gain 24.3</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: stochastic trend + seasonal ARIMA(2,1,1) (chosen by cross-validation, one-standard-error rule)</span></span>
-<span><span class="co">#&gt; Errors: ARIMA(2,1,3)(2,1,1)[12] (regression with ARIMA errors), AICc = -470.3</span></span>
+<span><span class="co">#&gt; Trend and seasonality: stochastic trend + Fourier terms (5 harmonics) (chosen by cross-validation, one-standard-error rule)</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(2,1,0) (regression with ARIMA errors), AICc = -520.8</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
 <span><span class="co">#&gt;                                       structure  RMSE    SE</span></span>
-<span><span class="co">#&gt;  stochastic trend + Fourier terms (5 harmonics)  7.16 1.069</span></span>
-<span><span class="co">#&gt;             stochastic trend + seasonal dummies  7.43 1.099</span></span>
+<span><span class="co">#&gt;  stochastic trend + Fourier terms (5 harmonics)  6.37 0.639</span></span>
+<span><span class="co">#&gt;             stochastic trend + seasonal dummies  7.32 0.993</span></span>
 <span><span class="co">#&gt;        stochastic trend + seasonal ARIMA(2,1,1)  7.49 0.980</span></span>
-<span><span class="co">#&gt;               stochastic trend + no seasonality 10.84 0.849</span></span></code></pre></div>
+<span><span class="co">#&gt;               stochastic trend + no seasonality 10.68 0.990</span></span></code></pre></div>
 <p>The window chosen by lunarcast runs from three days before to a week
 after Diwali, and the effect is the same every year: a month that
-contains the whole window has production about 3.8% below its usual
+contains the whole window has production about 3.4% below its usual
 level. The effect is small next to the other movements of the series,
-but it is estimated precisely (standard error 0.0061 on the log
+but it is estimated precisely (standard error 0.0076 on the log
 scale).</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">24</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">72</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Index"</span><span class="op">)</span></span></code></pre></div>
