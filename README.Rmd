@@ -129,7 +129,8 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 ## How it works
 
-```{r pipeline, echo = FALSE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6.2, dev = "svg", fig.ext = "svg", fig.alt = "Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
+```{r pipeline, echo = FALSE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6.2, dev = "svg", fig.ext = "svg",
+  fig.link = "https://novrisuhermi.github.io/lunarcast/how-it-works.png", fig.alt = "Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month."}
 library(ggplot2)
 library(grid)
 ff     <- "Fira Sans"   # falls back to the default sans where it is not installed
@@ -292,8 +293,6 @@ if (dir.exists("pkgdown")) {
          width = 10, height = 6.2, dpi = 300, bg = "white")
 }
 ```
-
-[Open the figure at full size (PNG, 3000 × 1860 pixels)](https://novrisuhermi.github.io/lunarcast/how-it-works.png)
 
 On the log scale, with $z_t = \log y_t$,
 
