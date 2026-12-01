@@ -192,6 +192,9 @@ forecast; the trend and seasonality are chosen by cross-validation; the
 forecasts follow the holiday into the right
 month.](reference/figures/README-pipeline-1.svg)
 
+[Open the figure at full size (PNG, 3000 × 1860
+pixels)](https://novrisuhermi.github.io/lunarcast/how-it-works.png)
+
 On the log scale, with z_t = \log y_t,
 
 z_t = \sum_h \sum_j \alpha\_{hj}\\\tilde w\_{hj,t} +
