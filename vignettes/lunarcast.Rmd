@@ -37,7 +37,7 @@ The package contains `sapi`, the monthly Google Trends index for "sapi"
 (cattle) in Indonesia. Interest peaks before Eid al-Adha, when cattle are
 bought for the sacrifice.
 
-```{r data, message = FALSE}
+```{r data, message = FALSE, warning = FALSE}
 library(lunarcast)
 library(ggplot2)
 autoplot(sapi) +
