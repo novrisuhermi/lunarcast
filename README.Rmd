@@ -333,8 +333,9 @@ s <- rolling_summary(r)
 rows <- c("Classical: linear trend, seasonal dummies, holiday-month dummy" = "classic_linear_dummies_month",
           "Classical: stochastic trend, seasonal ARIMA, holiday-month dummy" = "classic_stochastic_sarima_month",
           "Classical: stochastic trend, seasonal ARIMA, proportional windows" = "classic_stochastic_sarima_window",
+          "lunarcast (default)" = "lunarcast",
           "lunarcast, structure chosen by AICc" = "lunarcast_aicc",
-          "lunarcast (default)" = "lunarcast")
+          "lunarcast, both Eids always in the model (detect = Inf)" = "lunarcast_keep")
 tab <- data.frame(Model = names(rows), RMSE = s[rows, "all"],
                   `RMSE, holiday months` = s[rows, "holiday"],
                   check.names = FALSE, row.names = NULL)
@@ -347,7 +348,8 @@ not a general ranking.
 ## Functions
 
 * `lunarcast()`: automatic two-level calendar variation model
-* `forecast()`, `fitted()`, `residuals()`: forecasts with prediction intervals, scenarios, fitted values and residuals
+* `forecast()`: forecasts with prediction intervals, and scenarios
+* `summary()`, `coef()`, `fitted()`, `residuals()`, `AIC()` and the other extractor functions of R
 * `autoplot()`, `tidy()`, `glance()`, `augment()`: ggplot2 graphics and tidy data frames
 * `holiday_effects()`: effect of every holiday occurrence
 * `calvar_classic()`, `calvar_classic_all()`: classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows

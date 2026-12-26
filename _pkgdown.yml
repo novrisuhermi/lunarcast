@@ -21,7 +21,7 @@ reference:
   - holiday_effects
   - lunarcast-methods
 - title: Classical calendar variation model
-  desc: Constant holiday effect (structures m1 to m6, three calendar designs).
+  desc: Constant holiday effect (six trend and seasonal structures, three calendar designs).
   contents:
   - calvar_classic
   - calvar_classic_all

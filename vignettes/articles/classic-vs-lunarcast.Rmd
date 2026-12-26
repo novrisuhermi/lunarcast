@@ -51,7 +51,7 @@ With proportional windows, $\mathrm{PRE}_t(w)$ is the share of the $w$ days befo
 that falls in month $t$ and $\mathrm{HOL}_t$ the share of the holiday and
 the three tasyrik days (Bell and Hillmer, 1983). The window length $w$ is
 chosen from 7, 14, 21 and 28 days: every structure ranks the four by AICc,
-and the length chosen by most structures is used for all six.
+and the length chosen most often is used for all six.
 
 ```{r classic}
 classic <- calvar_classic_all(train, adha, design = c("month", "leadlag", "window"))
@@ -78,9 +78,11 @@ win_best <- vapply(split(ac, ac$structure), function(d) d$design[which.min(d$aic
                    logical(1))
 ```
 
-Most structures prefer $w = `r w_mode`$ days, and in
-`r sum(win_best)` of the `r length(win_best)` structures the proportional
-windows give the smallest AICc of the three designs. The effect
+The length chosen most often is `r w_mode` days, by
+`r sum(best_w == w_mode)` of the `r length(best_w)` structures; the AICc values of
+the others differ little. In `r sum(win_best)` of the `r length(win_best)`
+structures the proportional windows give the smallest AICc of the three designs
+(only models with the same order of differencing can be compared). The effect
 of the days before the holiday is small compared with that of the holiday
 window, which is spread correctly over two months when Eid al-Adha falls at
 the end of a month. The lead and lag dummies show the same thing more crudely:
@@ -109,7 +111,7 @@ acc[order(acc$RMSE), ]
 
 ```{r test-plot, fig.height = 4}
 library(ggplot2)
-ts_dates <- function(x) as.Date(sprintf("%d-%02d-01", floor(time(x) + 1e-6), cycle(x)))
+ts_dates <- function(x) as.Date(sprintf("%d-%02d-01", as.integer(floor(time(x) + 1e-6)), cycle(x)))
 lab <- c("observed", "classical, holiday-month dummy",
          "classical, proportional windows", "lunarcast")
 d25 <- data.frame(
@@ -141,10 +143,8 @@ every year.
 2024 and forecasts the following year, so that 14 test years (2012 to 2025,
 167 months) are used. With proportional windows, the length of the window
 before the holiday is chosen again by AICc at every origin. Running it for all
-models takes about an hour and a half, so the forecasts for `sapi` are stored
-in the package. The forecasts of the lunarcast models were computed with
-version 0.3.0; those of the classical models, whose code has not changed, date
-from version 0.2.0.
+models takes about two hours, so the forecasts for `sapi`, computed with version
+0.3.1, are stored in the package.
 
 ```{r rolling-read}
 r <- read.csv(system.file("extdata", "rolling_sapi.csv", package = "lunarcast"))
@@ -157,13 +157,15 @@ s[order(s[, "all"]), ]
 f2 <- function(m, col = "all") formatC(s[m, col], format = "f", digits = 2)
 ```
 
-The lunarcast rows differ only in how the seasonal structure is chosen: by
+Three of the lunarcast rows differ in how the seasonal structure is chosen: by
 AICc (`lunarcast_aicc`), fixed without seasonality (`lunarcast_none`) or by
 cross-validation with the one-standard-error rule (`lunarcast`, the
-default). `lunarcast_split` gives Eid al-Adha the two windows of the
+default). `lunarcast_keep` is the default without the test whether a holiday
+has an effect (`detect = Inf`), so that both Eids are in the model of every
+year. `lunarcast_split` gives Eid al-Adha the two windows of the
 classical window design, the 14 days before the holiday and the holiday with
 the tasyrik days, each with its own effect. The code that produced the file
-is shown at the end of this vignette.
+is shown at the end of this article.
 
 ```{r rolling-plot, fig.height = 4}
 yearly <- aggregate(cbind(se = (pred - actual)^2) ~ year + model, data = r, FUN = mean)
@@ -198,15 +200,19 @@ What the table shows:
   `r f2("classic_stochastic_sarima_window", "holiday")`, because the effect is still the same
   in every year. lunarcast has an overall RMSE of `r f2("lunarcast")` and an
   RMSE of `r f2("lunarcast", "holiday")` in holiday months.
+* Both Eids matter for this series, and with few years of data the test for
+  their effects can miss them. Without the test (`lunarcast_keep`) the RMSE is
+  `r f2("lunarcast_keep")`, and `r f2("lunarcast_keep", "holiday")` in holiday
+  months. For holidays that are known to matter, `detect = Inf` is the better
+  choice; the default guards against spurious effects when many holidays are
+  tried.
 * Giving Eid al-Adha the two classical windows inside lunarcast
-  (`lunarcast_split`) leads to an RMSE of `r f2("lunarcast_split")`, against
-  `r f2("lunarcast")` for the single window that lunarcast chooses by AICc.
-  The option is there to reproduce a chosen window design, not as a default.
-* Choosing the structure by AICc (`lunarcast_aicc`) gives an RMSE of
-  `r f2("lunarcast_aicc")` and no seasonal structure at all (`lunarcast_none`)
-  `r f2("lunarcast_none")`, against `r f2("lunarcast")` for cross-validation
-  with the one-standard-error rule: a good in-sample fit is not the same as a
-  good forecast.
+  (`lunarcast_split`) leads to an RMSE of `r f2("lunarcast_split")`, close to
+  the `r f2("lunarcast")` of the single window that lunarcast chooses by AICc.
+* The way in which the seasonal structure is chosen matters less for this
+  series: the RMSE is `r f2("lunarcast")` with cross-validation,
+  `r f2("lunarcast_aicc")` with the AICc (`lunarcast_aicc`) and
+  `r f2("lunarcast_none")` without a seasonal component (`lunarcast_none`).
 
 The same comparison on the test years 2019 to 2025 only, with the mean of the
 yearly RMSEs next to the pooled RMSE:
@@ -222,33 +228,28 @@ rolling_summary(r19)[c("classic_stochastic_sarima_month",
 
 ## How the rolling-origin results were produced
 
+This code takes about two hours and is not run here:
+
 ```{r produce, eval = FALSE}
 hol  <- list(adha = adha, fitri = fitri)
-spec <- classic$spec[classic$spec$design == "dummy", ]
-classic_design <- function(design, suffix) {
+spec <- classic$spec[classic$spec$design == "month", ]
+classic_design <- function(design) {
   m <- lapply(seq_len(6), function(i) {
     force(i)
     function(y, h) forecast(calvar_classic(y, adha, spec$trend[i], spec$season[i],
                                            design = design), h = h)$mean
   })
-  setNames(m, paste0("classic_m", 1:6, suffix))
+  setNames(m, paste0("classic_", sub("_month$", "", spec$model), "_", design))
 }
-classic_models <- c(classic_design("dummy", ""),
-                    classic_design("leadlag", "_leadlag"),
-                    classic_design("window", "_window"))
+classic_models <- c(classic_design("month"), classic_design("leadlag"),
+                    classic_design("window"))
 
-# the lunarcast variants share the calendar selected at each origin
-lunarcast_variant <- function(...) {
-  function(y, h) {
-    base <- lunarcast(y, hol, select = "aicc")
-    fit  <- lunarcast(y, hol, window = base$window, effect = base$effect, ...)
-    forecast(fit, h = h)$mean
-  }
-}
 lunarcast_models <- list(
   lunarcast_aicc  = function(y, h) forecast(lunarcast(y, hol, select = "aicc"), h = h)$mean,
-  lunarcast_none  = lunarcast_variant(season = "none", select = "aicc"),
-  lunarcast       = lunarcast_variant(),
+  lunarcast_none  = function(y, h)
+    forecast(lunarcast(y, hol, season = "none", select = "aicc"), h = h)$mean,
+  lunarcast       = function(y, h) forecast(lunarcast(y, hol), h = h)$mean,
+  lunarcast_keep  = function(y, h) forecast(lunarcast(y, hol, detect = Inf), h = h)$mean,
   lunarcast_split = function(y, h)
     forecast(lunarcast(y, hol, window = list(adha = list(before = c(-14, -1),
                                                         holiday = c(0, 3)))),
@@ -258,8 +259,7 @@ r <- rolling_origin(sapi, adha, c(classic_models, lunarcast_models), first = 201
 rolling_summary(r)
 ```
 
-The script `data-raw/rolling_sapi.R` in the package repository does the same
-and computes the calendar selection of every origin only once.
+The script `data-raw/rolling_sapi.R` in the package repository does the same.
 
 ## Reference
 

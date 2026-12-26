@@ -34,27 +34,46 @@ ggplot(subset(trade, date >= as.Date("2004-01-01")), aes(date, value, colour = s
   theme(legend.position = "bottom")
 ```
 
-Every year trade drops in the month of the New Year and recovers in March,
-but whether January or February drops depends on the date of the holiday.
+Trade usually falls around the New Year and recovers in March, but whether
+January or February is lower depends on the date of the holiday.
 
 ## The automatic model
 
 ```{r fit}
 fit_x <- lunarcast(china_trade[, "exports"], cny)
 fit_m <- lunarcast(china_trade[, "imports"], cny)
+fit_m
 fit_x
-holiday_effects(fit_m)
 ```
 
-For both series lunarcast chooses a constant effect: on the log scale the
-drop has been stable since the 1980s, even though trade grew more than a
-hundredfold. The window starts four weeks before the New Year, when the
-factories wind down and workers leave, and ends one or two weeks after it.
-A month that contains the whole window has exports
-`r round(100 * (1 - holiday_effects(fit_x)$ratio))`% and imports
-`r round(100 * (1 - holiday_effects(fit_m)$ratio))`% below their usual level.
-In years with an early New Year the window is split between January and
-February, so both months fall:
+```{r, include = FALSE}
+e_m <- holiday_effects(fit_m)
+e_x <- holiday_effects(fit_x)
+stopifnot(e_m$type == "constant", e_x$type == "two-level",
+          identical(fit_m$window$cny, c(0, 7)), identical(fit_x$window$cny, c(-28, 0)))
+```
+
+For imports lunarcast chooses a constant effect in the week that starts with
+the New Year. On the log scale the drop has been stable since the 1980s, even
+though trade grew more than a hundredfold: a month that contains the whole
+window has imports `r round(100 * (1 - e_m$ratio))`% below their usual level.
+
+Exports react differently. The window covers the four weeks before the New
+Year, and the effect changes over the years:
+
+```{r effects}
+autoplot(fit_x)
+```
+
+Until 1999 exports in these weeks were below their usual level in
+`r sum(e_x$ratio < 1 & e_x$event < as.Date("2000-01-01"))` of
+`r sum(e_x$event < as.Date("2000-01-01"))` years. Since 2000 they have been
+above it in `r sum(e_x$ratio > 1 & e_x$event >= as.Date("2000-01-01"))` of
+`r sum(e_x$event >= as.Date("2000-01-01"))` years, which fits with orders that
+are shipped before the factories close.
+
+The date of the New Year decides which months the window covers. For an early
+New Year it reaches back into December:
 
 ```{r window}
 w <- holiday_window(cny$cny, fit_x$window$cny, china_trade)[, 1]
@@ -62,8 +81,9 @@ round(window(ts(w, start = start(china_trade), frequency = 12),
              start = c(2009, 1), end = c(2013, 3)), 2)
 ```
 
-The forecasts put the drop in the right month: the New Year falls on 31
-January in 2014 and on 19 February in 2015.
+The forecasts follow the holiday: the New Year falls on 31 January in 2014,
+so that the window lies in January, and on 19 February in 2015, so that two
+thirds of it lie in February.
 
 ```{r forecast}
 autoplot(forecast(fit_x, h = 24), include = 72) +
@@ -80,18 +100,20 @@ res <- rbind(cbind(series = "exports", holdout(china_trade[, "exports"], cny, 24
              cbind(series = "imports", holdout(china_trade[, "imports"], cny, 24)))
 knitr::kable(res, digits = 1, col.names = c("Series", "Model", "RMSE, all months",
                                             "RMSE, holiday months"))
-best <- function(s, col) {
-  r <- res[res$series == s, ]
-  r$model[which.min(r[[col]])]
+```
+
+```{r, include = FALSE}
+best <- function(col) {
+  m <- vapply(split(res, res$series), function(r) r$model[which.min(r[[col]])], "")
+  if (m[["exports"]] == m[["imports"]]) paste("that of", model_name(m[["exports"]]), "for both series")
+  else sprintf("that of %s for exports and of %s for imports", model_name(m[["exports"]]),
+               model_name(m[["imports"]]))
 }
 ```
 
-The results are mixed. Over all months the smallest error is that of
-`r model_name(best("exports", "all"))` for exports and of
-`r model_name(best("imports", "all"))` for imports; in the New Year months it
-is that of `r model_name(best("exports", "holiday"))` for exports and of
-`r model_name(best("imports", "holiday"))` for imports. With two New Years in the test
-period such comparisons are noisy. The classical model is fitted on the
+The results are mixed. Over all months the smallest error is
+`r best("all")`; in the New Year months it is `r best("holiday")`. With two New
+Years in the test period such comparisons are noisy. The classical model is fitted on the
 original scale and the other two on the log scale; for series with a strong
 trend it is worth comparing both, for example with `lambda = NULL` (additive
 effects on the original scale) in `lunarcast()`.

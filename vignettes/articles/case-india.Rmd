@@ -35,9 +35,13 @@ fit <- lunarcast(india_iip, diwali)
 fit
 ```
 
-The window chosen by lunarcast runs from three days before to a week after
-Diwali, and the effect is the same every year: a month that contains the
-whole window has production about
+```{r, include = FALSE}
+stopifnot(identical(fit$window$diwali, c(0, 7)), fit$effect$diwali == "constant")
+```
+
+The window chosen by lunarcast runs from Diwali to a week after it, and the
+effect is the same every year: a month that contains the whole window has
+production about
 `r round(100 * (1 - holiday_effects(fit)$ratio), 1)`% below its usual level.
 The effect is small next to the other movements of the series, but it is
 estimated precisely (standard error

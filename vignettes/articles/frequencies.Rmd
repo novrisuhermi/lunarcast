@@ -73,8 +73,10 @@ without it. In that comparison a fixed seasonal pattern (seasonal dummies, or
 Fourier terms for weekly and finer data) is included in both models, so that
 a holiday cannot stand in for ordinary seasonality, and the threshold is
 high enough to guard against effects found by chance in the search over
-windows. The output lists the holidays that were found, with their windows,
-effects and AICc gains, and those that were not:
+windows. For the same reason a holiday that always falls in the same month or
+quarter of the series, such as Qingming in April, is never given an effect for
+every occurrence. The output lists the holidays that were found, with their
+windows, effects and AICc gains, and those that were not:
 
 ```{r auto}
 fit <- lunarcast(sapi, country = "Indonesia")
@@ -105,11 +107,23 @@ daily <- data.frame(date = day, sales = as.numeric(sales))
 ```{r daily-fit}
 fit_d <- lunarcast(daily, country = "Indonesia")
 fit_d
-autoplot(forecast(fit_d, h = 120), include = 240) + labs(y = "Sales")
 ```
 
-The window and the size of the effect are recovered from the data, and the
-forecasts carry the effect to the Eid of 2025.
+lunarcast finds Eid al-Fitr and none of the other holidays. The default grid of
+windows was chosen for monthly data, though: its windows end 0, 3, 7 or 14 days
+after the holiday. The best of them is one day too long here, so the
+estimated effect of
+`r round(100 * (holiday_effects(fit_d)$ratio - 1))`% is too small. With a finer
+grid both the window and the size of the effect are recovered, and the
+forecasts carry the effect to the Eid of 2025:
+
+```{r daily-grid}
+fit_d <- lunarcast(daily, country = "Indonesia",
+                   grid = list(pre = c(0, 3, 5, 7, 10, 14), post = 0:7))
+fit_d$window
+holiday_effects(fit_d)
+autoplot(forecast(fit_d, h = 120), include = 240) + labs(y = "Sales")
+```
 
 ## When there is no calendar variation
 
