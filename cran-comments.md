@@ -1,31 +1,29 @@
 ## Submission
 
-This is a new submission.
+This is an update of the package to version 0.3.1. It corrects errors that were
+found after the first release:
+
+* `lunarcast()` ended with an error for monthly and quarterly series in which no
+  holiday has an effect, for example `lunarcast(AirPassengers)`, and for some
+  series with `country = "China"`.
+* The estimates of holiday effects could be arbitrary when a model had two
+  effects for the same month.
+
+I know that version 0.3.0 was published only recently. I submit the update now
+because the first error concerns the main function with its default arguments.
 
 ## Test environments
 
-* local: macOS, R release
-* win-builder: R-devel (2026-11-17 r90926 ucrt)
-* GitHub Actions, `R CMD check --as-cran` with the remote incoming checks:
-  macOS (R 4.6.2), Windows (R 4.6.2 and R-devel 2026-11-17 r90926), Ubuntu
-  (R 4.5.3 and R-devel 2026-11-28 r91005)
+* local: Linux, R 4.6.2
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
-
-* checking CRAN incoming feasibility ... NOTE: New submission.
-
-  Possibly misspelled words in DESCRIPTION are names of holidays (Adha, Eid,
-  Fitr), names of authors (Hillmer, Khandakar, Prastyo, Suhartono) and
-  ARIMA, which is spelled out in the text.
+0 errors | 0 warnings | 0 notes
 
 ## Comments
 
-* The data sets `china_trade` and `india_iip`, and the dates of Diwali in the
-  internal holiday table, are taken from the CRAN package 'seasonal' (GPL-3);
-  their help pages name that package and the original sources.
+* The vignettes are computed beforehand, since the comparison of forecasts that
+  they show takes about ten minutes. Their sources and the script are in the
+  repository (`vignettes/*.Rmd.orig`, `vignettes/precompile.R`).
 
-* The fully automatic model selection of `lunarcast()` takes about a minute,
-  so it is shown inside `\donttest{}`; every help page also has a fast example
-  that is run.
+* The package has no reverse dependencies.
