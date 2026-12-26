@@ -213,7 +213,7 @@ forecast(m, h = 12)
 #> Nov 2026       18.79215  8.848019 28.73628  3.583914 34.00039
 # \donttest{
 # lead and lag dummies and proportional windows (14 days before, holiday + 3)
-calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
+calvar_classic(sapi, hol, "stochastic", "dummies", design = "leadlag")
 #> Classical calendar variation model: stochastic trend + seasonal dummies 
 #> Holiday design: lead and lag dummies (period before, of and after the holiday) 
 #> Errors: ARIMA(2,1,1) (regression with ARIMA errors), AICc = 1825.3
@@ -222,7 +222,7 @@ calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
 #>   before    3.273 1.551
 #>  holiday   30.305 1.549
 #>    after    6.661 1.550
-calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
+calvar_classic(sapi, hol, "stochastic", "dummies", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
 #> Classical calendar variation model: stochastic trend + seasonal dummies 
 #> Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days 

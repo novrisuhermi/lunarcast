@@ -6,11 +6,6 @@ where those assumptions break down, and how the proposed model repairs
 them. The mathematics is kept to what is needed; every formula is
 followed by its meaning in words.
 
-``` r
-
-library(lunarcast)
-```
-
 ## 1. Holidays that move
 
 The Gregorian year has about 365.24 days, the Islamic (Hijri) year about
@@ -36,7 +31,9 @@ ggplot(drift, aes(date, day)) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
 
-![](theory_files/figure-html/drift-1.png)
+![Day of the year of Eid al-Adha from 2004 to 2027. The date moves from
+February to the start of the year, jumps to December and then moves back
+to May.](theory-drift-1.png)
 
 Each gray line is the start of a month. A point that crosses a line
 means the holiday has moved to another month, which is exactly what a
@@ -97,7 +94,7 @@ month } t\\}{4}.
 
 The length w is chosen by AICc from 7, 14, 21 and 28 days. The three
 designs crossed with the six structures give 18 models:
-`calvar_classic_all(y, dates, design = c("dummy", "leadlag", "window"))`.
+`calvar_classic_all(y, dates, design = c("month", "leadlag", "window"))`.
 
 The holiday part makes three assumptions:
 
@@ -135,7 +132,9 @@ ggplot(rt, aes(year, ratio)) +
        title = "The holiday effect changes over time")
 ```
 
-![](theory_files/figure-html/ratio-1.png)
+![Largest month around the holiday divided by the median of the other
+months, by year. The ratio is about 1 until 2006, above 3 from 2014 to
+2019 and lower afterwards.](theory-ratio-1.png)
 
 The effect is almost absent in 2004 to 2006, grows to more than three
 times the usual level in 2014 to 2019 and is smaller afterwards. A
@@ -176,7 +175,7 @@ For 31 July 2020 the window runs from 28 July to 7 August: 4 of its 11
 days are in July (share 0.36) and 7 in August (0.64). The window is
 chosen automatically from a grid of days before and after the holiday by
 AICc; for Eid al-Adha in `sapi` it is (-3, +7), for Eid al-Fitr (-28,
-+3), the last four weeks of Ramadan.
+0), the last four weeks of Ramadan.
 
 **Several windows per holiday.** One window gives one effect per
 occurrence. As in the proportional window design of the classical model,
@@ -185,14 +184,26 @@ effects, for example the days before Eid al-Adha and the holiday itself:
 
 ``` r
 
-lunarcast(sapi, list(adha = adha),
-          window = list(adha = list(before = c(-14, -1), holiday = c(0, 3))))
+adha  <- holiday_dates("idul_adha")
+split <- lunarcast(sapi, list(adha = adha),
+                   window = list(adha = list(before = c(-14, -1), holiday = c(0, 3))),
+                   trend = "stochastic", season = "none")
+print(split$detection[, c("holiday", "effect", "aicc_gain")], row.names = FALSE)
+#>       holiday    effect aicc_gain
+#>   adha_before  constant  11.25487
+#>  adha_holiday two-level 241.30952
+tail(holiday_effects(split), 3)
+#>         holiday      type      event     alpha        se    ratio
+#> 22 adha_holiday two-level 2023-06-29 1.0563349 0.1364949 2.875812
+#> 23 adha_holiday two-level 2024-06-17 0.7356929 0.1178343 2.086927
+#> 24 adha_holiday two-level 2025-06-06 0.8650471 0.1100184 2.375118
 ```
 
-The holiday is then split into the parts `adha_before` and
-`adha_holiday`. Each part has its own window regressor, its own choice
-between a constant and a two-level effect and, if two-level, its own
-level-2 rule. The windows of a split holiday are given by the user; the
+The holiday is split into the parts `adha_before` and `adha_holiday`.
+Each part has its own window regressor, its own choice between a
+constant and a two-level effect and, if two-level, its own level-2 rule.
+In monthly data usually only one part can have a two-level effect
+(Section 6). The windows of a split holiday are given by the user; the
 automatic window search applies to holidays with a single window.
 
 ## 5. Multiplicative effects
@@ -246,6 +257,16 @@ trend, the seasonality and the ARIMA error by maximum likelihood. A
 *constant* effect is the special case \alpha\_{hj} = \alpha_h; lunarcast
 chooses between the two by AICc and requires at least six occurrences
 for a two-level effect.
+
+The effect of a single occurrence is estimated from the one or two
+months that the window touches. If two holidays, or two windows of one
+holiday, had two-level effects and fell in the same month, only the sum
+of their effects would be known, and the two estimates could take any
+values with that sum. lunarcast therefore considers a two-level effect
+only if the variance inflation factor of every occurrence effect, given
+all other regressors, is at most 10. A holiday that always falls in the
+same month of the series keeps a constant effect: with one effect per
+year it would stand in for a changing seasonal pattern.
 
 **Level 2** (forecasting the next effect). The effect of a future
 occurrence is not observed, so it is forecast from the sequence of past
@@ -312,7 +333,7 @@ seasonal ARIMA errors. Three design choices matter.
   selected before the seasonal structure. With a poor calendar
   component, a seasonal ARMA error absorbs the holiday misfit and looks
   far better than it is: in `sapi`, the advantage of seasonal ARMA
-  errors over the best deterministic seasonality falls from 67 AICc
+  errors over the best deterministic seasonality falls from 68 AICc
   points with a dummy calendar to 14 with the selected calendar.
 - **Tests choose the trend, cross-validation chooses the seasonality.**
   Information criteria cannot compare models with different orders of
@@ -324,11 +345,12 @@ seasonal ARIMA errors. Three design choices matter.
   `sapi`, which rose until 2019 and fell afterwards). The seasonal
   structure is then chosen by forecasting, since a good in-sample fit is
   not a good forecast: lunarcast refits every candidate at the end of
-  each of the last `cv_years` years (five by default), forecasts the
-  next year with the full calendar machinery and computes the RMSE. By
-  default it applies the **one-standard-error rule**: among the
-  structures whose cross-validated RMSE is within one standard error of
-  the best, it takes the simplest,
+  each of the last `cv_years` years (five by default; fewer for series
+  of less than nine years, and with less than five years the AICc
+  decides), forecasts the next year with the full calendar machinery and
+  computes the RMSE. By default it applies the **one-standard-error
+  rule**: among the structures whose cross-validated RMSE is within one
+  standard error of the best, it takes the simplest,
 
 c^\ast = \arg\min_c \\\kappa_c : \mathrm{CV}\_c \le
 \mathrm{CV}\_{\min} + \mathrm{SE}\_{\min}\\,
@@ -406,7 +428,9 @@ runs these steps:
     `country`, or one holiday of every calendar.
 1.  Choose a preliminary trend type with KPSS tests on the series
     adjusted for a simple calendar.
-2.  For every holiday, choose a constant or two-level effect by AICc.
+2.  For every holiday, choose a constant or two-level effect by AICc,
+    the latter only if the effects of the single occurrences can be told
+    apart.
 3.  For every holiday, choose the window (a_h, b_h) on a grid by AICc,
     and keep the holiday only if it lowers the AICc by at least
     `detect` (10) compared with the model without it, with a fixed

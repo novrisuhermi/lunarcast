@@ -78,9 +78,11 @@ with the same model without it. In that comparison a fixed seasonal
 pattern (seasonal dummies, or Fourier terms for weekly and finer data)
 is included in both models, so that a holiday cannot stand in for
 ordinary seasonality, and the threshold is high enough to guard against
-effects found by chance in the search over windows. The output lists the
-holidays that were found, with their windows, effects and AICc gains,
-and those that were not:
+effects found by chance in the search over windows. For the same reason
+a holiday that always falls in the same month or quarter of the series,
+such as Qingming in April, is never given an effect for every
+occurrence. The output lists the holidays that were found, with their
+windows, effects and AICc gains, and those that were not:
 
 ``` r
 
@@ -167,13 +169,29 @@ fit_d
 #> 
 #> Trend and seasonality: no trend + Fourier terms (period 7: 3 harmonics; period 365.25: 1 harmonic) (chosen by AICc)
 #> Errors: ARIMA(1,0,1) (regression with ARIMA errors), AICc = -5173.4
+```
+
+lunarcast finds Eid al-Fitr and none of the other holidays. The default
+grid of windows was chosen for monthly data, though: its windows end 0,
+3, 7 or 14 days after the holiday. The best of them is one day too long
+here, so the estimated effect of 47% is too small. With a finer grid
+both the window and the size of the effect are recovered, and the
+forecasts carry the effect to the Eid of 2025:
+
+``` r
+
+fit_d <- lunarcast(daily, country = "Indonesia",
+                   grid = list(pre = c(0, 3, 5, 7, 10, 14), post = 0:7))
+fit_d$window
+#> $idul_fitri
+#> [1] -7  2
+holiday_effects(fit_d)
+#>      holiday     type event     alpha        se    ratio
+#> 1 idul_fitri constant  <NA> 0.4983402 0.0139041 1.645987
 autoplot(forecast(fit_d, h = 120), include = 240) + labs(y = "Sales")
 ```
 
-![](frequencies_files/figure-html/daily-fit-1.png)
-
-The window and the size of the effect are recovered from the data, and
-the forecasts carry the effect to the Eid of 2025.
+![](frequencies_files/figure-html/daily-grid-1.png)
 
 ## When there is no calendar variation
 
@@ -196,8 +214,8 @@ fit0
 #>   without calendar variation, compare standard models with benchmark_models().
 #>   not found: idul_fitri (AICc gain -2.4), idul_adha (AICc gain  0.9), chinese_new_year (AICc gain -0.2), easter (AICc gain  3.7)
 #> 
-#> Trend and seasonality: no trend + Fourier terms (1 harmonic) (chosen by AICc)
-#> Errors: ARIMA(1,0,0) (regression with ARIMA errors), AICc = -713.6
+#> Trend and seasonality: no trend + seasonal ARIMA(0,1,1) (chosen by AICc)
+#> Errors: ARIMA(2,0,2)(0,1,1)[12] (regression with ARIMA errors), AICc = -625.4
 ```
 
 No holiday is kept, so the model has no holiday regressors: it is a

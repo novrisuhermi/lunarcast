@@ -6,7 +6,8 @@ ggplot2 functions. For a fitted
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
 model the plot shows the estimated effect of every occurrence of each
 holiday with a two-level effect, with its interval, and the forecast of
-the effect of the next occurrence. For a forecast from
+the effect of the next occurrence. If all effects are constant, these
+are shown, the same for every occurrence. For a forecast from
 [`forecast.lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/forecast.lunarcast.md)
 or
 [`forecast.calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/forecast.calvar_classic.md)
@@ -33,7 +34,7 @@ autoplot(object, include = NULL, show_holidays = TRUE, ...)
 - holiday:
 
   Names of the holidays to show (default: every holiday with a two-level
-  effect).
+  effect or, if there is none, every holiday).
 
 - level:
 

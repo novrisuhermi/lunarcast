@@ -3,14 +3,16 @@
 the usual ggplot2 functions. For a fitted lunarcast() model the plot
 shows the estimated effect of every occurrence of each holiday with a
 two-level effect, with its interval, and the forecast of the effect of the
-next occurrence. For a forecast from forecast.lunarcast() or
+next occurrence. If all effects are constant, these are shown, the same for
+every occurrence. For a forecast from forecast.lunarcast() or
 forecast.calvar_classic() it shows the series, the point forecasts and
 the prediction intervals on a time axis in dates, with the dates of the
 holidays as dashed vertical lines."><meta property="og:description" content="autoplot() methods that return ggplot2 plots, which can be modified with
 the usual ggplot2 functions. For a fitted lunarcast() model the plot
 shows the estimated effect of every occurrence of each holiday with a
 two-level effect, with its interval, and the forecast of the effect of the
-next occurrence. For a forecast from forecast.lunarcast() or
+next occurrence. If all effects are constant, these are shown, the same for
+every occurrence. For a forecast from forecast.lunarcast() or
 forecast.calvar_classic() it shows the series, the point forecasts and
 the prediction intervals on a time axis in dates, with the dates of the
 holidays as dashed vertical lines."><meta property="og:image" content="https://novrisuhermi.github.io/lunarcast/logo.png"></head><body>
@@ -21,7 +23,7 @@ holidays as dashed vertical lines."><meta property="og:image" content="https://n
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +68,8 @@ holidays as dashed vertical lines."><meta property="og:image" content="https://n
 the usual ggplot2 functions. For a fitted <code><a href="lunarcast.html">lunarcast()</a></code> model the plot
 shows the estimated effect of every occurrence of each holiday with a
 two-level effect, with its interval, and the forecast of the effect of the
-next occurrence. For a forecast from <code><a href="forecast.lunarcast.html">forecast.lunarcast()</a></code> or
+next occurrence. If all effects are constant, these are shown, the same for
+every occurrence. For a forecast from <code><a href="forecast.lunarcast.html">forecast.lunarcast()</a></code> or
 <code><a href="forecast.calvar_classic.html">forecast.calvar_classic()</a></code> it shows the series, the point forecasts and
 the prediction intervals on a time axis in dates, with the dates of the
 holidays as dashed vertical lines.</p>
@@ -92,7 +95,7 @@ model.</p></dd>
 
 <dt id="arg-holiday">holiday<a class="anchor" aria-label="anchor" href="#arg-holiday"></a></dt>
 <dd><p>Names of the holidays to show (default: every holiday with
-a two-level effect).</p></dd>
+a two-level effect or, if there is none, every holiday).</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>

@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -183,8 +183,8 @@ designs:</p>
 <p>With proportional windows, <span class="math inline">\mathrm{PRE}_t(w)</span> is the share of the <span class="math inline">w</span> days before Eid al-Adha that falls in month
 <span class="math inline">t</span> and <span class="math inline">\mathrm{HOL}_t</span> the share of the holiday and
 the three tasyrik days (Bell and Hillmer, 1983). The window length <span class="math inline">w</span> is chosen from 7, 14, 21 and 28 days: every
-structure ranks the four by AICc, and the length chosen by most
-structures is used for all six.</p>
+structure ranks the four by AICc, and the length chosen most often is
+used for all six.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic_all.html">calvar_classic_all</a></span><span class="op">(</span><span class="va">train</span>, <span class="va">adha</span>, design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"month"</span>, <span class="st">"leadlag"</span>, <span class="st">"window"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">classic</span></span>
@@ -243,16 +243,18 @@ structures is used for all six.</p>
 <span><span class="co">#&gt; 13 stochastic_fourier 1688.520 1686.691 1688.381 1689.373</span></span>
 <span><span class="co">#&gt; 17      linear_sarima 1602.238 1598.647 1598.365 1599.603</span></span>
 <span><span class="co">#&gt; 21  stochastic_sarima 1598.094 1593.170 1594.908 1596.227</span></span></code></pre></div>
-<p>Most structures prefer <span class="math inline">w = 14</span> days,
-and in 6 of the 6 structures the proportional windows give the smallest
-AICc of the three designs. The effect of the days before the holiday is
-small compared with that of the holiday window, which is spread
-correctly over two months when Eid al-Adha falls at the end of a month.
-The lead and lag dummies show the same thing more crudely: the months
-before and after the holiday month have small positive effects. With
-seasonal ARIMA errors part of the holiday effect is carried by the
-seasonal autoregression, so the estimated effects tend to be smaller
-than with seasonal dummies or Fourier terms.</p>
+<p>The length chosen most often is 14 days, by 3 of the 6 structures;
+the AICc values of the others differ little. In 6 of the 6 structures
+the proportional windows give the smallest AICc of the three designs
+(only models with the same order of differencing can be compared). The
+effect of the days before the holiday is small compared with that of the
+holiday window, which is spread correctly over two months when Eid
+al-Adha falls at the end of a month. The lead and lag dummies show the
+same thing more crudely: the months before and after the holiday month
+have small positive effects. With seasonal ARIMA errors part of the
+holiday effect is carried by the seasonal autoregression, so the
+estimated effects tend to be smaller than with seasonal dummies or
+Fourier terms.</p>
 </div>
 <div class="section level2">
 <h2 id="lunarcast-on-the-same-data">lunarcast on the same data<a class="anchor" aria-label="anchor" href="#lunarcast-on-the-same-data"></a>
@@ -334,7 +336,7 @@ than with seasonal dummies or Fourier terms.</p>
 <span><span class="co">#&gt; 8      linear_fourier_leadlag 7.15 5.60 26.83 22.38</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="va">ts_dates</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%d-%02d-01"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">time</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1e-6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">cycle</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ts_dates</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%d-%02d-01"</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">time</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1e-6</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">cycle</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"observed"</span>, <span class="st">"classical, holiday-month dummy"</span>,</span>
 <span>         <span class="st">"classical, proportional windows"</span>, <span class="st">"lunarcast"</span><span class="op">)</span></span>
 <span><span class="va">d25</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -366,47 +368,49 @@ and they do not occur every year.</p>
 year from 2011 to 2024 and forecasts the following year, so that 14 test
 years (2012 to 2025, 167 months) are used. With proportional windows,
 the length of the window before the holiday is chosen again by AICc at
-every origin. Running it for all models takes about an hour and a half,
-so the forecasts for <code>sapi</code> are stored in the package. The
-forecasts of the lunarcast models were computed with version 0.3.0;
-those of the classical models, whose code has not changed, date from
-version 0.2.0.</p>
+every origin. Running it for all models takes about two hours, so the
+forecasts for <code>sapi</code>, computed with version 0.3.1, are stored
+in the package.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"rolling_sapi.csv"</span>, package <span class="op">=</span> <span class="st">"lunarcast"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">r</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">model</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
 <span><span class="va">s</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">s</span><span class="op">[</span>, <span class="st">"all"</span><span class="op">]</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="co">#&gt;                                      all holiday other moving stable mean_year median_year</span></span>
-<span><span class="co">#&gt; lunarcast                           4.93    8.54  4.46   6.04   4.19      4.52        4.61</span></span>
-<span><span class="co">#&gt; lunarcast_none                      4.98    9.02  4.43   5.70   4.52      4.71        4.89</span></span>
-<span><span class="co">#&gt; lunarcast_aicc                      5.68   12.00  4.70   6.08   5.44      5.21        4.57</span></span>
+<span><span class="co">#&gt; lunarcast_keep                      5.01    8.94  4.49   6.03   4.34      4.66        4.59</span></span>
+<span><span class="co">#&gt; lunarcast_split                     5.31   11.70  4.28   6.36   4.63      4.96        4.92</span></span>
+<span><span class="co">#&gt; lunarcast                           5.49   11.70  4.52   6.92   4.50      5.16        5.35</span></span>
+<span><span class="co">#&gt; lunarcast_aicc                      5.65   11.51  4.77   6.53   5.09      5.13        4.73</span></span>
+<span><span class="co">#&gt; lunarcast_none                      5.81   11.12  5.05   7.69   4.41      5.37        5.58</span></span>
 <span><span class="co">#&gt; classic_stochastic_sarima_window    7.30   19.66  4.77   9.10   6.06      6.61        5.11</span></span>
 <span><span class="co">#&gt; classic_linear_sarima_window        7.31   20.04  4.64   8.89   6.25      6.80        5.94</span></span>
-<span><span class="co">#&gt; classic_stochastic_sarima_month     7.95   20.25  5.61   8.82   7.42      7.00        5.75</span></span>
-<span><span class="co">#&gt; classic_linear_sarima_leadlag       8.01   20.27  5.69   8.80   7.52      7.19        5.59</span></span>
-<span><span class="co">#&gt; classic_linear_sarima_month         8.04   20.54  5.65   8.75   7.61      7.20        5.68</span></span>
-<span><span class="co">#&gt; classic_stochastic_sarima_leadlag   8.05   21.09  5.48   9.00   7.47      7.25        5.97</span></span>
-<span><span class="co">#&gt; lunarcast_split                     8.07   20.23  5.80   8.79   7.64      7.31        6.35</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_month     7.92   20.24  5.57   8.80   7.39      6.98        5.71</span></span>
+<span><span class="co">#&gt; classic_linear_sarima_month         8.04   20.56  5.64   8.74   7.62      7.20        5.68</span></span>
+<span><span class="co">#&gt; classic_linear_sarima_leadlag       8.05   20.33  5.73   8.86   7.56      7.22        5.59</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_leadlag   8.08   21.15  5.51   9.01   7.51      7.28        5.97</span></span>
 <span><span class="co">#&gt; classic_stochastic_fourier_window   8.87   24.95  5.38   8.54   9.05      8.36        8.66</span></span>
 <span><span class="co">#&gt; classic_stochastic_fourier_leadlag  9.04   24.62  5.82   9.22   8.94      8.53        9.31</span></span>
-<span><span class="co">#&gt; classic_stochastic_dummies_window   9.26   25.25  5.93   9.33   9.22      8.87        9.20</span></span>
+<span><span class="co">#&gt; classic_stochastic_dummies_window   9.32   25.60  5.90   9.33   9.31      8.90        9.20</span></span>
 <span><span class="co">#&gt; classic_stochastic_dummies_leadlag  9.43   24.65  6.44   9.61   9.33      8.92        9.32</span></span>
-<span><span class="co">#&gt; classic_stochastic_fourier_month    9.54   25.41  6.34  10.27   9.10      9.06        9.97</span></span>
+<span><span class="co">#&gt; classic_stochastic_fourier_month    9.54   25.41  6.34  10.27   9.10      9.07        9.98</span></span>
 <span><span class="co">#&gt; classic_linear_fourier_window       9.60   26.11  6.18   9.98   9.38      9.24        9.68</span></span>
 <span><span class="co">#&gt; classic_stochastic_dummies_month    9.75   25.91  6.50  10.43   9.34      9.33       10.27</span></span>
 <span><span class="co">#&gt; classic_linear_dummies_window       9.82   27.26  6.11  10.27   9.56      9.43        9.47</span></span>
 <span><span class="co">#&gt; classic_linear_fourier_leadlag      9.89   24.53  7.19  10.24   9.68      9.53        9.35</span></span>
-<span><span class="co">#&gt; classic_linear_dummies_leadlag      9.92   26.00  6.75  10.31   9.69      9.57        9.81</span></span>
+<span><span class="co">#&gt; classic_linear_dummies_leadlag      9.93   25.97  6.77  10.31   9.71      9.58        9.86</span></span>
 <span><span class="co">#&gt; classic_linear_fourier_month       10.05   25.80  7.03  11.03   9.46      9.63        9.51</span></span>
 <span><span class="co">#&gt; classic_linear_dummies_month       10.42   27.12  7.15  11.29   9.90      9.98       10.30</span></span></code></pre></div>
-<p>The lunarcast rows differ only in how the seasonal structure is
+<p>Three of the lunarcast rows differ in how the seasonal structure is
 chosen: by AICc (<code>lunarcast_aicc</code>), fixed without seasonality
 (<code>lunarcast_none</code>) or by cross-validation with the
 one-standard-error rule (<code>lunarcast</code>, the default).
-<code>lunarcast_split</code> gives Eid al-Adha the two windows of the
-classical window design, the 14 days before the holiday and the holiday
-with the tasyrik days, each with its own effect. The code that produced
-the file is shown at the end of this vignette.</p>
+<code>lunarcast_keep</code> is the default without the test whether a
+holiday has an effect (<code>detect = Inf</code>), so that both Eids are
+in the model of every year. <code>lunarcast_split</code> gives Eid
+al-Adha the two windows of the classical window design, the 14 days
+before the holiday and the holiday with the tasyrik days, each with its
+own effect. The code that produced the file is shown at the end of this
+article.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">yearly</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>se <span class="op">=</span> <span class="op">(</span><span class="va">pred</span> <span class="op">-</span> <span class="va">actual</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">~</span> <span class="va">year</span> <span class="op">+</span> <span class="va">model</span>, data <span class="op">=</span> <span class="va">r</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
 <span><span class="va">yearly</span><span class="op">$</span><span class="va">rmse</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">yearly</span><span class="op">$</span><span class="va">se</span><span class="op">)</span></span>
@@ -429,21 +433,25 @@ the file is shown at the end of this vignette.</p>
 <ul>
 <li>Proportional windows improve every classical structure. The best
 classical model has a stochastic trend, seasonal ARIMA errors and
-proportional windows, with an RMSE of 7.30 instead of 7.95 with the
-holiday-month dummy. Lead and lag dummies hardly help (8.05).</li>
+proportional windows, with an RMSE of 7.30 instead of 7.92 with the
+holiday-month dummy. Lead and lag dummies hardly help (8.08).</li>
 <li>The gain stays small in the months that matter: in holiday months
-the RMSE of this model only changes from 20.25 to 19.66, because the
+the RMSE of this model only changes from 20.24 to 19.66, because the
 effect is still the same in every year. lunarcast has an overall RMSE of
-4.93 and an RMSE of 8.54 in holiday months.</li>
+5.49 and an RMSE of 11.70 in holiday months.</li>
+<li>Both Eids matter for this series, and with few years of data the
+test for their effects can miss them. Without the test
+(<code>lunarcast_keep</code>) the RMSE is 5.01, and 8.94 in holiday
+months. For holidays that are known to matter, <code>detect = Inf</code>
+is the better choice; the default guards against spurious effects when
+many holidays are tried.</li>
 <li>Giving Eid al-Adha the two classical windows inside lunarcast
-(<code>lunarcast_split</code>) leads to an RMSE of 8.07, against 4.93
-for the single window that lunarcast chooses by AICc. The option is
-there to reproduce a chosen window design, not as a default.</li>
-<li>Choosing the structure by AICc (<code>lunarcast_aicc</code>) gives
-an RMSE of 5.68 and no seasonal structure at all
-(<code>lunarcast_none</code>) 4.98, against 4.93 for cross-validation
-with the one-standard-error rule: a good in-sample fit is not the same
-as a good forecast.</li>
+(<code>lunarcast_split</code>) leads to an RMSE of 5.31, close to the
+5.49 of the single window that lunarcast chooses by AICc.</li>
+<li>The way in which the seasonal structure is chosen matters less for
+this series: the RMSE is 5.49 with cross-validation, 5.65 with the AICc
+(<code>lunarcast_aicc</code>) and 5.81 without a seasonal component
+(<code>lunarcast_none</code>).</li>
 </ul>
 <p>The same comparison on the test years 2019 to 2025 only, with the
 mean of the yearly RMSEs next to the pooled RMSE:</p>
@@ -455,41 +463,35 @@ mean of the yearly RMSEs next to the pooled RMSE:</p>
 <span>                       <span class="st">"classic_stochastic_sarima_window"</span>,</span>
 <span>                       <span class="st">"lunarcast"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"mean_year"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                                    all mean_year</span></span>
-<span><span class="co">#&gt; classic_stochastic_sarima_month   8.31      7.06</span></span>
-<span><span class="co">#&gt; classic_stochastic_sarima_leadlag 8.23      7.20</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_month   8.26      7.00</span></span>
+<span><span class="co">#&gt; classic_stochastic_sarima_leadlag 8.30      7.26</span></span>
 <span><span class="co">#&gt; classic_stochastic_sarima_window  6.94      6.24</span></span>
-<span><span class="co">#&gt; lunarcast                         5.70      5.27</span></span></code></pre></div>
+<span><span class="co">#&gt; lunarcast                         5.92      5.60</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="how-the-rolling-origin-results-were-produced">How the rolling-origin results were produced<a class="anchor" aria-label="anchor" href="#how-the-rolling-origin-results-were-produced"></a>
 </h2>
+<p>This code takes about two hours and is not run here:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hol</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="va">adha</span>, fitri <span class="op">=</span> <span class="va">fitri</span><span class="op">)</span></span>
-<span><span class="va">spec</span> <span class="op">&lt;-</span> <span class="va">classic</span><span class="op">$</span><span class="va">spec</span><span class="op">[</span><span class="va">classic</span><span class="op">$</span><span class="va">spec</span><span class="op">$</span><span class="va">design</span> <span class="op">==</span> <span class="st">"dummy"</span>, <span class="op">]</span></span>
-<span><span class="va">classic_design</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">design</span>, <span class="va">suffix</span><span class="op">)</span> <span class="op">{</span></span>
+<span><span class="va">spec</span> <span class="op">&lt;-</span> <span class="va">classic</span><span class="op">$</span><span class="va">spec</span><span class="op">[</span><span class="va">classic</span><span class="op">$</span><span class="va">spec</span><span class="op">$</span><span class="va">design</span> <span class="op">==</span> <span class="st">"month"</span>, <span class="op">]</span></span>
+<span><span class="va">classic_design</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">design</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/force.html" class="external-link">force</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span></span>
 <span>    <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">adha</span>, <span class="va">spec</span><span class="op">$</span><span class="va">trend</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">spec</span><span class="op">$</span><span class="va">season</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,</span>
 <span>                                           design <span class="op">=</span> <span class="va">design</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"classic_m"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="va">suffix</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"classic_"</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"_month$"</span>, <span class="st">""</span>, <span class="va">spec</span><span class="op">$</span><span class="va">model</span><span class="op">)</span>, <span class="st">"_"</span>, <span class="va">design</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="va">classic_models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">classic_design</span><span class="op">(</span><span class="st">"dummy"</span>, <span class="st">""</span><span class="op">)</span>,</span>
-<span>                    <span class="fu">classic_design</span><span class="op">(</span><span class="st">"leadlag"</span>, <span class="st">"_leadlag"</span><span class="op">)</span>,</span>
-<span>                    <span class="fu">classic_design</span><span class="op">(</span><span class="st">"window"</span>, <span class="st">"_window"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">classic_models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">classic_design</span><span class="op">(</span><span class="st">"month"</span><span class="op">)</span>, <span class="fu">classic_design</span><span class="op">(</span><span class="st">"leadlag"</span><span class="op">)</span>,</span>
+<span>                    <span class="fu">classic_design</span><span class="op">(</span><span class="st">"window"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># the lunarcast variants share the calendar selected at each origin</span></span>
-<span><span class="va">lunarcast_variant</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">base</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, select <span class="op">=</span> <span class="st">"aicc"</span><span class="op">)</span></span>
-<span>    <span class="va">fit</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, window <span class="op">=</span> <span class="va">base</span><span class="op">$</span><span class="va">window</span>, effect <span class="op">=</span> <span class="va">base</span><span class="op">$</span><span class="va">effect</span>, <span class="va">...</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
-<span>  <span class="op">}</span></span>
-<span><span class="op">}</span></span>
 <span><span class="va">lunarcast_models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  lunarcast_aicc  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, select <span class="op">=</span> <span class="st">"aicc"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
-<span>  lunarcast_none  <span class="op">=</span> <span class="fu">lunarcast_variant</span><span class="op">(</span>season <span class="op">=</span> <span class="st">"none"</span>, select <span class="op">=</span> <span class="st">"aicc"</span><span class="op">)</span>,</span>
-<span>  lunarcast       <span class="op">=</span> <span class="fu">lunarcast_variant</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  lunarcast_none  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, season <span class="op">=</span> <span class="st">"none"</span>, select <span class="op">=</span> <span class="st">"aicc"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>  lunarcast       <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>  lunarcast_keep  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, detect <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
 <span>  lunarcast_split <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span>
 <span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span>, window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>,</span>
 <span>                                                        holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -498,8 +500,7 @@ mean of the yearly RMSEs next to the pooled RMSE:</p>
 <span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_origin.html">rolling_origin</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">classic_models</span>, <span class="va">lunarcast_models</span><span class="op">)</span>, first <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></code></pre></div>
 <p>The script <code>data-raw/rolling_sapi.R</code> in the package
-repository does the same and computes the calendar selection of every
-origin only once.</p>
+repository does the same.</p>
 </div>
 <div class="section level2">
 <h2 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>

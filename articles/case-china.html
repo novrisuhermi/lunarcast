@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,8 +104,8 @@ million US dollars (from the R package seasonal).</p>
 <span>       caption <span class="op">=</span> <span class="st">"Dashed lines: Chinese New Year"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="case-china_files/figure-html/data-1.png" class="r-plt" alt="" width="672"></p>
-<p>Every year trade drops in the month of the New Year and recovers in
-March, but whether January or February drops depends on the date of the
+<p>Trade usually falls around the New Year and recovers in March, but
+whether January or February is lower depends on the date of the
 holiday.</p>
 <div class="section level2">
 <h2 id="the-automatic-model">The automatic model<a class="anchor" aria-label="anchor" href="#the-automatic-model"></a>
@@ -113,6 +113,22 @@ holiday.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">china_trade</span><span class="op">[</span>, <span class="st">"exports"</span><span class="op">]</span>, <span class="va">cny</span><span class="op">)</span></span>
 <span><span class="va">fit_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">china_trade</span><span class="op">[</span>, <span class="st">"imports"</span><span class="op">]</span>, <span class="va">cny</span><span class="op">)</span></span>
+<span><span class="va">fit_m</span></span>
+<span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
+<span><span class="co">#&gt; Monthly data, 366 observations from 1983-07 to 2013-12</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
+<span><span class="co">#&gt;   cny               constant  window [0, +7] days; effect x0.68 (-32%); AICc gain 17.1</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(0,1,2) (regression with ARIMA errors), AICc = -264.3</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
+<span><span class="co">#&gt;                                       structure RMSE   SE</span></span>
+<span><span class="co">#&gt;        stochastic trend + seasonal ARIMA(2,1,1)  139 25.2</span></span>
+<span><span class="co">#&gt;               stochastic trend + no seasonality  149 13.8</span></span>
+<span><span class="co">#&gt;  stochastic trend + Fourier terms (5 harmonics)  176 25.3</span></span>
+<span><span class="co">#&gt;             stochastic trend + seasonal dummies  188 27.9</span></span>
 <span><span class="va">fit_x</span></span>
 <span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
 <span><span class="co">#&gt; Monthly data, 366 observations from 1983-07 to 2013-12</span></span>
@@ -161,20 +177,23 @@ holiday.</p>
 <span><span class="co">#&gt;  2010-02-14  0.29958 0.0950 1.349</span></span>
 <span><span class="co">#&gt;  2011-02-03  0.27218 0.0792 1.313</span></span>
 <span><span class="co">#&gt;  2012-01-23  0.12271 0.0897 1.131</span></span>
-<span><span class="co">#&gt;  2013-02-10  0.33029 0.1018 1.391</span></span>
-<span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit_m</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   holiday     type event      alpha         se     ratio</span></span>
-<span><span class="co">#&gt; 1     cny constant  &lt;NA&gt; -0.3788243 0.02964858 0.6846659</span></span></code></pre></div>
-<p>For both series lunarcast chooses a constant effect: on the log scale
-the drop has been stable since the 1980s, even though trade grew more
-than a hundredfold. The window starts four weeks before the New Year,
-when the factories wind down and workers leave, and ends one or two
-weeks after it. A month that contains the whole window has exports 26,
-16, 9, -1, -44, 8, 30, 25, 29, 58, 41, 8, -1, -4, 1, 16, -10, 12, -16,
--16, 1, -7, -10, -49, -31, -13, -35, -31, -13, -39% and imports 32%
-below their usual level. In years with an early New Year the window is
-split between January and February, so both months fall:</p>
+<span><span class="co">#&gt;  2013-02-10  0.33029 0.1018 1.391</span></span></code></pre></div>
+<p>For imports lunarcast chooses a constant effect in the week that
+starts with the New Year. On the log scale the drop has been stable
+since the 1980s, even though trade grew more than a hundredfold: a month
+that contains the whole window has imports 32% below their usual
+level.</p>
+<p>Exports react differently. The window covers the four weeks before
+the New Year, and the effect changes over the years:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit_x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="case-china_files/figure-html/effects-1.png" class="r-plt" alt="" width="672"></p>
+<p>Until 1999 exports in these weeks were below their usual level in 12
+of 16 years. Since 2000 they have been above it in 12 of 14 years, which
+fits with orders that are shipped before the factories close.</p>
+<p>The date of the New Year decides which months the window covers. For
+an early New Year it reaches back into December:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_window.html">holiday_window</a></span><span class="op">(</span><span class="va">cny</span><span class="op">$</span><span class="va">cny</span>, <span class="va">fit_x</span><span class="op">$</span><span class="va">window</span><span class="op">$</span><span class="va">cny</span>, <span class="va">china_trade</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/ts.html" class="external-link">ts</a></span><span class="op">(</span><span class="va">w</span>, start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/start.html" class="external-link">start</a></span><span class="op">(</span><span class="va">china_trade</span><span class="op">)</span>, frequency <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>,</span>
 <span>             start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2009</span>, <span class="fl">1</span><span class="op">)</span>, end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2013</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
@@ -184,9 +203,10 @@ split between January and February, so both months fall:</p>
 <span><span class="co">#&gt; 2011 0.90 0.10 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.21</span></span>
 <span><span class="co">#&gt; 2012 0.79 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00</span></span>
 <span><span class="co">#&gt; 2013 0.66 0.34 0.00</span></span></code></pre></div>
-<p>The forecasts put the drop in the right month: the New Year falls on
-31 January in 2014 and on 19 February in 2015.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>The forecasts follow the holiday: the New Year falls on 31 January in
+2014, so that the window lies in January, and on 19 February in 2015, so
+that two thirds of it lie in February.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit_x</span>, h <span class="op">=</span> <span class="fl">24</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">72</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Exports, 100 million US dollars"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="case-china_files/figure-html/forecast-1.png" class="r-plt" alt="" width="672"></p>
@@ -197,7 +217,7 @@ split between January and February, so both months fall:</p>
 <p>The models are fitted to the data up to December 2011 and forecast
 the next 24 months. The holiday months are the months that contain the
 New Year.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>series <span class="op">=</span> <span class="st">"exports"</span>, <span class="fu">holdout</span><span class="op">(</span><span class="va">china_trade</span><span class="op">[</span>, <span class="st">"exports"</span><span class="op">]</span>, <span class="va">cny</span>, <span class="fl">24</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>             <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>series <span class="op">=</span> <span class="st">"imports"</span>, <span class="fu">holdout</span><span class="op">(</span><span class="va">china_trade</span><span class="op">[</span>, <span class="st">"imports"</span><span class="op">]</span>, <span class="va">cny</span>, <span class="fl">24</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">res</span>, digits <span class="op">=</span> <span class="fl">1</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Series"</span>, <span class="st">"Model"</span>, <span class="st">"RMSE, all months"</span>,</span>
@@ -248,15 +268,9 @@ New Year.</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">best</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">s</span>, <span class="va">col</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">[</span><span class="va">res</span><span class="op">$</span><span class="va">series</span> <span class="op">==</span> <span class="va">s</span>, <span class="op">]</span></span>
-<span>  <span class="va">r</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">r</span><span class="op">[[</span><span class="va">col</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="op">}</span></span></code></pre></div>
 <p>The results are mixed. Over all months the smallest error is that of
-the classical model for exports and of the classical model for imports;
-in the New Year months it is that of lunarcast for exports and of
-lunarcast for imports. With two New Years in the test period such
+the classical model for both series; in the New Year months it is that
+of lunarcast for both series. With two New Years in the test period such
 comparisons are noisy. The classical model is fitted on the original
 scale and the other two on the log scale; for series with a strong trend
 it is worth comparing both, for example with <code>lambda = NULL</code>

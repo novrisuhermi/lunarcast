@@ -28,9 +28,8 @@ ggplot(subset(trade, date >= as.Date("2004-01-01")), aes(date, value, colour = s
 
 ![](case-china_files/figure-html/data-1.png)
 
-Every year trade drops in the month of the New Year and recovers in
-March, but whether January or February drops depends on the date of the
-holiday.
+Trade usually falls around the New Year and recovers in March, but
+whether January or February is lower depends on the date of the holiday.
 
 ## The automatic model
 
@@ -38,6 +37,22 @@ holiday.
 
 fit_x <- lunarcast(china_trade[, "exports"], cny)
 fit_m <- lunarcast(china_trade[, "imports"], cny)
+fit_m
+#> lunarcast: automatic calendar variation model
+#> Monthly data, 366 observations from 1983-07 to 2013-12
+#> 
+#> Calendar effects found automatically (kept when they lower the AICc by 10 or more):
+#>   cny               constant  window [0, +7] days; effect x0.68 (-32%); AICc gain 17.1
+#> 
+#> Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)
+#> Errors: ARIMA(0,1,2) (regression with ARIMA errors), AICc = -264.3
+#> 
+#> Cross-validated RMSE of the candidate structures:
+#>                                       structure RMSE   SE
+#>        stochastic trend + seasonal ARIMA(2,1,1)  139 25.2
+#>               stochastic trend + no seasonality  149 13.8
+#>  stochastic trend + Fourier terms (5 harmonics)  176 25.3
+#>             stochastic trend + seasonal dummies  188 27.9
 fit_x
 #> lunarcast: automatic calendar variation model
 #> Monthly data, 366 observations from 1983-07 to 2013-12
@@ -87,20 +102,29 @@ fit_x
 #>  2011-02-03  0.27218 0.0792 1.313
 #>  2012-01-23  0.12271 0.0897 1.131
 #>  2013-02-10  0.33029 0.1018 1.391
-holiday_effects(fit_m)
-#>   holiday     type event      alpha         se     ratio
-#> 1     cny constant  <NA> -0.3788243 0.02964858 0.6846659
 ```
 
-For both series lunarcast chooses a constant effect: on the log scale
-the drop has been stable since the 1980s, even though trade grew more
-than a hundredfold. The window starts four weeks before the New Year,
-when the factories wind down and workers leave, and ends one or two
-weeks after it. A month that contains the whole window has exports 26,
-16, 9, -1, -44, 8, 30, 25, 29, 58, 41, 8, -1, -4, 1, 16, -10, 12, -16,
--16, 1, -7, -10, -49, -31, -13, -35, -31, -13, -39% and imports 32%
-below their usual level. In years with an early New Year the window is
-split between January and February, so both months fall:
+For imports lunarcast chooses a constant effect in the week that starts
+with the New Year. On the log scale the drop has been stable since the
+1980s, even though trade grew more than a hundredfold: a month that
+contains the whole window has imports 32% below their usual level.
+
+Exports react differently. The window covers the four weeks before the
+New Year, and the effect changes over the years:
+
+``` r
+
+autoplot(fit_x)
+```
+
+![](case-china_files/figure-html/effects-1.png)
+
+Until 1999 exports in these weeks were below their usual level in 12 of
+16 years. Since 2000 they have been above it in 12 of 14 years, which
+fits with orders that are shipped before the factories close.
+
+The date of the New Year decides which months the window covers. For an
+early New Year it reaches back into December:
 
 ``` r
 
@@ -115,8 +139,9 @@ round(window(ts(w, start = start(china_trade), frequency = 12),
 #> 2013 0.66 0.34 0.00
 ```
 
-The forecasts put the drop in the right month: the New Year falls on 31
-January in 2014 and on 19 February in 2015.
+The forecasts follow the holiday: the New Year falls on 31 January in
+2014, so that the window lies in January, and on 19 February in 2015, so
+that two thirds of it lie in February.
 
 ``` r
 
@@ -149,22 +174,13 @@ knitr::kable(res, digits = 1, col.names = c("Series", "Model", "RMSE, all months
 | imports | classical      |            261.1 |                293.4 |
 | imports | seasonal ARIMA |            310.8 |                230.8 |
 
-``` r
-
-best <- function(s, col) {
-  r <- res[res$series == s, ]
-  r$model[which.min(r[[col]])]
-}
-```
-
 The results are mixed. Over all months the smallest error is that of the
-classical model for exports and of the classical model for imports; in
-the New Year months it is that of lunarcast for exports and of lunarcast
-for imports. With two New Years in the test period such comparisons are
-noisy. The classical model is fitted on the original scale and the other
-two on the log scale; for series with a strong trend it is worth
-comparing both, for example with `lambda = NULL` (additive effects on
-the original scale) in
+classical model for both series; in the New Year months it is that of
+lunarcast for both series. With two New Years in the test period such
+comparisons are noisy. The classical model is fitted on the original
+scale and the other two on the log scale; for series with a strong trend
+it is worth comparing both, for example with `lambda = NULL` (additive
+effects on the original scale) in
 [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md).
 
 For seasonal adjustment rather than forecasting, X-13ARIMA-SEATS offers

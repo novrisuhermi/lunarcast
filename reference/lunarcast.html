@@ -11,7 +11,7 @@ selects the whole specification automatically."><meta property="og:image" conten
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,7 +125,9 @@ windows, e.g. <code>list(adha = list(before = c(-14, -1), holiday = c(0, 3)))</c
 for the days before the holiday and the holiday itself; the holiday is
 then split into parts (<code>adha_before</code>, <code>adha_holiday</code>) with one
 proportional window regressor and one effect each. Settings in <code>effect</code>
-and <code>level2</code> given for <code>adha</code> apply to every part.</p></dd>
+and <code>level2</code> given for <code>adha</code> apply to every part. In monthly and quarterly
+data usually only one part can have a two-level effect, since the parts
+often fall in the same month.</p></dd>
 
 
 <dt id="arg-detect">detect<a class="anchor" aria-label="anchor" href="#arg-detect"></a></dt>
@@ -139,7 +141,9 @@ holiday is found the model has no holiday regressors, and
 
 
 <dt id="arg-grid">grid<a class="anchor" aria-label="anchor" href="#arg-grid"></a></dt>
-<dd><p>List with candidate <code>pre</code> and <code>post</code> offsets (days, &gt;= 0).</p></dd>
+<dd><p>List with candidate <code>pre</code> and <code>post</code> offsets (days, &gt;= 0). The
+default suits monthly data; for daily data a finer grid, for example
+<code>list(pre = 0:14, post = 0:7)</code>, finds the window more precisely.</p></dd>
 
 
 <dt id="arg-level-">level2<a class="anchor" aria-label="anchor" href="#arg-level-"></a></dt>
@@ -185,7 +189,8 @@ seasonality by AICc.</p></dd>
 
 
 <dt id="arg-cv-years">cv_years<a class="anchor" aria-label="anchor" href="#arg-cv-years"></a></dt>
-<dd><p>Number of forecast origins for <code>select = "cv"</code>.</p></dd>
+<dd><p>Number of forecast origins for <code>select = "cv"</code> (fewer if the
+series is short: the first origin needs four years of data).</p></dd>
 
 
 <dt id="arg-cv-rule">cv_rule<a class="anchor" aria-label="anchor" href="#arg-cv-rule"></a></dt>
@@ -204,8 +209,9 @@ changes are detected outside the periods of two-level holidays.</p></dd>
 
 
 <dt id="arg-xreg">xreg<a class="anchor" aria-label="anchor" href="#arg-xreg"></a></dt>
-<dd><p>Optional extra regressors with at least <code>length(y) + h</code> rows
-(rows beyond <code>length(y)</code> are used for forecasting).</p></dd>
+<dd><p>Optional extra regressors (a vector, matrix or data frame) with
+at least <code>length(y)</code> rows. To forecast <code>h</code> periods it needs <code>length(y) + h</code>
+rows: those beyond <code>length(y)</code> hold the future values.</p></dd>
 
 
 <dt id="arg-min-events">min_events<a class="anchor" aria-label="anchor" href="#arg-min-events"></a></dt>
@@ -222,10 +228,12 @@ changes are detected outside the periods of two-level holidays.</p></dd>
 fitted regression with ARIMA errors of the last Gauss-Newton step (<code>fit</code>),
 the selected windows (<code>window</code>), effect types (<code>effect</code>) and structure
 (<code>structure</code>), the occurrence effects (<code>effects</code>, see
-<code><a href="holiday_effects.html">holiday_effects()</a></code>), the level-2 rules (<code>level2</code>) and the
-cross-validation table (<code>cv</code>). Methods: <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> (the same figure as <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>),
-<a href="lunarcast-methods.html">fitted()</a>, <a href="lunarcast-methods.html">residuals()</a> and
-<a href="forecast.lunarcast.html">forecast()</a>.</p>
+<code><a href="holiday_effects.html">holiday_effects()</a></code>), the level-2 rules (<code>level2</code>), the
+cross-validation table (<code>cv</code>) and whether the estimation converged
+(<code>converged</code>). Methods: <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> (the same figure as
+<a href="lunarcast-autoplot.html">autoplot()</a>), <a href="forecast.lunarcast.html">forecast()</a>,
+<a href="lunarcast-methods.html">coef()</a>, <a href="lunarcast-methods.html">fitted()</a>,
+<a href="lunarcast-methods.html">residuals()</a> and <a href="lunarcast-tidiers.html">tidy()</a>.</p>
     </div>
     <div class="section level2">
     <h2 id="model">Model<a class="anchor" aria-label="anchor" href="#model"></a></h2>
@@ -257,7 +265,8 @@ Gauss-Newton iterations: the calendar component
 current effects, the linearized model is fitted as a regression with ARIMA
 errors, and the steps are repeated until the effects no longer change. The
 estimates are therefore maximum likelihood estimates of the model above,
-and their standard errors take the mapping into account. An occurrence at
+and their standard errors take the mapping into account. A warning is given
+if the steps do not settle. An occurrence at
 the edge of the sample of which at most half of the window is observed
 shares the effect of the nearest estimated occurrence.</p>
     </div>
@@ -287,7 +296,12 @@ website gives the details.</p>
 
 <p>(1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 effect and (3) the window of every holiday by AICc on a grid
-(coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+(coordinate-wise, linear window shares, non-seasonal ARIMA errors). A
+two-level effect is considered only if the effect of every occurrence can be
+told apart from the other regressors (variance inflation factors of at most
+10), which is not the case, for example, when two holidays with two-level
+effects fall in the same month of one year. A holiday that always falls in
+the same month (or quarter) of the series has a constant effect;
 (3b) which holidays have an effect at all: a holiday whose effect is
 chosen automatically is kept only if it lowers the AICc by <code>detect</code>;
 (4) optionally outliers outside two-level holiday periods; (5) the trend
@@ -295,7 +309,8 @@ and seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the
 seasonality is chosen by calendar-aware cross-validation with a
 one-standard-error rule (<code>select = "cv"</code>), or by AICc
-(<code>select = "aicc"</code>); (6) the final ARIMA order by <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>
+(<code>select = "aicc"</code>, and for series of less than five years, which are too
+short for cross-validation); (6) the final ARIMA order by <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima()</a></code>
 (for stochastic seasonality the seasonal order comes from a small grid);
 (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 occurrence effects.</p>
@@ -423,30 +438,30 @@ for the classical model and <code><a href="rolling_origin.html">rolling_origin()
 <span class="r-in"><span>                   trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">split</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         holiday      type      event       alpha         se     ratio</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   adha_before two-level 2004-02-01  0.50174568 0.17599040 1.6516019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   adha_before two-level 2005-01-21 -0.61123660 0.16714488 0.5426794</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   adha_before two-level 2006-01-10 -1.02221111 0.41900911 0.3597985</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   adha_before two-level 2006-12-31 -0.07236239 0.15005881 0.9301937</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   adha_before two-level 2007-12-20 -0.41561241 0.15487240 0.6599360</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   adha_before two-level 2008-12-08 -0.31014157 0.29864197 0.7333431</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   adha_before two-level 2009-11-27 -0.25173991 0.15500663 0.7774469</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   adha_before two-level 2010-11-17 -0.07425372 0.15506480 0.9284361</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   adha_before two-level 2011-11-06  0.20783365 0.21554478 1.2310084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10  adha_before two-level 2012-10-26  0.07701016 0.15617235 1.0800530</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11  adha_before two-level 2013-10-15  0.34062041 0.15479406 1.4058195</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12  adha_before two-level 2014-10-05  0.41880429 0.19170409 1.5201428</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13  adha_before two-level 2015-09-24  0.38757676 0.15746293 1.4734060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14  adha_before two-level 2016-09-12  0.62058194 0.18568070 1.8600101</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15  adha_before two-level 2017-09-01  0.21560963 0.14802529 1.2406180</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16  adha_before two-level 2018-08-22  0.47648519 0.15500980 1.6104042</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17  adha_before two-level 2019-08-11  0.56969518 0.19628830 1.7677281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18  adha_before two-level 2020-07-31  0.18399715 0.14859666 1.2020124</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  adha_before two-level 2021-07-20  0.41499490 0.15720564 1.5143630</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20  adha_before two-level 2022-07-10  0.54385995 0.19855263 1.7226434</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21  adha_before two-level 2023-06-29  0.33252478 0.14866044 1.3944845</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22  adha_before two-level 2024-06-17  0.27437117 0.15474476 1.3157031</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23  adha_before two-level 2025-06-06  0.39399341 0.20159054 1.4828908</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24 adha_holiday  constant       &lt;NA&gt;  0.62444613 0.05554742 1.8672115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   adha_before  constant       &lt;NA&gt;  0.16768599 0.04760118 1.1825652</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  adha_holiday two-level 2004-02-01 -0.08794637 0.12178171 0.9158100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  adha_holiday two-level 2005-01-21 -0.05572226 0.13428757 0.9458018</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  adha_holiday two-level 2006-01-10 -0.23085368 0.11453639 0.7938556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  adha_holiday two-level 2006-12-31 -0.32930082 0.17953626 0.7194266</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  adha_holiday two-level 2007-12-20  0.05494418 0.11784447 1.0564816</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  adha_holiday two-level 2008-12-08  0.23593455 0.11024470 1.2660914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  adha_holiday two-level 2009-11-27  0.18303207 0.11926024 1.2008529</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  adha_holiday two-level 2010-11-17  0.36862556 0.11935587 1.4457462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 adha_holiday two-level 2011-11-06  0.62045477 0.10854221 1.8597736</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 adha_holiday two-level 2012-10-26  0.49235400 0.11970524 1.6361632</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 adha_holiday two-level 2013-10-15  0.81785190 0.11893052 2.2656278</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 adha_holiday two-level 2014-10-05  0.91160787 0.10936166 2.4883202</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 adha_holiday two-level 2015-09-24  0.78601805 0.11968597 2.1946401</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 adha_holiday two-level 2016-09-12  1.03845365 0.11311927 2.8248454</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 adha_holiday two-level 2017-09-01  1.07365071 0.11101907 2.9260422</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 adha_holiday two-level 2018-08-22  0.95347299 0.11722023 2.5947054</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 adha_holiday two-level 2019-08-11  1.06159847 0.11310807 2.8909884</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 adha_holiday two-level 2020-07-31  0.94544994 0.13844572 2.5739713</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 adha_holiday two-level 2021-07-20  0.84121849 0.11726543 2.3191912</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 adha_holiday two-level 2022-07-10  0.89822008 0.11126639 2.4552291</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 adha_holiday two-level 2023-06-29  1.05639926 0.13649528 2.8759966</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 adha_holiday two-level 2024-06-17  0.73570423 0.11783500 2.0869512</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24 adha_holiday two-level 2025-06-06  0.86503313 0.11001914 2.3750848</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

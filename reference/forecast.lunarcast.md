@@ -44,7 +44,9 @@ forecast(
 
   Optional override of the level-2 rule: a rule name (see
   [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md))
-  or a fixed log effect (scenario), e.g. `list(adha = log(2.5))`.
+  or a fixed log effect (scenario), e.g. `list(adha = log(2.5))`. A
+  constant effect can be replaced by a fixed one in the same way, if the
+  list names the holiday.
 
 - biasadj:
 

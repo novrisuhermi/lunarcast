@@ -225,10 +225,11 @@ lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcas
 Model                                                                 RMSE   RMSE, holiday months
 ------------------------------------------------------------------  ------  ---------------------
 Classical: linear trend, seasonal dummies, holiday-month dummy       10.42                  27.12
-Classical: stochastic trend, seasonal ARIMA, holiday-month dummy      7.95                  20.25
+Classical: stochastic trend, seasonal ARIMA, holiday-month dummy      7.92                  20.24
 Classical: stochastic trend, seasonal ARIMA, proportional windows     7.30                  19.66
-lunarcast, structure chosen by AICc                                   5.68                  12.00
-lunarcast (default)                                                   4.93                   8.54
+lunarcast (default)                                                   5.49                  11.70
+lunarcast, structure chosen by AICc                                   5.65                  11.51
+lunarcast, both Eids always in the model (detect = Inf)               5.01                   8.94
 ```
 
 These results come from a single series; they show what the method can
@@ -238,10 +239,14 @@ do, not a general ranking.
 
 - [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md):
   automatic two-level calendar variation model
-- [`forecast()`](https://generics.r-lib.org/reference/forecast.html),
+- [`forecast()`](https://generics.r-lib.org/reference/forecast.html):
+  forecasts with prediction intervals, and scenarios
+- [`summary()`](https://rdrr.io/r/base/summary.html),
+  [`coef()`](https://rdrr.io/r/stats/coef.html),
   [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
-  [`residuals()`](https://rdrr.io/r/stats/residuals.html): forecasts
-  with prediction intervals, scenarios, fitted values and residuals
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html),
+  [`AIC()`](https://rdrr.io/r/stats/AIC.html) and the other extractor
+  functions of R
 - [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html),
   [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
   [`glance()`](https://generics.r-lib.org/reference/glance.html),
@@ -308,7 +313,7 @@ Suhermi N, Suhartono, Wijayanti A, Saputra D (2026). _lunarcast:
 Calendar Variation Models for Time Series with Moving Holidays_.
 doi:10.32614/CRAN.package.lunarcast
 <https://doi.org/10.32614/CRAN.package.lunarcast>, R package version
-0.3.0, <https://github.com/novrisuhermi/lunarcast>.
+0.3.1, <https://github.com/novrisuhermi/lunarcast>.
 ```
 
 ## Code of Conduct

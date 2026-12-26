@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,13 +81,12 @@
 
     
     
+<!-- theory.Rmd is generated from theory.Rmd.orig: edit that file and run precompile.R -->
 <p>This vignette explains the ideas behind lunarcast: why moving
 holidays are hard to model, what the classical calendar variation model
 assumes, where those assumptions break down, and how the proposed model
 repairs them. The mathematics is kept to what is needed; every formula
 is followed by its meaning in words.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://novrisuhermi.github.io/lunarcast/">lunarcast</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="holidays-that-move">1. Holidays that move<a class="anchor" aria-label="anchor" href="#holidays-that-move"></a>
 </h2>
@@ -97,7 +96,7 @@ days earlier</strong> each Gregorian year, and in monthly data it moves
 to the previous month roughly every <strong>2.8 years</strong>.
 Lunisolar holidays such as the Chinese New Year and Easter also move,
 but within a band of about a month.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://novrisuhermi.github.io/lunarcast/">lunarcast</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="va">adha</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span>, years <span class="op">=</span> <span class="fl">2004</span><span class="op">:</span><span class="fl">2027</span><span class="op">)</span></span>
@@ -110,7 +109,7 @@ but within a band of about a month.</p>
 <span>                     expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>add <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"Eid al-Adha drifts through the Gregorian year"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="theory_files/figure-html/drift-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="theory-drift-1.png" alt="Day of the year of Eid al-Adha from 2004 to 2027. The date moves from February to the start of the year, jumps to December and then moves back to May."><!-- --></p>
 <p>Each gray line is the start of a month. A point that crosses a line
 means the holiday has moved to another month, which is exactly what a
 monthly model has to cope with. In 2006 the holiday occurred twice (10
@@ -174,7 +173,7 @@ month } t\}}{w},
 <p>The length <span class="math inline">w</span> is chosen by AICc from
 7, 14, 21 and 28 days. The three designs crossed with the six structures
 give 18 models:
-<code>calvar_classic_all(y, dates, design = c("dummy", "leadlag", "window"))</code>.</p>
+<code>calvar_classic_all(y, dates, design = c("month", "leadlag", "window"))</code>.</p>
 <p>The holiday part makes three assumptions:</p>
 <ol style="list-style-type: decimal">
 <li>
@@ -199,7 +198,7 @@ of those days were in August.</p>
 <p><strong>Stability.</strong> The size of the peak changed a lot. A
 simple descriptive measure is the highest month around the holiday
 divided by the median of the other months of the same year:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">y</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span></span>
 <span><span class="va">yr</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/time.html" class="external-link">time</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1e-6</span><span class="op">)</span></span>
 <span><span class="va">hmon</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_window.html">holiday_window</a></span><span class="op">(</span><span class="va">adha</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="va">sapi</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">0</span>   <span class="co"># months touched by the holiday</span></span>
@@ -211,7 +210,7 @@ divided by the median of the other months of the same year:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#2c5d8f"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Holiday month / median month"</span>,</span>
 <span>       title <span class="op">=</span> <span class="st">"The holiday effect changes over time"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="theory_files/figure-html/ratio-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="theory-ratio-1.png" alt="Largest month around the holiday divided by the median of the other months, by year. The ratio is about 1 until 2006, above 3 from 2014 to 2019 and lower afterwards."><!-- --></p>
 <p>The effect is almost absent in 2004 to 2006, grows to more than three
 times the usual level in 2014 to 2019 and is smaller afterwards. A
 single <span class="math inline">\alpha</span> averages these years and
@@ -241,7 +240,7 @@ of the window fall in month <span class="math inline">t</span> and
 divide by the length of the window. The shares of an occurrence add up
 to one, and the window <span class="math inline">(a_h, b_h) = (0,
 0)</span> gives back the classical dummy.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_window.html">holiday_window</a></span><span class="op">(</span><span class="va">adha</span>, window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">sapi</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></span><span class="op">(</span><span class="va">w</span>, start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2020</span>, <span class="fl">6</span><span class="op">)</span>, end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2020</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            Jun       Jul       Aug       Sep</span></span>
@@ -249,22 +248,33 @@ to one, and the window <span class="math inline">(a_h, b_h) = (0,
 <p>For 31 July 2020 the window runs from 28 July to 7 August: 4 of its
 11 days are in July (share 0.36) and 7 in August (0.64). The window is
 chosen automatically from a grid of days before and after the holiday by
-AICc; for Eid al-Adha in <code>sapi</code> it is <span class="math inline">(-3, +7)</span>, for Eid al-Fitr <span class="math inline">(-28, +3)</span>, the last four weeks of
-Ramadan.</p>
+AICc; for Eid al-Adha in <code>sapi</code> it is <span class="math inline">(-3, +7)</span>, for Eid al-Fitr <span class="math inline">(-28, 0)</span>, the last four weeks of Ramadan.</p>
 <p><strong>Several windows per holiday.</strong> One window gives one
 effect per occurrence. As in the proportional window design of the
 classical model, a holiday can also be described by several windows with
 their own effects, for example the days before Eid al-Adha and the
 holiday itself:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="va">adha</span><span class="op">)</span>,</span>
-<span>          window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>The holiday is then split into the parts <code>adha_before</code> and
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">adha</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span></span>
+<span><span class="va">split</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="va">adha</span><span class="op">)</span>,</span>
+<span>                   window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                   trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">split</span><span class="op">$</span><span class="va">detection</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"holiday"</span>, <span class="st">"effect"</span>, <span class="st">"aicc_gain"</span><span class="op">)</span><span class="op">]</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="co">#&gt;       holiday    effect aicc_gain</span></span>
+<span><span class="co">#&gt;   adha_before  constant  11.25487</span></span>
+<span><span class="co">#&gt;  adha_holiday two-level 241.30952</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">split</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         holiday      type      event     alpha        se    ratio</span></span>
+<span><span class="co">#&gt; 22 adha_holiday two-level 2023-06-29 1.0563349 0.1364949 2.875812</span></span>
+<span><span class="co">#&gt; 23 adha_holiday two-level 2024-06-17 0.7356929 0.1178343 2.086927</span></span>
+<span><span class="co">#&gt; 24 adha_holiday two-level 2025-06-06 0.8650471 0.1100184 2.375118</span></span></code></pre></div>
+<p>The holiday is split into the parts <code>adha_before</code> and
 <code>adha_holiday</code>. Each part has its own window regressor, its
 own choice between a constant and a two-level effect and, if two-level,
-its own level-2 rule. The windows of a split holiday are given by the
-user; the automatic window search applies to holidays with a single
-window.</p>
+its own level-2 rule. In monthly data usually only one part can have a
+two-level effect (Section 6). The windows of a split holiday are given
+by the user; the automatic window search applies to holidays with a
+single window.</p>
 </div>
 <div class="section level2">
 <h2 id="multiplicative-effects">5. Multiplicative effects<a class="anchor" aria-label="anchor" href="#multiplicative-effects"></a>
@@ -325,6 +335,15 @@ error by maximum likelihood. A <em>constant</em> effect is the special
 case <span class="math inline">\alpha_{hj} = \alpha_h</span>; lunarcast
 chooses between the two by AICc and requires at least six occurrences
 for a two-level effect.</p>
+<p>The effect of a single occurrence is estimated from the one or two
+months that the window touches. If two holidays, or two windows of one
+holiday, had two-level effects and fell in the same month, only the sum
+of their effects would be known, and the two estimates could take any
+values with that sum. lunarcast therefore considers a two-level effect
+only if the variance inflation factor of every occurrence effect, given
+all other regressors, is at most 10. A holiday that always falls in the
+same month of the series keeps a constant effect: with one effect per
+year it would stand in for a changing seasonal pattern.</p>
 <p><strong>Level 2</strong> (forecasting the next effect). The effect of
 a future occurrence is not observed, so it is forecast from the sequence
 of past effects:</p>
@@ -418,7 +437,7 @@ when the number of harmonics approaches <span class="math inline">s/2</span>.</l
 types are selected before the seasonal structure. With a poor calendar
 component, a seasonal ARMA error absorbs the holiday misfit and looks
 far better than it is: in <code>sapi</code>, the advantage of seasonal
-ARMA errors over the best deterministic seasonality falls from 67 AICc
+ARMA errors over the best deterministic seasonality falls from 68 AICc
 points with a dummy calendar to 14 with the selected calendar.</li>
 <li>
 <strong>Tests choose the trend, cross-validation chooses the
@@ -432,11 +451,12 @@ series has changed (as in <code>sapi</code>, which rose until 2019 and
 fell afterwards). The seasonal structure is then chosen by forecasting,
 since a good in-sample fit is not a good forecast: lunarcast refits
 every candidate at the end of each of the last <code>cv_years</code>
-years (five by default), forecasts the next year with the full calendar
-machinery and computes the RMSE. By default it applies the
-<strong>one-standard-error rule</strong>: among the structures whose
-cross-validated RMSE is within one standard error of the best, it takes
-the simplest,</li>
+years (five by default; fewer for series of less than nine years, and
+with less than five years the AICc decides), forecasts the next year
+with the full calendar machinery and computes the RMSE. By default it
+applies the <strong>one-standard-error rule</strong>: among the
+structures whose cross-validated RMSE is within one standard error of
+the best, it takes the simplest,</li>
 </ul>
 <p><span class="math display">
 c^\ast = \arg\min_c \{\kappa_c : \mathrm{CV}_c \le \mathrm{CV}_{\min} +
@@ -527,8 +547,9 @@ regressors of <code>calvar_classic(design = "window")</code>.</p>
 <code>country</code>, or one holiday of every calendar.</li>
 <li>Choose a preliminary trend type with KPSS tests on the series
 adjusted for a simple calendar.</li>
-<li>For every holiday, choose a constant or two-level effect by
-AICc.</li>
+<li>For every holiday, choose a constant or two-level effect by AICc,
+the latter only if the effects of the single occurrences can be told
+apart.</li>
 <li>For every holiday, choose the window <span class="math inline">(a_h,
 b_h)</span> on a grid by AICc, and keep the holiday only if it lowers
 the AICc by at least <code>detect</code> (10) compared with the model

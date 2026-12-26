@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,11 +81,15 @@
 
     
     
-<p>lunarcast forecasts monthly and quarterly series that react to
-<strong>moving holidays</strong>: holidays such as Eid al-Fitr, Eid
-al-Adha, the Chinese New Year or Easter, whose Gregorian date changes
-every year. This vignette walks through a complete analysis. The method
-is explained in <code><a href="../articles/theory.html">vignette("theory")</a></code>, and the article <a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From
+<!-- lunarcast.Rmd is generated from lunarcast.Rmd.orig: edit that file and run precompile.R -->
+<p>lunarcast forecasts time series that react to <strong>moving
+holidays</strong>: holidays such as Eid al-Fitr, Eid al-Adha, the
+Chinese New Year or Easter, whose Gregorian date changes every year.
+This vignette walks through a complete analysis of a monthly series;
+quarterly, weekly, daily and sub-daily data work the same way (see the
+article <a href="https://novrisuhermi.github.io/lunarcast/articles/frequencies.html">Frequencies,
+automatic detection and fallbacks</a>). The method is explained in
+<code><a href="../articles/theory.html">vignette("theory")</a></code>, and the article <a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From
 the classical model to lunarcast</a> on the package website compares it
 with the classical calendar variation model.</p>
 <div class="section level2">
@@ -94,7 +98,7 @@ with the classical calendar variation model.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"lunarcast"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># development version</span></span>
+<span><span class="co"># or the development version</span></span>
 <span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -109,7 +113,7 @@ al-Adha, when cattle are bought for the sacrifice.</p>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, title <span class="op">=</span> <span class="st">"Search interest in \"sapi\""</span><span class="op">)</span></span></code></pre></div>
-<p><img src="lunarcast_files/figure-html/data-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="lunarcast-data-1.png" alt="Line plot of the monthly search index for sapi from 2004 to 2025. One peak every year, small until 2008 and highest between 2014 and 2020."><!-- --></p>
 <p>Two features make this series hard: the peaks move to an earlier
 month every few years, and their size changes, from almost nothing in
 2004 to more than three times the usual level in the late 2010s.</p>
@@ -161,37 +165,32 @@ everything in July. You do not need to build these regressors yourself;
 <div class="section level2">
 <h2 id="step-3-fit-the-model">Step 3: fit the model<a class="anchor" aria-label="anchor" href="#step-3-fit-the-model"></a>
 </h2>
-<p>The automatic model needs only the series; lunarcast also finds the
-holidays:</p>
+<p>The automatic model needs the series and the country, whose moving
+holidays become the candidates:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span>                          <span class="co"># tries one holiday of every calendar</span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, country <span class="op">=</span> <span class="st">"Indonesia"</span><span class="op">)</span>   <span class="co"># the moving holidays of Indonesia</span></span></code></pre></div>
-<p>Giving the country is better when you know it: lunarcast then tries
-the moving holidays of that country, given by
-<code>country_holidays("Indonesia")</code>, with their official dates
-where the package has them (the Indonesian dates of Eid, for example,
-differ from the Umm al-Qura dates in some years). It keeps a holiday
-only if it lowers the AICc by at least 10 compared with the same model
-without it; the printed summary lists the holidays that were found and
-those that were not. With the trend and seasonality fixed this step
-takes seconds:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/country_holidays.html">country_holidays</a></span><span class="op">(</span><span class="st">"Indonesia"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "idul_fitri"       "idul_adha"        "chinese_new_year" "easter"</span></span>
-<span><span class="va">found</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, country <span class="op">=</span> <span class="st">"Indonesia"</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
-<span><span class="va">found</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, country <span class="op">=</span> <span class="st">"Indonesia"</span><span class="op">)</span>   <span class="co"># about a minute</span></span>
+<span><span class="va">fit</span></span>
 <span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
 <span><span class="co">#&gt; Monthly data, 263 observations from 2004-01 to 2025-11</span></span>
 <span><span class="co">#&gt; Candidates: the moving holidays of Indonesia</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Calendar effects found automatically (kept when they lower the AICc by 10 or more):</span></span>
 <span><span class="co">#&gt;   idul_fitri        constant  window [-28, 0] days; effect x1.17 (+17%); AICc gain 21.8</span></span>
 <span><span class="co">#&gt;   idul_adha         two-level window [-3, +7] days; effects x0.66 to x3.74, next x2.56; AICc gain 390.2</span></span>
 <span><span class="co">#&gt;   not found: chinese_new_year (AICc gain -1.6), easter (AICc gain  1.5)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by cross-validation, one-standard-error rule)</span></span>
 <span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.4</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Cross-validated RMSE of the candidate structures:</span></span>
+<span><span class="co">#&gt;                                       structure RMSE    SE</span></span>
+<span><span class="co">#&gt;        stochastic trend + seasonal ARIMA(2,0,0) 4.51 1.007</span></span>
+<span><span class="co">#&gt;  stochastic trend + Fourier terms (2 harmonics) 4.75 0.717</span></span>
+<span><span class="co">#&gt;               stochastic trend + no seasonality 4.83 0.686</span></span>
+<span><span class="co">#&gt;             stochastic trend + seasonal dummies 5.06 0.785</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Effect of every occurrence of idul_adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
 <span><span class="co">#&gt;       event  alpha     se ratio</span></span>
 <span><span class="co">#&gt;  2004-02-01 -0.242 0.1925 0.785</span></span>
@@ -217,91 +216,66 @@ takes seconds:</p>
 <span><span class="co">#&gt;  2023-06-29  1.150 0.1218 3.158</span></span>
 <span><span class="co">#&gt;  2024-06-17  0.887 0.0992 2.427</span></span>
 <span><span class="co">#&gt;  2025-06-06  0.849 0.1008 2.337</span></span></code></pre></div>
-<p>For <code>sapi</code> both Eids are found, and the Chinese New Year
-and Easter are not.</p>
-<p>It chooses the window and the type of effect of every holiday, the
-trend and the seasonal structure. For <code>sapi</code> it selects a
-window from 3 days before to 7 days after Eid al-Adha with a different
-effect at every occurrence, a constant effect of Eid al-Fitr over the
-last four weeks of Ramadan, and a stochastic trend without a seasonal
-component. To keep this vignette fast, these choices are fixed here,
-which gives the same model in a few seconds:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha  <span class="op">=</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span>,</span>
-<span>            fitri <span class="op">=</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_fitri"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>,</span>
-<span>                 window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, fitri <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">28</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>                 effect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="st">"two-level"</span>, fitri <span class="op">=</span> <span class="st">"constant"</span><span class="op">)</span>,</span>
-<span>                 trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
-<span><span class="va">fit</span></span>
-<span><span class="co">#&gt; lunarcast: automatic calendar variation model</span></span>
-<span><span class="co">#&gt; Monthly data, 263 observations from 2004-01 to 2025-11</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Calendar effects:</span></span>
-<span><span class="co">#&gt;   adha              two-level window [-3, +7] days; effects x0.66 to x3.73, next x2.57</span></span>
-<span><span class="co">#&gt;   fitri             constant  window [-28, +3] days; effect x1.17 (+17%)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: stochastic trend + no seasonality (chosen by the user)</span></span>
-<span><span class="co">#&gt; Errors: ARIMA(5,1,1) (regression with ARIMA errors), AICc = -281.2</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Effect of every occurrence of adha; the next effect is forecast by the precision-weighted mean of the last 3 effects:</span></span>
-<span><span class="co">#&gt;       event  alpha     se ratio</span></span>
-<span><span class="co">#&gt;  2004-02-01 -0.228 0.1923 0.796</span></span>
-<span><span class="co">#&gt;  2005-01-21  0.139 0.1118 1.149</span></span>
-<span><span class="co">#&gt;  2006-01-10 -0.188 0.1045 0.829</span></span>
-<span><span class="co">#&gt;  2006-12-31 -0.422 0.2084 0.656</span></span>
-<span><span class="co">#&gt;  2007-12-20  0.220 0.0995 1.246</span></span>
-<span><span class="co">#&gt;  2008-12-08  0.269 0.0995 1.309</span></span>
-<span><span class="co">#&gt;  2009-11-27  0.536 0.1411 1.709</span></span>
-<span><span class="co">#&gt;  2010-11-17  0.524 0.1005 1.689</span></span>
-<span><span class="co">#&gt;  2011-11-06  0.606 0.1005 1.832</span></span>
-<span><span class="co">#&gt;  2012-10-26  0.861 0.1206 2.366</span></span>
-<span><span class="co">#&gt;  2013-10-15  0.973 0.0999 2.645</span></span>
-<span><span class="co">#&gt;  2014-10-05  0.886 0.1002 2.424</span></span>
-<span><span class="co">#&gt;  2015-09-24  1.089 0.1124 2.970</span></span>
-<span><span class="co">#&gt;  2016-09-12  1.141 0.0995 3.129</span></span>
-<span><span class="co">#&gt;  2017-09-01  1.317 0.1177 3.733</span></span>
-<span><span class="co">#&gt;  2018-08-22  1.123 0.0994 3.073</span></span>
-<span><span class="co">#&gt;  2019-08-11  1.152 0.1003 3.164</span></span>
-<span><span class="co">#&gt;  2020-07-31  1.025 0.1278 2.787</span></span>
-<span><span class="co">#&gt;  2021-07-20  1.000 0.0994 2.718</span></span>
-<span><span class="co">#&gt;  2022-07-10  0.957 0.0998 2.604</span></span>
-<span><span class="co">#&gt;  2023-06-29  1.149 0.1215 3.155</span></span>
-<span><span class="co">#&gt;  2024-06-17  0.891 0.0995 2.438</span></span>
-<span><span class="co">#&gt;  2025-06-06  0.855 0.1012 2.350</span></span></code></pre></div>
+<p>lunarcast chose everything in this model: which holidays matter,
+their windows, whether their effects change over the years, the trend,
+the seasonality and the ARIMA errors. Both Eids are found, and the
+Chinese New Year and Easter are not. Eid al-Adha acts from 3 days before
+to 7 days after the holiday, with a different effect at every
+occurrence. Eid al-Fitr has a constant effect over the four weeks before
+it, most of Ramadan. The trend is stochastic, and no seasonal component
+is needed.</p>
 <p>How to read the output:</p>
 <ul>
-<li>The first line is the fitted regression with ARIMA errors and its
-AICc.</li>
 <li>
-<code>Structure</code> is the trend and seasonal structure. In the
-automatic model the trend type comes from KPSS tests, and a table lists
-the candidate seasonal structures with their cross-validated RMSE and
-its standard error; the default one-SE rule takes the simplest structure
-within one standard error of the best.</li>
-<li>For each holiday you see whether its effect is <code>constant</code>
-or <code>two-level</code>, the window in days around the holiday and,
-for two-level effects, the level-2 rule used to forecast the next
-effect.</li>
+<code>Calendar effects</code> lists the holidays that were kept,
+with their type of effect (<code>constant</code>, or
+<code>two-level</code> if it differs between occurrences), their window
+in days around the holiday and the size of the effect.
+<code>x1.17</code> means that a month that contains the whole window
+reaches 1.17 times its usual level.</li>
+<li>The <code>AICc gain</code> is the amount by which the AICc rises
+when the holiday is left out of the model. A holiday is kept if its gain
+is at least 10; the others are listed under <code>not found</code>.</li>
 <li>
-<code>ratio</code> is the multiplicative effect <span class="math inline">e^{\alpha}</span>: 2.5 means that the holiday (when
-its whole window falls in one month) multiplies the level of that month
-by 2.5.</li>
+<code>Trend and seasonality</code> is the chosen structure. The
+table of cross-validated RMSEs shows the candidates with their standard
+errors: the default rule takes the simplest structure within one
+standard error of the best.</li>
+<li>The last table has the effect of every occurrence on the log scale
+(<code>alpha</code>), its standard error and the effect as a ratio to
+the usual level, <code>exp(alpha)</code>.</li>
 </ul>
+<p><code>lunarcast(sapi)</code> without a country tries one holiday of
+every calendar. Giving the country is better when you know it: there are
+fewer candidates, and the package uses the official dates where it has
+them (the Indonesian dates of Eid, for example, differ from the Umm
+al-Qura dates in some years).</p>
+<p>Every choice can also be fixed. This gives the same model in a few
+seconds:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha  <span class="op">=</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_adha"</span><span class="op">)</span>,</span>
+<span>            idul_fitri <span class="op">=</span> <span class="fu"><a href="../reference/holiday_dates.html">holiday_dates</a></span><span class="op">(</span><span class="st">"idul_fitri"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_fixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">hol</span>,</span>
+<span>                       window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, idul_fitri <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">28</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                       effect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha <span class="op">=</span> <span class="st">"two-level"</span>, idul_fitri <span class="op">=</span> <span class="st">"constant"</span><span class="op">)</span>,</span>
+<span>                       trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>automatic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, fixed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC</a></span><span class="op">(</span><span class="va">fit_fixed</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; automatic     fixed</span></span>
+<span><span class="co">#&gt; -289.9897 -289.9897</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="step-4-inspect-the-holiday-effects">Step 4: inspect the holiday effects<a class="anchor" aria-label="anchor" href="#step-4-inspect-the-holiday-effects"></a>
 </h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eff</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">eff</span>, <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   holiday      type      event      alpha        se     ratio</span></span>
-<span><span class="co">#&gt; 1    adha two-level 2004-02-01 -0.2281102 0.1923418 0.7960366</span></span>
-<span><span class="co">#&gt; 2    adha two-level 2005-01-21  0.1387159 0.1117846 1.1487977</span></span>
-<span><span class="co">#&gt; 3    adha two-level 2006-01-10 -0.1880671 0.1044641 0.8285591</span></span>
-<span><span class="co">#&gt; 4    adha two-level 2006-12-31 -0.4217229 0.2083846 0.6559158</span></span>
+<span><span class="co">#&gt;      holiday      type      event      alpha         se     ratio</span></span>
+<span><span class="co">#&gt; 1 idul_fitri  constant       &lt;NA&gt;  0.1527542 0.02848061 1.1650386</span></span>
+<span><span class="co">#&gt; 2  idul_adha two-level 2004-02-01 -0.2416124 0.19248467 0.7853605</span></span>
+<span><span class="co">#&gt; 3  idul_adha two-level 2005-01-21  0.1323098 0.11117255 1.1414619</span></span>
+<span><span class="co">#&gt; 4  idul_adha two-level 2006-01-10 -0.1927606 0.10418786 0.8246793</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
-<p><img src="lunarcast_files/figure-html/effects-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="lunarcast-effects-1.png" alt="Estimated effect of every Eid al-Adha from 2004 to 2025 with 95 percent intervals. The effect rises from about 1 to 3.7 times the usual level in 2017 and falls to about 2.5; an open circle marks the forecast for 2026."><!-- --></p>
 <p>Each point is the effect of one Eid al-Adha with its 95% confidence
 interval; the open circle is the forecast for the next occurrence. The
 effect grew until the late 2010s and has declined since, which a single
@@ -310,31 +284,31 @@ constant effect cannot represent.</p>
 <div class="section level2">
 <h2 id="step-5-forecast">Step 5: forecast<a class="anchor" aria-label="anchor" href="#step-5-forecast"></a>
 </h2>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
-<p><img src="lunarcast_files/figure-html/forecast-1.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p><img src="lunarcast-forecast-1.png" alt="The series since 2021 with forecasts to December 2026 and their 80 and 95 percent intervals. The forecast peak is in May 2026, the month of Eid al-Adha."><!-- --></p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span><span class="op">$</span><span class="va">future_effects</span></span>
-<span><span class="co">#&gt; $adha</span></span>
-<span><span class="co">#&gt;        event    alpha         se method    ratio</span></span>
-<span><span class="co">#&gt; 1 2026-05-27 0.943301 0.06229079  wmean 2.568446</span></span>
+<span><span class="co">#&gt; $idul_adha</span></span>
+<span><span class="co">#&gt;        event     alpha         se method    ratio</span></span>
+<span><span class="co">#&gt; 1 2026-05-27 0.9391679 0.06220283  wmean 2.557852</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>forecast <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">mean</span>, lower <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">lower</span><span class="op">[</span>, <span class="st">"95%"</span><span class="op">]</span>,</span>
 <span>            upper <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">upper</span><span class="op">[</span>, <span class="st">"95%"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          forecast lower upper</span></span>
 <span><span class="co">#&gt; Dec 2025     20.8  16.1  26.9</span></span>
-<span><span class="co">#&gt; Jan 2026     21.5  15.9  29.0</span></span>
-<span><span class="co">#&gt; Feb 2026     22.5  16.2  31.3</span></span>
-<span><span class="co">#&gt; Mar 2026     24.2  17.3  33.8</span></span>
-<span><span class="co">#&gt; Apr 2026     21.3  15.1  30.0</span></span>
-<span><span class="co">#&gt; May 2026     45.3  31.5  65.0</span></span>
-<span><span class="co">#&gt; Jun 2026     30.0  21.1  42.9</span></span>
+<span><span class="co">#&gt; Jan 2026     21.5  15.9  29.2</span></span>
+<span><span class="co">#&gt; Feb 2026     22.6  16.2  31.5</span></span>
+<span><span class="co">#&gt; Mar 2026     24.0  17.2  33.6</span></span>
+<span><span class="co">#&gt; Apr 2026     21.3  15.1  30.1</span></span>
+<span><span class="co">#&gt; May 2026     45.2  31.5  64.9</span></span>
+<span><span class="co">#&gt; Jun 2026     30.0  21.0  42.9</span></span>
 <span><span class="co">#&gt; Jul 2026     21.0  14.7  29.9</span></span>
 <span><span class="co">#&gt; Aug 2026     21.0  14.6  30.2</span></span>
-<span><span class="co">#&gt; Sep 2026     21.0  14.6  30.4</span></span>
-<span><span class="co">#&gt; Oct 2026     21.1  14.5  30.7</span></span>
+<span><span class="co">#&gt; Sep 2026     21.1  14.6  30.5</span></span>
+<span><span class="co">#&gt; Oct 2026     21.1  14.5  30.8</span></span>
 <span><span class="co">#&gt; Nov 2026     21.1  14.4  31.0</span></span>
-<span><span class="co">#&gt; Dec 2026     21.1  14.3  31.2</span></span></code></pre></div>
+<span><span class="co">#&gt; Dec 2026     21.2  14.3  31.3</span></span></code></pre></div>
 <p>The forecast is the median on the original scale
 (<code>biasadj = TRUE</code> gives the mean) with 80% and 95% intervals
 that include the uncertainty about the next holiday effect.
@@ -345,20 +319,21 @@ occurrence and the rule that produced it.</p>
 </h3>
 <p>To ask “what if the next Eid al-Adha doubles the level?”, fix its
 effect:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">mean</span>, scenario <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">7</span>, <span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      model scenario</span></span>
-<span><span class="co">#&gt; [1,]  21.3     21.3</span></span>
-<span><span class="co">#&gt; [2,]  45.3     36.5</span></span>
-<span><span class="co">#&gt; [3,]  30.0     26.8</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span>, level2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/window.html" class="external-link">window</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">fc</span><span class="op">$</span><span class="va">mean</span>, scenario <span class="op">=</span> <span class="va">sc</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2026</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2026</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;          model scenario</span></span>
+<span><span class="co">#&gt; Apr 2026  21.3     21.3</span></span>
+<span><span class="co">#&gt; May 2026  45.2     36.6</span></span>
+<span><span class="co">#&gt; Jun 2026  30.0     26.8</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="taking-control-of-the-automatic-choices">Taking control of the automatic choices<a class="anchor" aria-label="anchor" href="#taking-control-of-the-automatic-choices"></a>
 </h2>
-<p>Every automatic choice can be fixed, as above, which also makes
-fitting much faster.</p>
+<p>These arguments of <code><a href="../reference/lunarcast.html">lunarcast()</a></code> replace automatic
+choices, which also makes fitting much faster. Settings for single
+holidays are given in a list named by holiday.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -372,19 +347,33 @@ fitting much faster.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td align="left"><code>holidays</code></td>
+<td align="left">the holidays, by name or with your own dates</td>
+<td align="left">
+<code>holidays = c("idul_adha", "easter")</code>,
+<code>holidays = list(mine = my_holiday)</code>
+</td>
+</tr>
+<tr class="even">
+<td align="left"><code>detect</code></td>
+<td align="left">AICc gain needed to keep a holiday</td>
+<td align="left">
+<code>detect = Inf</code> keeps every holiday</td>
+</tr>
+<tr class="odd">
 <td align="left"><code>window</code></td>
 <td align="left">days around each holiday</td>
-<td align="left"><code>window = list(adha = c(-3, 7), fitri = c(-28, 3))</code></td>
+<td align="left"><code>window = list(idul_adha = c(-3, 7))</code></td>
 </tr>
 <tr class="even">
 <td align="left"><code>window</code></td>
 <td align="left">several windows for one holiday, one effect each</td>
-<td align="left"><code>window = list(adha = list(before = c(-14, -1), holiday = c(0, 3)))</code></td>
+<td align="left"><code>window = list(idul_adha = list(before = c(-14, -1), holiday = c(0, 3)))</code></td>
 </tr>
 <tr class="odd">
 <td align="left"><code>effect</code></td>
 <td align="left">constant or two-level effect</td>
-<td align="left"><code>effect = list(adha = "two-level", fitri = "constant")</code></td>
+<td align="left"><code>effect = list(idul_adha = "two-level")</code></td>
 </tr>
 <tr class="even">
 <td align="left">
@@ -411,13 +400,14 @@ fitting much faster.</p>
 <td align="left"><code>level2</code></td>
 <td align="left">rule for future effects</td>
 <td align="left">
-<code>level2 = list(adha = "rw")</code>,
+<code>level2 = list(idul_adha = "rw")</code>,
 <code>level2 = "local"</code>
 </td>
 </tr>
 <tr class="even">
 <td align="left"><code>outliers</code></td>
-<td align="left">detect AO, LS and TC outliers</td>
+<td align="left">detect outliers, level shifts and temporary
+changes</td>
 <td align="left"><code>outliers = TRUE</code></td>
 </tr>
 <tr class="odd">
@@ -436,11 +426,11 @@ fitting much faster.</p>
 month and the same effect every year, is available in six trend and
 seasonal structures, for example with a stochastic trend and seasonal
 ARIMA errors:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">classic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"sarima"</span><span class="op">)</span></span>
 <span><span class="va">classic</span></span>
-<span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA </span></span>
-<span><span class="co">#&gt; Holiday design: holiday-month dummy </span></span>
+<span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA</span></span>
+<span><span class="co">#&gt; Holiday design: holiday-month dummy</span></span>
 <span><span class="co">#&gt; Errors: ARIMA(1,1,1)(1,0,2)[12] (regression with ARIMA errors), AICc = 1708.9</span></span>
 <span><span class="co">#&gt; Holiday effects (same every year, original scale):</span></span>
 <span><span class="co">#&gt;     term estimate   se</span></span>
@@ -451,12 +441,12 @@ months before and after the holiday, and <code>design = "window"</code>
 uses proportional windows (Bell and Hillmer, 1983), here the 14 days
 before the holiday and the holiday with the three following days (by
 default the number of days before the holiday is chosen by AICc):</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"stochastic"</span>,</span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"sarima"</span>,</span>
 <span>               design <span class="op">=</span> <span class="st">"window"</span>,</span>
 <span>               window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, holiday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA </span></span>
-<span><span class="co">#&gt; Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days </span></span>
+<span><span class="co">#&gt; Classical calendar variation model: stochastic trend + seasonal ARIMA</span></span>
+<span><span class="co">#&gt; Holiday design: proportional windows: before [-14, -1] days, holiday [0, +3] days</span></span>
 <span><span class="co">#&gt; Errors: ARIMA(2,1,2)(2,0,0)[12] (regression with ARIMA errors), AICc = 1654</span></span>
 <span><span class="co">#&gt; Holiday effects (same every year, original scale):</span></span>
 <span><span class="co">#&gt;     term estimate    se</span></span>
@@ -476,81 +466,104 @@ data.</p>
 usual ggplot2 functions. <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> and
 <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> turn a fitted model into data frames, as the
 broom package does for other models:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   term component holiday event    estimate  std.error   statistic</span></span>
-<span><span class="co">#&gt; 1  ar1     arima    &lt;NA&gt;  &lt;NA&gt;  0.36926977 0.09320713   3.9618189</span></span>
-<span><span class="co">#&gt; 2  ar2     arima    &lt;NA&gt;  &lt;NA&gt;  0.05311742 0.07826525   0.6786846</span></span>
-<span><span class="co">#&gt; 3  ar3     arima    &lt;NA&gt;  &lt;NA&gt; -0.28484288 0.07234104  -3.9375003</span></span>
-<span><span class="co">#&gt; 4  ar4     arima    &lt;NA&gt;  &lt;NA&gt;  0.15139589 0.07826335   1.9344418</span></span>
-<span><span class="co">#&gt; 5  ar5     arima    &lt;NA&gt;  &lt;NA&gt; -0.17917941 0.07406541  -2.4192050</span></span>
-<span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75513411 0.06800839 -11.1035435</span></span>
+<span><span class="co">#&gt; 1  ar1     arima    &lt;NA&gt;  &lt;NA&gt;  0.37950432 0.09265651   4.0958194</span></span>
+<span><span class="co">#&gt; 2  ar2     arima    &lt;NA&gt;  &lt;NA&gt;  0.04317179 0.07797902   0.5536333</span></span>
+<span><span class="co">#&gt; 3  ar3     arima    &lt;NA&gt;  &lt;NA&gt; -0.28279560 0.07286997  -3.8808250</span></span>
+<span><span class="co">#&gt; 4  ar4     arima    &lt;NA&gt;  &lt;NA&gt;  0.15240395 0.07835989   1.9449230</span></span>
+<span><span class="co">#&gt; 5  ar5     arima    &lt;NA&gt;  &lt;NA&gt; -0.18287122 0.07341269  -2.4910029</span></span>
+<span><span class="co">#&gt; 6  ma1     arima    &lt;NA&gt;  &lt;NA&gt; -0.75517108 0.06757754 -11.1748823</span></span>
 <span><span class="fu"><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nobs"</span>, <span class="st">"AICc"</span>, <span class="st">"errors"</span>, <span class="st">"structure"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;   nobs      AICc       errors                         structure</span></span>
-<span><span class="co">#&gt; 1  263 -281.2127 ARIMA(5,1,1) stochastic trend + no seasonality</span></span>
+<span><span class="co">#&gt; 1  263 -281.3637 ARIMA(5,1,1) stochastic trend + no seasonality</span></span>
 <span><span class="va">aug</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">aug</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         date .observed  .fitted      .resid       .innov</span></span>
-<span><span class="co">#&gt; 1 2004-01-01        20 19.93903  0.06096616  0.003052964</span></span>
-<span><span class="co">#&gt; 2 2004-02-01        16 17.73432 -1.73431543 -0.102912765</span></span>
-<span><span class="co">#&gt; 3 2004-03-01        23 19.81772  3.18228222  0.148917841</span></span>
-<span><span class="co">#&gt; 4 2004-04-01        12 20.40875 -8.40875063 -0.531057111</span></span>
-<span><span class="co">#&gt; 5 2004-05-01        16 15.04851  0.95149232  0.061309893</span></span>
-<span><span class="co">#&gt; 6 2004-06-01        15 14.63941  0.36059233  0.024333153</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2004-01-01        20 19.93897  0.06102773  0.003056052</span></span>
+<span><span class="co">#&gt; 2 2004-02-01        16 17.64971 -1.64970726 -0.098130475</span></span>
+<span><span class="co">#&gt; 3 2004-03-01        23 19.91968  3.08032112  0.143786085</span></span>
+<span><span class="co">#&gt; 4 2004-04-01        12 20.51444 -8.51444074 -0.536222415</span></span>
+<span><span class="co">#&gt; 5 2004-05-01        16 14.92653  1.07347369  0.069448803</span></span>
+<span><span class="co">#&gt; 6 2004-06-01        15 14.74030  0.25969768  0.017464804</span></span></code></pre></div>
 <p><code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code> makes it easy to build your own plots, for
 example the observed and fitted values of the last five years:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">aug</span>, <span class="va">date</span> <span class="op">&gt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2021-01-01"</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.observed</span>, colour <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">.fitted</span>, colour <span class="op">=</span> <span class="st">"fitted"</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>observed <span class="op">=</span> <span class="st">"grey20"</span>, fitted <span class="op">=</span> <span class="st">"#2c5d8f"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Google Trends index"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<p><img src="lunarcast_files/figure-html/augment-plot-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="lunarcast-augment-plot-1.png" alt="Observed and fitted values since 2021. The two lines are close, also in the peaks around Eid al-Adha."><!-- --></p>
 <p><code><a href="../reference/lunarcast.html">lunarcast()</a></code>, <code><a href="../reference/calvar_classic.html">calvar_classic()</a></code> and the other
 functions also accept a tsibble with one monthly
 (<code>yearmonth</code>) or quarterly (<code>yearquarter</code>)
 series:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sapi_tbl</span> <span class="op">&lt;-</span> <span class="fu">tsibble</span><span class="fu">::</span><span class="fu"><a href="https://tsibble.tidyverts.org/reference/as-tsibble.html" class="external-link">as_tsibble</a></span><span class="op">(</span><span class="va">sapi</span><span class="op">)</span></span>
 <span><span class="va">sapi_tbl</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tsibble: 263 x 2 [1M]</span></span></span>
+<span><span class="co">#&gt; # A tsibble: 263 x 2 [1M]</span></span>
 <span><span class="co">#&gt;       index value</span></span>
-<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;mth&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2004 Jan    20</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2004 Feb    16</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2004 Mar    23</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2004 Apr    12</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2004 May    16</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2004 Jun    15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2004 Jul    14</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2004 Aug    16</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2004 Sep    12</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2004 Oct    17</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 253 more rows</span></span></span>
+<span><span class="co">#&gt;       &lt;mth&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 2004 Jan    20</span></span>
+<span><span class="co">#&gt;  2 2004 Feb    16</span></span>
+<span><span class="co">#&gt;  3 2004 Mar    23</span></span>
+<span><span class="co">#&gt;  4 2004 Apr    12</span></span>
+<span><span class="co">#&gt;  5 2004 May    16</span></span>
+<span><span class="co">#&gt;  6 2004 Jun    15</span></span>
+<span><span class="co">#&gt;  7 2004 Jul    14</span></span>
+<span><span class="co">#&gt;  8 2004 Aug    16</span></span>
+<span><span class="co">#&gt;  9 2004 Sep    12</span></span>
+<span><span class="co">#&gt; 10 2004 Oct    17</span></span>
+<span><span class="co">#&gt; # i 253 more rows</span></span>
 <span><span class="va">fit_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi_tbl</span>, <span class="va">hol</span>,</span>
-<span>                     window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, fitri <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">28</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>                     effect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>adha <span class="op">=</span> <span class="st">"two-level"</span>, fitri <span class="op">=</span> <span class="st">"constant"</span><span class="op">)</span>,</span>
+<span>                     window <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, idul_fitri <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">28</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                     effect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>idul_adha <span class="op">=</span> <span class="st">"two-level"</span>, idul_fitri <span class="op">=</span> <span class="st">"constant"</span><span class="op">)</span>,</span>
 <span>                     trend <span class="op">=</span> <span class="st">"stochastic"</span>, season <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit_tbl</span><span class="op">)</span>, <span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit_tbl</span><span class="op">)</span>, <span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit_fixed</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="evaluating-forecasts">Evaluating forecasts<a class="anchor" aria-label="anchor" href="#evaluating-forecasts"></a>
 </h2>
 <p><code><a href="../reference/rolling_origin.html">rolling_origin()</a></code> refits models at the end of every year
-and forecasts the next year; <code><a href="../reference/rolling_summary.html">rolling_summary()</a></code> reports the
-RMSE overall, in holiday months, in years in which the holiday moved to
-another month, and the mean and median of the yearly RMSEs.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+and forecasts the next year. Here the classical model and the automatic
+model forecast each of the 14 years from 2012 to 2025 from the data
+before it:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  classic <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">adha</span>, <span class="st">"stochastic"</span>, <span class="st">"stochastic"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
-<span>  lunarcast  <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
+<span>  classical <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/calvar_classic.html">calvar_classic</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">adha</span>, <span class="st">"stochastic"</span>, <span class="st">"sarima"</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>  lunarcast <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">h</span><span class="op">)</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">hol</span><span class="op">)</span>, h <span class="op">=</span> <span class="va">h</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_origin.html">rolling_origin</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, <span class="va">models</span>, first <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/forecast_accuracy.html">forecast_accuracy()</a></code> gives RMSE, MAE, MAPE and sMAPE for
-a single test period.</p>
+<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rolling_origin.html">rolling_origin</a></span><span class="op">(</span><span class="va">sapi</span>, <span class="va">adha</span>, <span class="va">models</span>, first <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span>   <span class="co"># about ten minutes</span></span>
+<span><span class="fu"><a href="../reference/rolling_summary.html">rolling_summary</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
+<span><span class="co">#&gt;            all holiday other moving stable mean_year median_year</span></span>
+<span><span class="co">#&gt; classical 7.92   20.24  5.57   8.80   7.39      6.98        5.71</span></span>
+<span><span class="co">#&gt; lunarcast 5.49   11.70  4.52   6.92   4.50      5.16        5.35</span></span></code></pre></div>
+<p><code><a href="../reference/rolling_summary.html">rolling_summary()</a></code> reports the RMSE over all months, in
+the months that contain Eid al-Adha, in the other months, in the years
+in which the holiday moved to another month and in the other years, and
+the mean and median of the yearly RMSEs. In the holiday months the error
+of lunarcast is little more than half that of the classical model, and
+in the other months it is smaller too. The article <a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From
+the classical model to lunarcast</a> does the same for 18 classical
+models.</p>
+<p><code><a href="../reference/forecast_accuracy.html">forecast_accuracy()</a></code> gives the RMSE, MAE, MAPE and sMAPE
+for a single test period, for example the last year:</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">last</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">r</span>, <span class="va">year</span> <span class="op">==</span> <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/forecast_accuracy.html">forecast_accuracy</a></span><span class="op">(</span><span class="va">last</span><span class="op">$</span><span class="va">actual</span><span class="op">[</span><span class="va">last</span><span class="op">$</span><span class="va">model</span> <span class="op">==</span> <span class="st">"lunarcast"</span><span class="op">]</span>,</span>
+<span>                  classical <span class="op">=</span> <span class="va">last</span><span class="op">$</span><span class="va">pred</span><span class="op">[</span><span class="va">last</span><span class="op">$</span><span class="va">model</span> <span class="op">==</span> <span class="st">"classical"</span><span class="op">]</span>,</span>
+<span>                  lunarcast <span class="op">=</span> <span class="va">last</span><span class="op">$</span><span class="va">pred</span><span class="op">[</span><span class="va">last</span><span class="op">$</span><span class="va">model</span> <span class="op">==</span> <span class="st">"lunarcast"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt;       model     RMSE      MAE     MAPE    sMAPE</span></span>
+<span><span class="co">#&gt; 1 classical 2.429472 1.718237 6.650842 7.152269</span></span>
+<span><span class="co">#&gt; 2 lunarcast 2.531848 2.272798 9.951152 9.585571</span></span></code></pre></div>
+<p>In 2025 the two models are about equally accurate. Eid al-Adha fell
+in June for the third year in a row, so that repeating the pattern of
+the previous years was enough. A single test year says little; the
+difference shows in the years in which the holiday moves.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

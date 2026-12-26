@@ -1,10 +1,10 @@
 # The six classical calendar variation models
 
-Fits the six combinations of trend (deterministic or stochastic) and
-seasonality (dummy, Fourier or stochastic) of
+Fits the six combinations of trend (linear or stochastic) and
+seasonality (dummies, Fourier terms or seasonal ARIMA errors) that are
+listed in the table of
 [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md),
-named the six structures of its table, for one or several holiday
-designs.
+for one or several holiday designs.
 
 ## Usage
 
@@ -46,9 +46,9 @@ calvar_classic_all(
 
 - design:
 
-  One or more of `"dummy"`, `"leadlag"` and `"window"`. With several
-  designs the names get the design as suffix, e.g.
-  `stochastic_sarima_month`, `stochastic_sarima_window`.
+  One or more of `"month"`, `"leadlag"` and `"window"`. With several
+  designs the names of the models get the design as suffix, e.g.
+  `stochastic_sarima_month` and `stochastic_sarima_window`.
 
 - window:
 

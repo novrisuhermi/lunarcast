@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -216,9 +216,11 @@ default) compared with the same model without it. In that comparison a
 fixed seasonal pattern (seasonal dummies, or Fourier terms for weekly
 and finer data) is included in both models, so that a holiday cannot
 stand in for ordinary seasonality, and the threshold is high enough to
-guard against effects found by chance in the search over windows. The
-output lists the holidays that were found, with their windows, effects
-and AICc gains, and those that were not:</p>
+guard against effects found by chance in the search over windows. For
+the same reason a holiday that always falls in the same month or quarter
+of the series, such as Qingming in April, is never given an effect for
+every occurrence. The output lists the holidays that were found, with
+their windows, effects and AICc gains, and those that were not:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">sapi</span>, country <span class="op">=</span> <span class="st">"Indonesia"</span><span class="op">)</span></span>
 <span><span class="va">fit</span></span>
@@ -296,17 +298,30 @@ by 65% from a week before Eid al-Fitr to two days after it:</p>
 <span><span class="co">#&gt;   not found: idul_adha (AICc gain 2.8), chinese_new_year (AICc gain 0.5), easter (AICc gain 4.6)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Trend and seasonality: no trend + Fourier terms (period 7: 3 harmonics; period 365.25: 1 harmonic) (chosen by AICc)</span></span>
-<span><span class="co">#&gt; Errors: ARIMA(1,0,1) (regression with ARIMA errors), AICc = -5173.4</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(1,0,1) (regression with ARIMA errors), AICc = -5173.4</span></span></code></pre></div>
+<p>lunarcast finds Eid al-Fitr and none of the other holidays. The
+default grid of windows was chosen for monthly data, though: its windows
+end 0, 3, 7 or 14 days after the holiday. The best of them is one day
+too long here, so the estimated effect of 47% is too small. With a finer
+grid both the window and the size of the effect are recovered, and the
+forecasts carry the effect to the Eid of 2025:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit_d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lunarcast.html">lunarcast</a></span><span class="op">(</span><span class="va">daily</span>, country <span class="op">=</span> <span class="st">"Indonesia"</span>,</span>
+<span>                   grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pre <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">10</span>, <span class="fl">14</span><span class="op">)</span>, post <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">7</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_d</span><span class="op">$</span><span class="va">window</span></span>
+<span><span class="co">#&gt; $idul_fitri</span></span>
+<span><span class="co">#&gt; [1] -7  2</span></span>
+<span><span class="fu"><a href="../reference/holiday_effects.html">holiday_effects</a></span><span class="op">(</span><span class="va">fit_d</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      holiday     type event     alpha        se    ratio</span></span>
+<span><span class="co">#&gt; 1 idul_fitri constant  &lt;NA&gt; 0.4983402 0.0139041 1.645987</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit_d</span>, h <span class="op">=</span> <span class="fl">120</span><span class="op">)</span>, include <span class="op">=</span> <span class="fl">240</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Sales"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="frequencies_files/figure-html/daily-fit-1.png" class="r-plt" alt="" width="672"></p>
-<p>The window and the size of the effect are recovered from the data,
-and the forecasts carry the effect to the Eid of 2025.</p>
+<p><img src="frequencies_files/figure-html/daily-grid-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="when-there-is-no-calendar-variation">When there is no calendar variation<a class="anchor" aria-label="anchor" href="#when-there-is-no-calendar-variation"></a>
 </h2>
 <p>A monthly series with a seasonal pattern but no holiday effect:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">y0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.html" class="external-link">ts</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">+</span> <span class="fl">8</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">180</span><span class="op">)</span> <span class="op">/</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/arima.sim.html" class="external-link">arima.sim</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ar <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>, <span class="fl">180</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
 <span>         start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2010</span>, <span class="fl">1</span><span class="op">)</span>, frequency <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
@@ -322,8 +337,8 @@ and the forecasts carry the effect to the Eid of 2025.</p>
 <span><span class="co">#&gt;   without calendar variation, compare standard models with benchmark_models().</span></span>
 <span><span class="co">#&gt;   not found: idul_fitri (AICc gain -2.4), idul_adha (AICc gain  0.9), chinese_new_year (AICc gain -0.2), easter (AICc gain  3.7)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Trend and seasonality: no trend + Fourier terms (1 harmonic) (chosen by AICc)</span></span>
-<span><span class="co">#&gt; Errors: ARIMA(1,0,0) (regression with ARIMA errors), AICc = -713.6</span></span></code></pre></div>
+<span><span class="co">#&gt; Trend and seasonality: no trend + seasonal ARIMA(0,1,1) (chosen by AICc)</span></span>
+<span><span class="co">#&gt; Errors: ARIMA(2,0,2)(0,1,1)[12] (regression with ARIMA errors), AICc = -625.4</span></span></code></pre></div>
 <p>No holiday is kept, so the model has no holiday regressors: it is a
 regression with ARIMA errors with the trend and seasonality chosen as
 usual, and <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> works as before. For such a series a
@@ -331,7 +346,7 @@ standard model may be just as good. <code><a href="../reference/benchmark_models
 holds out the last year and compares the seasonal naive method,
 automatic ARIMA, exponential smoothing, STL with exponential smoothing
 and the Theta method:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/benchmark_models.html">benchmark_models</a></span><span class="op">(</span><span class="va">y0</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    model     RMSE      MAE     MAPE</span></span>
 <span><span class="co">#&gt; 1    ets 2.947667 2.539442 2.564500</span></span>

@@ -76,14 +76,15 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Novri Suhermi <novri.suhermi@its.ac.id> \[copyright
-holder\]
+**Maintainer**: Novri Suhermi <novri.suhermi@its.ac.id>
+([ORCID](https://orcid.org/0000-0002-8016-5803)) \[copyright holder\]
 
 Authors:
 
-- Novri Suhermi <novri.suhermi@its.ac.id> \[copyright holder\]
+- Novri Suhermi <novri.suhermi@its.ac.id>
+  ([ORCID](https://orcid.org/0000-0002-8016-5803)) \[copyright holder\]
 
-- Suhartono
+- Suhartono ([ORCID](https://orcid.org/0000-0002-4194-7220))
 
 - Andra Eka Wijayanti
 

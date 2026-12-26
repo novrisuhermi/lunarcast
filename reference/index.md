@@ -14,11 +14,23 @@ The proposed two-level model with automatic specification.
   [`residuals(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
   [`fitted(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
   [`residuals(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
-  : Fitted values and residuals of calendar variation models
+  [`coef(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`coef(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`vcov(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`vcov(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`logLik(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`logLik(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`nobs(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`nobs(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`summary(`*`<lunarcast>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  [`summary(`*`<calvar_classic>`*`)`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast-methods.md)
+  : Fitted values, residuals and coefficients of calendar variation
+  models
 
 ## Classical calendar variation model
 
-Constant holiday effect (structures m1 to m6, three calendar designs).
+Constant holiday effect (six trend and seasonal structures, three
+calendar designs).
 
 - [`calvar_classic()`](https://novrisuhermi.github.io/lunarcast/reference/calvar_classic.md)
   : Classical calendar variation model

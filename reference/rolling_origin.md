@@ -24,11 +24,12 @@ rolling_origin(y, dates, models, first = start(y)[1] + 8)
 - models:
 
   Named list of functions `f(y_train, h)` that return point forecasts
-  for the next `h` periods.
+  for the next `h` periods. If a model fails in some year, a warning
+  gives the reason and its forecasts for that year are missing.
 
 - first:
 
-  First test year.
+  First test year (default: after eight years of data).
 
 ## Value
 
@@ -58,7 +59,7 @@ head(r)
 # \donttest{
 models <- list(
   classic = function(y, h)
-    forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
+    forecast(calvar_classic(y, hol, "stochastic", "sarima"), h = h)$mean,
   snaive = function(y, h) forecast::snaive(y, h = h)$mean)
 r <- rolling_origin(sapi, hol, models, first = 2023)
 rolling_summary(r)

@@ -1,5 +1,78 @@
 # Changelog
 
+## lunarcast 0.3.1
+
+Corrections:
+
+- [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
+  ended with an error (“invalid type (NULL) for variable ‘X’”) for
+  monthly and quarterly series in which no holiday has an effect, and
+  with `holidays = NULL`. It now returns the model without holidays, and
+  [`forecast()`](https://generics.r-lib.org/reference/forecast.html)
+  works for each of its structures.
+- A candidate holiday that always falls in the same month or quarter,
+  such as Qingming in April, disturbed the selection of the other
+  holidays, so that `country = "China"` could end with an error.
+  Regressors that coincide with the seasonal pattern are now left out of
+  the comparisons, and such a holiday can only have a constant effect.
+- Two-level effects of several windows of one holiday, or of two
+  holidays, that fall in the same month cannot be told apart, and their
+  estimates could take any size.
+  [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
+  now chooses a two-level effect only if every occurrence can be
+  separated from the other regressors (variance inflation factors of at
+  most 10). Fixed settings that lead to such a model give an error or a
+  warning.
+- The estimation of the holiday effects stopped after eight steps, also
+  when it had not settled, and could end with a fit by conditional least
+  squares, which has no AICc. It now continues on the likelihood until
+  the effects settle. A warning is given if they do not, and the element
+  `converged` reports it.
+- Models with seasonal differencing had a drift in addition to the
+  linear trend, or although no trend was chosen.
+- Series of less than five years are too short for cross-validation;
+  their seasonality is now chosen by AICc, with a message.
+- `outliers = TRUE` used a threshold that was too high by a factor of
+  1.5 and did not account for the seasonal pattern.
+- [`rolling_origin()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_origin.md)
+  gives a warning if a model fails in some year, and
+  [`rolling_summary()`](https://novrisuhermi.github.io/lunarcast/reference/rolling_summary.md)
+  if forecasts are missing; before, these years were left out without
+  notice.
+- Settings in `effect`, `window` and `level2` for a holiday that is not
+  in the model give a warning, and an unknown type of effect is an
+  error; before, both were ignored. `xreg` is checked as well.
+- Scenarios in `forecast(level2 = )` also work for a holiday with a
+  constant effect.
+- [`tidy()`](https://generics.r-lib.org/reference/tidy.html) recognizes
+  the Fourier terms of weekly and daily data, and the dates of Easter
+  cover series that start before 1950.
+
+New:
+
+- [`summary()`](https://rdrr.io/r/base/summary.html),
+  [`coef()`](https://rdrr.io/r/stats/coef.html),
+  [`vcov()`](https://rdrr.io/r/stats/vcov.html),
+  [`logLik()`](https://rdrr.io/r/stats/logLik.html) and
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) methods;
+  [`AIC()`](https://rdrr.io/r/stats/AIC.html) and
+  [`BIC()`](https://rdrr.io/r/stats/AIC.html) work as well.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
+  [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+  show the effects of a model with constant effects only, instead of an
+  error.
+
+Documentation:
+
+- The vignettes show the output of all examples, including the
+  comparison of forecasts over 14 years.
+- The stored forecasts for `sapi` were computed before the automatic
+  detection of holidays was added. They are now those of the current
+  version: the RMSE is 5.49 with the default settings (before 4.93) and
+  5.01 with `detect = Inf`.
+- The article on China described both effects as constant, but that of
+  the exports changes over the years.
+
 ## lunarcast 0.3.0
 
 CRAN release: 2026-12-24

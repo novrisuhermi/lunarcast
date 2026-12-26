@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -204,10 +204,11 @@
 <div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>Model                                                                 RMSE   RMSE, holiday months</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="sc">------------------------------------------------------------------</span>  <span class="sc">------</span>  <span class="sc">---------------------</span></span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>Classical<span class="sc">:</span> linear trend, seasonal dummies, holiday<span class="sc">-</span>month dummy       <span class="fl">10.42</span>                  <span class="fl">27.12</span></span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>Classical<span class="sc">:</span> stochastic trend, seasonal ARIMA, holiday<span class="sc">-</span>month dummy      <span class="fl">7.95</span>                  <span class="fl">20.25</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>Classical<span class="sc">:</span> stochastic trend, seasonal ARIMA, holiday<span class="sc">-</span>month dummy      <span class="fl">7.92</span>                  <span class="fl">20.24</span></span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>Classical<span class="sc">:</span> stochastic trend, seasonal ARIMA, proportional windows     <span class="fl">7.30</span>                  <span class="fl">19.66</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>lunarcast, structure chosen by AICc                                   <span class="fl">5.68</span>                  <span class="fl">12.00</span></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="fu">lunarcast</span> (default)                                                   <span class="fl">4.93</span>                   <span class="fl">8.54</span></span></code></pre></div>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="fu">lunarcast</span> (default)                                                   <span class="fl">5.49</span>                  <span class="fl">11.70</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>lunarcast, structure chosen by AICc                                   <span class="fl">5.65</span>                  <span class="fl">11.51</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>lunarcast, both Eids always <span class="cf">in</span> the <span class="fu">model</span> (<span class="at">detect =</span> <span class="cn">Inf</span>)               <span class="fl">5.01</span>                   <span class="fl">8.94</span></span></code></pre></div>
 <p>These results come from a single series; they show what the method can do, not a general ranking.</p>
 </div>
 <div class="section level2">
@@ -217,7 +218,9 @@
 <li>
 <code><a href="reference/lunarcast.html">lunarcast()</a></code>: automatic two-level calendar variation model</li>
 <li>
-<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>: forecasts with prediction intervals, scenarios, fitted values and residuals</li>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>: forecasts with prediction intervals, and scenarios</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>, <code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC()</a></code> and the other extractor functions of R</li>
 <li>
 <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>, <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>: ggplot2 graphics and tidy data frames</li>
 <li>
@@ -262,7 +265,7 @@
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>Calendar Variation Models <span class="cf">for</span> Time Series with Moving Holidays_.</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>doi<span class="sc">:</span><span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.lunarcast</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.lunarcast<span class="sc">&gt;</span>, R package version</span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="dv">0</span>.<span class="fl">3.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="dv">0</span>.<span class="fl">3.1</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>

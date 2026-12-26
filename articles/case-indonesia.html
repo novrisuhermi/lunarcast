@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lunarcast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -205,7 +205,7 @@ structure.</p>
 <td align="left">[-28, +0]</td>
 <td align="left">two-level</td>
 <td align="left">stochastic trend + seasonal ARIMA(2,0,0)</td>
-<td align="right">2.79</td>
+<td align="right">3.00</td>
 </tr>
 <tr class="even">
 <td align="left">peci (cap)</td>
@@ -246,8 +246,8 @@ structure.</p>
 <td align="left">lebaran (Eid al-Fitr)</td>
 <td align="left">[-28, +7]</td>
 <td align="left">constant</td>
-<td align="left">no trend + seasonal ARIMA(2,1,1)</td>
-<td align="right">9.70</td>
+<td align="left">no trend + seasonal ARIMA(2,1,0)</td>
+<td align="right">9.38</td>
 </tr>
 </tbody>
 </table>
@@ -256,7 +256,7 @@ structure.</p>
 itself. The ratio is the factor by which the holiday multiplies the
 usual level of a month that contains the whole window; for an effect
 that differs between occurrences it is the effect of the latest one. The
-ratios range from 1.9 (sate (satay)) to 9.7 (lebaran (Eid al-Fitr)). For
+ratios range from 1.9 (sate (satay)) to 9.4 (lebaran (Eid al-Fitr)). For
 Eid al-Fitr the windows start two to four weeks before the holiday:
 people search for what they need during Ramadan.</p>
 <p>Where the effect differs between occurrences, <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>
@@ -281,9 +281,9 @@ for “lebaran”:</p>
 each kind. The models are fitted to the data up to December 2024 and
 forecast these months; the table gives the RMSE over all months and over
 the months that contain the holiday or the four weeks before it. The
-classical model is the classical model with a stochastic trend, seasonal
-ARIMA errors and a holiday-month dummy, and the seasonal ARIMA model has
-no holiday regressors.</p>
+classical model has a stochastic trend, seasonal ARIMA errors and a
+holiday-month dummy, and the seasonal ARIMA model has no holiday
+regressors.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">kw</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="va">holiday_of</span><span class="op">[[</span><span class="va">k</span><span class="op">]</span><span class="op">]</span></span>
@@ -315,8 +315,8 @@ no holiday regressors.</p>
 <tbody>
 <tr class="odd">
 <td align="left">kurma (dates)</td>
-<td align="right">12.34</td>
-<td align="right">30.84</td>
+<td align="right">12.35</td>
+<td align="right">30.85</td>
 <td align="right">12.32</td>
 <td align="right">28.85</td>
 <td align="right">12.97</td>
@@ -333,8 +333,8 @@ no holiday regressors.</p>
 </tr>
 <tr class="odd">
 <td align="left">ketupat (rice cake)</td>
-<td align="right">5.43</td>
-<td align="right">2.18</td>
+<td align="right">6.73</td>
+<td align="right">5.09</td>
 <td align="right">6.08</td>
 <td align="right">9.72</td>
 <td align="right">10.90</td>
@@ -360,8 +360,8 @@ no holiday regressors.</p>
 </tr>
 <tr class="even">
 <td align="left">opor ayam (chicken curry)</td>
-<td align="right">3.57</td>
-<td align="right">5.63</td>
+<td align="right">3.43</td>
+<td align="right">4.65</td>
 <td align="right">5.37</td>
 <td align="right">13.52</td>
 <td align="right">7.69</td>
@@ -369,8 +369,8 @@ no holiday regressors.</p>
 </tr>
 <tr class="odd">
 <td align="left">lebaran (Eid al-Fitr)</td>
-<td align="right">14.06</td>
-<td align="right">36.37</td>
+<td align="right">12.63</td>
+<td align="right">31.57</td>
 <td align="right">13.53</td>
 <td align="right">31.38</td>
 <td align="right">18.43</td>
@@ -382,7 +382,7 @@ no holiday regressors.</p>
 <code class="sourceCode R"><span><span class="va">best_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">all</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">best_hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">holiday</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p>lunarcast has the smallest error over all months for 3 of the seven
-keywords (ketupat (rice cake), opor ayam (chicken curry), sarung
+keywords (lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
 (sarong)) and the smallest error in the holiday months for 3 (ketupat
 (rice cake), opor ayam (chicken curry), sarung (sarong)). For the other
 keywords the classical or the seasonal ARIMA model forecast better in
