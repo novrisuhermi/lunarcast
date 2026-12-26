@@ -12,3 +12,5 @@
 ^vignettes/articles$
 ^CRAN-SUBMISSION$
 ^vignettes/articles/_holdout\.R$
+^vignettes/.*\.orig$
+^vignettes/precompile\.R$

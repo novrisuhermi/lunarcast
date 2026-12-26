@@ -1,0 +1,314 @@
+---
+title: "Get started with lunarcast"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with lunarcast}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.path = "lunarcast-",
+                      fig.width = 7, fig.height = 3.6, dpi = 150)
+# plain images with a description and without a caption
+knitr::knit_hooks$set(plot = function(x, options)
+  sprintf("![%s](%s)<!-- -->\n", options$fig.alt, x))
+options(width = 85)
+ggplot2::theme_set(ggplot2::theme_minimal(base_size = 11))
+```
+
+lunarcast forecasts time series that react to **moving holidays**: holidays
+such as Eid al-Fitr, Eid al-Adha, the Chinese New Year or Easter, whose
+Gregorian date changes every year. This vignette walks through a complete
+analysis of a monthly series; quarterly, weekly, daily and sub-daily data work
+the same way (see the article
+[Frequencies, automatic detection and fallbacks](https://novrisuhermi.github.io/lunarcast/articles/frequencies.html)).
+The method is explained in `vignette("theory")`, and the article
+[From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html)
+on the package website compares it with the classical calendar variation model.
+
+## Installation
+
+```r
+install.packages("lunarcast")
+
+# or the development version
+# install.packages("pak")
+pak::pak("novrisuhermi/lunarcast")
+```
+
+## The data
+
+The package contains `sapi`, the monthly Google Trends index for "sapi"
+(cattle) in Indonesia. Interest peaks before Eid al-Adha, when cattle are
+bought for the sacrifice.
+
+```{r data, message = FALSE, warning = FALSE, fig.alt = "Line plot of the monthly search index for sapi from 2004 to 2025. One peak every year, small until 2008 and highest between 2014 and 2020."}
+library(lunarcast)
+library(ggplot2)
+autoplot(sapi) +
+  labs(x = NULL, y = "Google Trends index", title = "Search interest in \"sapi\"")
+```
+
+Two features make this series hard: the peaks move to an earlier month every
+few years, and their size changes, from almost nothing in 2004 to more than
+three times the usual level in the late 2010s.
+
+## Step 1: holiday dates
+
+```{r dates}
+adha <- holiday_dates("idul_adha")
+holiday_dates("idul_adha", years = 2024:2028, details = TRUE)
+```
+
+`holiday_dates()` gives the Indonesian dates of Eid al-Adha (from 2004) and
+Eid al-Fitr (from 1962) up to 2050. Past dates are the decisions of the
+government; the next year follows the official holiday calendar and later
+years are projections that can still move by one day (see `?holiday_dates`
+for the sources). The same function gives the dates of many other moving
+holidays, in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and
+Christian calendars; `holiday_catalog()` lists them, and the article
+[Holiday calendars](https://novrisuhermi.github.io/lunarcast/articles/holiday-calendars.html) shows how they move. Any other
+holiday is simply a vector of dates.
+
+```{r other-dates}
+easter_dates(2025:2026, offset = -2)   # Good Friday
+my_holiday <- as.Date(c("2024-03-11", "2025-03-29", "2026-03-19"))
+```
+
+## Step 2: from dates to regressors
+
+A holiday influences the days around it, not a calendar month.
+`holiday_window()` computes the share of a window of days around each
+occurrence that falls in each month.
+
+```{r window}
+w <- holiday_window(adha, window = c(-3, 7), y = sapi)
+window(w, start = c(2020, 6), end = c(2020, 9))
+```
+
+Eid al-Adha fell on 31 July 2020. The window from three days before to seven
+days after puts 36% of the holiday in July and 64% in August, where the
+searches indeed peaked. A monthly dummy would have put everything in July.
+You do not need to build these regressors yourself; `lunarcast()` does it and
+chooses the window.
+
+## Step 3: fit the model
+
+The automatic model needs the series and the country, whose moving holidays
+become the candidates:
+
+```{r fit}
+country_holidays("Indonesia")
+fit <- lunarcast(sapi, country = "Indonesia")   # about a minute
+fit
+```
+
+lunarcast chose everything in this model: which holidays matter, their
+windows, whether their effects change over the years, the trend, the
+seasonality and the ARIMA errors. Both Eids are found, and the Chinese New
+Year and Easter are not. Eid al-Adha acts from 3 days before to 7 days after
+the holiday, with a different effect at every occurrence. Eid al-Fitr has a
+constant effect over the four weeks before it, most of Ramadan. The trend is
+stochastic, and no seasonal component is needed.
+
+How to read the output:
+
+* `Calendar effects` lists the holidays that were kept, with their type of
+  effect (`constant`, or `two-level` if it differs between occurrences), their
+  window in days around the holiday and the size of the effect. `x1.17` means
+  that a month that contains the whole window reaches 1.17 times its usual
+  level.
+* The `AICc gain` is the amount by which the AICc rises when the holiday is
+  left out of the model. A holiday is kept if its gain is at least 10; the
+  others are listed under `not found`.
+* `Trend and seasonality` is the chosen structure. The table of
+  cross-validated RMSEs shows the candidates with their standard errors: the
+  default rule takes the simplest structure within one standard error of the
+  best.
+* The last table has the effect of every occurrence on the log scale
+  (`alpha`), its standard error and the effect as a ratio to the usual level,
+  `exp(alpha)`.
+
+`lunarcast(sapi)` without a country tries one holiday of every calendar.
+Giving the country is better when you know it: there are fewer candidates, and
+the package uses the official dates where it has them (the Indonesian dates of
+Eid, for example, differ from the Umm al-Qura dates in some years).
+
+Every choice can also be fixed. This gives the same model in a few seconds:
+
+```{r fixed}
+hol <- list(idul_adha  = holiday_dates("idul_adha"),
+            idul_fitri = holiday_dates("idul_fitri"))
+fit_fixed <- lunarcast(sapi, hol,
+                       window = list(idul_adha = c(-3, 7), idul_fitri = c(-28, 0)),
+                       effect = list(idul_adha = "two-level", idul_fitri = "constant"),
+                       trend = "stochastic", season = "none")
+c(automatic = AIC(fit), fixed = AIC(fit_fixed))
+```
+
+## Step 4: inspect the holiday effects
+
+```{r effects, fig.alt = "Estimated effect of every Eid al-Adha from 2004 to 2025 with 95 percent intervals. The effect rises from about 1 to 3.7 times the usual level in 2017 and falls to about 2.5; an open circle marks the forecast for 2026."}
+eff <- holiday_effects(fit)
+head(eff, 4)
+autoplot(fit)
+```
+
+Each point is the effect of one Eid al-Adha with its 95% confidence interval;
+the open circle is the forecast for the next occurrence. The effect grew until
+the late 2010s and has declined since, which a single constant effect cannot
+represent.
+
+## Step 5: forecast
+
+```{r forecast, fig.alt = "The series since 2021 with forecasts to December 2026 and their 80 and 95 percent intervals. The forecast peak is in May 2026, the month of Eid al-Adha."}
+fc <- forecast(fit, h = 13)
+autoplot(fc, include = 60)
+fc$future_effects
+round(cbind(forecast = fc$mean, lower = fc$lower[, "95%"],
+            upper = fc$upper[, "95%"]), 1)
+```
+
+The forecast is the median on the original scale (`biasadj = TRUE` gives the
+mean) with 80% and 95% intervals that include the uncertainty about the next
+holiday effect.
+`fc$future_effects` shows the effect used for each new occurrence and the rule
+that produced it.
+
+### Scenarios
+
+To ask "what if the next Eid al-Adha doubles the level?", fix its effect:
+
+```{r scenario}
+sc <- forecast(fit, h = 13, level2 = list(idul_adha = log(2)))
+window(round(cbind(model = fc$mean, scenario = sc$mean), 1), c(2026, 4), c(2026, 6))
+```
+
+## Taking control of the automatic choices
+
+These arguments of `lunarcast()` replace automatic choices, which also makes
+fitting much faster. Settings for single holidays are given in a list named by
+holiday.
+
+| Argument | What it controls | Example |
+|:--|:--|:--|
+| `holidays` | the holidays, by name or with your own dates | `holidays = c("idul_adha", "easter")`, `holidays = list(mine = my_holiday)` |
+| `detect` | AICc gain needed to keep a holiday | `detect = Inf` keeps every holiday |
+| `window` | days around each holiday | `window = list(idul_adha = c(-3, 7))` |
+| `window` | several windows for one holiday, one effect each | `window = list(idul_adha = list(before = c(-14, -1), holiday = c(0, 3)))` |
+| `effect` | constant or two-level effect | `effect = list(idul_adha = "two-level")` |
+| `trend`, `season` | trend and seasonal structure | `trend = "stochastic", season = "none"`; `trend = "cv"` compares both trend types |
+| `select` | how the structure is chosen | `select = "aicc"` |
+| `cv_rule`, `cv_years` | cross-validation rule and origins | `cv_rule = "min", cv_years = 3` |
+| `level2` | rule for future effects | `level2 = list(idul_adha = "rw")`, `level2 = "local"` |
+| `outliers` | detect outliers, level shifts and temporary changes | `outliers = TRUE` |
+| `lambda` | transformation (`0` = log) | `lambda = NULL` for additive effects |
+
+## The classical model
+
+The classical calendar variation model, with a dummy for the holiday month
+and the same effect every year, is available in six trend and seasonal
+structures, for example with a stochastic trend and seasonal ARIMA errors:
+
+```{r classic}
+classic <- calvar_classic(sapi, adha, trend = "stochastic", season = "sarima")
+classic
+```
+
+Besides the holiday-month dummy, the classical model has two other calendar
+designs: `design = "leadlag"` adds dummies for the months before and after
+the holiday, and `design = "window"` uses proportional windows (Bell and
+Hillmer, 1983), here the 14 days before the holiday and the holiday with the
+three following days (by default the number of days before the holiday is
+chosen by AICc):
+
+```{r classic-window}
+calvar_classic(sapi, adha, trend = "stochastic", season = "sarima",
+               design = "window",
+               window = list(before = c(-14, -1), holiday = c(0, 3)))
+```
+
+`calvar_classic_all()` fits all six structures at once, for one or several
+designs, and `forecast()` works for both kinds of models. The approaches are
+compared in the article
+[From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html), and the
+case studies on the package website apply lunarcast to Indonesian, Chinese
+and Indian data.
+
+## ggplot2, tidy data and tsibbles
+
+The plots above are ggplot2 objects, so they can be changed with the usual
+ggplot2 functions. `tidy()`, `glance()` and `augment()` turn a fitted model
+into data frames, as the broom package does for other models:
+
+```{r tidy}
+head(tidy(fit))
+glance(fit)[, c("nobs", "AICc", "errors", "structure")]
+aug <- augment(fit)
+head(aug)
+```
+
+`augment()` makes it easy to build your own plots, for example the observed
+and fitted values of the last five years:
+
+```{r augment-plot, fig.alt = "Observed and fitted values since 2021. The two lines are close, also in the peaks around Eid al-Adha."}
+ggplot(subset(aug, date >= as.Date("2021-01-01")), aes(date)) +
+  geom_line(aes(y = .observed, colour = "observed")) +
+  geom_line(aes(y = .fitted, colour = "fitted"), linetype = "dashed") +
+  scale_colour_manual(values = c(observed = "grey20", fitted = "#2c5d8f")) +
+  labs(x = NULL, y = "Google Trends index", colour = NULL)
+```
+
+`lunarcast()`, `calvar_classic()` and the other functions also accept a
+tsibble with one monthly (`yearmonth`) or quarterly (`yearquarter`) series:
+
+```{r tsibble, eval = requireNamespace("tsibble", quietly = TRUE)}
+sapi_tbl <- tsibble::as_tsibble(sapi)
+sapi_tbl
+fit_tbl <- lunarcast(sapi_tbl, hol,
+                     window = list(idul_adha = c(-3, 7), idul_fitri = c(-28, 0)),
+                     effect = list(idul_adha = "two-level", idul_fitri = "constant"),
+                     trend = "stochastic", season = "none")
+all.equal(holiday_effects(fit_tbl), holiday_effects(fit_fixed))
+```
+
+## Evaluating forecasts
+
+`rolling_origin()` refits models at the end of every year and forecasts the
+next year. Here the classical model and the automatic model forecast each of
+the 14 years from 2012 to 2025 from the data before it:
+
+```{r rolling}
+models <- list(
+  classical = function(y, h)
+    forecast(calvar_classic(y, adha, "stochastic", "sarima"), h = h)$mean,
+  lunarcast = function(y, h) forecast(lunarcast(y, hol), h = h)$mean
+)
+r <- rolling_origin(sapi, adha, models, first = 2012)   # about ten minutes
+rolling_summary(r)
+```
+
+`rolling_summary()` reports the RMSE over all months, in the months that
+contain Eid al-Adha, in the other months, in the years in which the holiday
+moved to another month and in the other years, and the mean and median of the
+yearly RMSEs. In the holiday months the error of lunarcast is little more than
+half that of the classical model, and in the other months it is smaller too.
+The article
+[From the classical model to lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html)
+does the same for 18 classical models.
+
+`forecast_accuracy()` gives the RMSE, MAE, MAPE and sMAPE for a single test
+period, for example the last year:
+
+```{r accuracy}
+last <- subset(r, year == 2025)
+forecast_accuracy(last$actual[last$model == "lunarcast"],
+                  classical = last$pred[last$model == "classical"],
+                  lunarcast = last$pred[last$model == "lunarcast"])
+```
+
+In 2025 the two models are about equally accurate. Eid al-Adha fell in June for
+the third year in a row, so that repeating the pattern of the previous years
+was enough. A single test year says little; the difference shows in the years
+in which the holiday moves.
