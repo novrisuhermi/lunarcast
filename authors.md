@@ -3,9 +3,8 @@
 ## Authors
 
 - **Novri Suhermi**. Author, maintainer, copyright holder.
-  [](https://orcid.org/0000-0002-8016-5803)
 
-- **Suhartono**. Author. [](https://orcid.org/0000-0002-4194-7220)
+- **Suhartono**. Author.
 
 - **Andra Eka Wijayanti**. Author.
 
@@ -14,7 +13,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/novrisuhermi/lunarcast/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/novrisuhermi/lunarcast/blob/v0.3.0/inst/CITATION)
 
 Suhermi N, Suhartono, Wijayanti A, Saputra D (2026). *lunarcast:
 Calendar Variation Models for Time Series with Moving Holidays*. R

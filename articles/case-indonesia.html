@@ -75,7 +75,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Case study: Ramadan and Eid in Indonesia</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/main/vignettes/articles/case-indonesia.Rmd" class="external-link"><code>vignettes/articles/case-indonesia.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/novrisuhermi/lunarcast/blob/v0.3.0/vignettes/articles/case-indonesia.Rmd" class="external-link"><code>vignettes/articles/case-indonesia.Rmd</code></a></small>
       <div class="d-none name"><code>case-indonesia.Rmd</code></div>
     </div>
 
@@ -369,8 +369,8 @@ no holiday regressors.</p>
 </tr>
 <tr class="odd">
 <td align="left">lebaran (Eid al-Fitr)</td>
-<td align="right">14.32</td>
-<td align="right">4.71</td>
+<td align="right">14.06</td>
+<td align="right">36.37</td>
 <td align="right">13.53</td>
 <td align="right">31.38</td>
 <td align="right">18.43</td>
@@ -383,12 +383,13 @@ no holiday regressors.</p>
 <span><span class="va">best_hol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">$</span><span class="va">keyword</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">holiday</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p>lunarcast has the smallest error over all months for 3 of the seven
 keywords (ketupat (rice cake), opor ayam (chicken curry), sarung
-(sarong)) and the smallest error in the holiday months for 4 (ketupat
-(rice cake), lebaran (Eid al-Fitr), opor ayam (chicken curry), sarung
-(sarong)). For the other keywords the classical or the seasonal ARIMA
-model forecast better in this period. Two Eids are a small test, so
-these numbers vary from period to period; the <a href="classic-vs-lunarcast.html">rolling-origin evaluation of sapi</a>
-over fourteen years is a more reliable comparison.</p>
+(sarong)) and the smallest error in the holiday months for 3 (ketupat
+(rice cake), opor ayam (chicken curry), sarung (sarong)). For the other
+keywords the classical or the seasonal ARIMA model forecast better in
+this period. Two Eids are a small test, so these numbers vary from
+period to period; the <a href="classic-vs-lunarcast.html">rolling-origin
+evaluation of sapi</a> over fourteen years is a more reliable
+comparison.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

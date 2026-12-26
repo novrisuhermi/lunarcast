@@ -2,6 +2,8 @@
 
 ## lunarcast 0.3.0
 
+CRAN release: 2026-12-24
+
 - [`lunarcast()`](https://novrisuhermi.github.io/lunarcast/reference/lunarcast.md)
   now finds the holidays that affect a series. By default it tries the
   moving holidays of `country`, or one holiday of each calendar if no
