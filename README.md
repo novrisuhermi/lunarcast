@@ -1,10 +1,12 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# lunarcast <img src="man/figures/logo.png" align="right" height="138" alt="lunarcast logo" />
+# lunarcast <img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/logo.png" align="right" height="138" alt="lunarcast logo" />
 
 <!-- badges: start -->
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/lunarcast)](https://CRAN.R-project.org/package=lunarcast)
 [![R-CMD-check](https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
@@ -12,10 +14,10 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 <!-- badges: end -->
 
-**lunarcast** forecasts monthly and quarterly time series that react to
-**moving holidays**: holidays whose Gregorian date changes every year,
-such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Most
-of them follow the moon, hence the name.
+**lunarcast** forecasts monthly, quarterly, weekly and daily time series
+that react to **moving holidays**: holidays whose Gregorian date changes
+every year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and
+Easter. Most of them follow the moon, hence the name.
 
 The classical *calendar variation model* puts a dummy for the holiday
 month into a regression with ARIMA errors and assumes the same effect
@@ -43,24 +45,25 @@ after, and proportional windows (Bell and Hillmer, 1983).
 
 ## Installation
 
-lunarcast is not on CRAN yet. Install the development version from
-GitHub:
+Install lunarcast from
+[CRAN](https://CRAN.R-project.org/package=lunarcast):
+
+``` r
+install.packages("lunarcast")
+```
+
+or the development version from GitHub:
 
 ``` r
 # install.packages("pak")
 pak::pak("novrisuhermi/lunarcast")
 ```
 
-`pak::pak()` does not build the vignettes; read them online at
-<https://novrisuhermi.github.io/lunarcast/articles/> or install with:
+The version on CRAN comes with the vignettes
+(`browseVignettes("lunarcast")`), which are also online at
+<https://novrisuhermi.github.io/lunarcast/articles/>.
 
-``` r
-# install.packages("remotes")
-remotes::install_github("novrisuhermi/lunarcast", build_vignettes = TRUE)
-browseVignettes("lunarcast")
-```
-
-lunarcast needs R 4.1 or later and builds on the
+lunarcast needs R 4.2 or later and builds on the
 [forecast](https://pkg.robjhyndman.com/forecast/) and
 [ggplot2](https://ggplot2.tidyverse.org) packages.
 
@@ -139,7 +142,7 @@ fallbacks](https://novrisuhermi.github.io/lunarcast/articles/frequencies.html).
 autoplot(fit)
 ```
 
-<img src="man/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%" />
+<img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%" />
 
 The effect of Eid al-Adha grew from almost nothing in 2004 to more than
 three times the usual level and has declined since; the open circle is
@@ -150,7 +153,7 @@ fc <- forecast(fit, h = 13)
 autoplot(fc, include = 60)
 ```
 
-<img src="man/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%" />
+<img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%" />
 
 ``` r
 fc$future_effects
@@ -185,26 +188,28 @@ calvar_classic(sapi, holiday_dates("idul_adha"), trend = "stochastic", season = 
 
 ## How it works
 
-<a href="https://novrisuhermi.github.io/lunarcast/how-it-works.png" target="_blank"><img src="man/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%" /></a>
+<a href="https://novrisuhermi.github.io/lunarcast/how-it-works.png" target="_blank"><img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%" /></a>
 
-On the log scale, with $z_t = \log y_t$,
+On the log scale the model is a regression with ARIMA errors:
 
-$$z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} + \mathbf{x}_t^\top\boldsymbol\beta + N_t,
-\qquad
-w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},$$
+``` text
+log(series) = holiday effects x window shares
+              + trend, seasonality and outliers
+              + ARIMA error
+```
 
-where $D_{hj}$ is the date of occurrence $j$ of holiday $h$, $P_t$ the
-days of month $t$, $\tilde w = \log\{1 + (e^{\alpha} - 1) w\}/\alpha$
-maps the window shares to the log scale, $\mathbf{x}_t$ holds the trend,
-seasonal and outlier regressors and $N_t$ is an ARIMA error. The model
-is estimated by maximum likelihood (Gauss–Newton iterations). The next
-effect is forecast as
-$\hat\alpha_{h,J+1} = g(\hat\alpha_{h1}, \ldots, \hat\alpha_{hJ})$, with
-$g$ chosen by cross-validation among the mean, a precision-weighted
-mean, a random walk, exponential smoothing and damped Holt.
+The window share of a period is the fraction of the days of a holiday
+window that fall in that period, mapped to the log scale. Every
+occurrence of a holiday has its own effect, and the model is estimated
+by maximum likelihood (Gauss–Newton iterations). The next effect is
+forecast from the past effects, with a rule chosen by cross-validation
+among the mean, a precision-weighted mean, a random walk, exponential
+smoothing and damped Holt.
 
-The full explanation, written to be read without prior knowledge of
-calendar effects, is in `vignette("theory")`.
+The full explanation, with the equations and written to be read without
+prior knowledge of calendar effects, is in the article [How lunarcast
+works](https://novrisuhermi.github.io/lunarcast/articles/theory.html)
+and in `vignette("theory")`.
 
 ## Does it forecast better?
 
@@ -212,32 +217,39 @@ Fourteen test years (2012 to 2025) of rolling-origin forecasts of `sapi`
 (see the article [From the classical model to
 lunarcast](https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html)):
 
-| Model | RMSE | RMSE in holiday months |
-|:---|---:|---:|
-| Classical: linear trend, seasonal dummies, holiday-month dummy | 10.42 | 27.12 |
-| Classical: stochastic trend, seasonal ARIMA, holiday-month dummy | 7.95 | 20.25 |
-| Classical: stochastic trend, seasonal ARIMA, proportional windows | 7.30 | 19.66 |
-| lunarcast, structure chosen by AICc | 5.68 | 12.00 |
-| **lunarcast (default)** | 4.93 | 8.54 |
+    Model                                                                 RMSE   RMSE, holiday months
+    ------------------------------------------------------------------  ------  ---------------------
+    Classical: linear trend, seasonal dummies, holiday-month dummy       10.42                  27.12
+    Classical: stochastic trend, seasonal ARIMA, holiday-month dummy      7.95                  20.25
+    Classical: stochastic trend, seasonal ARIMA, proportional windows     7.30                  19.66
+    lunarcast, structure chosen by AICc                                   5.68                  12.00
+    lunarcast (default)                                                   4.93                   8.54
 
 These results come from a single series; they show what the method can
 do, not a general ranking.
 
 ## Functions
 
-| Function | Purpose |
-|:---|:---|
-| `lunarcast()` | automatic two-level calendar variation model |
-| `forecast()`, `fitted()`, `residuals()` | forecasts with prediction intervals, scenarios, fitted values and residuals |
-| `autoplot()`, `tidy()`, `glance()`, `augment()` | ggplot2 graphics and tidy data frames |
-| `holiday_effects()` | effect of every holiday occurrence |
-| `calvar_classic()`, `calvar_classic_all()` | classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows |
-| `holiday_dates()`, `holiday_catalog()`, `easter_dates()` | dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources |
-| `country_holidays()` | the candidate holidays of a country for the automatic detection |
-| `benchmark_models()` | standard models (seasonal naive, ARIMA, ETS, STL, Theta) for comparison or when there is no calendar variation |
-| `holiday_window()` | window regressors from any vector of dates |
-| `rolling_origin()`, `rolling_summary()` | calendar-aware rolling-origin evaluation |
-| `forecast_accuracy()` | RMSE, MAE, MAPE and sMAPE |
+- `lunarcast()`: automatic two-level calendar variation model
+- `forecast()`, `fitted()`, `residuals()`: forecasts with prediction
+  intervals, scenarios, fitted values and residuals
+- `autoplot()`, `tidy()`, `glance()`, `augment()`: ggplot2 graphics and
+  tidy data frames
+- `holiday_effects()`: effect of every holiday occurrence
+- `calvar_classic()`, `calvar_classic_all()`: classical model: six trend
+  and seasonal structures with a holiday-month dummy, lead and lag
+  dummies or proportional windows
+- `holiday_dates()`, `holiday_catalog()`, `easter_dates()`: dates of
+  moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu,
+  Hebrew and Christian calendars, with their sources
+- `country_holidays()`: the candidate holidays of a country for the
+  automatic detection
+- `benchmark_models()`: standard models (seasonal naive, ARIMA, ETS,
+  STL, Theta) for comparison or when there is no calendar variation
+- `holiday_window()`: window regressors from any vector of dates
+- `rolling_origin()`, `rolling_summary()`: calendar-aware rolling-origin
+  evaluation
+- `forecast_accuracy()`: RMSE, MAE, MAPE and sMAPE
 
 ## Learn more
 
@@ -272,8 +284,10 @@ function as well.
 ## Citation
 
     Suhermi N, Suhartono, Wijayanti A, Saputra D (2026). _lunarcast:
-    Calendar Variation Models for Time Series with Moving Holidays_. R
-    package version 0.3.0, <https://github.com/novrisuhermi/lunarcast>.
+    Calendar Variation Models for Time Series with Moving Holidays_.
+    doi:10.32614/CRAN.package.lunarcast
+    <https://doi.org/10.32614/CRAN.package.lunarcast>, R package version
+    0.3.0, <https://github.com/novrisuhermi/lunarcast>.
 
 ## Code of Conduct
 

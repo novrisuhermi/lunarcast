@@ -7,5 +7,6 @@ bibentry(
               person("Dimas Wahyu", "Saputra")),
   year    = "2026",
   note    = sprintf("R package version %s", meta$Version),
+  doi     = "10.32614/CRAN.package.lunarcast",
   url     = "https://github.com/novrisuhermi/lunarcast"
 )
