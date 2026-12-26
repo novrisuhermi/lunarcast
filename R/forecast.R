@@ -24,7 +24,8 @@
 #'   suitable for fan plots.
 #' @param level2 Optional override of the level-2 rule: a rule name (see
 #'   [lunarcast()]) or a fixed log effect (scenario), e.g.
-#'   `list(adha = log(2.5))`.
+#'   `list(adha = log(2.5))`. A constant effect can be replaced by a fixed one
+#'   in the same way, if the list names the holiday.
 #' @param biasadj If `FALSE` (default) the point forecasts are back-transformed
 #'   directly, which gives the median of the forecast distribution when
 #'   `lambda = 0`; if `TRUE` they are adjusted to the mean.
@@ -61,7 +62,11 @@ forecast.lunarcast <- function(object, h = .default_h(object$y),
   if (!is.null(o$xreg) && nrow(o$xreg) < n + h)
     stop("`xreg` must have at least length(y) + h rows.")
   .check_coverage(o$holidays[!duplicated(o$holidays)], o$y, h)
-  if (!is.null(level2)) level2 <- .per(level2, names(o$holidays), NULL)
+  named <- if (is.list(level2)) level2 else list()
+  if (!is.null(level2)) {
+    .check_setting(level2, "level2", names(o$holidays))
+    level2 <- .per(level2, names(o$holidays), NULL)
+  }
 
   # calendar component of the forecast period: mean and variance
   fut   <- list()
@@ -71,7 +76,22 @@ forecast.lunarcast <- function(object, h = .default_h(object$y),
     e <- o$effects[[nm]]
     if (o$effect[[nm]] == "constant") {
       w <- matrix(rowSums(W)[idx], ncol = 1)
-      cal_m <- cal_m + .cal_g(w, e$alpha, o$share)$G[, 1]
+      g <- .cal_g(w, e$alpha, o$share)$G[, 1]
+      if (is.numeric(named[[nm]])) {
+        # scenario: another effect for the occurrences that are still to come
+        Wf  <- W[idx, , drop = FALSE]
+        new <- .obs_frac(o$holidays[[nm]], o$window[[nm]], o$y) <= 0.5 & colSums(Wf) > 0
+        g   <- rowSums(.cal_g(Wf, ifelse(new, named[[nm]], e$alpha), o$share)$G)
+        if (any(new)) {
+          fut[[nm]] <- data.frame(event = .col_date(colnames(W)[new]), alpha = named[[nm]],
+                                  se = 0, method = "fixed")
+          if (.is_log(o$lambda)) fut[[nm]]$ratio <- exp(named[[nm]])
+        }
+      } else if (is.character(named[[nm]])) {
+        warning(sprintf("The effect of '%s' is constant; the rule \"%s\" is not used.",
+                        nm, named[[nm]][1]), call. = FALSE)
+      }
+      cal_m <- cal_m + g
       next
     }
     cols <- o$cols[[nm]]

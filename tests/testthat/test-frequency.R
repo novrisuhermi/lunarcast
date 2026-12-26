@@ -82,6 +82,36 @@ test_that("without calendar variation no holiday is kept", {
   expect_false(is.unsorted(b$RMSE))
 })
 
+test_that("series without holidays are fitted for every frequency", {
+  # nothing to adjust for: the residuals are the centered series
+  z <- ts(c(3, 5, 10), start = c(2020, 1), frequency = 12)
+  expect_equal(lunarcast:::.adjust(z, NULL), z - 6)
+  expect_equal(lunarcast:::.adjust(z, matrix(0, 3, 0)), z - 6)
+  q <- lunarcast(window(UKgas, start = c(1975, 1)), holidays = NULL, select = "aicc")
+  expect_length(q$holidays, 0)
+  expect_output(print(q), "Quarterly data")
+  expect_length(forecast(q)$mean, 8)
+  skip_on_cran()
+  fit <- lunarcast(window(AirPassengers, start = c(1954, 1)), holidays = NULL)
+  expect_length(forecast(fit, h = 12)$mean, 12)
+  expect_false(anyNA(fit$cv$RMSE))
+  # all structures without any holiday regressors
+  y <- window(sapi, start = c(2015, 1))
+  for (tr in c("none", "deterministic", "stochastic")) {
+    for (se in c("none", "fourier", "dummy", "stochastic")) {
+      f <- lunarcast(y, holidays = NULL, trend = tr, season = se)
+      expect_true(all(is.finite(forecast(f, h = 3)$mean)))
+    }
+  }
+})
+
+test_that("the dates of Easter cover series before 1950", {
+  y <- ts(1:240, start = c(1920, 1), frequency = 12)
+  d <- lunarcast:::.dates_for("easter", y)
+  expect_equal(range(as.integer(format(d, "%Y"))), c(1919, 2050))
+  expect_equal(lunarcast:::.dates_for("easter", sapi), holiday_dates("easter"))
+})
+
 test_that("country candidates", {
   expect_true(all(c("idul_fitri", "idul_adha") %in% country_holidays("Indonesia")))
   expect_equal(country_holidays("kr"), c("seollal", "chuseok"))

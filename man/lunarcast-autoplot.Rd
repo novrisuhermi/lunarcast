@@ -15,7 +15,7 @@
 model.}
 
 \item{holiday}{Names of the holidays to show (default: every holiday with
-a two-level effect).}
+a two-level effect or, if there is none, every holiday).}
 
 \item{level}{Confidence level (percent) of the intervals of the effects.}
 
@@ -34,7 +34,8 @@ A \code{ggplot} object.
 the usual ggplot2 functions. For a fitted \code{\link[=lunarcast]{lunarcast()}} model the plot
 shows the estimated effect of every occurrence of each holiday with a
 two-level effect, with its interval, and the forecast of the effect of the
-next occurrence. For a forecast from \code{\link[=forecast.lunarcast]{forecast.lunarcast()}} or
+next occurrence. If all effects are constant, these are shown, the same for
+every occurrence. For a forecast from \code{\link[=forecast.lunarcast]{forecast.lunarcast()}} or
 \code{\link[=forecast.calvar_classic]{forecast.calvar_classic()}} it shows the series, the point forecasts and
 the prediction intervals on a time axis in dates, with the dates of the
 holidays as dashed vertical lines.

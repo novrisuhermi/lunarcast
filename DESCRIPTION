@@ -1,7 +1,7 @@
 Package: lunarcast
 Type: Package
 Title: Calendar Variation Models for Time Series with Moving Holidays
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: c(
     person("Novri", "Suhermi", email = "novri.suhermi@its.ac.id",
            role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-8016-5803")),

@@ -47,6 +47,59 @@
   list(G = G, D = D)
 }
 
+# Starting values for refitting a model: its ARMA coefficients; the regression
+# coefficients (NA) are started by least squares
+.arma_start <- function(fit) {
+  b <- coef(fit)
+  b[!grepl("^s?(ar|ma)[0-9]+$", names(b))] <- NA
+  b
+}
+
+# Refit the regression part of a model to the series r and the regressors X with
+# the ARMA coefficients of `fit`. The information criteria, the variance and the
+# covariance matrix are those of a model in which all coefficients are estimated.
+.refit_regression <- function(fit, r, X, ord, const) {
+  b <- .arma_start(fit)
+  f <- tryCatch(suppressWarnings(
+    Arima(r, order = ord[1:3], seasonal = .sord(ord), xreg = X, include.constant = const,
+          method = "ML", fixed = b, transform.pars = FALSE)), error = function(e) NULL)
+  if (is.null(f) || !is.finite(f$loglik) || !identical(names(coef(f)), names(b))) return(NULL)
+  k <- sum(fit$mask) + 1
+  m <- length(r) - ord[[2]] - .sord(ord)[[2]] * frequency(r)
+  f$sigma2 <- sum(f$residuals^2) / (m - k + 1)
+  f$aic    <- -2 * f$loglik + 2 * k
+  f$aicc   <- f$aic + 2 * k * (m / (m - k - 1) - 1)
+  f$bic    <- f$aic + k * (log(m) - 2)
+  V <- vcov(fit)
+  V[rownames(f$var.coef), colnames(f$var.coef)] <- f$var.coef
+  f$var.coef <- V
+  f$mask <- fit$mask
+  f
+}
+
+# Do some regressors depend linearly on the others or on the constant? For
+# example, the dummy of a holiday that always falls in April is the April dummy
+# of the seasonal pattern. auto.arima() rejects such regressors, and Arima()
+# returns arbitrary coefficients.
+.aliased <- function(X) !is.null(X) && ncol(X) > 0 && qr(cbind(1, X))$rank <= ncol(X)
+
+# The same regressors without the dependent columns, which gives the same fit
+.independent <- function(X) {
+  if (!.aliased(X)) return(X)
+  q <- qr(cbind(1, X))                 # dependent columns are moved to the end
+  X[, sort(q$pivot[seq_len(q$rank)])[-1] - 1, drop = FALSE]
+}
+
+# Variance inflation factors: the factor by which the variance of every
+# coefficient of X grows because of the other columns of X and Z (Inf if a
+# coefficient is not identified)
+.vif <- function(X, Z = NULL) {
+  len <- colSums(X^2)
+  if (!is.null(Z) && ncol(Z)) X <- qr.resid(qr(Z), X)
+  S <- crossprod(X) / sqrt(outer(len, len))
+  tryCatch(diag(solve(S, tol = 1e-12)), error = function(e) rep(Inf, ncol(X)))
+}
+
 # Occurrence date from a column name "holiday_YYYYMMDD"
 .col_date <- function(cols) as.Date(sub(".*_", "", cols), format = "%Y%m%d")
 
@@ -103,6 +156,52 @@
     stop(sprintf("`%s` must be a vector of dates without missing values.", name),
          call. = FALSE)
   sort(unique(d))
+}
+
+# Settings of single holidays (a value for all or a named list): unknown names
+# are reported, since such a setting would have no effect, and unknown values
+# are an error. `parent` holds the names of the holidays, named by their parts
+# if a holiday has several windows.
+.check_setting <- function(x, arg, parent, values = NULL) {
+  if (is.list(x)) {
+    if (length(x) && (is.null(names(x)) || any(names(x) == "")))
+      stop(sprintf("`%s` must be a single value or a list named by holiday.", arg),
+           call. = FALSE)
+    known <- unique(c(parent, names(parent)))
+    bad   <- setdiff(names(x), known)
+    if (length(bad))
+      warning(sprintf("`%s` has a setting for %s, which is not a holiday of this model (%s).",
+                      arg, paste0("'", bad, "'", collapse = ", "),
+                      if (length(known)) paste(known, collapse = ", ") else "none"),
+              call. = FALSE)
+  }
+  if (!is.null(values) &&
+      !all(vapply(if (is.list(x)) x else list(x), function(v)
+        is.character(v) && length(v) == 1 && v %in% values, logical(1))))
+    stop(sprintf("`%s` must be one of %s, or a list of these named by holiday.", arg,
+                 paste0("\"", values, "\"", collapse = ", ")), call. = FALSE)
+  invisible(TRUE)
+}
+
+# The effects of the chosen specification must be identified: two holidays, or
+# two windows of one holiday, that always fall in the same months do not have
+# separate effects
+.check_separable <- function(cb, eff, xin) {
+  for (nm in names(cb$cols)) {
+    own <- colnames(cb$X) %in% cb$cols[[nm]]
+    if (!any(own) || (all(own) && is.null(xin))) next
+    v <- .vif(cb$X[, own, drop = FALSE], cbind(cb$X[, !own, drop = FALSE], xin))
+    if (max(v) > 1e6)
+      stop("The effect of '", nm, "' cannot be separated from the other regressors, ",
+           "because they cover the same periods",
+           if (eff[[nm]] == "two-level") " in some years. Give one of them a constant effect."
+           else ". Leave one of them out.", call. = FALSE)
+    if (eff[[nm]] == "two-level" && max(v) > 10)
+      warning("The effects of single occurrences of '", nm, "' are hard to separate from ",
+              "the other regressors, which cover almost the same periods in some years; ",
+              "a constant effect for one of them is safer.", call. = FALSE)
+  }
+  invisible(TRUE)
 }
 
 # First day of period i of a monthly or quarterly series (i may exceed

@@ -121,8 +121,8 @@ m
 forecast(m, h = 12)
 \donttest{
 # lead and lag dummies and proportional windows (14 days before, holiday + 3)
-calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
-calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
+calvar_classic(sapi, hol, "stochastic", "dummies", design = "leadlag")
+calvar_classic(sapi, hol, "stochastic", "dummies", design = "window",
                window = list(before = c(-14, -1), holiday = c(0, 3)))
 }
 }

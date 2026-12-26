@@ -41,7 +41,7 @@
 #' @importFrom forecast auto.arima Arima arimaorder fourier ndiffs nsdiffs
 #'   BoxCox InvBoxCox ses holt seasonaldummy
 #' @importFrom stats coef vcov residuals fitted lm qnorm var ts tsp frequency
-#'   start end window setNames complete.cases mad time sd median
+#'   start end window setNames complete.cases mad time sd median logLik nobs
 #' @importFrom utils head tail
 NULL
 

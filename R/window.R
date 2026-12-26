@@ -107,23 +107,25 @@ holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
 #   window = list(adha = list(before = c(-14, -1), holiday = c(0, 3)))
 # split the holiday into parts ("adha_before", "adha_holiday") with the same
 # dates, one window each; per-holiday settings in `effect` and `level2` given
-# for "adha" apply to every part unless a part is named explicitly.
+# for "adha" apply to every part unless a part is named explicitly. `parent`
+# gives the holiday of every part.
 .split_windows <- function(holidays, window, effect, level2) {
-  if (!is.list(window)) return(list(holidays = holidays, window = window,
-                                    effect = effect, level2 = level2))
+  same <- setNames(names(holidays), names(holidays))
+  if (!is.list(window)) return(list(holidays = holidays, window = window, effect = effect,
+                                    level2 = level2, parent = same))
   multi <- names(window)[vapply(window, function(w) is.list(w), logical(1))]
   multi <- intersect(multi, names(holidays))
-  if (!length(multi)) return(list(holidays = holidays, window = window,
-                                  effect = effect, level2 = level2))
+  if (!length(multi)) return(list(holidays = holidays, window = window, effect = effect,
+                                  level2 = level2, parent = same))
   spread <- function(x, nm, parts) {
     if (!is.list(x) || is.null(x[[nm]])) return(x)
     for (p in parts) if (is.null(x[[p]])) x[[p]] <- x[[nm]]
     x[[nm]] <- NULL
     x
   }
-  h2 <- list(); w2 <- window[setdiff(names(window), multi)]
+  h2 <- list(); w2 <- window[setdiff(names(window), multi)]; parent <- character(0)
   for (nm in names(holidays)) {
-    if (!nm %in% multi) { h2[[nm]] <- holidays[[nm]]; next }
+    if (!nm %in% multi) { h2[[nm]] <- holidays[[nm]]; parent[nm] <- nm; next }
     wl <- window[[nm]]
     if (is.null(names(wl)) || any(names(wl) == ""))
       stop("Several windows for one holiday must be named, e.g. list(before = c(-14, -1), holiday = c(0, 3)).")
@@ -134,9 +136,10 @@ holiday_window <- function(dates, window = c(0, 0), y, h = 0, per_event = FALSE)
         stop("Each window of a split holiday must be c(a, b) with a <= b (days).")
       h2[[parts[i]]] <- holidays[[nm]]
       w2[[parts[i]]] <- w
+      parent[parts[i]] <- nm
     }
     effect <- spread(effect, nm, parts)
     level2 <- spread(level2, nm, parts)
   }
-  list(holidays = h2, window = w2, effect = effect, level2 = level2)
+  list(holidays = h2, window = w2, effect = effect, level2 = level2, parent = parent)
 }

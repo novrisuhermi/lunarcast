@@ -53,12 +53,12 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Novri Suhermi \email{novri.suhermi@its.ac.id} [copyright holder]
+\strong{Maintainer}: Novri Suhermi \email{novri.suhermi@its.ac.id} (\href{https://orcid.org/0000-0002-8016-5803}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Novri Suhermi \email{novri.suhermi@its.ac.id} [copyright holder]
-  \item Suhartono
+  \item Novri Suhermi \email{novri.suhermi@its.ac.id} (\href{https://orcid.org/0000-0002-8016-5803}{ORCID}) [copyright holder]
+  \item Suhartono (\href{https://orcid.org/0000-0002-4194-7220}{ORCID})
   \item Andra Eka Wijayanti
   \item Dimas Wahyu Saputra
 }

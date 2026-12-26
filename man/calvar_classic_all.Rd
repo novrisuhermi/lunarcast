@@ -29,9 +29,9 @@ periods per year; \code{"auto"} (default) chooses it by AICc.}
 \item{lambda}{Box-Cox parameter; \code{NULL} (default) keeps the original scale,
 so the holiday effect is additive.}
 
-\item{design}{One or more of \code{"dummy"}, \code{"leadlag"} and \code{"window"}. With
-several designs the names get the design as suffix, e.g.
-\code{stochastic_sarima_month}, \code{stochastic_sarima_window}.}
+\item{design}{One or more of \code{"month"}, \code{"leadlag"} and \code{"window"}. With
+several designs the names of the models get the design as suffix, e.g.
+\code{stochastic_sarima_month} and \code{stochastic_sarima_window}.}
 
 \item{window}{For \code{design = "window"}: a named list of windows \code{c(a, b)} in
 days relative to the holiday, one regressor (and one effect) per window.
@@ -49,9 +49,9 @@ models (\code{models}), their specification (\code{spec}) and, for an automatic
 window, the AICc of every structure and candidate (\code{window_aicc}).
 }
 \description{
-Fits the six combinations of trend (deterministic or stochastic) and
-seasonality (dummy, Fourier or stochastic) of \code{\link[=calvar_classic]{calvar_classic()}}, named
-the six structures of its table, for one or several holiday designs.
+Fits the six combinations of trend (linear or stochastic) and seasonality
+(dummies, Fourier terms or seasonal ARIMA errors) that are listed in the
+table of \code{\link[=calvar_classic]{calvar_classic()}}, for one or several holiday designs.
 }
 \details{
 With \code{design = "window"} and a window given as \code{"auto"}, every

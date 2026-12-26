@@ -12,8 +12,10 @@
   X
 }
 
+# Series without the linear effect of the regressors X, if there are any
 .adjust <- function(z, X) {
-  ts(residuals(lm(z ~ X)), start = start(z), frequency = frequency(z))
+  r <- if (is.null(X) || !NCOL(X)) as.numeric(z) - mean(z) else residuals(lm(z ~ X))
+  ts(r, start = start(z), frequency = frequency(z))
 }
 
 # Trend: KPSS tests on the calendar-adjusted series. Level-stationary -> "none";
@@ -49,10 +51,12 @@
     pre <- auto.arima(z, xreg = X, d = st$d, seasonal = FALSE, ...)
     st$order <- arimaorder(pre)[1:3]
     st$const <- .const(pre)
-    aicc <- function(X, sord = c(0, 0, 0)) tryCatch(
-      Arima(z, order = st$order, seasonal = sord, xreg = X,
-            include.constant = st$const, method = "ML")$aicc,
-      error = function(e) NA_real_)
+    aicc <- function(X, sord = c(0, 0, 0)) {
+      if (.aliased(X)) return(NA_real_)     # seasonality that coincides with a holiday
+      tryCatch(Arima(z, order = st$order, seasonal = sord, xreg = X,
+                     include.constant = .season_const(st$const, sord), method = "ML")$aicc,
+               error = function(e) NA_real_)
+    }
     if (-1 %in% cand) {
       sords <- lapply(list(c(1, 0), c(0, 1), c(1, 1), c(2, 0), c(2, 1)),
                       function(o) c(o[1], st$D, o[2]))
@@ -69,8 +73,14 @@
   pick <- if (length(cand) > 1) cand[which.min(crit)] else cand
   st$season <- sub("\\(.*", "", lab(pick))
   st$K <- max(pick, 0)
+  if (st$season == "stochastic") st$const <- .season_const(st$const, st$sord)
   st
 }
+
+# With seasonal differencing the constant of a model without a trend, or with a
+# linear trend as regressor, is zero; Arima() would add a drift instead, that
+# is, a linear trend (a second one if there is a trend regressor)
+.season_const <- function(const, sord) const && sord[2] == 0
 
 # AICc of a model fitted by conditional sum of squares (CSS), used only to
 # rank seasonal ARMA orders with the same orders of differencing quickly. With
@@ -123,6 +133,8 @@
     for (ty in types) {
       s2 <- st
       s2$season <- ty
+      # seasonal dummies that coincide with a holiday are not a candidate
+      if (ty == "dummy" && .aliased(cbind(Xt, .mat(seasonaldummy(z))))) next
       if (ty == "fourier") {
         Ks <- seq_len(f / 2 - 1)
         a  <- vapply(Ks, function(K) tryCatch(
@@ -137,10 +149,11 @@
         s2$D  <- tryCatch(nsdiffs(.adjust(z, Xt)), error = function(e) 0)
         sords <- lapply(list(c(1, 0), c(0, 1), c(1, 1), c(2, 0), c(2, 1)),
                         function(o) c(o[1], s2$D, o[2]))
-        a <- vapply(sords, function(s) .aicc_css(z, st$order, s, Xt, st$const),
-                    numeric(1))
+        a <- vapply(sords, function(s)
+          .aicc_css(z, st$order, s, Xt, .season_const(st$const, s)), numeric(1))
         if (all(is.na(a))) next
-        s2$sord <- sords[[which.min(a)]]
+        s2$sord  <- sords[[which.min(a)]]
+        s2$const <- .season_const(st$const, s2$sord)
       }
       out[[length(out) + 1]] <- s2
     }

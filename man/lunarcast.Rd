@@ -57,7 +57,9 @@ windows, e.g. \code{list(adha = list(before = c(-14, -1), holiday = c(0, 3)))}
 for the days before the holiday and the holiday itself; the holiday is
 then split into parts (\code{adha_before}, \code{adha_holiday}) with one
 proportional window regressor and one effect each. Settings in \code{effect}
-and \code{level2} given for \code{adha} apply to every part.}
+and \code{level2} given for \code{adha} apply to every part. In monthly and quarterly
+data usually only one part can have a two-level effect, since the parts
+often fall in the same month.}
 
 \item{detect}{Minimum decrease of the AICc for a holiday whose effect is
 chosen automatically to be kept (default 10, which guards against
@@ -67,7 +69,9 @@ it are reported as not found; with \code{Inf} every holiday is kept. When no
 holiday is found the model has no holiday regressors, and
 \code{\link[=benchmark_models]{benchmark_models()}} compares it with standard models.}
 
-\item{grid}{List with candidate \code{pre} and \code{post} offsets (days, >= 0).}
+\item{grid}{List with candidate \code{pre} and \code{post} offsets (days, >= 0). The
+default suits monthly data; for daily data a finer grid, for example
+\code{list(pre = 0:14, post = 0:7)}, finds the window more precisely.}
 
 \item{level2}{Rule that forecasts the effect of the next occurrence:
 \code{"auto"} (default, the best of the next five by cross-validation),
@@ -97,7 +101,8 @@ one-year-ahead forecasts from \code{cv_years} origins one year apart at the
 end of the sample; \code{"aicc"} chooses the trend by KPSS tests and the
 seasonality by AICc.}
 
-\item{cv_years}{Number of forecast origins for \code{select = "cv"}.}
+\item{cv_years}{Number of forecast origins for \code{select = "cv"} (fewer if the
+series is short: the first origin needs four years of data).}
 
 \item{cv_rule}{\code{"1se"} (default) takes the simplest structure whose
 CV-RMSE is within one standard error (across forecast origins) of the
@@ -108,8 +113,9 @@ changes are detected outside the periods of two-level holidays.}
 
 \item{cval}{Critical |t| value for outliers.}
 
-\item{xreg}{Optional extra regressors with at least \code{length(y) + h} rows
-(rows beyond \code{length(y)} are used for forecasting).}
+\item{xreg}{Optional extra regressors (a vector, matrix or data frame) with
+at least \code{length(y)} rows. To forecast \code{h} periods it needs \code{length(y) + h}
+rows: those beyond \code{length(y)} hold the future values.}
 
 \item{min_events}{Minimum number of occurrences for a two-level effect.}
 
@@ -120,10 +126,12 @@ An object of class \code{"lunarcast"}: a list with, among others, the
 fitted regression with ARIMA errors of the last Gauss-Newton step (\code{fit}),
 the selected windows (\code{window}), effect types (\code{effect}) and structure
 (\code{structure}), the occurrence effects (\code{effects}, see
-\code{\link[=holiday_effects]{holiday_effects()}}), the level-2 rules (\code{level2}) and the
-cross-validation table (\code{cv}). Methods: \code{print()}, \code{plot()} (the same figure as \code{autoplot()}),
-\link[=fitted.lunarcast]{fitted()}, \link[=residuals.lunarcast]{residuals()} and
-\link[=forecast.lunarcast]{forecast()}.
+\code{\link[=holiday_effects]{holiday_effects()}}), the level-2 rules (\code{level2}), the
+cross-validation table (\code{cv}) and whether the estimation converged
+(\code{converged}). Methods: \code{print()}, \code{summary()}, \code{plot()} (the same figure as
+\link[=autoplot.lunarcast]{autoplot()}), \link[=forecast.lunarcast]{forecast()},
+\link[=coef.lunarcast]{coef()}, \link[=fitted.lunarcast]{fitted()},
+\link[=residuals.lunarcast]{residuals()} and \link[=tidy.lunarcast]{tidy()}.
 }
 \description{
 Fits a regression with ARIMA errors in which moving holidays enter through
@@ -157,7 +165,8 @@ Gauss-Newton iterations: the calendar component
 current effects, the linearized model is fitted as a regression with ARIMA
 errors, and the steps are repeated until the effects no longer change. The
 estimates are therefore maximum likelihood estimates of the model above,
-and their standard errors take the mapping into account. An occurrence at
+and their standard errors take the mapping into account. A warning is given
+if the steps do not settle. An occurrence at
 the edge of the sample of which at most half of the window is observed
 shares the effect of the nearest estimated occurrence.
 }
@@ -185,7 +194,12 @@ website gives the details.
 
 (1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 effect and (3) the window of every holiday by AICc on a grid
-(coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+(coordinate-wise, linear window shares, non-seasonal ARIMA errors). A
+two-level effect is considered only if the effect of every occurrence can be
+told apart from the other regressors (variance inflation factors of at most
+10), which is not the case, for example, when two holidays with two-level
+effects fall in the same month of one year. A holiday that always falls in
+the same month (or quarter) of the series has a constant effect;
 (3b) which holidays have an effect at all: a holiday whose effect is
 chosen automatically is kept only if it lowers the AICc by \code{detect};
 (4) optionally outliers outside two-level holiday periods; (5) the trend
@@ -193,7 +207,8 @@ and seasonal structure: the trend type follows KPSS tests (a deterministic
 trend is considered only if they indicate trend stationarity) and the
 seasonality is chosen by calendar-aware cross-validation with a
 one-standard-error rule (\code{select = "cv"}), or by AICc
-(\code{select = "aicc"}); (6) the final ARIMA order by \code{\link[forecast:auto.arima]{forecast::auto.arima()}}
+(\code{select = "aicc"}, and for series of less than five years, which are too
+short for cross-validation); (6) the final ARIMA order by \code{\link[forecast:auto.arima]{forecast::auto.arima()}}
 (for stochastic seasonality the seasonal order comes from a small grid);
 (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 occurrence effects.

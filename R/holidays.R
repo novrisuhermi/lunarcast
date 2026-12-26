@@ -184,6 +184,14 @@ holiday_dates <- function(holiday, years = NULL, details = FALSE) {
   if (isTRUE(details)) tab else tab$date
 }
 
+# Dates of a holiday for the series y: Easter and the holidays that depend on it
+# are computed for the years of the series if these are not in 1950 to 2050
+.dates_for <- function(holiday, y) {
+  if (!holiday %in% names(.easter_family)) return(holiday_dates(holiday))
+  yr <- as.integer(format(as.Date(.time_label(y, c(1, length(y)))), "%Y"))
+  holiday_dates(holiday, years = max(1583, min(1950, yr[1] - 1)):max(2050, yr[2] + 25))
+}
+
 #' Dates of Easter and related movable feasts
 #'
 #' Easter Sunday in the Gregorian calendar, computed with the anonymous

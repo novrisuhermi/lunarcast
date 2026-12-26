@@ -115,8 +115,8 @@
 #' forecast(m, h = 12)
 #' \donttest{
 #' # lead and lag dummies and proportional windows (14 days before, holiday + 3)
-#' calvar_classic(sapi, hol, "stochastic", "dummy", design = "leadlag")
-#' calvar_classic(sapi, hol, "stochastic", "dummy", design = "window",
+#' calvar_classic(sapi, hol, "stochastic", "dummies", design = "leadlag")
+#' calvar_classic(sapi, hol, "stochastic", "dummies", design = "window",
 #'                window = list(before = c(-14, -1), holiday = c(0, 3)))
 #' }
 #' @export
@@ -143,6 +143,10 @@ calvar_classic <- function(y, dates, trend = c("linear", "stochastic"),
     stop(sprintf("`K` must be \"auto\" or a whole number from 1 to %d.", kmax), call. = FALSE)
   fit_w <- function(win, K) {
     X <- .classic_X(y, dates, trend, season, K, design = design, window = win)
+    if (.aliased(X))
+      stop("The holiday regressors cannot be separated from the trend and the ",
+           "seasonality, because the holiday always falls in the same periods.",
+           call. = FALSE)
     auto.arima(y, xreg = X, seasonal = season == "stochastic", lambda = lambda, ...)
   }
   # number of Fourier harmonics by AICc (with the starting windows)
@@ -313,14 +317,14 @@ print.calvar_classic <- function(x, ...) {
 
 #' The six classical calendar variation models
 #'
-#' Fits the six combinations of trend (deterministic or stochastic) and
-#' seasonality (dummy, Fourier or stochastic) of [calvar_classic()], named
-#' the six structures of its table, for one or several holiday designs.
+#' Fits the six combinations of trend (linear or stochastic) and seasonality
+#' (dummies, Fourier terms or seasonal ARIMA errors) that are listed in the
+#' table of [calvar_classic()], for one or several holiday designs.
 #'
 #' @inheritParams calvar_classic
-#' @param design One or more of `"dummy"`, `"leadlag"` and `"window"`. With
-#'   several designs the names get the design as suffix, e.g.
-#'   `stochastic_sarima_month`, `stochastic_sarima_window`.
+#' @param design One or more of `"month"`, `"leadlag"` and `"window"`. With
+#'   several designs the names of the models get the design as suffix, e.g.
+#'   `stochastic_sarima_month` and `stochastic_sarima_window`.
 #' @details With `design = "window"` and a window given as `"auto"`, every
 #'   structure ranks the candidate windows by AICc, and the window chosen by
 #'   most structures (the shorter one in a tie) is used for all six, so that
@@ -443,7 +447,7 @@ print.calvar_classic_set <- function(x, ...) {
 #' @examples
 #' y  <- window(sapi, start = c(2012, 1))
 #' m <- calvar_classic(y, holiday_dates("idul_adha"),
-#'                      trend = "stochastic", season = "dummy")
+#'                      trend = "stochastic", season = "dummies")
 #' forecast(m, h = 12)
 #' @method forecast calvar_classic
 #' @export

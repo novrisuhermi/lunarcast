@@ -23,6 +23,7 @@
 #' @export
 benchmark_models <- function(y, h = NULL,
                              models = c("snaive", "arima", "ets", "stl", "theta")) {
+  models <- match.arg(models, several.ok = TRUE)
   y  <- .as_ts(y)
   .check_y(y)
   tm <- .lc_time(y)
@@ -57,7 +58,6 @@ benchmark_models <- function(y, h = NULL,
       forecast::stlf(train, h = h)$mean
     },
     theta  = function() forecast::thetaf(train, h = h)$mean)
-  models <- intersect(models, names(run))
   fc <- lapply(stats::setNames(models, models), function(m)
     tryCatch(as.numeric(run[[m]]()), error = function(e) NULL))
   fc <- fc[!vapply(fc, is.null, logical(1))]

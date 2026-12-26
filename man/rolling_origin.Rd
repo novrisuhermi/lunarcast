@@ -12,9 +12,10 @@ rolling_origin(y, dates, models, first = start(y)[1] + 8)
 \item{dates}{\code{Date} vector of the holiday used to flag periods.}
 
 \item{models}{Named list of functions \code{f(y_train, h)} that return point
-forecasts for the next \code{h} periods.}
+forecasts for the next \code{h} periods. If a model fails in some year, a
+warning gives the reason and its forecasts for that year are missing.}
 
-\item{first}{First test year.}
+\item{first}{First test year (default: after eight years of data).}
 }
 \value{
 A data frame with columns \code{year}, \code{month}, \code{actual}, \code{model},
@@ -36,7 +37,7 @@ head(r)
 \donttest{
 models <- list(
   classic = function(y, h)
-    forecast(calvar_classic(y, hol, "stochastic", "stochastic"), h = h)$mean,
+    forecast(calvar_classic(y, hol, "stochastic", "sarima"), h = h)$mean,
   snaive = function(y, h) forecast::snaive(y, h = h)$mean)
 r <- rolling_origin(sapi, hol, models, first = 2023)
 rolling_summary(r)

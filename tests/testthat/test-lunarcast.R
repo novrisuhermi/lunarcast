@@ -78,6 +78,16 @@ test_that("inputs are checked", {
   expect_error(lunarcast(as.numeric(sapi), hol), "ts")
   expect_error(lunarcast(sapi, list(holiday_dates("idul_adha"))), "named list")
   expect_error(lunarcast(sapi, list(adha = c("2020-07-31", "not a date"))), "dates")
+  expect_error(lunarcast(sapi, hol, effect = "twolevel"), "effect")
+  expect_error(lunarcast(sapi, hol, effect = list(adha = "twolevel")), "effect")
+  expect_error(lunarcast(sapi, c(hol, hol)), "same name")
+  expect_error(lunarcast(sapi, hol, detect = "all"), "detect")
+  expect_error(lunarcast(sapi, hol, xreg = rnorm(20)), "20 rows")
+  expect_error(lunarcast(sapi, hol, xreg = data.frame(trend = rnorm(263))), "names")
+  # settings for a holiday that is not in the model are reported
+  expect_warning(lunarcast(sapi, hol, window = c(-3, 7), effect = list(idul_adha = "two-level",
+                                                                       adha = "constant"),
+                           trend = "stochastic", season = "none"), "'idul_adha'")
 })
 
 test_that("holiday dates that do not span the period give a warning", {
@@ -96,6 +106,114 @@ test_that("select = 'aicc' with a fixed structure runs", {
   fit <- fit_fixed(select = "aicc")
   expect_equal(fit$structure$season, "none")
   expect_length(forecast(fit, h = 6)$mean, 6)
+})
+
+test_that("scenarios work for constant effects and unknown names are reported", {
+  hol <- list(adha = holiday_dates("idul_adha"))
+  fit <- lunarcast(window(sapi, start = c(2012, 1)), hol, window = c(-3, 7),
+                   effect = "constant", trend = "stochastic", season = "none")
+  fc <- forecast(fit, h = 12)
+  expect_length(fc$future_effects, 0)
+  sc <- forecast(fit, h = 12, level2 = list(adha = log(2)))
+  expect_equal(sc$future_effects$adha$ratio, 2)
+  # the window of Eid al-Adha 2026 lies in May (8 of 11 days) and June
+  w <- c(8, 3) / 11
+  a <- fit$effects$adha$ratio
+  expect_equal(as.numeric(sc$mean / fc$mean)[6:7], (1 + w) / (1 + (a - 1) * w))
+  expect_equal(as.numeric(sc$mean)[-(6:7)], as.numeric(fc$mean)[-(6:7)])
+  expect_equal(forecast(fit, h = 12, level2 = list(adha = fit$effects$adha$alpha))$mean, fc$mean)
+  expect_warning(forecast(fit, h = 12, level2 = list(adha = "ses")), "constant")
+  expect_warning(forecast(fit, h = 12, level2 = list(eid = log(2))), "'eid'")
+})
+
+test_that("short series choose the structure by AICc", {
+  y <- window(sapi, start = c(2021, 12))
+  expect_message(fit <- lunarcast(y, list(adha = holiday_dates("idul_adha")),
+                                  window = c(-3, 7)), "too short")
+  expect_equal(fit$select, "aicc")
+  expect_null(fit$cv)
+})
+
+test_that("a second maximum of the likelihood does not stop the estimation", {
+  skip_on_cran()
+  # the fits of this model alternate between two maxima
+  y   <- window(trends_id[, "ketupat"], start = c(2015, 1))
+  fit <- lunarcast(y, "idul_fitri", effect = "constant",
+                   window = list(idul_fitri = list(before = c(-28, -1), holiday = c(0, 3))),
+                   trend = "stochastic", season = "none")
+  expect_true(fit$converged)
+  expect_true(is.finite(fit$fit$aicc))
+})
+
+test_that("the regression can be refitted with given ARMA coefficients", {
+  skip_on_cran()
+  f <- fit_fixed()$fit
+  g <- lunarcast:::.refit_regression(f, f$x, f$xreg, forecast::arimaorder(f), FALSE)
+  # at the maximum of the likelihood nothing changes
+  expect_equal(g[c("loglik", "aic", "aicc", "bic", "sigma2")],
+               f[c("loglik", "aic", "aicc", "bic", "sigma2")], tolerance = 1e-3)
+  expect_equal(coef(g), coef(f), tolerance = 0.01)
+  expect_equal(dimnames(vcov(g)), dimnames(vcov(f)))
+  # a model for which arima() cannot improve the coefficients any more
+  y   <- window(sapi, end = c(2017, 12))
+  hol <- list(adha = holiday_dates("idul_adha"), fitri = holiday_dates("idul_fitri"))
+  fit <- lunarcast(y, hol, window = list(adha = c(-3, 7), fitri = c(-14, 0)),
+                   effect = "two-level", trend = "stochastic", season = "stochastic")
+  expect_true(fit$converged)
+  expect_true(is.finite(fit$fit$aicc))
+})
+
+test_that("effects that cannot be told apart are not estimated", {
+  # variance inflation factors: 1 for orthogonal columns, 4/3 for a cosine of 1/2
+  expect_equal(lunarcast:::.vif(diag(3)), rep(1, 3))
+  expect_equal(lunarcast:::.vif(cbind(c(1, 0), c(1, sqrt(3)))), rep(4 / 3, 2))
+  expect_gt(lunarcast:::.vif(cbind(1:3), cbind(1:3)), 1e6)
+  # Qingming always falls in April and is the April dummy
+  y <- ts(rep(1, 120), start = c(2010, 1), frequency = 12)
+  X <- cbind(q = holiday_window(holiday_dates("qingming"), c(0, 0), y)[, 1],
+             forecast::seasonaldummy(y))
+  expect_true(lunarcast:::.aliased(X))
+  expect_equal(ncol(lunarcast:::.independent(X)), 11)
+  expect_identical(lunarcast:::.independent(X[, -1]), X[, -1])
+  # one holiday under two names
+  hol <- list(a = holiday_dates("idul_adha"), b = holiday_dates("idul_adha"))
+  expect_error(lunarcast(sapi, hol, window = c(-3, 7), effect = "constant",
+                         trend = "stochastic", season = "none"), "cannot be separated")
+  # two windows of one holiday with an effect for every occurrence
+  expect_error(lunarcast(sapi, hol["a"], effect = "two-level",
+                         window = list(a = list(before = c(-14, -1), holiday = c(0, 3))),
+                         trend = "stochastic", season = "none"), "constant effect")
+})
+
+test_that("an automatic effect of a split holiday stays identified", {
+  skip_on_cran()
+  fit <- lunarcast(china_trade[, "exports"], "chinese_new_year",
+                   window = list(chinese_new_year = list(before = c(-28, -1),
+                                                         holiday = c(0, 3))),
+                   trend = "stochastic", season = "none")
+  expect_lte(sum(unlist(fit$effect) == "two-level"), 1)
+  expect_true(fit$converged)
+  expect_lt(max(abs(holiday_effects(fit)$alpha)), 3)
+})
+
+test_that("the moving holidays of China include one that does not move", {
+  skip_on_cran()
+  y <- window(china_trade[, "exports"], start = c(2000, 1))
+  fit <- lunarcast(y, country = "China", trend = "stochastic", season = "dummy")
+  expect_equal(names(fit$holidays), "chinese_new_year")
+  expect_true(all(is.finite(fit$detection$aicc_gain)))
+  expect_gt(fit$detection$aicc_gain[1], 10)
+  # as a constant effect it cannot be told apart from seasonal dummies
+  expect_error(lunarcast(y, "qingming", window = c(0, 0), effect = "constant",
+                         trend = "stochastic", season = "dummy"), "seasonal pattern")
+})
+
+test_that("a linear trend with seasonal differencing has no second trend", {
+  fit <- lunarcast(window(AirPassengers, start = c(1954, 1)), holidays = NULL,
+                   trend = "deterministic", season = "stochastic")
+  expect_equal(fit$structure$D, 1)
+  expect_true("trend" %in% names(coef(fit)))
+  expect_false("drift" %in% names(coef(fit)))
 })
 
 test_that("a holiday can have several proportional windows", {

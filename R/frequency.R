@@ -142,6 +142,7 @@
 # AICc of a regression with ARIMA errors; for a CSS fit it is computed from
 # the Gaussian likelihood with the residual variance (Hurvich and Tsai, 1989)
 .aicc_any <- function(z, order, X, const, method = "ML") {
+  X   <- .independent(X)
   fit <- tryCatch(suppressWarnings(Arima(z, order = order, xreg = X,
                                          include.constant = const, method = method)),
                   error = function(e) NULL)

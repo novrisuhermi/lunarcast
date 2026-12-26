@@ -18,7 +18,12 @@ test_that("autoplot returns ggplot objects", {
   const <- lunarcast(window(sapi, start = c(2012, 1)),
                      list(adha = holiday_dates("idul_adha")), window = c(-3, 7),
                      effect = "constant", trend = "stochastic", season = "none")
-  expect_error(autoplot(const), "two-level")
+  # a constant effect is drawn for every occurrence and the next one
+  p <- autoplot(const)
+  expect_s3_class(p, "ggplot")
+  expect_equal(nrow(p$data), 15)
+  expect_length(unique(round(p$data$value, 10)), 1)
+  expect_error(autoplot(const, holiday = "easter"), "no effect of")
 })
 
 test_that("tidy, glance and augment describe the fit", {
@@ -40,6 +45,29 @@ test_that("tidy, glance and augment describe the fit", {
                       "stochastic", "dummy")
   expect_equal(tidy(m)$term[tidy(m)$component == "holiday"], "holiday")
   expect_equal(nrow(augment(m)), length(m$y))
+})
+
+test_that("the usual extractor functions work", {
+  fit <- fit_small()
+  expect_equal(coef(fit), coef(fit$fit))
+  expect_equal(dim(vcov(fit)), rep(length(coef(fit)), 2))
+  expect_equal(AIC(fit), fit$fit$aic)
+  expect_equal(BIC(fit), fit$fit$bic)
+  expect_equal(nobs(fit), length(fit$y) - 1)         # one difference
+  expect_output(print(summary(fit)), "Coefficients")
+  m <- calvar_classic(window(sapi, start = c(2012, 1)), holiday_dates("idul_adha"),
+                      "stochastic", "dummies")
+  expect_equal(AIC(m), m$fit$aic)
+  expect_true("holiday" %in% names(coef(m)))
+  expect_output(print(summary(m)), "log-likelihood")
+})
+
+test_that("Fourier terms with a period such as 365.25 are seasonal terms", {
+  X  <- lunarcast:::.fourier_X(c(7, 365.25), c(1, 1), 800)
+  z  <- ts(as.numeric(X %*% c(1, 2, 3, 4)) + sin(seq_len(800)))
+  f  <- forecast::Arima(z, order = c(0, 0, 0), xreg = X)
+  td <- lunarcast:::.coef_table(f, character(0), FALSE, 0.95)
+  expect_equal(td$component[td$term %in% colnames(X)], rep("seasonal", 4))
 })
 
 test_that("a tsibble gives the same model as a ts", {

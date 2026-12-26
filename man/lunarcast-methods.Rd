@@ -6,7 +6,17 @@
 \alias{residuals.lunarcast}
 \alias{fitted.calvar_classic}
 \alias{residuals.calvar_classic}
-\title{Fitted values and residuals of calendar variation models}
+\alias{coef.lunarcast}
+\alias{coef.calvar_classic}
+\alias{vcov.lunarcast}
+\alias{vcov.calvar_classic}
+\alias{logLik.lunarcast}
+\alias{logLik.calvar_classic}
+\alias{nobs.lunarcast}
+\alias{nobs.calvar_classic}
+\alias{summary.lunarcast}
+\alias{summary.calvar_classic}
+\title{Fitted values, residuals and coefficients of calendar variation models}
 \usage{
 \method{fitted}{lunarcast}(object, ...)
 
@@ -15,6 +25,26 @@
 \method{fitted}{calvar_classic}(object, ...)
 
 \method{residuals}{calvar_classic}(object, type = c("innovation", "response"), ...)
+
+\method{coef}{lunarcast}(object, ...)
+
+\method{coef}{calvar_classic}(object, ...)
+
+\method{vcov}{lunarcast}(object, ...)
+
+\method{vcov}{calvar_classic}(object, ...)
+
+\method{logLik}{lunarcast}(object, ...)
+
+\method{logLik}{calvar_classic}(object, ...)
+
+\method{nobs}{lunarcast}(object, ...)
+
+\method{nobs}{calvar_classic}(object, ...)
+
+\method{summary}{lunarcast}(object, ...)
+
+\method{summary}{calvar_classic}(object, ...)
 }
 \arguments{
 \item{object}{A \code{lunarcast} or \code{calvar_classic} object.}
@@ -26,15 +56,24 @@ with ARIMA errors on the transformed scale, or \code{"response"} for the
 observed minus the fitted values on the original scale.}
 }
 \value{
-A \code{ts} object: the one-step fitted values on the original scale of
-the series, or the residuals.
+\code{fitted()} and \code{residuals()}: a \code{ts} object with the one-step fitted
+values on the original scale of the series, or the residuals. \code{coef()} and
+\code{vcov()}: the coefficients of the regression with ARIMA errors and their
+covariance matrix, with the holiday effects on the transformed scale (see
+\code{\link[=holiday_effects]{holiday_effects()}} and \link[=tidy.lunarcast]{tidy()} for data frames).
+\code{logLik()}: the log-likelihood; \code{nobs()}: the number of observations used
+in it, that is, after differencing. \code{summary()}: an object that prints the
+model with its coefficients and information criteria.
 }
 \description{
-Fitted values and residuals of calendar variation models
+The usual extractor functions of R for fitted models. With \code{logLik()} the
+functions \code{\link[=AIC]{AIC()}} and \code{\link[=BIC]{BIC()}} work as well.
 }
 \examples{
 y <- window(sapi, start = c(2012, 1))
-m <- calvar_classic(y, holiday_dates("idul_adha"), "stochastic", "dummy")
+m <- calvar_classic(y, holiday_dates("idul_adha"), "stochastic", "dummies")
 head(fitted(m))
 head(residuals(m, type = "response"))
+coef(m)["holiday"]
+AIC(m)
 }

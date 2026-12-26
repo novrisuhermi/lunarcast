@@ -28,7 +28,8 @@ suitable for fan plots.}
 
 \item{level2}{Optional override of the level-2 rule: a rule name (see
 \code{\link[=lunarcast]{lunarcast()}}) or a fixed log effect (scenario), e.g.
-\code{list(adha = log(2.5))}.}
+\code{list(adha = log(2.5))}. A constant effect can be replaced by a fixed one
+in the same way, if the list names the holiday.}
 
 \item{biasadj}{If \code{FALSE} (default) the point forecasts are back-transformed
 directly, which gives the median of the forecast distribution when

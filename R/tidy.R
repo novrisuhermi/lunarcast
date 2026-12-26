@@ -47,7 +47,7 @@ NULL
   comp <- ifelse(nm %in% holiday_terms, "holiday",
           ifelse(grepl("^s?(ar|ma)[0-9]+$", nm), "arima",
           ifelse(nm %in% c("intercept", "drift", "trend"), "trend",
-          ifelse(grepl("^(S|C)[0-9]+-[0-9]+$", nm) | nm %in% c(month.abb, paste0("Q", 1:4)),
+          ifelse(grepl("^(S|C)[0-9]+-[0-9.]+$", nm) | nm %in% c(month.abb, paste0("Q", 1:4)),
                  "seasonal", "regression"))))
   out <- data.frame(term = nm, component = comp, estimate = unname(b),
                     std.error = unname(se), statistic = unname(b / se),

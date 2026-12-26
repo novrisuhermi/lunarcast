@@ -28,7 +28,8 @@
 #' current effects, the linearized model is fitted as a regression with ARIMA
 #' errors, and the steps are repeated until the effects no longer change. The
 #' estimates are therefore maximum likelihood estimates of the model above,
-#' and their standard errors take the mapping into account. An occurrence at
+#' and their standard errors take the mapping into account. A warning is given
+#' if the steps do not settle. An occurrence at
 #' the edge of the sample of which at most half of the window is observed
 #' shares the effect of the nearest estimated occurrence.
 #'
@@ -52,7 +53,12 @@
 #' @section Automatic specification:
 #' (1) a preliminary trend type by KPSS tests; (2) constant versus two-level
 #' effect and (3) the window of every holiday by AICc on a grid
-#' (coordinate-wise, linear window shares, non-seasonal ARIMA errors);
+#' (coordinate-wise, linear window shares, non-seasonal ARIMA errors). A
+#' two-level effect is considered only if the effect of every occurrence can be
+#' told apart from the other regressors (variance inflation factors of at most
+#' 10), which is not the case, for example, when two holidays with two-level
+#' effects fall in the same month of one year. A holiday that always falls in
+#' the same month (or quarter) of the series has a constant effect;
 #' (3b) which holidays have an effect at all: a holiday whose effect is
 #' chosen automatically is kept only if it lowers the AICc by `detect`;
 #' (4) optionally outliers outside two-level holiday periods; (5) the trend
@@ -60,7 +66,8 @@
 #' trend is considered only if they indicate trend stationarity) and the
 #' seasonality is chosen by calendar-aware cross-validation with a
 #' one-standard-error rule (`select = "cv"`), or by AICc
-#' (`select = "aicc"`); (6) the final ARIMA order by [forecast::auto.arima()]
+#' (`select = "aicc"`, and for series of less than five years, which are too
+#' short for cross-validation); (6) the final ARIMA order by [forecast::auto.arima()]
 #' (for stochastic seasonality the seasonal order comes from a small grid);
 #' (7) the level-2 rule by one-step-ahead cross-validation on the sequence of
 #' occurrence effects.
@@ -96,8 +103,12 @@
 #'   for the days before the holiday and the holiday itself; the holiday is
 #'   then split into parts (`adha_before`, `adha_holiday`) with one
 #'   proportional window regressor and one effect each. Settings in `effect`
-#'   and `level2` given for `adha` apply to every part.
-#' @param grid List with candidate `pre` and `post` offsets (days, >= 0).
+#'   and `level2` given for `adha` apply to every part. In monthly and quarterly
+#'   data usually only one part can have a two-level effect, since the parts
+#'   often fall in the same month.
+#' @param grid List with candidate `pre` and `post` offsets (days, >= 0). The
+#'   default suits monthly data; for daily data a finer grid, for example
+#'   `list(pre = 0:14, post = 0:7)`, finds the window more precisely.
 #' @param level2 Rule that forecasts the effect of the next occurrence:
 #'   `"auto"` (default, the best of the next five by cross-validation),
 #'   `"mean"`, `"wmean"` (precision-weighted mean), `"rw"`, `"ses"`, `"holt"`
@@ -119,25 +130,29 @@
 #'   one-year-ahead forecasts from `cv_years` origins one year apart at the
 #'   end of the sample; `"aicc"` chooses the trend by KPSS tests and the
 #'   seasonality by AICc.
-#' @param cv_years Number of forecast origins for `select = "cv"`.
+#' @param cv_years Number of forecast origins for `select = "cv"` (fewer if the
+#'   series is short: the first origin needs four years of data).
 #' @param cv_rule `"1se"` (default) takes the simplest structure whose
 #'   CV-RMSE is within one standard error (across forecast origins) of the
 #'   smallest; `"min"` takes the structure with the smallest CV-RMSE.
 #' @param outliers If `TRUE`, additive outliers, level shifts and temporary
 #'   changes are detected outside the periods of two-level holidays.
 #' @param cval Critical |t| value for outliers.
-#' @param xreg Optional extra regressors with at least `length(y) + h` rows
-#'   (rows beyond `length(y)` are used for forecasting).
+#' @param xreg Optional extra regressors (a vector, matrix or data frame) with
+#'   at least `length(y)` rows. To forecast `h` periods it needs `length(y) + h`
+#'   rows: those beyond `length(y)` hold the future values.
 #' @param min_events Minimum number of occurrences for a two-level effect.
 #' @param ... Passed to [forecast::auto.arima()].
 #' @return An object of class `"lunarcast"`: a list with, among others, the
 #'   fitted regression with ARIMA errors of the last Gauss-Newton step (`fit`),
 #'   the selected windows (`window`), effect types (`effect`) and structure
 #'   (`structure`), the occurrence effects (`effects`, see
-#'   [holiday_effects()]), the level-2 rules (`level2`) and the
-#'   cross-validation table (`cv`). Methods: `print()`, `plot()` (the same figure as `autoplot()`),
-#'   [fitted()][fitted.lunarcast], [residuals()][residuals.lunarcast] and
-#'   [forecast()][forecast.lunarcast].
+#'   [holiday_effects()]), the level-2 rules (`level2`), the
+#'   cross-validation table (`cv`) and whether the estimation converged
+#'   (`converged`). Methods: `print()`, `summary()`, `plot()` (the same figure as
+#'   [autoplot()][autoplot.lunarcast]), [forecast()][forecast.lunarcast],
+#'   [coef()][coef.lunarcast], [fitted()][fitted.lunarcast],
+#'   [residuals()][residuals.lunarcast] and [tidy()][tidy.lunarcast].
 #' @references
 #' Bell, W. R. and Hillmer, S. C. (1983). Modeling time series with calendar
 #' variation. *Journal of the American Statistical Association*, 78(383),
@@ -195,6 +210,8 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   series <- deparse1(substitute(y))
   y <- .as_ts(y)
   .check_y(y, lambda)
+  if (!is.numeric(detect) || length(detect) != 1 || is.na(detect))
+    stop("`detect` must be a number; `Inf` keeps every holiday.", call. = FALSE)
   hf <- .is_hf(y)
   if (hf) select <- "aicc"          # cross-validation is for monthly and quarterly data
   candidates <- NULL
@@ -204,7 +221,7 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
       candidates <- if (is.null(country)) "one holiday of every calendar" else
         paste("the moving holidays of", country)
     }
-    holidays <- stats::setNames(lapply(holidays, holiday_dates),
+    holidays <- stats::setNames(lapply(holidays, .dates_for, y = y),
                                 ifelse(holidays == "imlek", "chinese_new_year", holidays))
   }
   if (is.null(holidays)) holidays <- stats::setNames(list(), character(0))
@@ -212,7 +229,13 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   if (!is.list(holidays) || (length(holidays) &&
                              (is.null(names(holidays)) || any(names(holidays) == ""))))
     stop("`holidays` must be \"auto\", holiday names or a named list of Date vectors.")
+  if (anyDuplicated(names(holidays)))
+    stop("Two holidays have the same name.", call. = FALSE)
   holidays <- Map(.check_dates, holidays, names(holidays))
+  parts <- .split_windows(holidays, window, effect, level2)$parent
+  .check_setting(effect, "effect", parts, c("auto", "constant", "two-level"))
+  .check_setting(window, "window", parts)
+  .check_setting(level2, "level2", parts)
   # holidays with no occurrence in the sample cannot be estimated
   none <- names(holidays)[vapply(names(holidays), function(nm)
     all(.obs_frac(holidays[[nm]], c(-28, 14), y) == 0), logical(1))]
@@ -225,14 +248,23 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   holidays <- sp$holidays; window <- sp$window
   effect <- sp$effect; level2 <- sp$level2
   hn <- names(holidays)
+  parent <- sp$parent[hn]
   if (!.is_log(lambda)) share <- "linear"
   n <- length(y)
   z <- .trans(y, lambda)
   xin <- NULL
   if (!is.null(xreg)) {
     xreg <- .mat(as.matrix(xreg))
+    if (nrow(xreg) < n)
+      stop(sprintf("`xreg` has %d rows, but `y` has %d observations.", nrow(xreg), n),
+           call. = FALSE)
     if (is.null(colnames(xreg))) colnames(xreg) <- paste0("x", seq_len(ncol(xreg)))
+    if (anyDuplicated(colnames(xreg)) ||
+        any(colnames(xreg) %in% c(hn, "trend", "drift", "intercept")))
+      stop("The columns of `xreg` must have different names, other than those of the ",
+           "holidays and \"trend\", \"drift\" and \"intercept\".", call. = FALSE)
     xin <- xreg[seq_len(n), , drop = FALSE]
+    if (anyNA(xin)) stop("`xreg` contains missing values.", call. = FALSE)
   }
   effect <- .per(effect, hn, "auto")
   window <- .per(window, hn, "auto")
@@ -254,8 +286,8 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
                       if (trend == "cv") "auto" else trend)
   Xt <- .struct_X(st, y)
   if (any(unlist(effect) == "auto") || any(unlist(window) == "auto") || outliers) {
-    base <- auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xs0, xin), d = st$d,
-                       seasonal = FALSE, ...)
+    base <- auto.arima(z, xreg = .independent(cbind(calX(win, eff)$X, Xt, Xs0, xin)),
+                       d = st$d, seasonal = FALSE, ...)
     ord <- arimaorder(base)
     cst <- .const(base)
     # monthly and quarterly data that are clearly seasonal (seasonal dummies
@@ -263,7 +295,8 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
     # are selected, so that a holiday cannot stand in for the seasonal pattern
     if (!hf) {
       Xsd0 <- .mat(seasonaldummy(y))
-      pre2 <- tryCatch(auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xsd0, xin),
+      pre2 <- tryCatch(auto.arima(z, xreg = .independent(cbind(calX(win, eff)$X, Xt,
+                                                               Xsd0, xin)),
                                   d = st$d, seasonal = FALSE, ...), error = function(e) NULL)
       if (!is.null(pre2) && is.finite(pre2$aicc) && pre2$aicc < base$aicc - 10) {
         Xs0 <- Xsd0
@@ -277,6 +310,17 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
                                                      eff[keep], y)$X, Xt, Xs0, xin),
     cst, meth)
   crit <- function(win, eff) crit_k(names(holidays), win, eff)
+  # the same for a new window or type of effect of holiday `nm`, but only if its
+  # effects can be told apart from the other regressors: effects of single
+  # occurrences whose variance is inflated more than tenfold are not considered,
+  # since two of them in the same month could take any values with the right sum
+  crit_new <- function(nm, win, eff) {
+    cb  <- calX(win, eff)
+    own <- colnames(cb$X) %in% cb$cols[[nm]]
+    v   <- .vif(cb$X[, own, drop = FALSE], cbind(cb$X[, !own, drop = FALSE], Xt, Xs0, xin))
+    if (max(v) > if (eff[[nm]] == "two-level") 10 else 1e6) return(NA_real_)
+    .aicc_any(z, ord[1:3], cbind(cb$X, Xt, Xs0, xin), cst, meth)
+  }
   # detection compares models with and without a holiday given a fixed
   # seasonal pattern (seasonal dummies; Fourier terms for weekly and finer
   # data), so that a holiday cannot stand in for ordinary seasonality
@@ -286,13 +330,28 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
                                                        eff[keep], y)$X, Xt, Xs0, Xsd, xin),
     cst_d, meth)
 
-  # (2) constant vs two-level effect
-  for (nm in hn) if (identical(effect[[nm]], "auto")) {
-    nev <- sum(.obs_frac(holidays[[nm]], win[[nm]], y) > 0.5)
-    if (nev >= min_events) {
-      e2 <- eff
-      e2[[nm]] <- "two-level"
-      if (isTRUE(crit(win, e2) < crit(win, eff))) eff <- e2
+  # (2) constant vs two-level effect; of several windows of one holiday the one
+  # that lowers the AICc most comes first. A holiday that always falls in the
+  # same month or quarter stays constant: with an effect for every occurrence it
+  # would stand in for a seasonal pattern that changes
+  moves <- function(nm) hf || !.aliased(cbind(
+    rowSums(.cal_block(holidays[[nm]], c(0, 0), y, nm)), .mat(seasonaldummy(y))))
+  for (h in unique(parent)) {
+    open <- hn[parent == h & vapply(effect, identical, logical(1), "auto")]
+    open <- open[vapply(open, function(nm) moves(nm) &&
+      sum(.obs_frac(holidays[[nm]], win[[nm]], y) > 0.5) >= min_events, logical(1))]
+    best <- if (length(open)) crit(win, eff)
+    while (length(open)) {
+      a <- vapply(open, function(nm) {
+        e2 <- eff
+        e2[[nm]] <- "two-level"
+        crit_new(nm, win, e2)
+      }, numeric(1))
+      b <- which.min(a)
+      if (!length(b) || !isTRUE(a[[b]] < best)) break
+      eff[[open[b]]] <- "two-level"
+      best <- a[[b]]
+      open <- open[-b]
     }
   }
 
@@ -303,10 +362,10 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
     g$AICc <- vapply(seq_len(nrow(g)), function(i) {
       w2 <- win
       w2[[nm]] <- c(g$pre[i], g$post[i])
-      crit(w2, eff)
+      crit_new(nm, w2, eff)
     }, numeric(1))
     b <- which.min(g$AICc)
-    win[[nm]]  <- c(g$pre[b], g$post[b])
+    if (length(b)) win[[nm]] <- c(g$pre[b], g$post[b])
     wtab[[nm]] <- g[order(g$AICc), ]
   }
   # (3b) detection: keep a holiday whose effect was chosen automatically only
@@ -318,7 +377,8 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   keep <- hn
   if (is.finite(detect) && any(detection$automatic)) {
     # ARMA order of the comparison, chosen with the seasonal pattern included
-    pre_d <- tryCatch(auto.arima(z, xreg = cbind(calX(win, eff)$X, Xt, Xs0, Xsd, xin),
+    pre_d <- tryCatch(auto.arima(z, xreg = .independent(cbind(calX(win, eff)$X, Xt,
+                                                              Xs0, Xsd, xin)),
                                  d = st$d, seasonal = FALSE, ...), error = function(e) NULL)
     ord_d <- if (is.null(pre_d)) ord else arimaorder(pre_d)
     cst_d <- if (is.null(pre_d)) cst else .const(pre_d)
@@ -341,6 +401,7 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
     hn <- keep
   }
   cb <- calX(win, eff)
+  .check_separable(cb, eff, xin)
 
   # (4) outliers outside the periods of two-level occurrences
   oinfo <- NULL
@@ -348,7 +409,7 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
     tl   <- unlist(cb$cols[unlist(eff) == "two-level"], use.names = FALSE)
     prot <- if (length(tl)) rowSums(cb$X[, tl, drop = FALSE] > 0) > 0
             else rep(FALSE, n)
-    oinfo <- .detect_outliers(z, cbind(cb$X, Xt, xin), ord[1:3], cst, prot, cval)
+    oinfo <- .detect_outliers(z, cbind(cb$X, Xt, Xs0, xin), ord[1:3], cst, prot, cval)
   }
   Xo <- .outlier_X(oinfo, n)
 
@@ -367,17 +428,35 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
       cv   = c("deterministic", "stochastic"),    # supports trend stationarity
       st$trend)
     cands <- .structure_candidates(z, cbind(cb$X, xin, Xo), trends, season, ...)
-    st <- cands[[1]]
-    if (length(cands) > 1) {
+    # the first forecast origin needs four years of data
+    if (length(cands) > 1 && n >= 5 * frequency(y))
       cvtab <- .cv_structure(y, cands, spec, cv_years)
-      st    <- cands[[.cv_pick(cvtab, cv_rule)]]
+    if (length(cands) < 2) {
+      st <- if (length(cands)) cands[[1]] else NULL
+    } else if (!is.null(cvtab) && any(is.finite(cvtab$RMSE))) {
+      st <- cands[[.cv_pick(cvtab, cv_rule)]]
+    } else {
+      message("The series is too short for cross-validation; the seasonality is ",
+              "chosen by AICc.")
+      select <- "aicc"
+      cvtab  <- NULL
+      st <- .select_season(z, cbind(cb$X, Xt, xin, Xo), st, season, ...)
     }
   }
+
+  if (is.null(st) || .aliased(cbind(cb$X, .struct_X(st, y), xin)))
+    stop("The seasonal pattern cannot be separated from the effect of a holiday that ",
+         "always falls in the same periods. Leave the holiday out or use ",
+         "`season = \"none\"`.", call. = FALSE)
 
   # (6)-(7) final fit (ML), occurrence effects and level-2 rules
   obj <- do.call(.fit_spec, c(spec, list(st = st, search = TRUE,
                                           method = if (hf && n > 3000) "CSS-ML" else "ML"),
                               list(...)))
+  if (!obj$converged)
+    warning("The estimation of the holiday effects did not converge. Check ",
+            "holiday_effects() for implausible values; a constant effect or a shorter ",
+            "window is easier to estimate.", call. = FALSE)
   obj$series <- series
   obj$detection <- detection
   obj$detect <- detect
@@ -409,14 +488,17 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
   cb  <- .cal_fit_X(holidays, win, eff, y)
   cc  <- colnames(cb$X)
   Xo  <- cbind(.struct_X(st, y), xin, .outlier_X(outliers, n))
-  arma <- function(r, X, ord, sord, cst) {
+  arma <- function(r, X, ord, sord, cst, init = NULL) {
     # try the requested method first; a fit that fails or is not stationary
-    # and invertible is re-estimated with full maximum likelihood
+    # and invertible is re-estimated with full maximum likelihood, also without
+    # the transformation of the AR coefficients ("ML raw"), which is more
+    # reliable close to the maximum and therefore used with starting values
     best <- NULL
-    for (m in unique(c(method, "CSS-ML", "ML", "CSS"))) {
+    for (m in unique(c(method, "CSS-ML", "ML", "ML raw", "CSS"))) {
       fit <- tryCatch(suppressWarnings(Arima(r, order = ord, seasonal = sord,
                                              xreg = X, include.constant = cst,
-                                             method = m)),
+                                             method = sub(" raw", "", m), init = init,
+                                             transform.pars = is.null(init) && m != "ML raw")),
                       error = function(e) NULL)
       if (is.null(fit)) next
       if (.arma_ok(fit)) return(fit)
@@ -436,24 +518,62 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
     auto.arima(z, xreg = cur$X, d = st$d, seasonal = FALSE, ...)
   else arma(z, cur$X, st$order,
             if (st$season == "stochastic") st$sord else c(0, 0, 0), st$const)
-  iter <- 0
+  iter <- 0L
+  converged <- TRUE
   if (share == "level" && length(cc)) {
-    ord <- arimaorder(fit)
-    cst <- .const(fit)
-    for (i in seq_len(maxit)) {
-      step <- coef(fit)[cc] - a
-      step[!is.finite(step)] <- 0
-      if (max(abs(step)) < tol) break
-      a   <- a + pmax(pmin(step, 1), -1)      # at most one log unit per step
-      nxt <- lin(a)
-      f2  <- tryCatch(arma(z - nxt$offset, nxt$X, ord[1:3], .sord(ord), cst),
-                      error = function(e) NULL)
-      if (is.null(f2)) break
-      cur  <- nxt
-      fit  <- f2
-      iter <- i
+    ord  <- arimaorder(fit)
+    cst  <- .const(fit)
+    # one step from the state s = (effects a, regressors cur, fit)
+    step <- function(s) {
+      d <- coef(s$fit)[cc] - s$a
+      d[!is.finite(d)] <- 0
+      d
     }
+    move <- function(s, init = NULL, keep_arma = FALSE) {
+      a     <- s$a + pmax(pmin(step(s), 1), -1)  # at most one log unit per step
+      cur   <- lin(a)
+      r     <- z - cur$offset
+      refit <- function(init) tryCatch(arma(r, cur$X, ord[1:3], .sord(ord), cst, init),
+                                       error = function(e) NULL)
+      ml    <- function(f) !is.null(f) && is.finite(f$aicc)
+      fit   <- if (keep_arma) .refit_regression(s$fit, r, cur$X, ord, cst) else refit(init)
+      # if the likelihood cannot be maximized, arma() falls back on conditional
+      # least squares with other estimates; start from the last fit instead
+      if (ml(s$fit) && !ml(fit) && !keep_arma) {
+        fit <- refit(.arma_start(s$fit))
+        if (!ml(fit)) return(NULL)
+      }
+      if (is.null(fit)) NULL else list(a = a, cur = cur, fit = fit)
+    }
+    settled <- function(s) max(abs(step(s))) < tol
+    s <- old <- list(a = a, cur = cur, fit = fit)
+    while (iter < maxit && !settled(s) && !is.null(nxt <- move(s))) {
+      old  <- s
+      s    <- nxt
+      iter <- iter + 1L
+    }
+    # Without convergence the fits usually alternate between two local maxima
+    # of the likelihood. The final fit then continues from the better one, and
+    # every fit starts at the ARMA coefficients of the previous one. If the
+    # likelihood of a large model is too flat even for that, its ARMA
+    # coefficients are kept and only the effects are iterated.
+    if (search && !settled(s)) {
+      if (isTRUE(old$fit$loglik > s$fit$loglik)) s <- old
+      for (keep in c(FALSE, TRUE)) {
+        last <- iter + if (n > 3000) 5 else 25
+        while (iter < last && !settled(s) &&
+               !is.null(nxt <- move(s, .arma_start(s$fit), keep))) {
+          s    <- nxt
+          iter <- iter + 1L
+        }
+      }
+    }
+    converged <- max(abs(step(s))) < 0.01      # one percent of an effect
+    cur <- s$cur
+    fit <- s$fit
   }
+  # without regressors: predict() would look for the variable named in the call
+  if (is.null(cur$X)) fit$call$xreg <- NULL
   v  <- diag(vcov(fit))
   se <- sqrt(ifelse(is.finite(v) & v > 0, v, NA_real_))
   effects <- l2 <- list()
@@ -468,7 +588,8 @@ lunarcast <- function(y, holidays = "auto", country = NULL, effect = "auto",
       l2[[nm]] <- .level2_select(e$alpha, e$se, level2[[nm]], k)
   }
   structure(list(fit = fit, y = y, X = cur$X, offset = cur$offset,
-                 iterations = iter, holidays = holidays, effect = eff,
+                 iterations = iter, converged = converged,
+                 holidays = holidays, effect = eff,
                  window = win, structure = st, effects = effects, level2 = l2,
                  cols = cb$cols, k = k, lambda = lambda, share = share,
                  xreg = xreg, outliers = outliers), class = "lunarcast")
@@ -567,9 +688,12 @@ plot.lunarcast <- function(x, holiday = NULL, ...) {
 #' @export
 holiday_effects <- function(object) {
   if (!inherits(object, "lunarcast")) stop("`object` must be a lunarcast fit.")
-  if (!length(object$effects))
-    return(data.frame(holiday = character(), type = character(),
-                      event = as.Date(character()), alpha = numeric(), se = numeric()))
+  if (!length(object$effects)) {
+    out <- data.frame(holiday = character(), type = character(),
+                      event = as.Date(character()), alpha = numeric(), se = numeric())
+    if (.is_log(object$lambda)) out$ratio <- numeric()
+    return(out)
+  }
   out <- lapply(names(object$effects), function(nm)
     data.frame(holiday = nm, type = object$effect[[nm]], object$effects[[nm]]))
   do.call(rbind, out)

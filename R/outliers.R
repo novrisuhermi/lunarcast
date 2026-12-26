@@ -29,13 +29,13 @@
   info <- data.frame(name = character(), type = character(), t = integer(),
                      tstat = numeric(), stringsAsFactors = FALSE)
   fitx <- function(inf) tryCatch(
-    Arima(z, order = ord, xreg = cbind(X, .outlier_X(inf, n)),
+    Arima(z, order = ord, xreg = .independent(cbind(X, .outlier_X(inf, n))),
           include.constant = const, method = "ML"), error = function(e) NULL)
   for (it in seq_len(max_out)) {
     fit <- fitx(info)
     if (is.null(fit)) break
     r  <- as.numeric(residuals(fit))
-    zs <- abs(r) / (1.483 * mad(r, na.rm = TRUE))
+    zs <- abs(r) / mad(r, na.rm = TRUE)     # mad() is scaled to the normal distribution
     zs[protect | seq_len(n) <= ord[2] + 1 | seq_len(n) %in% info$t] <- 0
     cand <- head(order(zs, decreasing = TRUE), 3)
     cand <- cand[zs[cand] > cval]
