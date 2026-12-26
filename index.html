@@ -77,7 +77,7 @@
 </div>
 <!-- badges: start -->
 
-<p><strong>lunarcast</strong> forecasts monthly and quarterly time series that react to <strong>moving holidays</strong>: holidays whose Gregorian date changes every year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Most of them follow the moon, hence the name.</p>
+<p><strong>lunarcast</strong> forecasts monthly, quarterly, weekly and daily time series that react to <strong>moving holidays</strong>: holidays whose Gregorian date changes every year, such as Eid al-Fitr, Eid al-Adha, the Chinese New Year and Easter. Most of them follow the moon, hence the name.</p>
 <p>The classical <em>calendar variation model</em> puts a dummy for the holiday month into a regression with ARIMA errors and assumes the same effect every year. lunarcast relaxes each of its assumptions:</p>
 <ul>
 <li>
@@ -91,16 +91,15 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>lunarcast is not on CRAN yet. Install the development version from GitHub:</p>
+<p>Install lunarcast from <a href="https://CRAN.R-project.org/package=lunarcast" class="external-link">CRAN</a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"lunarcast"</span><span class="op">)</span></span></code></pre></div>
+<p>or the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> does not build the vignettes; read them online at <a href="https://novrisuhermi.github.io/lunarcast/articles/" class="uri">https://novrisuhermi.github.io/lunarcast/articles/</a> or install with:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"novrisuhermi/lunarcast"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/browseVignettes.html" class="external-link">browseVignettes</a></span><span class="op">(</span><span class="st">"lunarcast"</span><span class="op">)</span></span></code></pre></div>
-<p>lunarcast needs R 4.1 or later and builds on the <a href="https://pkg.robjhyndman.com/forecast/" class="external-link">forecast</a> and <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> packages.</p>
+<p>The version on CRAN comes with the vignettes (<code>browseVignettes("lunarcast")</code>), which are also online at <a href="https://novrisuhermi.github.io/lunarcast/articles/" class="uri">https://novrisuhermi.github.io/lunarcast/articles/</a>.</p>
+<p>lunarcast needs R 4.2 or later and builds on the <a href="https://pkg.robjhyndman.com/forecast/" class="external-link">forecast</a> and <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> packages.</p>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
@@ -158,12 +157,12 @@
 <p>lunarcast found both Eids and no effect of the Chinese New Year or Easter. Eid al-Adha is spread over a window from 3 days before to 7 days after the holiday, with an effect that differs every year; Eid al-Fitr has a constant effect over the last four weeks of Ramadan. Data of other frequencies (weekly, daily, hourly, …) work the same way; see the article <a href="https://novrisuhermi.github.io/lunarcast/articles/frequencies.html">Frequencies, automatic detection and fallbacks</a>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%"></p>
+<p><img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-effects-1.png" alt="Estimated Eid al-Adha effect for every occurrence with 95% intervals and the forecast for 2026" width="100%"></p>
 <p>The effect of Eid al-Adha grew from almost nothing in 2004 to more than three times the usual level and has declined since; the open circle is the forecast for the next occurrence.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast</a></span><span class="op">(</span><span class="va">fit</span>, h <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">fc</span>, include <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%"></p>
+<p><img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-forecast-1.png" alt="Forecast of the sapi series with a 95% interval" width="100%"></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fc</span><span class="op">$</span><span class="va">future_effects</span></span>
 <span><span class="co">#&gt; $idul_adha</span></span>
@@ -190,128 +189,54 @@
 <div class="section level2">
 <h2 id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
 </h2>
-<p><img src="reference/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%"></p>
-<p>On the log scale, with <span class="math inline">z_t = \log y_t</span>,</p>
-<p><span class="math display">z_t = \sum_h \sum_j \alpha_{hj}\,\tilde w_{hj,t} + \mathbf{x}_t^\top\boldsymbol\beta + N_t,
-\qquad
-w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span></p>
-<p>where <span class="math inline">D_{hj}</span> is the date of occurrence <span class="math inline">j</span> of holiday <span class="math inline">h</span>, <span class="math inline">P_t</span> the days of month <span class="math inline">t</span>, <span class="math inline">\tilde w = \log\{1 + (e^{\alpha} - 1) w\}/\alpha</span> maps the window shares to the log scale, <span class="math inline">\mathbf{x}_t</span> holds the trend, seasonal and outlier regressors and <span class="math inline">N_t</span> is an ARIMA error. The model is estimated by maximum likelihood (Gauss–Newton iterations). The next effect is forecast as <span class="math inline">\hat\alpha_{h,J+1} = g(\hat\alpha_{h1}, \ldots, \hat\alpha_{hJ})</span>, with <span class="math inline">g</span> chosen by cross-validation among the mean, a precision-weighted mean, a random walk, exponential smoothing and damped Holt.</p>
-<p>The full explanation, written to be read without prior knowledge of calendar effects, is in <code><a href="articles/theory.html">vignette("theory")</a></code>.</p>
+<p><a href="https://novrisuhermi.github.io/lunarcast/how-it-works.png" target="_blank"><img src="https://raw.githubusercontent.com/novrisuhermi/lunarcast/main/man/figures/README-pipeline-1.svg" alt="Five steps of lunarcast on glass cards: the dates of Eid al-Adha drift through the year; a window around the holiday is split between July and August; the effect of every occurrence is estimated and the next one forecast; the trend and seasonality are chosen by cross-validation; the forecasts follow the holiday into the right month." width="100%"></a></p>
+<p>On the log scale the model is a regression with ARIMA errors:</p>
+<pre class="text"><code>log(series) = holiday effects x window shares
+              + trend, seasonality and outliers
+              + ARIMA error</code></pre>
+<p>The window share of a period is the fraction of the days of a holiday window that fall in that period, mapped to the log scale. Every occurrence of a holiday has its own effect, and the model is estimated by maximum likelihood (Gauss–Newton iterations). The next effect is forecast from the past effects, with a rule chosen by cross-validation among the mean, a precision-weighted mean, a random walk, exponential smoothing and damped Holt.</p>
+<p>The full explanation, with the equations and written to be read without prior knowledge of calendar effects, is in the article <a href="https://novrisuhermi.github.io/lunarcast/articles/theory.html">How lunarcast works</a> and in <code><a href="articles/theory.html">vignette("theory")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="does-it-forecast-better">Does it forecast better?<a class="anchor" aria-label="anchor" href="#does-it-forecast-better"></a>
 </h2>
 <p>Fourteen test years (2012 to 2025) of rolling-origin forecasts of <code>sapi</code> (see the article <a href="https://novrisuhermi.github.io/lunarcast/articles/classic-vs-lunarcast.html">From the classical model to lunarcast</a>):</p>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr>
-<th align="left">Model</th>
-<th align="right">RMSE</th>
-<th align="right">RMSE in holiday months</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Classical: linear trend, seasonal dummies, holiday-month dummy</td>
-<td align="right">10.42</td>
-<td align="right">27.12</td>
-</tr>
-<tr>
-<td align="left">Classical: stochastic trend, seasonal ARIMA, holiday-month dummy</td>
-<td align="right">7.95</td>
-<td align="right">20.25</td>
-</tr>
-<tr>
-<td align="left">Classical: stochastic trend, seasonal ARIMA, proportional windows</td>
-<td align="right">7.30</td>
-<td align="right">19.66</td>
-</tr>
-<tr>
-<td align="left">lunarcast, structure chosen by AICc</td>
-<td align="right">5.68</td>
-<td align="right">12.00</td>
-</tr>
-<tr>
-<td align="left"><strong>lunarcast (default)</strong></td>
-<td align="right">4.93</td>
-<td align="right">8.54</td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>Model                                                                 RMSE   RMSE, holiday months</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="sc">------------------------------------------------------------------</span>  <span class="sc">------</span>  <span class="sc">---------------------</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>Classical<span class="sc">:</span> linear trend, seasonal dummies, holiday<span class="sc">-</span>month dummy       <span class="fl">10.42</span>                  <span class="fl">27.12</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>Classical<span class="sc">:</span> stochastic trend, seasonal ARIMA, holiday<span class="sc">-</span>month dummy      <span class="fl">7.95</span>                  <span class="fl">20.25</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>Classical<span class="sc">:</span> stochastic trend, seasonal ARIMA, proportional windows     <span class="fl">7.30</span>                  <span class="fl">19.66</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>lunarcast, structure chosen by AICc                                   <span class="fl">5.68</span>                  <span class="fl">12.00</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="fu">lunarcast</span> (default)                                                   <span class="fl">4.93</span>                   <span class="fl">8.54</span></span></code></pre></div>
 <p>These results come from a single series; they show what the method can do, not a general ranking.</p>
 </div>
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
 </h2>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th align="left">Function</th>
-<th align="left">Purpose</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left"><code><a href="reference/lunarcast.html">lunarcast()</a></code></td>
-<td align="left">automatic two-level calendar variation model</td>
-</tr>
-<tr>
-<td align="left">
-<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>
-</td>
-<td align="left">forecasts with prediction intervals, scenarios, fitted values and residuals</td>
-</tr>
-<tr>
-<td align="left">
-<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>, <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>
-</td>
-<td align="left">ggplot2 graphics and tidy data frames</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/holiday_effects.html">holiday_effects()</a></code></td>
-<td align="left">effect of every holiday occurrence</td>
-</tr>
-<tr>
-<td align="left">
-<code><a href="reference/calvar_classic.html">calvar_classic()</a></code>, <code><a href="reference/calvar_classic_all.html">calvar_classic_all()</a></code>
-</td>
-<td align="left">classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows</td>
-</tr>
-<tr>
-<td align="left">
-<code><a href="reference/holiday_dates.html">holiday_dates()</a></code>, <code><a href="reference/holiday_catalog.html">holiday_catalog()</a></code>, <code><a href="reference/easter_dates.html">easter_dates()</a></code>
-</td>
-<td align="left">dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/country_holidays.html">country_holidays()</a></code></td>
-<td align="left">the candidate holidays of a country for the automatic detection</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/benchmark_models.html">benchmark_models()</a></code></td>
-<td align="left">standard models (seasonal naive, ARIMA, ETS, STL, Theta) for comparison or when there is no calendar variation</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/holiday_window.html">holiday_window()</a></code></td>
-<td align="left">window regressors from any vector of dates</td>
-</tr>
-<tr>
-<td align="left">
-<code><a href="reference/rolling_origin.html">rolling_origin()</a></code>, <code><a href="reference/rolling_summary.html">rolling_summary()</a></code>
-</td>
-<td align="left">calendar-aware rolling-origin evaluation</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/forecast_accuracy.html">forecast_accuracy()</a></code></td>
-<td align="left">RMSE, MAE, MAPE and sMAPE</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li>
+<code><a href="reference/lunarcast.html">lunarcast()</a></code>: automatic two-level calendar variation model</li>
+<li>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>: forecasts with prediction intervals, scenarios, fitted values and residuals</li>
+<li>
+<code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code>, <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>, <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>: ggplot2 graphics and tidy data frames</li>
+<li>
+<code><a href="reference/holiday_effects.html">holiday_effects()</a></code>: effect of every holiday occurrence</li>
+<li>
+<code><a href="reference/calvar_classic.html">calvar_classic()</a></code>, <code><a href="reference/calvar_classic_all.html">calvar_classic_all()</a></code>: classical model: six trend and seasonal structures with a holiday-month dummy, lead and lag dummies or proportional windows</li>
+<li>
+<code><a href="reference/holiday_dates.html">holiday_dates()</a></code>, <code><a href="reference/holiday_catalog.html">holiday_catalog()</a></code>, <code><a href="reference/easter_dates.html">easter_dates()</a></code>: dates of moving holidays in the Islamic, Chinese, Korean, Vietnamese, Hindu, Hebrew and Christian calendars, with their sources</li>
+<li>
+<code><a href="reference/country_holidays.html">country_holidays()</a></code>: the candidate holidays of a country for the automatic detection</li>
+<li>
+<code><a href="reference/benchmark_models.html">benchmark_models()</a></code>: standard models (seasonal naive, ARIMA, ETS, STL, Theta) for comparison or when there is no calendar variation</li>
+<li>
+<code><a href="reference/holiday_window.html">holiday_window()</a></code>: window regressors from any vector of dates</li>
+<li>
+<code><a href="reference/rolling_origin.html">rolling_origin()</a></code>, <code><a href="reference/rolling_summary.html">rolling_summary()</a></code>: calendar-aware rolling-origin evaluation</li>
+<li>
+<code><a href="reference/forecast_accuracy.html">forecast_accuracy()</a></code>: RMSE, MAE, MAPE and sMAPE</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
@@ -333,14 +258,21 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
-<div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Suhermi N, Suhartono, Wijayanti A, Saputra <span class="fu">D</span> (<span class="dv">2026</span>). _lunarcast<span class="sc">:</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>Calendar Variation Models <span class="cf">for</span> Time Series with Moving Holidays_. R</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>package version <span class="dv">0</span>.<span class="fl">3.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>Suhermi N, Suhartono, Wijayanti A, Saputra <span class="fu">D</span> (<span class="dv">2026</span>). _lunarcast<span class="sc">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>Calendar Variation Models <span class="cf">for</span> Time Series with Moving Holidays_.</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>doi<span class="sc">:</span><span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.lunarcast</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.lunarcast<span class="sc">&gt;</span>, R package version</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="dv">0</span>.<span class="fl">3.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>novrisuhermi<span class="sc">/</span>lunarcast<span class="sc">&gt;</span>.</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
 </h2>
 <p>Please note that the lunarcast project is released with a <a href="https://novrisuhermi.github.io/lunarcast/CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+</div>
+<div class="section level2">
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+</h2>
+<p>This package is free and open source software, licensed under GPL (&gt;= 3).</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -378,8 +310,8 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Novri Suhermi <br><small class="roles"> Author, maintainer, copyright holder </small>   </li>
-<li>Suhartono <br><small class="roles"> Author </small>   </li>
+<li>Novri Suhermi <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-8016-5803" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Suhartono <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0002-4194-7220" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li>Andra Eka Wijayanti <br><small class="roles"> Author </small>   </li>
 <li>Dimas Wahyu Saputra <br><small class="roles"> Author </small>   </li>
 </ul>
@@ -388,6 +320,7 @@ w_{hj,t} = \frac{|[D_{hj} + a_h,\ D_{hj} + b_h] \cap P_t|}{b_h - a_h + 1},</span
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://CRAN.R-project.org/package=lunarcast" class="external-link"><img src="https://www.r-pkg.org/badges/version/lunarcast" alt="CRAN status"></a></li>
 <li><a href="https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/novrisuhermi/lunarcast/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 <li><a href="https://www.gnu.org/licenses/gpl-3.0.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License: GPL v3"></a></li>
